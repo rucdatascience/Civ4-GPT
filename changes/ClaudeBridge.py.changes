@@ -178,7 +178,7 @@ def receiveHumanChat(sender, text, via):
 		return
 @@ 1527 13 1 @@
 		forEachSeat(recordEvent, tag, args)
-@@ 1577 0 19 @@
+@@ 1577 0 37 @@
 def unitDelegated(group, claim):
 	return bool(claim and (claim.get("delegate") or
 		(group.isAutomated() and claim.get("automation") == int(group.getAutomateType()))))
@@ -194,14 +194,33 @@ def setUnitAutomation(group, automate):
 		claims[group.getUnitAt(i).getID()] = {"automation": int(automate)}
 	saveClaims(claims)
 
-def skipUnitTurn(u, group):
-	group.pushMission(MissionTypes.MISSION_SKIP, -1, -1, 0, False, False, MissionAITypes.NO_MISSIONAI, u.plot(), u)
+def currentOrderUnit(owner, uid, gid=None):
+	# Native orders can consume units or split groups. Reacquire both
+	# by ID without touching the old Python wrappers.
+	p = gc.getPlayer(owner)
+	u = p.getUnit(uid)
+	if not u or u.isNone() or u.isDead() or u.getID() != uid or u.getOwner() != owner:
+		return None, None
+	current = u.getGroupID()
+	if current < 0 or (gid is not None and current != gid):
+		return None, None
+	g = p.getSelectionGroup(current)
+	if not g or g.isNone() or g.getID() != current or g.getOwner() != owner or g.getNumUnits() < 1:
+		return None, None
+	return u, g
+
+def holdIdleGroup(owner, uid, gid):
+	# Native SKIP sets HOLD, which wakes next turn. Preserve queued orders.
+	u, g = currentOrderUnit(owner, uid, gid)
+	if g and g.readyToMove(False):
+		g.setActivityType(int(ActivityTypes.ACTIVITY_HOLD))
 	return 1
 
 @@ 1605 0 2 @@
 	if u.getOwner() != getClaudePlayer():
 		return gu._claudeOrigUnitUpdate(argsList)
-@@ 1610 2 0 @@
+@@ 1610 2 1 @@
+	owner, uid, gid = u.getOwner(), u.getID(), u.getGroupID()
 @@ 1613 2 0 @@
 @@ 1616 1 11 @@
 	cl = claims.get(u.getID())
@@ -212,9 +231,30 @@ def skipUnitTurn(u, group):
 		if not cl:
 			if g.getLengthMissionQueue() > 0:
 				return 1
-			return skipUnitTurn(u, g)
+			return holdIdleGroup(owner, uid, gid)
 	elif not cl:
 		return gu._claudeOrigUnitUpdate(argsList)
+@@ 1626 2 7 @@
+		# Let the outer AI_update run delayed death. Manual push can delete
+		# the active group while it is still on the native call stack.
+		g.pushMission(MissionTypes(m), d1, d2, 0, False, False, MissionAITypes.NO_MISSIONAI, pl, u)
+		u, g = currentOrderUnit(owner, uid, gid)
+		if not u or not g.readyToMove(False):
+			return 1
+		if (u.getX(), u.getY(), u.getMoves()) == before:
+@@ 1636 1 1 @@
+			return holdIdleGroup(owner, uid, gid)
+@@ 1645 2 4 @@
+			g.pushMission(MissionTypes.MISSION_MOVE_TO, x, y, 0, False, False, MissionAITypes.NO_MISSIONAI, CyMap().plot(x, y), u)
+			u, g = currentOrderUnit(owner, uid, gid)
+			if not u:
+				log("unit replay stopped: player %d unit %d left group %d" % (owner, uid, gid))
+@@ 1648 2 3 @@
+			if not g.readyToMove(False) or u.movesLeft() == 0:
+				return 1
+		return holdIdleGroup(owner, uid, gid)
+@@ 1671 2 1 @@
+	return holdIdleGroup(owner, uid, gid)
 @@ 1735 0 1 @@
 	alone(u, {})
 @@ 1736 1 3 @@
@@ -238,6 +278,12 @@ def skipUnitTurn(u, group):
 @@ 1824 0 2 @@
 	automate = g.getAutomateType()
 	stopUnitAutomation(g)
+@@ 1830 0 1 @@
+	owner, uid = u.getOwner(), u.getID()
+@@ 1831 0 3 @@
+	u, g = currentOrderUnit(owner, uid)
+	if not u:
+		return {"id": uid, "from": before, "target": (x, y), "unit": "no longer active after the order"}
 @@ 1836 0 2 @@
 		if automate >= 0:
 			g.setAutomateType(AutomateTypes(automate))
@@ -308,12 +354,23 @@ def unitActions(u, target=None):
 @@ 2505 0 2 @@
 	stopUnitAutomation(u.getGroup())
 	setClaim(u.getID(), None)
+@@ 2506 0 1 @@
+	owner, uid = u.getOwner(), u.getID()
+@@ 2507 1 1 @@
+	after = gc.getTeam(gc.getPlayer(owner).getTeam()).getEspionagePointsAgainstTeam(gc.getPlayer(target).getTeam())
+@@ 2509 1 1 @@
+	alive = gc.getPlayer(owner).getUnit(uid)
 @@ 2536 0 2 @@
 	target = "x" in args and (args["x"], args["y"]) or None
 	acts = unitActions(u, target)
 @@ 2537 1 1 @@
 			not [n for (n, a, t) in acts if n == ACTION_WORDS.get(want, want)]:
 @@ 2539 1 0 @@
+@@ 2561 0 1 @@
+	owner, uid = u.getOwner(), u.getID()
+@@ 2588 2 2 @@
+		if c2.has_key(uid):
+			del c2[uid]
 @@ 2599 0 1 @@
 		stopUnitAutomation(g)
 @@ 2608 0 1 @@
@@ -321,7 +378,9 @@ def unitActions(u, target=None):
 @@ 2617 0 2 @@
 	elif au >= 0:
 		setUnitAutomation(g, au)
-@@ 2621 7 0 @@
+@@ 2621 8 2 @@
+	u, g = currentOrderUnit(owner, uid)
+	if not u or u.plot().isNone():
 @@ 3527 1 3 @@
 	w = unicode(want).strip().lower()
 	if not w:

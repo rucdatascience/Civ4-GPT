@@ -71,6 +71,12 @@ class Player:
 				return unit
 		return None
 
+	def getSelectionGroup(self, gid):
+		for unit in self.units:
+			if unit.getGroupID() == gid:
+				return unit.getGroup()
+		return None
+
 	def firstCity(self, unused):
 		return self.nextCity(0, unused)
 
@@ -94,6 +100,24 @@ class Unit:
 
 	def isNone(self):
 		return False
+
+	def isDead(self):
+		return False
+
+	def getGroupID(self):
+		return self.group.getID()
+
+	def getX(self):
+		return 0
+
+	def getY(self):
+		return 0
+
+	def getMoves(self):
+		return 0
+
+	def movesLeft(self):
+		return 1
 
 	def getGroup(self):
 		return self.group
@@ -136,9 +160,25 @@ class Group:
 	def clearMissionQueue(self):
 		self.queued = 0
 
-	def pushMission(self, mission, *unused):
-		assert mission == B.MissionTypes.MISSION_SKIP
+	def getID(self):
+		return self.unit.getID() + 1000
+
+	def getOwner(self):
+		return self.unit.getOwner()
+
+	def isNone(self):
+		return False
+
+	def readyToMove(self, any):
+		return self.queued == 0
+
+	def setActivityType(self, activity):
+		assert activity == ActivityTypes.ACTIVITY_HOLD
+		assert self.queued == 0
 		self.skips += 1
+
+	def pushMission(self, mission, *unused):
+		raise AssertionError("must not queue a synthetic skip")
 
 
 class City:
@@ -184,8 +224,12 @@ class AutomateTypes(object):
 		return value
 
 
-class MissionTypes:
-	MISSION_SKIP = 0
+class ActivityTypes:
+	ACTIVITY_HOLD = 7
+
+class MissionTypes(int):
+	MISSION_MOVE_TO = 0
+	MISSION_SKIP = 3
 
 
 class MissionAITypes:
@@ -371,6 +415,50 @@ def verifyWorldRevision():
 	finally:
 		for name, func in saved:
 			setattr(B, name, func)
+
+
+def verifyReplays():
+	p = B.gc.getPlayer(1)
+	previous = B.actAs(1)
+	saved = p.units, B.waypoints, getattr(B, "CyMap", None), B.loadClaims()
+	try:
+		mp = types.ModuleType("dummyMap")
+		mp.plot = lambda x, y: None
+		B.CyMap = lambda: mp
+		B.waypoints = lambda u, x, y: [(x, y)]
+		for case in ("lost", "switched", "queued", "idle", "dead", "special"):
+			group = Group(1, 77)
+			p.units = [group.unit]
+			other = Group(1, 77)
+			other.getID = lambda: 1234
+			calls = []
+			def stale(*args):
+				raise AssertionError("read through a retired group or unit")
+			def issue(m, x, y, flags, append, manual, ai, plot, u):
+				assert not manual and not append
+				calls.append(m)
+				if case in ("lost", "switched", "special"):
+					p.units = []
+					if case == "switched":
+						p.units = [other.unit]
+					group.getLengthMissionQueue = group.readyToMove = group.getID = stale
+					u.isDead = u.movesLeft = u.getID = stale
+				if case == "queued":
+					group.queued = 1
+				if case == "dead":
+					u.isDead = lambda: True
+			group.pushMission = issue
+			claim = {"target": [5, 6]}
+			if case == "special":
+				claim = {"mission": [4, -1, -1], "started": False}
+			B.saveClaims({77: claim})
+			assert B.aiUnitUpdate(BaseGameUtils(), [group.unit]) == 1
+			assert len(calls) == 1 and group.skips == int(case == "idle") and other.skips == 0
+		print "Verified mission lifetime: lost unit, changed group, pending order, idle, dead and consumed unit."
+	finally:
+		p.units, B.waypoints, B.CyMap, claims = saved
+		B.saveClaims(claims)
+		B.actAs(previous)
 
 
 def verifyOwnership():
@@ -605,6 +693,7 @@ try:
 	extensions.CyGlobalContext = Context
 	extensions.AutomateTypes = AutomateTypes
 	extensions.MissionTypes = MissionTypes
+	extensions.ActivityTypes = ActivityTypes
 	extensions.MissionAITypes = MissionAITypes
 	extensions.OrderTypes = int
 	sys.modules["CvPythonExtensions"] = extensions
@@ -626,6 +715,7 @@ try:
 	verifyElimination()
 	verifyWorldRevision()
 	verifyOwnership()
+	verifyReplays()
 	verifyBrief()
 	print "Python 2.4 verified world revisions, seat ownership, automation, scoped briefings, and the mailbox."
 finally:
