@@ -36,11 +36,16 @@ In **Civ4-GPT**, you can talk to rival leaders in natural language. The American
 > **United States**　“Twelve gold per turn. If you sign tonight.”<br>
 > **You**　“Deal.”
 
-The trade network still connects your countries. China has spare oil to export. You check the terms and click **Confirm deal**. American factories inland have the resource they need to build tanks again. At the end of turn six, Northport still stands.
+The trade network still connects your countries. China has spare oil to export. You check the terms and click **Confirm deal**. American factories inland have the resource they need to build tanks again.
 
-At daybreak, another cable arrives.
+**Turn six, just before dawn.** European battleships close in on Northport. Before the first salvo, one last cable reaches Beijing.
 
-> **Europe**　“Still interested in that three hundred gold?”
+> **Europe**　“Still interested in that three hundred gold?”<br>
+> **China**　“No deal.”
+
+Offshore, an American battleship turns and fires. The European flagship goes down. On land, European tanks have reached the outskirts. Then the American armor built with Chinese oil arrives and counterattacks along the eastern road.
+
+Day breaks. **The American flag still flies over Northport.**
 
 Stock Civ IV already has resource trades and military planning. What changes is who makes the decisions. Ask Europe why cutting off the oil matters so much. Press the United States for a better price. Sound out both sides about peace. **The GPT leader who answered you at the negotiating table has to live with the decision on the map.**
 
