@@ -219,3 +219,12 @@ node .\scripts\install.mjs --uninstall
 GPT 决策需要将该席位的可见游戏数据和相关对话发送至模型服务。私聊用于限定游戏内接收者，仍可能进入模型请求和本地记录。请勿在游戏聊天里输入密码或个人敏感信息。排查问题时请只提供脱敏后的错误摘要。
 
 感谢 [noreff/civai](https://github.com/noreff/civai) 提供游戏引擎接管与桥接基础，也感谢维护 BtS SDK 和构建工具的社区。详见[来源、版本与复现说明](docs/SOURCES.md)。本项目是玩家制作的非官方模组。
+
+---
+
+<p align="center"><strong>支持 Civ4-GPT</strong></p>
+<p align="center">如果你又多玩了「最后一回合」，欢迎请作者喝杯咖啡。感谢你的支持！</p>
+<p align="center">
+  <a href="docs/alipay.jpg"><img src="docs/sponsor-zh.svg" width="222" height="44" alt="Sponsor · 支付宝打赏"></a>
+</p>
+<p align="center"><sub>点击打开支付宝收款码，金额随意。项目可免费使用。</sub></p>

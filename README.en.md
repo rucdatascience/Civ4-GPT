@@ -223,3 +223,12 @@ If opponents stop responding, confirm you finished selecting all leaders, the co
 GPT receives relevant game observations and messages for its leader. Private in-game messages can still be included in model requests and local records. Keep personal information and passwords out of game chat. Share only redacted diagnostics when reporting problems.
 
 Thanks to [noreff/civai](https://github.com/noreff/civai) for the original engine integration and bridge, [FinalFrontierPlus](https://github.com/FinalFrontierPlus/CvGameCoreDLL) for the SDK mirror and [f1rpo](https://github.com/f1rpo/BtSGameCoreDLLDepends) for preserving the build dependencies. This is an unofficial fan project. Each third-party component remains subject to its own terms.
+
+---
+
+<p align="center"><strong>Support Civ4-GPT</strong></p>
+<p align="center">If this mod kept you up for one more turn, you can buy the author a coffee. Thank you!</p>
+<p align="center">
+  <a href="docs/alipay.jpg"><img src="docs/sponsor-en.svg" width="274" height="44" alt="Sponsor · Support via Alipay"></a>
+</p>
+<p align="center"><sub>Click to open the Alipay QR code. Any amount is welcome. The mod is free to use.</sub></p>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="44" viewBox="0 0 222 44" role="img" aria-labelledby="t">
+  <title id="t">Sponsor · 支付宝打赏</title>
+  <rect x=".5" y=".5" width="221" height="43" rx="9" fill="#f6f8fa" stroke="#b6c1cc"/>
+  <path d="M24 31.5C21 29 13.5 24.3 13.5 18.8a5.6 5.6 0 0 1 10.5-2.7 5.6 5.6 0 0 1 10.5 2.7c0 5.5-7.5 10.2-10.5 12.7Z" fill="#fff0f6" stroke="#bf3989" stroke-width="1.9" stroke-linejoin="round"/>
+  <g font-family="Segoe UI, Arial, Microsoft YaHei, sans-serif" font-size="15" font-weight="600">
+    <text x="44" y="27" fill="#1f2328">Sponsor</text>
+    <path d="M116 11v22" stroke="#c5d0da"/>
+    <text x="169" y="27" text-anchor="middle" fill="#07589f">支付宝打赏</text>
+  </g>
+</svg>
