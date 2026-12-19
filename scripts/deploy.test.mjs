@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { archive, deploy, verify, target } from './deploy.mjs';
+
+test('clean installation, collision guard, verification, archive, reinstallation and save preservation', t=>{
+  const base=mkdtempSync(join(tmpdir(),'civ4-gpt-'));
+  t.after(()=>rmSync(base,{recursive:true,force:true}));
+  const game=join(base,'模拟 Steam game'), exe=join(game,'Civ4BeyondSword.exe');
+  const root=join(base,'profile'), built=join(base,'built');
+  for (const dir of [join(game,'Mods'),join(game,'Assets'),join(root,'matches'),join(built,'Assets')]) mkdirSync(dir,{recursive:true});
+  const save=join(root,'matches','keep'), stock=join(game,'Assets','CvGameCoreDLL.dll');
+  for (const f of [exe,save,stock,join(game,'python24.dll')]) writeFileSync(f,'unchanged');
+  writeFileSync(join(built,'CIVAI.ini'),'CIVAI');
+  writeFileSync(join(built,'Assets','CvGameCoreDLL.dll'),'mod');
+  const cfg=deploy(exe,root,built);
+  assert.equal(verify(root).id,cfg.id);
+  assert.throws(()=>deploy(exe,root,built),/preserved/);
+  const dll=join(target(exe),'Assets','CvGameCoreDLL.dll');
+  writeFileSync(dll,'changed');
+  assert.throws(()=>verify(root),/File changed/);
+  const {backup,oldApp}=archive(root);
+  assert(!existsSync(target(exe)));
+  assert.equal(readFileSync(join(backup,'Assets','CvGameCoreDLL.dll'),'utf8'),'changed');
+  assert(existsSync(join(oldApp,'Play.cmd')));
+  assert.notEqual(deploy(exe,root,built).id,cfg.id);
+  for (const f of [save,stock]) assert.equal(readFileSync(f,'utf8'),'unchanged');
+});

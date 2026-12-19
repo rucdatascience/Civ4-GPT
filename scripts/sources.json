@@ -1,0 +1,17 @@
+{
+  "civai": {
+    "repo": "noreff/civai",
+    "commit": "a2a64bbd19b1eb4f95aaef1fe56473b1c90312c9",
+    "sha256": "9981931d16278fa22d4a5acff37c42371b0ab08961c51ae30c5333f32b999196"
+  },
+  "sdk": {
+    "repo": "FinalFrontierPlus/CvGameCoreDLL",
+    "commit": "5f45fed689f750c42ae3ea1facea6af64f56293a",
+    "sha256": "07247023d5399dee7ae551a1eead7093c6d26f109b31be1514e585c8a58b358b"
+  },
+  "tools": {
+    "repo": "f1rpo/BtSGameCoreDLLDepends",
+    "commit": "26746eaf91d036bdb9835a43f6d1ca1cce405e85",
+    "sha256": "9b2217a554d4a984ab90b9299b1095c276894c0f5e607549b4a2f14eb3d4db3b"
+  }
+}

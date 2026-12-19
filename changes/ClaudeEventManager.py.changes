@@ -1,0 +1,15 @@
+@@ 2 10 1 @@
+# Read only the packaged mod module. The mailbox contains game data, never Python.
+@@ 15 4 1 @@
+import ClaudeBridge as B
+@@ 20 1 0 @@
+@@ 22 1 0 @@
+@@ 25 12 1 @@
+B.log("CIVAI bridge v%s loaded" % B.BRIDGE_VERSION)
+@@ 39 17 0 @@
+@@ 60 2 0 @@
+@@ 95 1 1 @@
+		B.resetSeatLifecycle()
+@@ 99 2 1 @@
+		B.resetSeatLifecycle()
+@@ 102 6 0 @@

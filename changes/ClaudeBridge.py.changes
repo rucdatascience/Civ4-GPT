@@ -1,0 +1,804 @@
+@@ 0 2 1 @@
+# CIVAI: player-scoped game state and action mailbox.
+@@ 10 0 3 @@
+from binascii import hexlify
+from itertools import islice
+import CivaiNegotiation as Live
+@@ 18 3 41 @@
+BRIDGE_VERSION = 179
+
+def newWorldRevision():
+	token = hexlify(os.urandom(16))
+	variant = "89ab"[int(token[16], 16) & 3]
+	return "%s-%s-4%s-%s%s-%s" % (token[:8], token[8:12], token[13:16], variant, token[17:20], token[20:])
+
+g_worldRevision = newWorldRevision()
+
+
+def mailboxRoot():
+	for key in ("CIVAI_BRIDGE_DIR", "CIVAI_BRIDGE_ROOT"):
+		path = os.environ.get(key)
+		if path:
+			path = os.path.expandvars(path.strip())
+			if os.path.splitdrive(path)[0] and os.path.isabs(path):
+				return os.path.normpath(path)
+	candidates = [os.path.join("Mods", "CIVAI", "bridge-root.txt")]
+	source = globals().get("__file__")
+	if source:
+		mod = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(source))))
+		if os.path.basename(mod).lower() == "civai":
+			candidates.insert(0, os.path.join(mod, "bridge-root.txt"))
+	for pointer in candidates:
+		try:
+			f = open(pointer, "rb")
+			try:
+				path = f.read(4096).decode("utf-8").lstrip(u"\ufeff").strip()
+			finally:
+				f.close()
+			if path and u"\n" not in path and u"\r" not in path and u"\x00" not in path:
+				if os.path.splitdrive(path)[0] and os.path.isabs(path):
+					return os.path.normpath(path)
+		except (IOError, OSError, UnicodeError):
+			pass
+	profile = os.environ.get("USERPROFILE") or os.path.expanduser("~")
+	return os.path.join(profile, "Documents", "My Games", "Beyond the Sword", "CIVAI")
+
+
+OUT_DIR = mailboxRoot()
+CONFIG_FILE = os.path.join(OUT_DIR, "config.txt")
+@@ 148 1 9 @@
+	if d.get("done") is not True:
+		return []
+	return [int(k) for k in d if k.isdigit() and d[k] == "gpt"]
+
+def controllablePlayer(i):
+	if not 0 <= i < gc.getMAX_CIV_PLAYERS():
+		return False
+	p = gc.getPlayer(i)
+	return p.isAlive() and not (p.isHuman() or p.isBarbarian() or p.isMinorCiv())
+@@ 152 0 2 @@
+	if not v or not gameReady() or gc.getGame().isNetworkMultiPlayer():
+		return []
+@@ 153 5 4 @@
+		players = modelPlayers()
+	else:
+		players = [int(x.strip()) for x in v.split(",") if x.strip().isdigit()]
+	return sorted(set(i for i in players if controllablePlayer(i)))
+@@ 162 1 1 @@
+	return os.path.join(OUT_DIR, "p%d" % p)
+@@ 168 1 1 @@
+			g_seatBase[name] = os.path.basename(globals()[name])
+@@ 175 1 1 @@
+		globals()[name] = os.path.join(d, base)
+@@ 189 1 1 @@
+	return engineReady() and i in agentPlayers()
+@@ 192 2 0 @@
+@@ 196 12 0 @@
+@@ 258 0 1 @@
+	production = loadCityClaims()
+@@ 268 0 1 @@
+			"production_delegated": cityKey(city) in production and production[cityKey(city)] is None,
+@@ 377 1 1 @@
+		if d.get(cityKey(cy)) is not None:
+@@ 452 2 2 @@
+IN_DIR = os.path.join(OUT_DIR, "in")
+REPLY_DIR = os.path.join(OUT_DIR, "out")
+@@ 525 1 6 @@
+	if not isinstance(s, unicode):
+		s = s.decode("utf-8")
+	result, end = _jvalue(s, 0)
+	if _ws(s, end) != len(s):
+		raise ValueError("unexpected trailing JSON data")
+	return result
+@@ 531 0 10 @@
+def humanEliminated():
+	game = gc.getGame()
+	if not game.isFinalInitialized() or game.isGameMultiPlayer() or game.getAIAutoPlay() != 0:
+		return False
+	i = game.getActivePlayer()
+	if i < 0 or i >= gc.getMAX_CIV_PLAYERS():
+		return False
+	player = gc.getPlayer(i)
+	return not player.isAlive() and player.isEverAlive() and player.isHuman() and game.countHumanPlayersAlive() == 0
+
+@@ 532 1 2 @@
+	d = {"game_ready": gameReady(), "bridge_version": BRIDGE_VERSION, "engine_ready": engineReady(),
+		"selection_ready": selectionReady(), "world_revision": g_worldRevision, "seats": [], "pending_players": []}
+@@ 537 0 6 @@
+		d["human_eliminated"] = humanEliminated()
+		if d["human_eliminated"]:
+			d["game_state"] = int(game.getGameState())
+			d["diplomacy"] = []
+			return d
+		d["diplomacy"] = Live.requests(sys.modules["ClaudeBridge"])
+@@ 543 0 10 @@
+		for i in agentPlayers():
+			p = gc.getPlayer(i)
+			controlled = d["engine_ready"] and p.isClaude()
+			ready = controlled and p.isClaudeReady()
+			d["seats"].append({"player": i, "leader": realName(i), "civilization": p.getCivilizationDescription(0),
+				"civ_id": infoType(gc.getCivilizationInfo, p.getCivilizationType()),
+				"leader_id": infoType(gc.getLeaderHeadInfo, p.getLeaderType()),
+				"controlled": bool(controlled), "active": i in active, "ready": bool(ready)})
+			if controlled and i in active and not ready:
+				d["pending_players"].append(i)
+@@ 548 0 1 @@
+	controlled = engineControl()
+@@ 566 1 2 @@
+			"claimed": not unitDelegated(g, claims.get(u.getID()))
+				and (controlled or claims.has_key(u.getID())),
+@@ 580 0 1 @@
+		"world_revision": g_worldRevision,
+@@ 988 0 20 @@
+def receiveHumanChat(sender, text, via):
+	i = getClaudePlayer()
+	private = text.startswith(u"@")
+	if private:
+		parts = text[1:].split(None, 1)
+		if not parts or humanAddressee(parts[0]) != i:
+			return
+		text = len(parts) > 1 and parts[1] or u""
+	if not text.strip():
+		return
+	words = text.strip().lower()
+	if words == u"!go":
+		setReady("player")
+	elif words.startswith(u"!accept") or words.startswith(u"!decline"):
+		answerOffer(text.strip(), sender)
+	elif gc.getTeam(gc.getPlayer(i).getTeam()).isHasMet(gc.getPlayer(sender).getTeam()):
+		writeChat("player", text, private and "you" or "all")
+		writeEvent("message_from_player", {"text": text, "via": via, "private": private})
+		Live.add(sender, i, "chat", [], [], text)
+
+@@ 1002 19 3 @@
+		human = humanPlayers()
+		if human:
+			receiveHumanChat(human[0], text, "chat")
+@@ 1043 1 0 @@
+@@ 1098 0 2 @@
+		if a[0].getOwner() == iMe:
+			cityItemDone(a[0], OrderTypes.ORDER_CREATE, a[1])
+@@ 1142 1 6 @@
+			if gc.getPlayer(frm).isHuman():
+				if change == -7771 or change >= 0:
+					mode = (change == -7771 or not (gives or wants)) and "quote" or "offer"
+					Live.add(frm, to, mode, fromEngineText(gives), fromEngineText(wants))
+			else:
+				newProposal(frm, "screen_offer", change, fromEngineText(gives), fromEngineText(wants))
+@@ 1151 0 3 @@
+		claims = loadClaims()
+		if claims.pop(u.getID(), None) is not None:
+			saveClaims(claims)
+@@ 1170 24 0 @@
+@@ 1201 6 1 @@
+	return False
+@@ 1483 42 0 @@
+@@ 1526 0 2 @@
+	if not engineReady():
+		return
+@@ 1527 13 1 @@
+		forEachSeat(recordEvent, tag, args)
+@@ 1577 0 19 @@
+def unitDelegated(group, claim):
+	return bool(claim and (claim.get("delegate") or
+		(group.isAutomated() and claim.get("automation") == int(group.getAutomateType()))))
+
+def stopUnitAutomation(group):
+	if group.isAutomated():
+		group.setAutomateType(AutomateTypes.NO_AUTOMATE)
+
+def setUnitAutomation(group, automate):
+	group.setAutomateType(AutomateTypes(automate))
+	claims = loadClaims()
+	for i in range(group.getNumUnits()):
+		claims[group.getUnitAt(i).getID()] = {"automation": int(automate)}
+	saveClaims(claims)
+
+def skipUnitTurn(u, group):
+	group.pushMission(MissionTypes.MISSION_SKIP, -1, -1, 0, False, False, MissionAITypes.NO_MISSIONAI, u.plot(), u)
+	return 1
+
+@@ 1605 0 2 @@
+	if u.getOwner() != getClaudePlayer():
+		return gu._claudeOrigUnitUpdate(argsList)
+@@ 1610 2 0 @@
+@@ 1613 2 0 @@
+@@ 1616 1 11 @@
+	cl = claims.get(u.getID())
+	if unitDelegated(g, cl):
+		return gu._claudeOrigUnitUpdate(argsList)
+	if engineControl():
+		stopUnitAutomation(g)
+		if not cl:
+			if g.getLengthMissionQueue() > 0:
+				return 1
+			return skipUnitTurn(u, g)
+	elif not cl:
+		return gu._claudeOrigUnitUpdate(argsList)
+@@ 1735 0 1 @@
+	alone(u, {})
+@@ 1736 1 3 @@
+	claim = c.get(u.getID())
+	stopUnitAutomation(u.getGroup())
+	if not claim or claim.get("delegate") or "automation" in claim:
+@@ 1744 5 6 @@
+		p = gc.getPlayer(getClaudePlayer())
+		u, it = p.firstUnit(False)
+		c = {}
+		while u and not u.isNone():
+			c[u.getID()] = {"delegate": True}
+			u, it = p.nextUnit(it, False)
+@@ 1750 0 6 @@
+		return {"released": "all"}
+	u = myUnit(args["id"])
+	alone(u, {})
+	uid = u.getID()
+	c[uid] = {"delegate": True}
+	saveClaims(c)
+@@ 1824 0 2 @@
+	automate = g.getAutomateType()
+	stopUnitAutomation(g)
+@@ 1836 0 2 @@
+		if automate >= 0:
+			g.setAutomateType(AutomateTypes(automate))
+@@ 1876 8 0 @@
+@@ 1885 4 1 @@
+	"""Deliver public and private messages only to their eligible recipients."""
+@@ 1891 2 0 @@
+@@ 1915 1 1 @@
+		if not met(i) or (to is not None and i not in (to, frm)):
+@@ 1942 1 1 @@
+	# whose land the shot shows, at the top of the screen
+@@ 2034 2 2 @@
+	popup.setHeaderString(u"Message to GPT civilizations")
+	popup.setBodyString(u"Send to civilizations you have met. Use @Leader for a private message, or !go to release their turn.")
+@@ 2042 4 2 @@
+	if text and playerID in humanPlayers():
+		forEachSeat(receiveHumanChat, playerID, text, "popup")
+@@ 2050 1 2 @@
+	if (eventType == em.EventKeyDown and int(key) == int(InputTypes.KB_C) and em.bCtrl and em.bShift
+		and gameReady() and agentPlayers()):
+@@ 2060 0 6 @@
+livePrivateChat = Live.compose
+liveContactSerial = Live.contactSerial
+
+def livePriceQuery(human, seat, peace):
+	Live.add(human, seat, "quote", [], [], peace and "What are your terms for peace?" or "What kind of deal would you propose?")
+
+@@ 2064 0 7 @@
+	Live.install(em, CvUtil)
+	try:
+		import CivaiDiploUi
+		CivaiDiploUi.install()
+		log("live diplomacy controls installed")
+	except:
+		log("live diplomacy controls FAILED: %s" % sys.exc_info()[1])
+@@ 2276 3 6 @@
+MOVEMENT_MISSIONS = ("MISSION_MOVE_TO", "MISSION_ROUTE_TO")
+PLOT_MISSIONS = ("MISSION_AIRLIFT", "MISSION_NUKE", "MISSION_RECON", "MISSION_PARADROP",
+	"MISSION_AIRBOMB", "MISSION_RANGE_ATTACK")
+SPECIAL_MISSIONS = ("MISSION_MOVE_TO_UNIT", "MISSION_ESPIONAGE")
+
+AUTOMATION_ACTIONS = ("AUTO_BUILD", "AUTO_NETWORK", "AUTO_CITY", "AUTO_EXPLORE", "AUTO_RELIGION")
+@@ 2289 0 2 @@
+	if 0 <= au < len(AUTOMATION_ACTIONS):
+		return AUTOMATION_ACTIONS[au]
+@@ 2298 2 0 @@
+@@ 2302 1 1 @@
+def unitActions(u, target=None):
+@@ 2317 2 3 @@
+				missionType = gc.getMissionInfo(m).getType()
+				if missionType in MOVEMENT_MISSIONS:
+					if u.canMove():
+@@ 2321 0 6 @@
+				if missionType in PLOT_MISSIONS:
+					if target and g.canStartMission(m, target[0], target[1], u.plot(), False):
+						out.append((name, a, True))
+					continue
+				if missionType in SPECIAL_MISSIONS:
+					continue
+@@ 2323 0 3 @@
+			elif au >= 0:
+				if u.canAutomate(AutomateTypes(au)):
+					out.append((name, a, False))
+@@ 2326 3 0 @@
+@@ 2397 1 2 @@
+	target = "x" in args and (args["x"], args["y"]) or None
+	acts = unitActions(u, target)
+@@ 2505 0 2 @@
+	stopUnitAutomation(u.getGroup())
+	setClaim(u.getID(), None)
+@@ 2536 0 2 @@
+	target = "x" in args and (args["x"], args["y"]) or None
+	acts = unitActions(u, target)
+@@ 2537 1 1 @@
+			not [n for (n, a, t) in acts if n == ACTION_WORDS.get(want, want)]:
+@@ 2539 1 0 @@
+@@ 2599 0 1 @@
+		stopUnitAutomation(g)
+@@ 2608 0 1 @@
+		stopUnitAutomation(g)
+@@ 2617 0 2 @@
+	elif au >= 0:
+		setUnitAutomation(g, au)
+@@ 2621 7 0 @@
+@@ 3527 1 3 @@
+	w = unicode(want).strip().lower()
+	if not w:
+		raise ValueError("provide a leader name or civilization slot")
+@@ 3987 2 1 @@
+MODEL_CHOICES = [("gpt", u"GPT"), ("builtin", u"Civilization IV AI")]
+@@ 4000 1 8 @@
+			f = open(MODELS_FILE, "rb")
+			try:
+				value = fromJson(f.read(16384))
+			finally:
+				f.close()
+			if not isinstance(value, dict):
+				raise ValueError("models.json must be a JSON object")
+			g_modelsCache["data"] = value
+@@ 4008 3 8 @@
+	writeAtomic(MODELS_FILE, toJson(d))
+	st = os.stat(MODELS_FILE)
+	g_modelsCache["stamp"] = (st.st_mtime, st.st_size)
+	g_modelsCache["data"] = dict(d)
+
+def selectionReady():
+	v = configValue("players")
+	return bool(v and (v != "auto" or loadModels().get("done") is True))
+@@ 4022 1 1 @@
+	if v != "auto" or g_modelAsk["pending"] >= 0 or not humanPlayers() or gc.getGame().isNetworkMultiPlayer():
+@@ 4025 1 2 @@
+	labels = dict(MODEL_CHOICES)
+	todo = [i for i in pickablePlayers() if d.get(str(i)) not in labels]
+@@ 4030 2 2 @@
+			names = [u"%s: %s" % (realName(i), labels[d[str(i)]]) for i in pickablePlayers()]
+			CyInterface().addImmediateMessage(u"Players picked. " + u", ".join(names), "")
+@@ 4055 0 1 @@
+		d.pop("done", None)
+@@ 4076 2 1 @@
+# civics, religion, upgrades, promotions, rushing, disbanding, deals, war and peace.
+@@ 4083 1 0 @@
+@@ 4086 1 4 @@
+	p = gc.getPlayer(0)
+	game = gc.getGame()
+	return (hasattr(p, "setClaude") and hasattr(p, "isClaude") and hasattr(p, "setClaudeReady")
+		and hasattr(p, "isClaudeReady") and hasattr(game, "claudeSetSimultaneousTurns"))
+@@ 4089 1 2 @@
+	i = getClaudePlayer()
+	return i >= 0 and engineReady() and gc.getPlayer(i).isClaude()
+@@ 4093 2 1 @@
+	if iMe < 0 or not engineReady():
+@@ 4100 4 1 @@
+		writeEvent("engine_control", {"note": "CIVAI controls this civilization's turn and its diplomacy."})
+@@ 4901 1 1 @@
+	# An explicit null delegates production. A list holds the model's queue, including an empty manual queue.
+@@ 5137 1 4 @@
+	weight = args.get("weight")
+	if bool(args.get("leader")) != (weight is not None):
+		raise ValueError("provide both a known leader and a spending weight, or neither")
+	if weight is not None:
+@@ 5139 4 6 @@
+		otherTeam = gc.getPlayer(other).getTeam()
+		if otherTeam == iTeam or not team.isHasMet(otherTeam):
+			raise ValueError("a spending target must be a known foreign leader")
+		if type(weight) not in (int, long) or not 0 <= weight <= 100000:
+			raise ValueError("a weight must be an integer from 0 through 100000")
+		me.setEspionageSpendingWeightAgainstTeam(otherTeam, weight)
+@@ 5216 1 2 @@
+	item = (args.get("item") or "").strip()
+	if item.lower() in ("", "list", "options", "?"):
+@@ 5220 2 1 @@
+	if item.lower() == "auto":
+@@ 5223 2 2 @@
+		if not args.get("check"):
+			d[cityKey(c)] = None
+@@ 5226 3 2 @@
+			g_queueWaiting.pop(cityKey(c), None)
+		return {"city": c.getName(), "production_delegated": cityKey(c) in d and d[cityKey(c)] is None,
+@@ 5230 1 1 @@
+	order, i, name = findItem(item)
+@@ 5331 2 0 @@
+@@ 5334 0 2 @@
+	if c.getOwner() != getClaudePlayer():
+		return gu._claudeOrigChooseProduction(argsList)
+@@ 5335 1 4 @@
+	key = cityKey(c)
+	q = d.get(key)
+	if key in d and q is None:
+		return gu._claudeOrigChooseProduction(argsList)
+@@ 5342 3 3 @@
+	if engineControl():
+		if q:
+			d[key] = []
+@@ 5346 16 7 @@
+		if key not in g_queueWaiting:
+			g_queueWaiting[key] = True
+			writeEvent("city_queue_done", {"city": c.getName(),
+				"note": "The production queue is empty. Choose the next build or explicitly delegate production."})
+		return True
+	if key in d:
+		del d[key]
+@@ 5363 2 0 @@
+@@ 5445 1 1 @@
+	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
+@@ 5449 9 38 @@
+g_startedSeats = set()
+
+def resetSeatLifecycle():
+	# Each new map and loaded save starts with a fresh engine turn gate.
+	global g_worldRevision
+	g_worldRevision = newWorldRevision()
+	Live.reset()
+	g_startedSeats.clear()
+	g_queueWaiting.clear()
+	g_modelAsk["pending"] = -1
+
+def clearInheritedOrders(p):
+	unitClaims = loadClaims()
+	u, it = p.firstUnit(False)
+	while u and not u.isNone():
+		group = u.getGroup()
+		if group.getHeadUnit().getID() == u.getID():
+			members = [unitClaims.get(group.getUnitAt(k).getID()) for k in range(group.getNumUnits())]
+			if group.isAutomated() and not [claim for claim in members if unitDelegated(group, claim)]:
+				stopUnitAutomation(group)
+			if group.getLengthMissionQueue() and not [claim for claim in members if claim]:
+				group.clearMissionQueue()
+		u, it = p.nextUnit(it, False)
+	production = loadCityClaims()
+	c, it = p.firstCity(False)
+	while c and not c.isNone():
+		if c.getOrderQueueLength() and production.get(cityKey(c), []) == []:
+			c.clearOrderQueue()
+		c, it = p.nextCity(it, False)
+
+def startSeatWhenAvailable():
+	i = getClaudePlayer()
+	if i in g_startedSeats:
+		return
+	ensureEngineControl()
+	clearInheritedOrders(gc.getPlayer(i))
+	seatTurnStart(gc.getGame().getGameTurn())
+	g_startedSeats.add(i)
+@@ 5649 21 5 @@
+def cmdChat(args):
+	count = args.get("count", 20)
+	if type(count) not in (int, long) or not 1 <= count <= 40:
+		raise ValueError("count must be an integer from 1 through 40")
+	return readSeatTail(CHAT_FILE, count)
+@@ 5671 11 4 @@
+def readSeatTail(path, count):
+	if not os.path.isfile(path):
+		return []
+	f = open(path, "rb")
+@@ 5683 2 7 @@
+		# Chat and events belong to the acting seat. Bound reads late in the game.
+		f.seek(0, 2)
+		start = max(0, f.tell() - 65536)
+		f.seek(start)
+		if start:
+			f.readline()
+		lines = f.readlines()[-count:]
+@@ 5687 2 190 @@
+	return [fromJson(line) for line in lines if line.strip()]
+
+BRIEF_TILE_COLUMNS = ("x", "y", "terrain", "feature", "resource", "owner", "flags", "yields_fpc")
+BRIEF_UNIT_LIMIT = 6
+BRIEF_CITY_LIMIT = 6
+
+def canResearchAfterFounding(p, team, tech, info):
+	if team.isHasTech(tech) or not p.canEverResearch(tech):
+		return False
+	required = [info.getPrereqAndTechs(i) for i in range(gc.getNUM_AND_TECH_PREREQS())]
+	if [tech for tech in required if tech >= 0 and not team.isHasTech(tech)]:
+		return False
+	alternatives = [info.getPrereqOrTechs(i) for i in range(gc.getNUM_OR_TECH_PREREQS())]
+	alternatives = [tech for tech in alternatives if tech >= 0]
+	return not alternatives or bool([tech for tech in alternatives if team.isHasTech(tech)])
+
+def briefResearch(p):
+	if p.getCurrentResearch() >= 0:
+		return None
+	team = gc.getTeam(p.getTeam())
+	founding = not p.isFoundedFirstCity() and p.getAdvancedStartPoints() < 0
+	options, known = [], []
+	for i in range(gc.getNumTechInfos()):
+		info = gc.getTechInfo(i)
+		if founding:
+			if team.isHasTech(i):
+				known.append(info.getType())
+			elif canResearchAfterFounding(p, team, i, info):
+				options.append({"tech": info.getType(), "turns": None})
+		elif p.canResearch(i, False):
+			options.append({"tech": info.getType(), "turns": p.getResearchTurnsLeft(i, True)})
+	return {"researching": None, "can_research": options[:20], "more": len(options) > 20,
+		"after_founding": founding, "known_techs": known}
+
+def briefCityOptions(c, civ):
+	units = (civ.getCivilizationUnits(i) for i in range(gc.getNumUnitClassInfos()))
+	buildings = (civ.getCivilizationBuildings(i) for i in range(gc.getNumBuildingClassInfos()))
+	return {
+		"name": c.getName(), "at": [c.getX(), c.getY()],
+		"units": list(islice((gc.getUnitInfo(i).getType() for i in units if i >= 0 and c.canTrain(i, False, False)), 12)),
+		"buildings": list(islice((gc.getBuildingInfo(i).getType() for i in buildings
+			if i >= 0 and c.canConstruct(i, False, False, False)), 12)),
+		"projects": list(islice((gc.getProjectInfo(i).getType() for i in range(gc.getNumProjectInfos())
+			if c.canCreate(i, False, False)), 5)),
+		"processes": list(islice((gc.getProcessInfo(i).getType() for i in range(gc.getNumProcessInfos())
+			if c.canMaintain(i, False)), 4)),
+	}
+
+def briefFirstCityUnits(p):
+	if p.getNumCities():
+		return []
+	civ = gc.getCivilizationInfo(p.getCivilizationType())
+	options = []
+	for unitClass in range(gc.getNumUnitClassInfos()):
+		i = civ.getCivilizationUnits(unitClass)
+		if i < 0:
+			continue
+		info = gc.getUnitInfo(i)
+		if info.getDomainType() == DomainTypes.DOMAIN_LAND and p.canTrain(i, False, False):
+			options.append(info.getType())
+			if len(options) == 8:
+				break
+	return options
+
+def briefCities(p):
+	result = []
+	c, it = p.firstCity(False)
+	while c and not c.isNone():
+		if not c.getOrderQueueLength() and not c.isDisorder():
+			result.append(c)
+		c, it = p.nextCity(it, False)
+	if not result:
+		return []
+	civ = gc.getCivilizationInfo(p.getCivilizationType())
+	result.sort(key=lambda city: (not city.isCapital(), city.getID()))
+	return [briefCityOptions(c, civ) for c in result[:BRIEF_CITY_LIMIT]]
+
+def briefTile(pl, team, visible, enemy):
+	terrain = infoType(gc.getTerrainInfo, pl.getTerrainType())
+	flags = []
+	if pl.isHills():
+		flags.append("hills")
+	elif pl.isPeak():
+		flags.append("peak")
+	if pl.isCoastalLand():
+		flags.append("coast")
+	feature, resource, yields = None, None, None
+	if visible:
+		feature = infoType(gc.getFeatureInfo, pl.getFeatureType())
+		resource = infoType(gc.getBonusInfo, pl.getBonusType(team))
+		yields = [pl.calculateYield(YieldTypes(i), True) for i in range(3)]
+		if pl.isRiverSide():
+			flags.append("river")
+		if pl.isFreshWater():
+			flags.append("fresh_water")
+		if pl.isCity():
+			flags.append("city")
+		if enemy:
+			flags.append("enemy")
+	else:
+		flags.append("fog")
+	return [pl.getX(), pl.getY(), terrain, feature, resource, pl.getRevealedOwner(team, False), flags, yields]
+
+def briefUnitActions(u, worker, settler):
+	g, pl = u.getGroup(), u.plot()
+	result = []
+	if settler and g.canStartMission(MissionTypes.MISSION_FOUND, -1, -1, pl, False):
+		result.append("FOUND")
+	if worker:
+		result.extend([gc.getBuildInfo(i).getType() for i in range(gc.getNumBuildInfos())
+			if u.canBuild(pl, i, False)][:8])
+	for name in ("FORTIFY", "HEAL", "SENTRY", "PILLAGE"):
+		mission = getattr(MissionTypes, "MISSION_" + name, -1)
+		if mission >= 0 and g.canStartMission(mission, -1, -1, pl, False):
+			result.append(name)
+	return result
+
+def briefUnitPlans(p, iMe, stateUnits):
+	team = p.getTeam()
+	gameMap = CyMap()
+	candidates = []
+	for row in stateUnits:
+		if row["moves"] <= 0 or row["automated"] or row["missions_queued"]:
+			continue
+		u = p.getUnit(row["id"])
+		if not u or u.isNone() or not u.canMove() or u.isCargo():
+			continue
+		info = gc.getUnitInfo(u.getUnitType())
+		settler, worker = bool(info.isFound()), info.getWorkRate() > 0
+		candidates.append((not settler, not worker, u.getID(), u))
+	candidates.sort()
+	plans, terrain = [], {}
+	for notSettler, notWorker, uid, u in candidates[:BRIEF_UNIT_LIMIT]:
+		x, y = u.getX(), u.getY()
+		settler, worker = not notSettler, not notWorker
+		radius = settler and 2 or 1
+		moves, sites = set(), set()
+		actions = briefUnitActions(u, worker, settler)
+		if "FOUND" in actions:
+			sites.add((x, y))
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				pl = gameMap.plot(x + dx, y + dy)
+				if pl is None or pl.isNone() or not pl.isRevealed(team, False):
+					continue
+				at = (pl.getX(), pl.getY())
+				visible = pl.isVisible(team, False)
+				enemy = visible and pl.isVisibleEnemyUnit(iMe)
+				if at not in terrain:
+					terrain[at] = briefTile(pl, team, visible, enemy)
+				if at == (x, y) or not visible or abs(dx) > 1 or abs(dy) > 1:
+					continue
+				if not enemy and u.canMoveInto(pl, False, False, True):
+					moves.add(at)
+					if settler and u.canFound(pl, False):
+						sites.add(at)
+		row = {"id": uid, "at": [x, y], "moves": sorted(moves), "actions": actions}
+		if settler:
+			row["settle"] = sorted(sites)
+		plans.append(row)
+	return plans, [terrain[xy] for xy in sorted(terrain)]
+
+def briefProposals():
+	openItems = loadProposals()["open"]
+	keys = sorted(openItems, key=int)[-6:]
+	return {"open": ["#%s (turn %d): %s" % (k, openItems[k]["turn"], proposalText(openItems[k])[:500])
+		for k in keys]}
+
+def briefChat(turn):
+	rows = []
+	for message in cmdChat({"count": 6}):
+		if message.get("turn", turn) >= turn - 3:
+			row = dict(message)
+			row["text"] = row.get("text", "")[:360]
+			rows.append(row)
+	return rows
+
+def briefEvents(turn):
+	kinds = ("first_contact", "war_declared", "peace_made", "combat", "city_changed_hands",
+		"city_razed", "deal_done", "deal_declined", "spaceship_launched", "order_failed")
+	fields = ("kind", "turn", "with", "team", "against", "winner", "loser", "winner_unit",
+		"loser_unit", "name", "from", "to", "x", "y", "by", "arrives_in_turns", "order")
+	rows = []
+	for event in readSeatTail(EVENTS_FILE, 30):
+		if event.get("turn", turn) >= turn - 1 and event.get("kind") in kinds:
+			rows.append(dict((key, event[key]) for key in fields if key in event))
+	return rows[-6:]
+
+def cmdBrief(args):
+	state = cmdStatus({})
+@@ 5690 6 23 @@
+		import CivaiCampaign
+		state["campaign"] = CivaiCampaign.brief(sys.modules["ClaudeBridge"], state)
+	except Exception, err:
+		log("campaign summary unavailable: %s" % err)
+	p = gc.getPlayer(state["me"])
+	briefing = {"research": None, "cities": [], "units": [], "tiles": [], "tile_columns": BRIEF_TILE_COLUMNS,
+		"first_city_units": [], "proposals": {"open": []}, "chat": [], "events": [], "unavailable": []}
+	for key, fn, arguments in (("research", briefResearch, (p,)), ("cities", briefCities, (p,)),
+		("first_city_units", briefFirstCityUnits, (p,)),
+		("proposals", briefProposals, ()), ("chat", briefChat, (state["turn"],)),
+		("events", briefEvents, (state["turn"],))):
+		try:
+			briefing[key] = fn(*arguments)
+		except Exception, err:
+			briefing["unavailable"].append(key)
+			log("brief %s failed: %s" % (key, err))
+	try:
+		briefing["units"], briefing["tiles"] = briefUnitPlans(p, state["me"], state["my_units"])
+	except Exception, err:
+		briefing["unavailable"].extend(["units", "tiles"])
+		log("brief location data failed: %s" % err)
+	state["briefing"] = briefing
+	return state
+@@ 5698 0 3 @@
+	"live_read": Live.read,
+	"live_reply": Live.respond,
+	"live_error": Live.failed,
+@@ 5704 0 1 @@
+	"chat": cmdChat,
+@@ 5705 1 0 @@
+@@ 5736 0 1 @@
+	"brief": cmdBrief,
+@@ 5744 0 23 @@
+REQUEST_FILE = re.compile(r"^[A-Za-z0-9_-]{1,96}\.json\Z")
+
+def validateArguments(cmd, args):
+	if cmd == "brief" and args:
+		raise ValueError("brief takes no arguments")
+	if cmd == "gate" and args:
+		raise ValueError("gate is read-only")
+	if cmd == "area":
+		radius = args.get("r", 6)
+		if type(radius) not in (int, long) or not 1 <= radius <= 20:
+			raise ValueError("area radius must be an integer from 1 through 20")
+	if "x" in args or "y" in args:
+		gameMap = CyMap()
+		x, y = args.get("x"), args.get("y")
+		if (type(x) not in (int, long) or type(y) not in (int, long)
+			or not 0 <= x < gameMap.getGridWidth() or not 0 <= y < gameMap.getGridHeight()):
+			raise ValueError("x and y must name a plot on this map")
+	if cmd in ("say", "notice"):
+		msg = args.get("text")
+		if not isinstance(msg, (str, unicode)) or not 1 <= len(msg) <= 800:
+			raise ValueError("chat text must contain between 1 and 800 characters")
+		args["text"] = msg.replace(u"<", u"\u2039").replace(u">", u"\u203a")
+
+@@ 5745 7 7 @@
+	if not REQUEST_FILE.match(name):
+		return
+	path = os.path.join(IN_DIR, name)
+	replyPath = os.path.join(REPLY_DIR, name)
+	if os.path.isfile(replyPath):
+		os.remove(path)
+		return
+@@ 5753 1 0 @@
+@@ 5755 0 8 @@
+		f = open(path, "rb")
+		try:
+			text = f.read(65537)
+		finally:
+			f.close()
+		os.remove(path)
+		if len(text) > 65536:
+			raise ValueError("request exceeds 64 KiB")
+@@ 5756 1 2 @@
+		if not isinstance(req, dict) or req.get("id") != rid:
+			raise ValueError("request id must match the mailbox filename")
+@@ 5758 15 27 @@
+		if not isinstance(cmd, (str, unicode)) or not COMMANDS.has_key(cmd):
+			raise ValueError("unknown command")
+		if [key for key in req if key not in ("id", "cmd", "args", "player", "turn", "world_revision")]:
+			raise ValueError("unrecognized request field")
+		if "world_revision" in req and req["world_revision"] != g_worldRevision:
+			raise ValueError("stale world revision")
+		if cmd in ("live_read", "live_reply", "live_error") and ("world_revision" not in req or "turn" not in req):
+			raise ValueError("live diplomacy requires world revision and turn")
+		args = req.get("args", {})
+		if not isinstance(args, dict):
+			raise ValueError("args must be a JSON object")
+		seat = req.get("player")
+		if cmd != "ping" or seat is not None:
+			if not gameReady() or not engineReady():
+				raise ValueError("the CIVAI game and engine must be loaded")
+			if humanEliminated():
+				raise ValueError("human eliminated; game over")
+			if type(seat) not in (int, long) or seat not in agentPlayers():
+				raise ValueError("request must name an active GPT seat")
+			if not gc.getPlayer(seat).isClaude():
+				raise ValueError("CIVAI has not taken control of this seat")
+		if "turn" in req and (type(req["turn"]) not in (int, long) or not gameReady()
+			or req["turn"] != gc.getGame().getGameTurn()):
+			raise ValueError("stale turn")
+		if cmd == "ping" and args:
+			raise ValueError("ping takes no arguments")
+		validateArguments(cmd, args)
+@@ 5774 2 0 @@
+@@ 5777 1 1 @@
+			reply = {"id": rid, "ok": True, "result": COMMANDS[cmd](args)}
+@@ 5780 5 4 @@
+	except Exception, err:
+		log("request %s failed:\n%s" % (rid, "".join(traceback.format_exception(*sys.exc_info()))))
+		reply = {"id": rid, "ok": False, "error": u"%s" % err}
+	writeAtomic(replyPath, toJson(reply))
+@@ 5816 2 2 @@
+		names = sorted(n for n in os.listdir(IN_DIR) if REQUEST_FILE.match(n))
+		if gameReady() and not humanEliminated():
+@@ 5823 0 9 @@
+			if engineReady() and agentPlayers():
+				try:
+					ensureSimultaneousTurns()
+					forEachSeat(startSeatWhenAvailable)
+					readyButHeld()
+					forEachSeat(seatUpkeep, bool(names))
+				except:
+					log("seat upkeep FAILED:\n%s" % "".join(traceback.format_exception(*sys.exc_info())))
+		for n in names[:32]:
+@@ 5824 19 1 @@
+				handleRequest(n)
+@@ 5844 10 1 @@
+				log("mailbox file %s failed:\n%s" % (n, "".join(traceback.format_exception(*sys.exc_info()))))

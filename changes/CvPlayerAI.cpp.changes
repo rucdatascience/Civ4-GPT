@@ -1,0 +1,27 @@
+@@ 5724 0 16 @@
+static const int CLAUDE_COUNTER_REQUEST = -7771;
+
+static void reportClaudeOffer(PlayerTypes eOfferer, PlayerTypes eReceiver, int iChange,
+	const CLinkList<TradeData>* pGives, const CLinkList<TradeData>* pWants)
+{
+	CvString szGives = claudeTradeText(pGives);
+	CvString szWants = claudeTradeText(pWants);
+	CyArgsList args;
+	args.add((int)eOfferer);
+	args.add((int)eReceiver);
+	args.add(iChange);
+	args.add(szGives.c_str());
+	args.add(szWants.c_str());
+	CvEventReporter::getInstance().genericEvent("claudeOffered", args.makeFunctionArgs());
+}
+
+@@ 5756 10 2 @@
+		// CIVAI: the bridge delivers the offer and Claude decides later.
+		reportClaudeOffer(ePlayer, getID(), iChange, pTheirList, pOurList);
+@@ 5869 1 6 @@
+		if (ePlayer >= 0 && ePlayer < MAX_CIV_PLAYERS && GET_PLAYER(ePlayer).isHuman())
+		{
+			// The human gives the items in pTheirList and asks for the items in pOurList.
+			reportClaudeOffer(ePlayer, getID(), CLAUDE_COUNTER_REQUEST, pTheirList, pOurList);
+		}
+		return false; // The game has no immediate counter-offer.

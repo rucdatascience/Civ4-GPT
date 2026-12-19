@@ -1,0 +1,21 @@
+@@ 4113 0 20 @@
+	// CIVAI: let Claude decide these ordinary trades with a human after the usual legality check.
+	if (isClaude() && eWhoTo >= 0 && eWhoTo < MAX_CIV_PLAYERS && GET_PLAYER(eWhoTo).isHuman())
+	{
+		switch (item.m_eItemType)
+		{
+		case TRADE_TECHNOLOGIES:
+		case TRADE_RESOURCES:
+		case TRADE_MAPS:
+		case TRADE_OPEN_BORDERS:
+		case TRADE_DEFENSIVE_PACT:
+			if (canTradeItem(eWhoTo, item, false))
+			{
+				return NO_DENIAL;
+			}
+			break;
+		default:
+			break;
+		}
+	}
+

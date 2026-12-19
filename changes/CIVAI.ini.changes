@@ -1,0 +1,12 @@
+@@ 3 0 6 @@
+; Modular XML Loading
+ModularLoading = 0
+
+; Read Game options from XML, not .ini
+ForceGameOptions = 0
+
+@@ 13 1 1 @@
+Description = CIVAI: play against GPT civilizations
+@@ 25 1 1 @@
+SinglePlayerOnly = 1
+@@ 39 2 0 @@

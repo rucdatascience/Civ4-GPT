@@ -1,0 +1,50 @@
+{
+  "sdk/CvGame.cpp": {
+    "delta": "CvGame.cpp.changes",
+    "from": "05edcbf97382e693eebcede41a3dc000175d3b60f52301af5df6307304fc1f1c",
+    "to": "064e885db939d89789af3b32e394493b2e138cafcce69e3887814b5901705f09",
+    "finalLF": true
+  },
+  "sdk/CvGameTextMgr.cpp": {
+    "delta": "CvGameTextMgr.cpp.changes",
+    "from": "36ec4a51aaa03eb49cb37356baf21c0a2856a9f45b7d8cf85501c706a6c80502",
+    "to": "7134eb355f4026f1af34a394a65da25aaddf006a6b1e2f53a27d53b163787a23",
+    "finalLF": true
+  },
+  "sdk/CvPlayer.cpp": {
+    "delta": "CvPlayer.cpp.changes",
+    "from": "92ac455523702ec08d919a74b64b49dc5786220f07155dd8ce254272a2bea276",
+    "to": "6fa3258ea3300af8fb857d1cf54a4c3607c704a744105b45e7b829ffe61c156c",
+    "finalLF": true
+  },
+  "sdk/CvPlayerAI.cpp": {
+    "delta": "CvPlayerAI.cpp.changes",
+    "from": "ec5ce992064ef000be005b90487db47597760514e56a2c70c7fab8b56f4ce870",
+    "to": "8ee2c628cb685a5c8458deda2500248f492c76ea2cbaffd1b0a6a0ca4ff0181e",
+    "finalLF": true
+  },
+  "CIVAI/CIVAI.ini": {
+    "delta": "CIVAI.ini.changes",
+    "from": "988dc0de20eb29b8f57c9b98638db1122a9965354a55636e4beacd3d3028545d",
+    "to": "2c18be2cd546f136061653d63f952699d0eb7f7fc8b55583cce703af9850fc54",
+    "finalLF": true
+  },
+  "CIVAI/Assets/Python/ClaudeBridge.py": {
+    "delta": "ClaudeBridge.py.changes",
+    "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
+    "to": "2d251e0570d693872b96ca3dc7d6a7310b571b59b208ec12f058a26d39fc68c2",
+    "finalLF": true
+  },
+  "CIVAI/Assets/Python/ClaudeEventManager.py": {
+    "delta": "ClaudeEventManager.py.changes",
+    "from": "7f58485fcf19b8d69afb10690f8d2f69b284792fa95a2b1b390ae8782c240d43",
+    "to": "e273aed51ea7dc83b9002290b24b0ca35dd403a8d1f082c4c519a0a304d726d4",
+    "finalLF": true
+  },
+  "CIVAI/Assets/XML/Text/CIVAI_GameText.xml": {
+    "delta": "CIVAI_GameText.xml.changes",
+    "from": "1350e2a9e754e4790af921631b65fd96b7ef25f5325b576f93c6e7b280b78959",
+    "to": "15c60aad522ba4f0637a9f4f98638c5ad86251f00819fb58986d259ca42a404b",
+    "finalLF": true
+  }
+}

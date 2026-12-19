@@ -1,0 +1,48 @@
+@@ 2044 0 15 @@
+// CIVAI single player: victory can be followed by extended play. Elimination
+// of the actual player must stop even an extended or reloaded game.
+static bool civaiHumanEliminated(CvGame& game)
+{
+	if (!game.isFinalInitialized() || game.isGameMultiPlayer() ||
+		game.getAIAutoPlay() != 0 || gDLL->GetAutorun())
+		return false;
+	const PlayerTypes active = game.getActivePlayer();
+	if (active == NO_PLAYER)
+		return false;
+	const CvPlayer& human = GET_PLAYER(active);
+	return !human.isAlive() && human.isEverAlive() && human.isHuman() &&
+		game.countHumanPlayersAlive() == 0;
+}
+
+@@ 2057 0 8 @@
+		// Keep the UI and load-game callbacks available, but never start
+		// another turn or run queued orders in a defeated single-player world.
+		if (civaiHumanEliminated(*this))
+		{
+			setGameState(GAMESTATE_OVER);
+			return;
+		}
+
+@@ 2084 1 2 @@
+		if ((getAIAutoPlay() == 0) && !(gDLL->GetAutorun()) &&
+			(GAMESTATE_EXTENDED != getGameState() || civaiHumanEliminated(*this)))
+@@ 4678 0 2 @@
+		const bool bExtendedDefeat = getGameState() == GAMESTATE_EXTENDED &&
+			eNewValue == GAMESTATE_OVER && civaiHumanEliminated(*this);
+@@ 4682 3 16 @@
+			if (bExtendedDefeat)
+			{
+				// The official result and replay were already recorded. Don't
+				// run the victory sequence a second time on the eliminated map.
+				pInfo = new CvPopupInfo(BUTTONPOPUP_TEXT);
+				if (pInfo != NULL)
+				{
+					pInfo->setText(gDLL->getText("TXT_KEY_MISC_DEFEAT"));
+					GET_PLAYER(getActivePlayer()).addPopup(pInfo);
+				}
+			}
+			else
+			{
+				CvEventReporter::getInstance().gameEnd();
+				showEndGameSequence();
+			}
