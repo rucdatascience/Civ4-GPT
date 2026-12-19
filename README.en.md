@@ -6,60 +6,63 @@
 
 <p align="center">
   <strong>Windows · Beyond the Sword 3.19 · Single player · Mix GPT and stock AI leaders</strong><br>
-  <a href="#install">Install with GPT</a> · <a href="#talk">Talk to leaders</a> · <a href="#story">What changes</a> · <a href="#speed">Speed and memory</a> · <a href="#usage">Tokens per hour</a> · <a href="#manual">Manual setup</a>
+  <a href="#install">Install with GPT</a> · <a href="#talk">Talk to leaders</a> · <a href="#story">Six turns</a> · <a href="#speed">Speed and memory</a> · <a href="#usage">Tokens per hour</a> · <a href="#manual">Manual setup</a>
 </p>
 
-# You sold Caesar a technology. Ten turns later, it hit your city walls.
+# Europe attacks the US. Can China get aid there in six turns?
 
-> **You**　“Want to build catapults? That’ll be 250 gold.”<br>
-> **Caesar**　“180. Any more and I’ll research it myself.”<br>
-> **You**　“Deal. Who are you planning to attack?”<br>
-> **Caesar**　“That information costs extra.”
+> **United States · 02:14**　“Our last oil well is gone. Northport can hold for six turns at most. Can China supply oil?”<br>
+> **Europe · 02:16**　“Three hundred gold. All you have to do is stop trading with the Americans.”<br>
+> **China · Typing**　“…”
 
-Your border scout delivers the answer for free. Six Roman catapults are heading your way.
+**You’re playing China. What do you tell them?**
 
-**Civ4-GPT lets you talk to rival leaders in natural language, negotiate prices and propose alliances inside Civilization IV: Beyond the Sword.** The same Caesar who just haggled over the price now has to decide which cities will build troops, where to send them and whether to declare war on you.
+In **Civ4-GPT**, you can talk to rival leaders in natural language. The American leader asking for help and the European leader trying to buy your neutrality must also decide what to build, where to fight and when to seek peace.
 
-This fictional opening illustrates the possibilities. Hand Rome to GPT and leave the other rivals on stock AI, or let several GPT leaders pursue their own plans.
+*This fictional war illustrates play in Civilization IV: Beyond the Sword. You control China. Separate GPT opponents play the United States and France, with France standing in for Europe. Northport is an invented American city. The dialogue and outcomes are illustrative and can vary from game to game.*
 
 <p align="center">
-  <strong><a href="#install">Install with GPT</a></strong> · <a href="https://github.com/rucdatascience/Civ4-GPT/archive/refs/heads/main.zip">Download ZIP</a> · <a href="#usage">How many tokens per hour?</a>
+  <strong><a href="#talk">Try private talks</a></strong> · <a href="#install">Install with GPT</a> · <a href="#game">Get the game and find its folder</a> · <a href="#usage">Tokens per hour</a>
 </p>
+
+<a id="story"></a>
+## Six turns, two outcomes
+
+**The first time, you wait.** Three hundred gold is tempting. Perhaps the Americans will raise their offer. On turn six, another flag flies over Northport. You open the diplomacy screen and remember the reply you never sent.
+
+**Reload. It’s 02:14 again.** This time you open a private conversation.
+
+> **You**　“I can supply oil. What can you offer in return?”<br>
+> **United States**　“Twelve gold per turn. If you sign tonight.”<br>
+> **You**　“Deal.”
+
+The trade network still connects your countries. China has spare oil to export. You check the terms and click **Confirm deal**. American factories inland have the resource they need to build tanks again. At the end of turn six, Northport still stands.
+
+At daybreak, another cable arrives.
+
+> **Europe**　“Still interested in that three hundred gold?”
+
+Stock Civ IV already has resource trades and military planning. What changes is who makes the decisions. Ask Europe why cutting off the oil matters so much. Press the United States for a better price. Sound out both sides about peace. **The GPT leader who answered you at the negotiating table has to live with the decision on the map.**
 
 <a id="talk"></a>
 ## Talk to a leader in your own words
 
-**Press `Ctrl + Shift + C` to talk to GPT civilizations you’ve met.** Ask why troops are gathering at your border, propose a joint attack or bring up a promise the other leader made. Each leader responds in natural language based on its own view of the map, its interests and your recent conversation. You can ask a follow-up that never appeared on a diplomacy menu.
+**Press `Ctrl + Shift + C` to talk to GPT civilizations you’ve met.** Leaders respond in natural language based on their own view of the map, their interests and your recent conversations. Ask about a motive, change your price or propose an aid package.
 
 | What you want to do | How to do it |
 | --- | --- |
-| Address everyone | Press **Ctrl + Shift + C** and type your message. All GPT leaders you’ve met can receive it. |
-| Speak to Caesar alone | Open diplomacy with Rome and select **Chat / negotiate**, or start your chat message with `@Caesar`. If names overlap, use the diplomacy screen. |
-| Ask a follow-up or change the price | Click **Negotiate further** after a reply and suggest a different deal. |
-| Sign a deal | Review both sides of the offer and click **Confirm deal**. The game rechecks whether the trade is legal. |
+| Address everyone | Press **Ctrl + Shift + C** and type a message. All GPT leaders you’ve met can receive it. |
+| Contact the US privately | Open American diplomacy and select **Chat / negotiate**, or start your message with `@America`. If names overlap, use the diplomacy screen. |
+| Ask a follow-up | Click **Negotiate further** after a reply and propose new terms. |
+| Sign an agreement | Present formal terms on the trade screen. Check both sides and click **Confirm deal**. The game rechecks legality. |
 
-**Try sending Caesar this.** Give him a way to get the technology without a fight, then see what he offers.
+**Try asking for more than money.** Could your oil get peace talks started?
 
 ```text
-@Caesar Why are your troops on my border? Pull them back and I'll lower the price of Construction. What would you offer?
+@America I can supply oil. How much can you pay per turn? Would you also consider a ceasefire?
 ```
 
-Messages trigger model requests, so replies can take a moment. A promise to move troops depends on the leader keeping its word. Only terms supported by the game can become binding trades. English input is recommended because some versions of Civ IV have limited font support.
-
-<a id="story"></a>
-## Same deal, different opponent
-
-Stock Caesar can trade, build catapults and lay siege to your cities. With GPT in charge, you can ask why he stopped at 180 gold, then change the terms to see what he really wants.
-
-| Your move | Stock Civilization IV | What a GPT-controlled Rome might do |
-| --- | --- | --- |
-| Put `Construction` on the table | Built-in rules value the technology and determine trade options. | Caesar weighs his treasury against the turns left to research it, names a price and fields your follow-up questions. |
-| Point out a bigger threat to the north | The diplomacy menu offers the formal agreements available to you. | Caesar can discuss the threat, then weigh the intelligence he can see before deciding whether to cooperate. A promise may fall through. |
-| Pull troops out of a border city while Rome mobilizes | Military AI routines assess the odds and pick targets. | If Roman scouts spot the opening, the leader who negotiated with you can change production and redirect the army. |
-
-**Your call.** Take the gold now, or hold out until reinforcements arrive? Reload a save from before the trade and try a different price. The controller reconstructs each leader’s history at the save point and discards the abandoned timeline.
-
-Formal trades still require validation and confirmation in the game. A leader can misjudge a situation, break a promise or issue an invalid order. The outcome depends on the map and the decisions made in play.
+Messages trigger model requests, so replies can take a moment. Keeping a promise is up to the leader. Only terms supported by the game and currently available can become binding. Tankers and cables are storytelling devices. The actual oil delivery uses the game's resource trade system. English input is recommended because some versions of Civ IV have limited font support.
 
 <a id="install"></a>
 ## Recommended setup | Ask GPT to install it
@@ -78,15 +81,28 @@ Do not start a game that uses my model quota.
 
 [Installer skill](.agents/skills/install-civ4-gpt/SKILL.md) · [Download ZIP](https://github.com/rucdatascience/Civ4-GPT/archive/refs/heads/main.zip) · [Pinned build dependencies](scripts/sources.json)
 
-### Where to get the game
+<a id="game"></a>
+### Where to get the game and where to install it
 
 | What you own | Recommended download |
 | --- | --- |
-| New to Civ IV | [Steam Complete Edition](https://store.steampowered.com/sub/4323/) includes the base game and Beyond the Sword. The Windows version was tested on Steam. |
-| Base game on Steam | Check the [Beyond the Sword expansion](https://store.steampowered.com/app/8800/). Launch it once after installing. |
+| New to Civ IV | **[Steam Complete Edition](https://store.steampowered.com/sub/4323/)** includes the base game and Beyond the Sword. The Windows release was tested on Steam. |
+| Base game on Steam | [Get the Beyond the Sword expansion](https://store.steampowered.com/app/8800/). Launch it once after installing. |
 | Prefer GOG | [GOG Complete Edition](https://www.gog.com/en/game/sid_meiers_civilization_iv_the_complete_edition) includes the expansion. This Windows installer has yet to be tested on the GOG build. |
 
-You supply the game. This project targets **single-player Beyond the Sword**. Next War, multiplayer and other mods that replace the game core DLL are outside the tested setup.
+Use a writable Steam library such as `D:\SteamLibrary`. If you already have the game, leave it where it is. In Steam, right-click **Beyond the Sword → Manage → Browse local files**. Look for the inner folder containing `Civ4BeyondSword.exe`.
+
+```text
+D:\SteamLibrary\steamapps\common\Sid Meier's Civilization IV Beyond the Sword\
+└─ Beyond the Sword\
+   ├─ Civ4BeyondSword.exe     ← Select this executable
+   ├─ Assets\                 ← Original files stay here
+   └─ Mods\CIVAI\             ← Created by the installer
+```
+
+The default Steam library often starts at `C:\Program Files (x86)\Steam\`. Your library location determines the path. Setup attempts automatic discovery first. [Download Civ4-GPT](https://github.com/rucdatascience/Civ4-GPT/archive/refs/heads/main.zip) and extract it to a separate folder. Do not unpack the project over your game files.
+
+This project targets **single-player Beyond the Sword 3.19 on Windows**. For a similar setting, start in the Modern Era with China, the United States and France. The fictional crisis is an example of play. No scripted campaign is bundled. Next War, multiplayer and other mods replacing the game core DLL are outside the tested setup.
 
 ## Who makes the decisions?
 
