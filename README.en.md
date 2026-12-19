@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Windows · Beyond the Sword 3.19 · Single player · Mix GPT and stock AI leaders</strong><br>
-  <a href="#install">Install with GPT</a> · <a href="#talk">Talk to leaders</a> · <a href="#story">Six turns</a> · <a href="#speed">Speed and memory</a> · <a href="#usage">Tokens per hour</a> · <a href="#manual">Manual setup</a>
+  <a href="#install">Install with GPT</a> · <a href="#talk">Talk to leaders</a> · <a href="#story">Six turns</a> · <a href="#speed">Engineering and performance</a> · <a href="#usage">Tokens per hour</a> · <a href="#manual">Manual setup</a>
 </p>
 
 # Europe attacks the US. Can China get aid there in six turns?
@@ -122,20 +122,26 @@ Game engine   ←  Seat & turn    ←  Structured orders   ←  Research, moves,
 ```
 
 <a id="speed"></a>
-## Faster turns and shorter prompts
+## Parallel GPT decisions with ordered game turns
 
-A leader should remember the terms of a treaty. It rarely needs to reread two hundred turns of scouting reports to do that.
+Europe is waiting for a batch of military orders, an American request for aid just arrived, and you reload a save from the same turn. Both model replies can still show up later. Before accepting either, the game needs to know which seat may act, what order its commands belong in, and whether the reply belongs to the save you just opened.
 
-| Mechanism | How it works | What it saves |
-| --- | --- | --- |
-| Parallel decisions | When several leaders can act at once, their requests run concurrently. Diplomacy and orders for the same leader remain sequential. | Less waiting between leaders. Concurrency alone does not reduce token counts. |
-| Private threads | Each civilization reuses its own conversation. Follow-ups within a turn send newly available order results. | Less repeated data and more opportunities for prompt caching. |
-| Local history summaries | Keep selected facts by turn for the last **50 turns**. Older events become counts and dated milestones. Refresh at a turn boundary after **10 turns** or when the previous context reaches **40,000 tokens**. | Bounds the size of long campaigns. Summaries run locally without a separate model call. |
-| Compact briefings and batch orders | Over 12 units share a single list of field names. One response can cover several cities, units and a research decision. | Fewer repeated labels and fewer round trips. |
-| Adaptive reasoning | Use lighter reasoning for quiet turns. Wars, changes of city ownership, critical research and negotiations can warrant more effort, subject to model support. | Reserve more inference for consequential choices. |
-| Scout routes | A leader can plan a short route ahead. The controller rechecks positions, visibility and threats before following it locally. | Some uneventful turns can skip inference entirely. |
+### Concurrent requests, sequential orders within each seat
 
-The controller budgets about **60 seconds per GPT leader per ordinary turn**. It checks the world, turn and leader again after a timeout to prevent late orders from crossing into a reloaded game. Networking, retries and diplomacy can add time. Reloading with the matching campaign directory restores historical summaries. A fresh server session may start with a cold cache.
+- **Several civilizations can wait for GPT at once. Each civilization has one active task.** The scheduler keeps polling the game. An idle seat takes pending diplomacy before ordinary turn planning, and both share the leader’s private thread. Research, production and movement can come back in one response. The controller waits for the engine to acknowledge each order before sending the next. Accepted orders stand when the model corrects a failed one. [Turn scheduler](model-runner/civai-runner.mjs) · [Concurrent session tests](model-runner/codex-session.test.mjs)
+- **An ordinary turn gives each GPT seat about 60 seconds to decide.** The opening plan gets up to 40 seconds and each follow-up up to 19, all within the overall budget. The timer races the model response, while game orders complete in sequence. To end a turn after a timeout, the controller rechecks the world identifier, turn, seat and pending state. Networking, engine responses, retries and diplomacy affect elapsed time. [Timeout and late-response tests](model-runner/wait-limit.test.mjs)
+- **Reloading even the same turn creates a new world identifier.** The game bridge checks the world, turn and seat before accepting commands. The controller resets the old sessions and clears cached scouting routes. The local summary rebuilds from that civilization’s journal, dropping events from the abandoned branch at the reload boundary. If the human civilization is eliminated, scheduling stops and the controller resets in-flight sessions. [Game mailbox tests](game-plugin/verify-mailbox.py) · [Reload tests](model-runner/session-runner.test.mjs) · [Elimination tests](model-runner/elimination.test.mjs)
+
+### Campaign memory, caching and quiet turns with fewer requests
+
+- **Each leader reuses its own Codex thread.** A follow-up within the same turn sends newly available order results. This gives the service a stable prefix it can reuse. The last **50 turns** retain selected facts by turn. Older events are reduced to counts and the latest key events by category. The thread refreshes at the next turn boundary after **10 game turns** or when the previous response reports **40,000 total tokens**. If the total is unavailable, the controller uses the input count. The summaries come from local logs and require no extra inference. Cache hits are tracked using the service’s usage counters. [Session reuse and deltas](model-runner/codex-session.mjs) · [Memory and rollback tests](model-runner/campaign-memory.test.mjs)
+- **One briefing aims to support a complete turn.** The controller assembles visible state and available choices locally. Briefings with more than 12 units share a single field list. Quiet turns use lighter reasoning, while wars, changes of city ownership, critical research and diplomacy can call for more, subject to model support. A short scouting route can run locally when position, visibility, threats and pending decisions still permit it. Those turns can skip inference. [Briefing and batch-order tests](model-runner/turn-speed.test.mjs) · [Scouting tests](model-runner/scout-trail.test.mjs)
+
+**Reproduce the size comparison.** The script passes 100 synthetic units through the production turn planner and checks that every field round-trips. The unit list goes from **18,473 bytes** with field names on every unit to **6,811 bytes** with shared columns, a **63.1%** reduction. This measures the UTF‑8 JSON size of that unit list. Tokens, cache hits and turn latency need their own measurements in a real game. [Measurement script](docs/measure-briefing.mjs)
+
+```powershell
+node .\docs\measure-briefing.mjs
+```
 
 <a id="usage"></a>
 ## How many tokens per hour?
@@ -242,9 +248,11 @@ Thanks to [noreff/civai](https://github.com/noreff/civai) for the original engin
 
 ---
 
-<p align="center"><strong>Support Civ4-GPT</strong></p>
-<p align="center">If this mod kept you up for one more turn, you can buy the author a coffee. Thank you!</p>
+## Support Civ4-GPT
+
+If this mod kept you up for one more turn, you can buy the author a coffee via Alipay to support ongoing compatibility testing, performance work and maintenance. Any amount is welcome. The mod is free to use. Thank you!
+
 <p align="center">
-  <a href="docs/alipay.jpg"><img src="docs/sponsor-en.svg" width="274" height="44" alt="Sponsor · Support via Alipay"></a>
+  <a href="docs/alipay.jpg"><img src="docs/alipay.jpg" width="236" alt="Alipay QR code to sponsor Civ4-GPT"></a>
+  <br><a href="docs/alipay.jpg"><img src="docs/sponsor-en.svg" width="274" height="44" alt="Sponsor via Alipay. Open the full-size QR code"></a>
 </p>
-<p align="center"><sub>Click to open the Alipay QR code. Any amount is welcome. The mod is free to use.</sub></p>
