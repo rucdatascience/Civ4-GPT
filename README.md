@@ -249,11 +249,22 @@ GPT 决策需要将该席位的可见游戏数据和相关对话发送至模型�
 
 ---
 
+<a id="support"></a>
 ## 支持 Civ4-GPT
 
-如果这次体验让你又多玩了「最后一回合」，欢迎用支付宝请作者喝杯咖啡，支持后续的兼容测试、性能优化和维护。金额随意，模组可免费使用。谢谢！
+如果和 GPT 的一场谈判让你又多玩了「最后一回合」，欢迎用 **微信支付或支付宝** 请作者喝杯咖啡。打赏自愿，模组免费。感谢你支持后续的兼容测试、性能优化和维护。
 
-<p align="center">
-  <a href="docs/alipay.jpg"><img src="docs/alipay.jpg" width="236" alt="Civ4-GPT 支付宝赞助二维码"></a>
-  <br><a href="docs/alipay.jpg"><img src="docs/sponsor-zh.svg" width="222" height="44" alt="用支付宝打赏，点击打开收款码"></a>
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="docs/wechat-pay.png"><img src="docs/wechat-pay.png" width="240" alt="微信支付收款码"></a><br>
+      <a href="docs/wechat-pay.png"><img src="docs/wechat-zh.svg" width="210" height="44" alt="用微信支付打赏"></a>
+    </td>
+    <td align="center">
+      <a href="docs/alipay.png"><img src="docs/alipay.png" width="240" alt="支付宝收款码"></a><br>
+      <a href="docs/alipay.png"><img src="docs/sponsor-zh.svg" width="210" height="44" alt="用支付宝打赏"></a>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>点击二维码或下方按钮可查看大图。</sub></p>

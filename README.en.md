@@ -253,11 +253,22 @@ Thanks to [noreff/civai](https://github.com/noreff/civai) for the original engin
 
 ---
 
+<a id="support"></a>
 ## Support Civ4-GPT
 
-If this mod kept you up for one more turn, you can buy the author a coffee via Alipay to support ongoing compatibility testing, performance work and maintenance. Any amount is welcome. The mod is free to use. Thank you!
+If a negotiation with GPT kept you playing for one more turn, you can buy the author a coffee with **WeChat Pay or Alipay**. The mod is free and tips are optional. Thank you for supporting testing, performance improvements and maintenance.
 
-<p align="center">
-  <a href="docs/alipay.jpg"><img src="docs/alipay.jpg" width="236" alt="Alipay QR code to sponsor Civ4-GPT"></a>
-  <br><a href="docs/alipay.jpg"><img src="docs/sponsor-en.svg" width="274" height="44" alt="Sponsor via Alipay. Open the full-size QR code"></a>
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="docs/wechat-pay.png"><img src="docs/wechat-pay.png" width="240" alt="WeChat Pay QR code"></a><br>
+      <a href="docs/wechat-pay.png"><img src="docs/wechat-en.svg" width="210" height="44" alt="Sponsor via WeChat Pay"></a>
+    </td>
+    <td align="center">
+      <a href="docs/alipay.png"><img src="docs/alipay.png" width="240" alt="Alipay QR code"></a><br>
+      <a href="docs/alipay.png"><img src="docs/sponsor-en.svg" width="210" height="44" alt="Sponsor via Alipay"></a>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>Click a QR code or its button to open the full-size image.</sub></p>
