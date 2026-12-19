@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="500" viewBox="0 0 1440 500" role="img" aria-labelledby="title description">
   <title id="title">Civ4 × GPT</title>
-  <desc id="description">让 GPT 接管《超越刀锋》的文明席位。A night-blue strategy map with gold trade routes and an illuminated hilltop city.</desc>
+  <desc id="description">用自然语言和 GPT 领袖谈判、结盟。A night-blue strategy map with gold trade routes and an illuminated hilltop city.</desc>
   <defs>
     <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#101f36"/>
@@ -143,7 +143,7 @@
 
     <path d="M111 160h60m15 0h18m-25-3 3 3-3 3-3-3z" fill="none" stroke="#d9ad73" stroke-width="1.35"/>
     <text x="102" y="266" font-family="Georgia, 'Times New Roman', serif" font-size="111" font-weight="700" letter-spacing="-4" fill="#f8f0df">Civ4<tspan fill="url(#gold)" font-size="82" dx="12" dy="-5">×</tspan><tspan dx="13" dy="5">GPT</tspan></text>
-    <text x="110" y="320" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="29" font-weight="400" letter-spacing="1.4" fill="#e5c594">让 GPT 接管《超越刀锋》的文明席位</text>
+    <text x="110" y="320" font-family="'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="29" font-weight="400" letter-spacing="1.4" fill="#e5c594">用自然语言和 GPT 领袖谈判、结盟</text>
     <path d="M111 349h422" fill="none" stroke="#9f805e" stroke-opacity=".29" stroke-width="1"/>
 
     <rect x="21.5" y="21.5" width="1397" height="457" rx="11" fill="none" stroke="#b18e62" stroke-opacity=".5"/>
