@@ -24,7 +24,8 @@ const output = (decision, fields = {}) => ({ negotiation: reply(decision, fields
 const liveView = {
   id: ticket, me: seat.player, turn: state.turn, world_revision: revision, mode: 'offer',
   text: 'A proposed exchange.',
-  terms: {
+  catalog: {
+    original_available: true, at_war: false,
     gpt_gives: [{ id: 'tech:3', label: 'Writing' }],
     human_gives: [{ id: 'gold:amount', label: 'Gold', min: 1, max: 90 }],
     requested_gpt_gives: ['tech:3'], offered_human_gives: ['gold:40'],
@@ -113,6 +114,76 @@ test('a quote cannot accept terms and instead produces a corrected counteroffer'
   game.assertCalls(['live_read', 'live_reply']);
   assert.match(game.prompts[1], /Only a complete submitted offer can be accepted/);
   assert.deepEqual(game.calls[1].args, { ...reply('counter', terms), id: ticket });
+});
+
+test('private talks can propose legal voluntary submission or capitulation without executing a deal', async () => {
+  for (const [id, message] of [['vassal', 'Would you be my vassal?'], ['surrender', '考虑投降吗？']]) {
+    const game = fixture({ read: () => ({
+      ...liveView, mode:'chat', message, sovereignty:{ crisis:false, options:[{player:0,give:[id]}] },
+      catalog:{ original_available:false, at_war:id==='surrender', gpt_gives:[{id}], human_gives:[] },
+    }) });
+    await game.run(() => output('counter', {gpt_gives:[id]}));
+    game.assertCalls(['live_read','live_reply']);
+    assert.equal(game.optionsSeen[0].reasoningEffort,'ultra');
+    assert.deepEqual(game.calls[1].args.gpt_gives,[id]);
+    assert.deepEqual(game.calls[1].args.human_gives,[]);
+    assert.match(game.prompts[0],/peaceful independence.*armed uprising/);
+    assert.match(game.prompts[0],/human confirms/);
+    assert.match(game.prompts[0],/"sovereignty"/);
+  }
+});
+
+test('a submitted request for capitulation can be accepted exactly or independently declined', async () => {
+  for (const decision of ['accept','decline']) {
+    const game = fixture({ read: () => ({
+      ...liveView, catalog:{original_available:true,at_war:true,gpt_gives:[{id:'surrender'}],
+        requested_gpt_gives:['surrender'],offered_human_gives:[]},
+    }) });
+    await game.run(() => output(decision));
+    assert.equal(game.optionsSeen[0].reasoningEffort,'ultra');
+    game.assertCalls(['live_read','live_reply']);
+    assert.deepEqual(game.calls[1].args,{...reply(decision),id:ticket});
+  }
+});
+
+test('availability, old conversations and routine exchanges alone do not raise diplomacy effort', async () => {
+  for (const [crisis,message,effort] of [
+    [false,'How much for iron?','low'], [true,'How much for iron?','ultra'],
+    [false,'What are your terms for peace?','medium'], [false,'停止战争吧','medium'],
+  ]) {
+    const game=fixture({read:()=>({
+      ...liveView, mode:'chat',message, recent:[{human:'surrender'}],
+      sovereignty:{crisis,options:[{player:0,give:['vassal']}]},
+      catalog:{gpt_gives:[{id:'vassal'}],original_available:false,at_war:false},
+    })});
+    await game.run(()=>output('reply'));
+    assert.equal(game.optionsSeen[0].reasoningEffort,effort);
+  }
+});
+
+test('no human submission, mixed treaties, stale acceptance or invented capitulation reaches the bridge', async () => {
+  for (const terms of [
+    {human_gives:['vassal']}, {human_gives:['surrender']},
+    {gpt_gives:['vassal','vassal']}, {gpt_gives:['vassal','surrender']},
+    {gpt_gives:['surrender','peace'],human_gives:['peace']},
+    {gpt_gives:['vassal','open_borders'],human_gives:['open_borders']},
+    {gpt_gives:['vassal','permanent_alliance'],human_gives:['permanent_alliance']},
+  ]) {
+    assert.throws(()=>decodeNegotiation(JSON.stringify(reply('counter',terms))),/Invalid negotiation terms/);
+  }
+  for (const [catalog, rejected] of [
+    [{original_available:false},output('accept')],
+    [{offered_human_gives:['vassal']},output('accept')],
+    [{},output('counter',{gpt_gives:['vassal']})],
+    [{gpt_gives:[{id:'surrender'}],at_war:false},output('counter',{gpt_gives:['surrender']})],
+    [{},output('counter',{human_gives:['vassal']})],
+  ]) {
+    const game=fixture({read:()=>({...liveView,catalog:{...liveView.catalog,...catalog}})});
+    await game.run(attempt=>attempt===1 ? rejected : output('decline'));
+    game.assertCalls(['live_read','live_reply']);
+    assert.match(game.prompts[1],/Invalid negotiation terms/);
+    assert.equal(game.calls[1].args.decision,'decline');
+  }
 });
 
 test('engine-invalid terms reach the next prompt and a corrected offer is sent with the same revision', async () => {

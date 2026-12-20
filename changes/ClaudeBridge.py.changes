@@ -1,9 +1,11 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 3 @@
+@@ 10 0 5 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
+import CivaiPolitics as Politics
+import CivaiSovereignty as Sovereignty
 @@ 18 3 41 @@
 BRIDGE_VERSION = 179
 
@@ -381,10 +383,84 @@ def unitActions(u, target=None):
 @@ 2621 8 2 @@
 	u, g = currentOrderUnit(owner, uid)
 	if not u or u.plot().isNone():
+@@ 3463 2 5 @@
+	info = Sovereignty.inspectDeal(sys.modules["ClaudeBridge"], d, getClaudePlayer())
+	if info:
+		return info["reason"]
+	if "peace treaty" in give + get:
+		return "peace treaties run out by themselves"
+@@ 3476 0 5 @@
+
+def cmdRevolt(args):
+	if sorted(args.keys()) != ["deal", "master"] or [x for x in args.values() if type(x) not in (int, long) or x < 0]:
+		raise ValueError("Armed revolt requires an exact treaty number and master slot.")
+	return Politics.leave(sys.modules["ClaudeBridge"], args["deal"], args["master"])
+@@ 3491 0 5 @@
+	B = sys.modules["ClaudeBridge"]
+	if Sovereignty.inspectDeal(B, d, getClaudePlayer()):
+		if str(d.getID()) != want:
+			raise ValueError("Peaceful independence requires the exact treaty number.")
+		return Politics.leave(B, d.getID())
 @@ 3527 1 3 @@
 	w = unicode(want).strip().lower()
 	if not w:
 		raise ValueError("provide a leader name or civilization slot")
+@@ 3669 0 4 @@
+	if kind in Politics.SUBMISSION:
+		if not Politics.canSubmit(sys.modules["ClaudeBridge"], giver, taker, kind):
+			raise ValueError("Submission is not available for this player and treaty.")
+		return
+@@ 3802 0 2 @@
+	B = sys.modules["ClaudeBridge"]
+	relation = Politics.validateSubmission(B, a, b, giveA, giveB)
+@@ 3810 0 5 @@
+		if relation:
+			v, m, kind = relation
+			if not gc.getTeam(gc.getPlayer(v).getTeam()).isVassal(gc.getPlayer(m).getTeam()):
+				raise ValueError("The engine did not confirm submission.")
+			Politics.record(B, "submission", v, m, kind)
+@@ 3839 0 1 @@
+	relation = Politics.validateSubmission(sys.modules["ClaudeBridge"], iMe, other, give, get)
+@@ 3902 0 4 @@
+	if relation:
+		for k, prior in o["open"].items():
+			if prior["to"] == other and Politics.hasSubmission(prior["give"]) and currentSubmission(prior):
+				return {"offer": int(k), "waiting_for": pname(other), "note": "An earlier submission offer still awaits their answer."}
+@@ 3906 0 2 @@
+	if relation:
+		o["open"][str(n)]["revision"] = g_worldRevision
+@@ 3910 0 2 @@
+	if relation:
+		line = u"%s offers to become your vassal. Decide in the popup." % gc.getPlayer(iMe).getName()
+@@ 3916 1 4 @@
+def currentSubmission(v):
+	return v.get("revision") == g_worldRevision and 0 <= gc.getGame().getGameTurn() - v["turn"] <= 1
+
+def answerOffer(text, human, sender=None):
+@@ 3925 0 9 @@
+	if Politics.hasSubmission(d["give"] + d["get"]):
+		if d["to"] != human or not gc.getPlayer(human).isHuman() or sender != d["from"] or sender != getClaudePlayer():
+			CyInterface().addImmediateMessage(u"Use the offering leader's popup for vassal treaties.", "")
+			return
+		if not currentSubmission(d):
+			del o["open"][n]
+			saveOffers(o)
+			CyInterface().addImmediateMessage(u"This submission offer expired.", "")
+			return
+@@ 3955 1 4 @@
+	prefix = u""
+	if Politics.hasSubmission(give):
+		prefix = u"%s will become your vassal. You become the master. They may rebel later.\n\n" % p.getName()
+	popup.setBodyString(prefix + u"You receive: %s\n\n%s receives: %s" % (", ".join([itemText(x, fromPlayer) for x in give]) or u"nothing",
+@@ 3970 1 4 @@
+	sender = None
+	if len(userData) > 1:
+		sender = userData[1]
+	seat = sender is not None and seatsConfigured()
+@@ 3972 1 1 @@
+		prev = actAs(sender)
+@@ 3974 1 1 @@
+		answerOffer(u"%s %d" % (verb, n), playerID, sender)
 @@ 3987 2 1 @@
 MODEL_CHOICES = [("gpt", u"GPT"), ("builtin", u"Civilization IV AI")]
 @@ 4000 1 8 @@
@@ -430,6 +506,30 @@ def selectionReady():
 	if iMe < 0 or not engineReady():
 @@ 4100 4 1 @@
 		writeEvent("engine_control", {"note": "CIVAI controls this civilization's turn and its diplomacy."})
+@@ 4146 0 4 @@
+	if Politics.hasSubmission(v["gives"]):
+		return "%s offers to become YOUR vassal. You receive %s, they receive %s." % (who, gives, wants)
+	if Politics.hasSubmission(v["wants"]):
+		return "%s asks YOU to become their vassal. You receive %s, they receive %s." % (who, gives, wants)
+@@ 4205 0 2 @@
+			if Politics.hasSubmission(gives + wants) and not currentSubmission(v):
+				continue
+@@ 4208 0 2 @@
+	if Politics.hasSubmission(gives + wants):
+		v["revision"] = g_worldRevision
+@@ 4242 0 2 @@
+	if yes and Politics.hasSubmission(gives + wants) and not currentSubmission(v):
+		raise ValueError("This submission proposal expired.")
+@@ 4414 0 3 @@
+	for k, v in o["open"].items():
+		if Politics.hasSubmission(v.get("gives", []) + v.get("wants", [])) and not currentSubmission(v):
+			del o["open"][k]
+@@ 4478 0 3 @@
+	for k, v in o["open"].items():
+		if Politics.hasSubmission(v["give"] + v["get"]) and not currentSubmission(v):
+			del o["open"][k]
+@@ 4638 1 1 @@
+			if Politics.canSubmit(sys.modules["ClaudeBridge"], a, b, k):
 @@ 4901 1 1 @@
 	# An explicit null delegates production. A list holds the model's queue, including an empty manual queue.
 @@ 5137 1 4 @@
@@ -539,7 +639,7 @@ def readSeatTail(path, count):
 		if start:
 			f.readline()
 		lines = f.readlines()[-count:]
-@@ 5687 2 190 @@
+@@ 5687 2 204 @@
 	return [fromJson(line) for line in lines if line.strip()]
 
 BRIEF_TILE_COLUMNS = ("x", "y", "terrain", "feature", "resource", "owner", "flags", "yields_fpc")
@@ -704,7 +804,15 @@ def briefUnitPlans(p, iMe, stateUnits):
 
 def briefProposals():
 	openItems = loadProposals()["open"]
-	keys = sorted(openItems, key=int)[-6:]
+	regular, important = [], []
+	for k in sorted(openItems, key=int):
+		v = openItems[k]
+		if Politics.hasSubmission(v.get("gives", []) + v.get("wants", [])):
+			if currentSubmission(v):
+				important.append(k)
+		else:
+			regular.append(k)
+	keys = (regular + important)[-6:]
 	return {"open": ["#%s (turn %d): %s" % (k, openItems[k]["turn"], proposalText(openItems[k])[:500])
 		for k in keys]}
 
@@ -719,22 +827,34 @@ def briefChat(turn):
 
 def briefEvents(turn):
 	kinds = ("first_contact", "war_declared", "peace_made", "combat", "city_changed_hands",
-		"city_razed", "deal_done", "deal_declined", "spaceship_launched", "order_failed")
+		"city_razed", "deal_done", "deal_declined", "spaceship_launched", "order_failed",
+		"submission", "revolt", "independence")
 	fields = ("kind", "turn", "with", "team", "against", "winner", "loser", "winner_unit",
-		"loser_unit", "name", "from", "to", "x", "y", "by", "arrives_in_turns", "order")
+		"loser_unit", "name", "from", "to", "x", "y", "by", "arrives_in_turns", "order", "subject", "master", "treaty")
 	rows = []
 	for event in readSeatTail(EVENTS_FILE, 30):
 		if event.get("turn", turn) >= turn - 1 and event.get("kind") in kinds:
 			rows.append(dict((key, event[key]) for key in fields if key in event))
 	return rows[-6:]
 
+def sovereigntyBrief(state=None):
+	if state is None:
+		state = cmdStatus({})
+	return Politics.brief(sys.modules["ClaudeBridge"], state)
+
 def cmdBrief(args):
 	state = cmdStatus({})
-@@ 5690 6 23 @@
+@@ 5690 6 29 @@
 		import CivaiCampaign
 		state["campaign"] = CivaiCampaign.brief(sys.modules["ClaudeBridge"], state)
 	except Exception, err:
 		log("campaign summary unavailable: %s" % err)
+	try:
+		summary = sovereigntyBrief(state)
+		if summary:
+			state.setdefault("campaign", {})["sovereignty"] = summary
+	except Exception, err:
+		log("sovereignty unavailable: %s" % err)
 	p = gc.getPlayer(state["me"])
 	briefing = {"research": None, "cities": [], "units": [], "tiles": [], "tile_columns": BRIEF_TILE_COLUMNS,
 		"first_city_units": [], "proposals": {"open": []}, "chat": [], "events": [], "unavailable": []}
@@ -761,6 +881,8 @@ def cmdBrief(args):
 @@ 5704 0 1 @@
 	"chat": cmdChat,
 @@ 5705 1 0 @@
+@@ 5725 0 1 @@
+	"revolt": cmdRevolt,
 @@ 5736 0 1 @@
 	"brief": cmdBrief,
 @@ 5744 0 23 @@
@@ -815,8 +937,8 @@ def validateArguments(cmd, args):
 			raise ValueError("unrecognized request field")
 		if "world_revision" in req and req["world_revision"] != g_worldRevision:
 			raise ValueError("stale world revision")
-		if cmd in ("live_read", "live_reply", "live_error") and ("world_revision" not in req or "turn" not in req):
-			raise ValueError("live diplomacy requires world revision and turn")
+		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt") and ("world_revision" not in req or "turn" not in req):
+			raise ValueError("diplomacy requires world revision and turn")
 		args = req.get("args", {})
 		if not isinstance(args, dict):
 			raise ValueError("args must be a JSON object")

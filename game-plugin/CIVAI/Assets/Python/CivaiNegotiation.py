@@ -82,6 +82,12 @@ def read(args):
 		"your_cities":len(econ["cities"]), "your_score":B.gc.getGame().getPlayerScore(seat),
 		"human_score":B.gc.getGame().getPlayerScore(human), "recent":history.get((seat,human),[])[-4:]}
 	try:
+		summary = B.sovereigntyBrief()
+		if isinstance(summary, dict):
+			d["sovereignty"] = summary
+	except Exception:
+		pass  # Ordinary negotiation still works if the strategy summary is unavailable.
+	try:
 		d["existing_deals"] = [{"you_pay":g,"you_receive":r} for deal,other,g,r in B.ourDeals() if other==human][:8]
 	except:
 		pass
@@ -119,8 +125,17 @@ def respond(args):
 			gives,wants = validated(B,row,args)
 		except Exception, err:
 			return {"retry":clean(err)}
-		body += u"\n\nYou receive: %s\nYou give: %s\n\nOnly Confirm deal carries out this trade." % (
-			describe(B,wants,seat),describe(B,gives,human))
+		benefits = []
+		for item in wants:
+			if item[0] == "vassal":
+				body += u"\n\n%s becomes your voluntary vassal. You become the master." % B.realName(seat)
+			elif item[0] == "surrender":
+				body += u"\n\n%s capitulates to you and becomes your vassal. This ends your war." % B.realName(seat)
+			else:
+				benefits.append(item)
+		if benefits or gives:
+			body += u"\n\nYou receive: %s\nYou give: %s" % (describe(B,benefits,seat),describe(B,gives,human))
+		body += u"\n\nOnly Confirm deal carries out this trade."
 		row["terms"] = (gives,wants)
 	row["reply"] = args
 	import Popup as PyPopup

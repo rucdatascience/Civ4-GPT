@@ -93,6 +93,14 @@ def moneyLimit(B, giver, taker, kind):
 
 def checkItem(B, giver, taker, item):
 	kind, data = item
+	if kind in SUBMISSION:
+		# The giver becomes the subject. In single player only the GPT can submit.
+		player = B.gc.getPlayer(giver)
+		if player.isHuman():
+			raise ValueError("The human player cannot become a GPT leader's vassal.")
+		atWar = B.gc.getTeam(player.getTeam()).isAtWar(B.gc.getPlayer(taker).getTeam())
+		if bool(atWar) != (kind == "surrender"):
+			raise ValueError("Use surrender during war or vassal during peace.")
 	if kind in INDEXED and data >= getattr(B.gc, INDEXED[kind])():
 		raise ValueError("Unknown trade item.")
 	if kind in MONEY and data > moneyLimit(B, giver, taker, kind):
@@ -126,13 +134,15 @@ def canTrade(B, giver, taker, item):
 
 
 def counterItem(item, original):
-	return item in original or item[0] in ("tech", "resource", "map") + MONEY + COMMON_TREATIES
+	return item in original or item[0] in ("tech", "resource", "map") + MONEY + COMMON_TREATIES + SUBMISSION
 
 
 def catalogSide(B, giver, taker, original, otherOriginal):
 	items = [("tech", i) for i in range(B.gc.getNumTechInfos())]
 	items.extend([("resource", i) for i in range(B.gc.getNumBonusInfos())])
 	items.extend([(kind, -1) for kind in ("map",) + COMMON_TREATIES])
+	if not B.gc.getPlayer(giver).isHuman():
+		items.extend([(kind, -1) for kind in SUBMISSION])
 	items.extend([item for item in original if item[0] not in MONEY])
 	items.extend([item for item in otherOriginal if item[0] in MUTUAL])
 	result = []
@@ -148,7 +158,12 @@ def catalogSide(B, giver, taker, original, otherOriginal):
 			continue
 		if item[0] in MUTUAL and not canTrade(B, taker, giver, item):
 			continue
-		result.append({"id": itemId(item), "label": B.itemText(item, giver)})
+		label = B.itemText(item, giver)
+		if item[0] == "vassal":
+			label = "Become the human player's voluntary vassal"
+		elif item[0] == "surrender":
+			label = "Capitulate to the human player and end this war"
+		result.append({"id": itemId(item), "label": label})
 	return result
 
 
@@ -177,7 +192,7 @@ def validateDeal(B, seat, human, atWar, humanGives, gptGives):
 	if humanKinds.intersection(mutual) != gptKinds.intersection(mutual):
 		raise ValueError("A mutual treaty must appear on both sides.")
 	submissions = [item for item in humanGives + gptGives if item[0] in SUBMISSION]
-	if len(submissions) > 1 or (submissions and "permanent_alliance" in gptKinds):
+	if len(submissions) > 1 or (submissions and gptKinds.intersection(mutual)):
 		raise ValueError("The deal contains conflicting agreements.")
 	if atWar and not ("peace" in gptKinds or "surrender" in humanKinds or "surrender" in gptKinds):
 		raise ValueError("A wartime deal needs a peace treaty or a capitulation.")

@@ -21,6 +21,11 @@ const terms = items=>Array.isArray(items) ? items.slice(0,2).map(v=>label(v,17))
 // internal instructions, hidden map or unconfirmed proposals are replayed.
 function fact(e) {
   switch(e.kind) {
+    case 'submission':
+    case 'independence':
+    case 'revolt':
+      if (!validTurn(e.subject) || !validTurn(e.master)) return null;
+      return [0,e.kind,'subject '+e.subject+' master '+e.master+' '+label(e.treaty)];
     case 'war_declared': return [0,'war',names(e.team)+' vs '+names(e.against)];
     case 'peace_made': return [0,'peace',names(e.team)+' with '+names(e.against)];
     case 'city_changed_hands': return [0,'transfer',label(e.name)+' '+names(e.from)+' to '+names(e.to)];

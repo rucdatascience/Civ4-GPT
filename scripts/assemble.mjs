@@ -102,7 +102,7 @@ export function assemble(work) {
     const file=name.startsWith('CIVAI/') ? join(work,'dist',name) : join(work,name);
     writeFileSync(file,applyChanges(read(file),info),'latin1');
   }
-  for (const n of ['Campaign','DiploUi','Negotiation','TradeTerms']) {
+  for (const n of ['Campaign','DiploUi','Negotiation','TradeTerms','Sovereignty','Politics']) {
     const file=join('Assets','Python','Civai'+n+'.py');
     copyFileSync(join(project,'game-plugin','CIVAI',file),join(mod,file));
   }

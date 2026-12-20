@@ -30,7 +30,7 @@ $exe = Read-Host 'Civ4BeyondSword.exe 的完整路径'
 node .\scripts\install.mjs --check --game-exe "$exe"
 ```
 
-如果命令发现已有 `Mods\CIVAI` 或 `%LOCALAPPDATA%\Civ4-GPT\app`，停止新安装流程。先运行 `node .\scripts\install.mjs --verify`。已验证的同版本直接使用。手工安装、旧版或不明目录绝不覆盖。用户明确要求迁移时先备份并核对旧模组、旧控制器、对局目录和存档，保留回退路径。不要把不同世界的记忆拼在一起。
+如果命令发现已有 `Mods\CIVAI` 或 `%LOCALAPPDATA%\Civ4-GPT\app`，停止新安装流程。先运行 `node .\scripts\install.mjs --verify`。该命令按已安装的清单核验，无法单独确认是否为新版。核对版本时，在游戏目录的 Mods\CIVAI\Assets\Python 中检查 CivaiPolitics.py、CivaiSovereignty.py 和 ClaudeBridge.py 的起义指令，并检查 %LOCALAPPDATA%\Civ4-GPT\app\model-runner\game-tools.mjs 是否包含 revolt。确认与本次源码版本匹配后可直接使用。手工安装、旧版或不明目录绝不覆盖。用户明确要求迁移时先备份并核对旧模组、旧控制器、对局目录和存档，保留回退路径。不要把不同世界的记忆拼在一起。
 
 ## 安装与验收
 

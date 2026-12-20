@@ -69,6 +69,18 @@ Stock Civ IV already has resource trades and military planning. What changes is 
 
 Messages trigger model requests, so replies can take a moment. Keeping a promise is up to the leader. Only terms supported by the game and currently available can become binding. Tankers and cables are storytelling devices. The actual oil delivery uses the game's resource trade system. English input is recommended because some versions of Civ IV have limited font support.
 
+## Will yesterday’s vassal still be your ally tomorrow?
+
+You’ve pushed a rival back to its last two cities. It offers to capitulate in exchange for peace. A dozen turns later, your army is overseas and your vassal is massing tanks on the border. Will it seize the moment or keep rebuilding under your protection?
+
+- **Survival is a diplomatic choice.** GPT weighs resistance, a peace deal, wartime capitulation and voluntary vassalage under a power at peace with it. You confirm any vassal agreement involving your civilization.
+- **The vassal chooses when to act.** Each turn it reassesses its defenses, nearby forces, the master’s other wars and potential allies. It can stay loyal indefinitely or leave peacefully when the standard game rules allow.
+- **Early revolt means war.** This mod lets a GPT vassal break a locked treaty by declaring war on its master. Restrictions on war still apply. No timer or power threshold forces a rebellion.
+
+Leave vassal states enabled at setup. **Both voluntary vassals and capitulated rivals count toward Conquest.** If you still hold a city and every other team with cities is your vassal, end the turn for the game to check victory. Extended play preserves the original winner.
+
+[Decision tests](model-runner/vassal.test.mjs) · [Treaty and war checks](game-plugin/CIVAI/Assets/Python/CivaiPolitics.py)
+
 <a id="install"></a>
 ## Recommended setup | Ask GPT to install it
 

@@ -1,6 +1,8 @@
 """Offline tests for the negotiation catalog and current-state trade validation."""
 
 import os
+import sys
+import types
 import unittest
 
 
@@ -156,6 +158,121 @@ class TradeTermsTests(unittest.TestCase):
 		self.bridge.teams[1].contacts.remove(2)
 		self.assert_("war:2" not in [row["id"] for row in self.catalog()["gpt_gives"]])
 		self.assertRaises(ValueError, self.resolve, "accept", [], [])
+
+	def test_submission_is_directional_and_rechecked_after_chat(self):
+		self.gives, self.wants = [], []
+		for side in (0, 1):
+			self.bridge.legal[side].update([("vassal", -1), ("surrender", -1)])
+		for legal, wrong in [("vassal", "surrender"), ("surrender", "vassal")]:
+			catalog = self.catalog()
+			gpt = [row["id"] for row in catalog["gpt_gives"]]
+			human = [row["id"] for row in catalog["human_gives"]]
+			self.assert_(legal in gpt and wrong not in gpt)
+			self.assert_(legal not in human and wrong not in human)
+			self.assertEqual(self.resolve("counter", [legal], ["gold:6"]), ([("gold", 6)], [(legal, -1)]))
+			self.assertRaises(ValueError, self.resolve, "counter", [wrong], [])
+			self.assertRaises(ValueError, self.resolve, "counter", [], [legal])
+			self.wants = [(legal, -1)]
+			self.assertEqual(self.resolve("accept", [], []), ([], self.wants))
+			self.bridge.legal[1].remove((legal, -1))
+			self.assertEqual(self.catalog()["original_available"], False)
+			self.assertRaises(ValueError, self.resolve, "accept", [], [])
+			self.assertRaises(ValueError, self.resolve, "counter", [legal], [])
+			self.wants = []
+			self.bridge.teams[0].war.add(1)
+			self.bridge.teams[1].war.add(0)
+
+	def test_no_conflicting_treaties_or_human_submission_even_in_original_terms(self):
+		self.bridge.legal[0].update([("vassal", -1), ("permanent_alliance", -1)])
+		self.bridge.legal[1].update([("vassal", -1), ("surrender", -1), ("permanent_alliance", -1)])
+		for give, want in [(["vassal"], []), (["vassal"], ["vassal"]), ([], ["vassal", "vassal"]),
+				(["permanent_alliance"], ["vassal", "permanent_alliance"])]:
+			self.gives, self.wants = terms["parseIds"](give), terms["parseIds"](want)
+			self.assertRaises(ValueError, self.resolve, "accept", [], [])
+			self.assertRaises(ValueError, self.resolve, "counter", want, give)
+		self.bridge.teams[0].war.add(1)
+		self.bridge.teams[1].war.add(0)
+		self.assertRaises(ValueError, self.resolve, "counter", ["peace", "surrender"], ["peace"])
+		self.assertRaises(ValueError, self.resolve, "counter", ["surrender", "vassal"], [])
+
+	def test_live_submission_needs_current_confirmation_and_fresh_legality(self):
+		# Load only the two negotiation modules with local stand-ins for the game UI.
+		class Popup:
+			def __init__(self, *args):
+				self.buttons = []
+			def setHeaderString(self, title):
+				pass
+			def setBodyString(self, text):
+				self.body = text
+			def addButton(self, button):
+				self.buttons.append(button)
+			def setUserData(self, data):
+				self.data = data
+			def launch(self, immediate):
+				popups.append(self)
+		class Click:
+			def __init__(self, button):
+				self.button = button
+			def getButtonClicked(self):
+				return self.button
+
+		B = self.bridge
+		B.legal[1].add(("vassal", -1))
+		B.g_worldRevision, B.turn = "original", 7
+		B.getGame = lambda: B
+		B.getGameTurn = lambda: B.turn
+		B.getActivePlayer = lambda: 0
+		B.getClaudePlayer = lambda: 1
+		B.getPlayerScore = lambda seat: 100
+		B.gameReady = lambda: True
+		B.isAgent = lambda seat: seat == 1
+		B.players[1].isClaude = lambda: True
+		for p in B.players:
+			p.getCivilizationShortDescription = lambda unused: "Test"
+		B.collectMyEmpire = lambda seat: {"gold":90, "gold_per_turn":5, "research":"Test", "cities":[]}
+		B.realName = B.pname = lambda seat: "Leader"
+		B.EventContextTypes, B.EVENTCONTEXT_ALL = B, 0
+		B.log = B.writeChat = B.writeEvent = B.actAs = lambda *args: None
+		deals, popups = [], []
+		B.executeDeal = lambda *args: deals.append(args)
+		saved = dict([(key, sys.modules.get(key)) for key in ("Popup", "CivaiTradeTerms")])
+		try:
+			sys.modules["Popup"] = types.ModuleType("Popup")
+			sys.modules["Popup"].PyPopup = Popup
+			sys.modules["CivaiTradeTerms"] = types.ModuleType("CivaiTradeTerms")
+			sys.modules["CivaiTradeTerms"].__dict__.update(terms)
+			live = {}
+			execfile(os.path.join(os.environ["CIVAI_VERIFY_PLUGIN"], "CivaiNegotiation.py"), live)
+			live["bridge"], live["notice"] = lambda: B, lambda text: None
+			for action in ["close", "expired", "revoked", "confirm"]:
+				live["add"](0, 1, "chat", [], [], "What would you offer?")
+				args = {"id":live["contactSerial"](0, 1), "decision":"counter", "text":"Offer",
+					"gpt_gives":["vassal"], "human_gives":[]}
+				if action == "close":
+					self.assert_("sovereignty" not in live["read"](args))
+				else:
+					B.sovereigntyBrief = lambda: {"crisis":True}
+					self.assertEqual(live["read"](args)["sovereignty"], {"crisis":True})
+				self.assert_(live["respond"](args)["delivered"])
+				popup = popups[-1]
+				self.assertEqual(popup.buttons[0], "Confirm deal")
+				self.assert_("Leader becomes your voluntary vassal" in popup.body)
+				self.assertEqual(deals, [])
+				if action == "expired":
+					B.turn += 1
+				if action == "revoked":
+					B.legal[1].remove(("vassal", -1))
+				live["replyApply"](0, popup.data, Click(action == "close" and 2 or 0))
+				B.legal[1].add(("vassal", -1))
+			self.assertEqual(deals, [(0, 1, [], [("vassal", -1)])])
+			live["replyApply"](0, popup.data, Click(0))
+			self.assertEqual(len(deals), 1)
+		finally:
+			for key, module in saved.items():
+				if module is None:
+					sys.modules.pop(key, None)
+				else:
+					sys.modules[key] = module
 
 
 result = unittest.TextTestRunner(verbosity=2).run(unittest.TestLoader().loadTestsFromTestCase(TradeTermsTests))

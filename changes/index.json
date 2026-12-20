@@ -32,7 +32,7 @@
   "CIVAI/Assets/Python/ClaudeBridge.py": {
     "delta": "ClaudeBridge.py.changes",
     "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
-    "to": "6967a7f4206958a8cccd8a6d70622047574fc0a3d473b2eec048e76cc071c98c",
+    "to": "ee78567859e4ccb5879bd3f8ee27b8c6d577434faab0a4b177c469385cf8d2d2",
     "finalLF": true
   },
   "CIVAI/Assets/Python/ClaudeEventManager.py": {
