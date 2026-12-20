@@ -5,47 +5,11 @@
 </p>
 
 <p align="center">
-  <strong>Windows · Beyond the Sword 3.19 · Single-player mod · Political strategy dataset</strong><br>
-  <a href="#install">Install with GPT</a> · <a href="#talk">Talk to leaders</a> · <a href="#story">Six turns</a> · <a href="#speed">Engineering and performance</a> · <a href="#usage">Tokens per hour</a> · <a href="#manual">Manual setup</a>
+  <strong>Windows · Beyond the Sword 3.19 · Single player · Mix GPT and stock AI leaders</strong><br>
+  <a href="#install">Install with GPT</a> · <a href="#talk">Talk to leaders</a> · <a href="#story">Six turns</a> · <a href="#dataset">Match dataset</a> · <a href="#speed">Engineering and performance</a> · <a href="#usage">Tokens per hour</a> · <a href="#manual">Manual setup</a>
 </p>
 
-# Civ4-GPT · Play the game. Study the diplomacy.
-
-**Can a great power win the game and still lose its empire?** In the [Egypt match](game-data/2026-12-19-egypt/), a GPT-led America won the Space Race on turn 119. The player kept playing. By turn 216, America had been wiped off the map.
-
-Civ4-GPT is a **Windows mod for Civilization IV: Beyond the Sword 3.19** and a **research dataset on political interaction between humans, GPT leaders and the built-in AI**. Pick who governs each rival, negotiate in natural language, then examine what the leaders actually did.
-
-<p align="center">
-  <a href="#install"><strong>Install the mod</strong></a> · <a href="game-data/"><strong>Explore the dataset</strong></a> · <a href="CONTRIBUTING.md"><strong>Contribute a match</strong></a>
-</p>
-
-## Two games, two political puzzles
-
-| Match report | Who played | What to investigate | Records |
-| --- | --- | --- | --- |
-| [Egypt · After the Space Race](game-data/2026-12-19-egypt/) | 1 human, 4 GPT, 2 stock AI | What happens to the balance of power after the official winner falls? | Turns 0–235 · 34 saves |
-| [Holy Rome · Two paths to submission](game-data/2026-12-20-holy-rome/) | 1 human, 6 GPT | One rival capitulated. Another secured 1,500 gold to accept protection. What did their terms buy them? | Turns 264–379 · 25 saves |
-
-**Human player and dataset contributor**　Yahuis · [@rucdatascience](https://github.com/rucdatascience)
-
-Across these two games the archive contains **4,973 world events, 2,816 seat-by-turn metric rows, 14,124 observations from individual leaders and 528 copies of messages**. One event may reach several leaders. These are two observational case studies, so differences in outcome cannot establish which type of player is stronger.
-
-**Browse without installing the game.** Download or clone this repository and run the following with Node.js 24+ in its root. Open the HTML file at the printed path. Drag the turn slider to compare borders, scores, battles and conversations. No account or model calls are required.
-
-```powershell
-node scripts/explore.mjs game-data/2026-12-19-egypt
-node scripts/explore.mjs game-data/2026-12-20-holy-rome
-```
-
-The historical matches include native replays, save checkpoints, chat and **game prompt templates reconstructed from controller backups**. The map follows recorded ownership changes. Exact positions and queues are recoverable at saved checkpoints. Some orders and the full prompts for individual historical calls were never logged.
-
-**Recording a new match?** The updated mod locally records game events, map changes, snapshots and player roles. The GPT controller records its game instructions, prompts, visible responses and tool results. Full-map research data stays separate from what a leader can see. Recording can include private game chat and consume disk space. Set `$env:CIVAI_RESEARCH='0'` before launching from that PowerShell session to disable the new research recorder. Normal gameplay logs remain local.
-
-**Add your own game to the dataset.** We welcome losses, short runs, unexpected alliances and mixed lineups. [Prepare a reviewed folder and submit a pull request](CONTRIBUTING.md), or ask Codex to use the [match archiving skill](.agents/skills/archive-civ4-match/SKILL.md). Nothing is uploaded automatically. See the [dataset specification](game-data/SPEC.md) for player and contributor attribution and the [data guide](game-data/) for fields, limitations and privacy checks.
-
-## What playing with GPT feels like
-
-### Europe attacks the US. Can China get aid there in six turns?
+# Europe attacks the US. Can China get aid there in six turns?
 
 > **United States · 02:14**　“Our last oil well is gone. Northport can hold for six turns at most. Can China supply oil?”<br>
 > **Europe · 02:16**　“Three hundred gold. All you have to do is stop trading with the Americans.”<br>
@@ -116,6 +80,47 @@ You’ve pushed a rival back to its last two cities. It offers to capitulate in 
 Leave vassal states enabled at setup. **Both voluntary vassals and capitulated rivals count toward Conquest.** If you still hold a city and every other team with cities is your vassal, end the turn for the game to check victory. Extended play preserves the original winner.
 
 [Decision tests](model-runner/vassal.test.mjs) · [Treaty and war checks](game-plugin/CIVAI/Assets/Python/CivaiPolitics.py)
+
+<a id="dataset"></a>
+## The Civ4-GPT political strategy dataset
+
+**Two GPT leaders became vassals on the same turn. Why did only one get paid?**
+
+In a recorded game, the human player demanded submission from the last two rivals. On turn 378, the Ottomans capitulated in exchange for peace. **113 seconds later**, Egypt accepted vassalage and collected **1,500 gold** from the player. [Read the negotiations](game-data/2026-12-20-holy-rome/) and you’ll see that Ramesses first tried to secure a defensive pact.
+
+**Civ4-GPT is also a public dataset of human, GPT and stock AI play.** Follow a private message through a counteroffer, a signed treaty and the next battle. Each match has its own folder, a roster showing who controlled each civilization, and reports in English and Chinese.
+
+<p align="center">
+  <a href="game-data/"><strong>Browse the dataset</strong></a> · <a href="game-data/SPEC.md">Read the specification</a> · <a href="CONTRIBUTING.md"><strong>Contribute a match</strong></a>
+</p>
+
+| Recorded match | Who played | Where to start | Coverage |
+| --- | --- | --- | --- |
+| [Egypt · After the Space Race](game-data/2026-12-19-egypt/) | 1 human, 4 GPT, 2 stock AI | GPT-led America won the Space Race on turn 119. The player kept going. By turn 216, America was gone. Who turned the tide? | Turns 0–235 · 34 saves |
+| [Holy Rome · Two paths to submission](game-data/2026-12-20-holy-rome/) | 1 human, 6 GPT | Six seconds after making peace with Egypt, the Ottomans offered their former enemy 350 gold to declare war on the player. Did Egypt agree? | Turns 264–379 · 25 saves |
+
+**Human player and dataset contributor**　Yahuis · [@rucdatascience](https://github.com/rucdatascience)
+
+Across these two games the archive contains **4,973 world events, 2,816 seat-by-turn metric rows, 14,124 observations from individual leaders and 528 copies of messages**. One event may reach several leaders. These are two observational case studies, so differences in outcome cannot establish which type of player is stronger.
+
+### See the map before and after a deal
+
+No game installation, account or model calls are required. Download or clone this repository, run these commands from its root with Node.js 24+, and open the two HTML files at the printed paths. Drag the turn slider to compare borders, scores, battles and conversations.
+
+```powershell
+node scripts/explore.mjs game-data/2026-12-19-egypt
+node scripts/explore.mjs game-data/2026-12-20-holy-rome
+```
+
+The historical matches include native replays, save checkpoints, chat and **game prompt templates reconstructed from controller backups**. The map follows recorded ownership changes. Exact positions and queues are recoverable at saved checkpoints. Some orders and the full prompts for individual historical calls were never logged.
+
+### Add your next game
+
+The updated mod records events, map changes, snapshots and player roles locally by default. The controller records game instructions, prompts, visible responses and tool results. Full-map research data stays separate from what each leader can see.
+
+**Wins, losses and short campaigns are welcome.** Bring a negotiation that surprised you. Ask Codex to use the [match archiving skill](.agents/skills/archive-civ4-match/SKILL.md) to organize the evidence and write a report. Check the [dataset specification](game-data/SPEC.md) for player and contributor credits, then [submit a pull request](CONTRIBUTING.md).
+
+Recordings can include private game chat and consume disk space. Nothing is uploaded automatically. Review the [data guide](game-data/) and confirm permission before sharing. To disable the extra recorder, set `$env:CIVAI_RESEARCH='0'` in PowerShell before launching from that session. Normal gameplay logs remain local.
 
 <a id="install"></a>
 ## Recommended setup | Ask GPT to install it
