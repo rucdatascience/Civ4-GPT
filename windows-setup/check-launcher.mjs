@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gameEnvironment } from './civai-windows.mjs';
-import { awaitGameSelection, gameLaunch } from './civai-play.mjs';
+import { gameEnvironment, matchPaths, withMatchLock } from './civai-windows.mjs';
+import { awaitGameSelection, confirmOpenMatch, gameLaunch, gameLifetime } from './civai-play.mjs';
 
 const setupDir = dirname(fileURLToPath(import.meta.url));
 const launcher = join(setupDir, 'civai-windows.mjs');
@@ -65,6 +65,44 @@ try {
   const liveMatch = { picks };
   const signal = new AbortController().signal;
   const engineReady = { game_ready: true, engine_ready: true, selection_ready: true };
+  // The first process exits before Steam starts the actual game.
+  const observe = gameLifetime(0);
+  for (let elapsed = 5_000; elapsed < 45_000; elapsed += 5_000) {
+    assert.equal(observe(false, elapsed), 'waiting');
+  }
+  assert.equal(observe(true, 45_000), 'waiting');
+  assert.equal(observe(true, 108_000), 'waiting');
+  assert.equal(observe(false, 175_000), 'waiting');
+  assert.equal(observe(undefined, 180_000), 'waiting');
+  assert.equal(observe(false, 185_000), 'waiting');
+  assert.equal(observe(false, 190_000), 'waiting');
+  assert.equal(observe(true, 195_000), 'waiting');
+  assert.equal(observe(false, 200_000), 'waiting');
+  assert.equal(observe(false, 205_000), 'waiting');
+  assert.equal(observe(false, 210_000), 'closed');
+  const noGame = gameLifetime(0);
+  assert.equal(noGame(false, 179_999), 'waiting');
+  assert.equal(noGame(false, 180_000), 'timeout');
+
+  const loaded = { ...engineReady, world_revision: 'test-save', human_eliminated: false };
+  await confirmOpenMatch(async command => {
+    assert.equal(command, 'ping');
+    return loaded;
+  });
+  for (const invalid of [
+    { game_ready: false }, { engine_ready: false }, { selection_ready: false },
+    { human_eliminated: true }, { world_revision: null },
+  ]) {
+    await assert.rejects(confirmOpenMatch(async () => ({ ...loaded, ...invalid })), /playable CIVAI save/);
+  }
+  const paths = matchPaths(root, 'alpha');
+  await withMatchLock(paths, async () => {
+    await assert.rejects(withMatchLock(paths, async () => assert.fail('duplicate controller')),
+      /already has a controller lock/);
+  });
+  assert.equal(JSON.parse(launch(['status', 'alpha'])).controllerPid, undefined);
+  console.log('Passed: Steam handoff, shutdown checks, active save validation and duplicate controller guard.');
+
   const selected = await awaitGameSelection(liveMatch, async (command) => {
     assert.equal(command, 'ping');
     return engineReady;

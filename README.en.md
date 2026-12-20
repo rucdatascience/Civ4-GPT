@@ -194,6 +194,8 @@ The script reads `token-usage.jsonl` and uses elapsed time between the first and
 5. **Talk to a leader.** Once you’ve made contact, press **Ctrl + Shift + C** or use **Chat / negotiate** in diplomacy. [Try a conversation](#talk).
 6. **Continue a game.** Save and exit normally. Next time, choose **2 · Resume latest GPT game → Single Player → Load Game**, then load a save from that world. Use option 1 for a different world. Keep the corresponding match folder alongside your save backups to retain campaign memory.
 
+> **Stuck waiting for GPT with the game still open?** If the launcher has exited, leave your game open, run `Play.cmd` again and choose **2**. The launcher checks the active match and reconnects GPT without reloading your save. When Steam starts from scratch, the launcher allows up to three minutes for the game process to appear.
+
 <details>
 <summary><b>Select a model, request Fast mode or resume an older world</b></summary>
 

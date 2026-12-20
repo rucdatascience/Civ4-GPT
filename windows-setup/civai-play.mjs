@@ -1,7 +1,7 @@
 import { execFile, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { lstat, readFile, realpath } from 'node:fs/promises';
+import { appendFile, lstat, readFile, realpath } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
@@ -59,46 +59,103 @@ export async function awaitGameSelection(match, exchange, signal) {
   signal.throwIfAborted();
 }
 
+// Steam can take tens of seconds to start a replacement process. Do not
+// interpret that gap as a game exit. A failed tasklist probe is inconclusive.
+export function gameLifetime(startedAt = Date.now()) {
+  let confirmed = false;
+  let misses = 0;
+  return function observe(running, now = Date.now()) {
+    if (running === true) confirmed = true;
+    if (running !== false) {
+      misses = 0;
+      return 'waiting';
+    }
+    if (!confirmed) return now - startedAt >= 180_000 ? 'timeout' : 'waiting';
+    return ++misses >= 3 ? 'closed' : 'waiting';
+  };
+}
+
+export async function confirmOpenMatch(exchange) {
+  // Only a fresh reply from the requested match can identify a running game.
+  const state = await exchange('ping');
+  if (!state?.game_ready || !state.engine_ready || !state.selection_ready ||
+      !state.world_revision || state.human_eliminated) {
+    throw new Error('Load a playable CIVAI save for this match and select Resume again.');
+  }
+}
+
 async function play(match, executable, activeMatch, identifier, mode, values) {
   const existing = await gameAlreadyOpen();
-  if (existing) throw new Error('Beyond the Sword is already open. Close it before starting a CIVAI match.');
+  if (existing && mode !== 'resume') throw new Error('Close Beyond the Sword before starting a new match.');
   if (existing === undefined) console.warn('Windows did not report whether Beyond the Sword was already open.');
 
   const controller = new AbortController();
   const interrupt = () => controller.abort();
   process.once('SIGINT', interrupt);
   process.once('SIGTERM', interrupt);
-  const game = gameLaunch(executable, match.bridge);
-  let checkExit;
+  const observe = gameLifetime();
+  const closed = new Error('Beyond the Sword has closed.');
+  let checkExit, child, probing = false;
+  const record = event => appendFile(join(match.directory, 'launcher.log'),
+    new Date().toISOString() + ' ' + event + '\n').catch(() => {});
+  function watchExit() {
+    if (checkExit || controller.signal.aborted) return;
+    void record('Monitoring game after process handoff');
+    checkExit = setInterval(async () => {
+      if (probing || controller.signal.aborted) return;
+      probing = true;
+      try {
+        const result = observe(await gameAlreadyOpen());
+        if (result === 'closed') controller.abort(closed);
+        if (result === 'timeout') controller.abort(new Error(
+          'No game appeared within 3 minutes. If Steam is still starting, select Resume once the save loads.'));
+      } finally {
+        probing = false;
+      }
+    }, 5_000);
+    checkExit.unref();
+  }
   try {
-    const child = spawn(executable, game.args, game.options);
-    child.once('exit', () => {
-      // Steam can replace the initial process during startup.
-      checkExit = setInterval(async () => {
-        if ((await gameAlreadyOpen()) === false) controller.abort(new Error('Beyond the Sword has closed.'));
-      }, 5_000);
-      checkExit.unref();
-    });
-    await once(child, 'spawn');
-    child.unref();
-    await writeAtomic(activeMatch, `${identifier}\n`);
-    console.log(`CIVAI match ${identifier}`);
-    console.log(mode === 'resume'
-      ? 'Load this match in Beyond the Sword.'
-      : 'Start a Custom Game and pick GPT for the opponents you want it to control.');
-    const exchange = await openMailbox(match.bridge, 2_500);
+    await record(mode + (existing ? ' attach' : ' launch'));
+    const exchange = await openMailbox(match.bridge, existing ? 8_000 : 2_500);
+    if (existing) {
+      await confirmOpenMatch(exchange);
+      observe(true);
+      watchExit();
+      console.log('Reconnecting GPT to the open game.');
+    } else {
+      const game = gameLaunch(executable, match.bridge);
+      child = spawn(executable, game.args, game.options);
+      child.once('exit', watchExit);
+      await once(child, 'spawn');
+      child.unref();
+      console.log(mode === 'resume'
+        ? 'Load this match in Beyond the Sword.'
+        : 'Start a Custom Game and pick GPT for the opponents you want it to control.');
+    }
+    await writeAtomic(activeMatch, identifier + '\n');
+    console.log('CIVAI match ' + identifier);
     const seats = await awaitGameSelection(match, exchange, controller.signal);
+    controller.signal.throwIfAborted();
+    observe(true);
+    await record('Bridge ready, GPT seats: ' + seats.length);
     if (seats.length === 0) {
       console.log('All opponents are controlled by the game AI.');
       return;
     }
     await start(match, values.runner ?? defaultRunner, values.model, controller.signal);
+    await record('Controller finished');
   } catch (error) {
-    if (!controller.signal.aborted) throw error;
-    if (controller.signal.reason?.message === 'Beyond the Sword has closed.') {
-      console.log(controller.signal.reason.message);
+    if (!controller.signal.aborted) {
+      await record('Launcher error: ' + (error.code || error.name));
+      throw error;
     }
+    const reason = controller.signal.reason;
+    await record(reason.message);
+    if (reason === closed) console.log(closed.message);
+    else if (reason?.name !== 'AbortError') throw reason;
   } finally {
+    child?.removeListener('exit', watchExit);
     clearInterval(checkExit);
     process.removeListener('SIGINT', interrupt);
     process.removeListener('SIGTERM', interrupt);

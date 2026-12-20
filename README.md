@@ -192,6 +192,8 @@ node .\scripts\usage.mjs --from 20 --to 40
 5. **聊一聊。** 与其他文明接触后，按 **Ctrl + Shift + C** 或在外交界面点 **Chat / negotiate**。[查看对话示例](#talk)
 6. **续玩。** 正常保存并退出，下次启动选 **2 · Resume latest GPT game → Single Player → Load Game**，读取同一局的存档。新世界请用选项 1。要保留记忆，请同时备份存档和对应的 `matches` 目录。
 
+> **游戏已经打开，但回合一直在等 GPT？** 如果启动器已退出，保持当前对局打开，重新运行 `Play.cmd` 并选 **2**。启动器会核对当前对局，再接回 GPT，无需重新读档。Steam 首次启动时，启动器最多等待 3 分钟让游戏进程出现。
+
 <details>
 <summary><b>切换模型、启用 Fast 或选择更早的对局</b></summary>
 
