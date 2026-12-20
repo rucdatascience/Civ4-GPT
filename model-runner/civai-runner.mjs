@@ -8,6 +8,7 @@ import { followTrails, rememberTrail, trailCandidate } from './scout-trail.mjs';
 import { negotiate, pendingDiplomacy, negotiationSchema, decodeNegotiation } from './diplomacy.mjs';
 import { createCampaignHistory } from './campaign-memory.mjs';
 import { createUsageLog } from './usage-log.mjs';
+import { createResearchLog } from './research-log.mjs';
 
 export const instructions = [
   'Rule your assigned Civilization IV civilization as a persistent world power. Your ultimate objective is global CONQUEST: defeat or subjugate every rival team. Preserve your people and your capacity to recover.',
@@ -30,8 +31,9 @@ export async function openMailbox(directory, timeoutMs = 12_000) {
   const inbox = join(directory, 'in');
   const outbox = join(directory, 'out');
   await Promise.all([mkdir(inbox, { recursive: true }), mkdir(outbox, { recursive: true })]);
-  return async function exchange(command, args = {}, player, turn, worldRevision) {
+  return async function exchange(command, args = {}, player, turn, worldRevision, onId) {
     const id = `runner-${randomUUID()}`;
+    onId?.(id);
     const temporary = join(inbox, `${id}.tmp`);
     const request = join(inbox, `${id}.json`);
     const reply = join(outbox, `${id}.json`);
@@ -67,19 +69,24 @@ export async function openMailbox(directory, timeoutMs = 12_000) {
 
 export function openProvider(key) {
   if (!key) throw new Error('Set OPENAI_API_KEY in the environment that runs this launcher.');
-  return async function getResponse(model, input, { diplomacy = false, deadline, reasoningEffort } = {}) {
+  return async function getResponse(model, input, { diplomacy = false, deadline, reasoningEffort, trace } = {}) {
+    const effort = reasoningEffort === 'ultra' ? 'high' : reasoningEffort === 'medium' ? 'medium' : 'low';
+    const max_output_tokens = reasoningEffort === 'ultra' ? 5_000 : 2_400;
+    const timeout_ms = deadline ? Math.max(1,Math.min(30_000,deadline-Date.now())) : 30_000;
+    trace?.request({backend:'openai-api',effort,max_output_tokens,timeout_ms});
     const response = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model, instructions, input, store: false,
         ...(diplomacy ? { text:{format:{ type:'json_schema',name:'diplomacy',strict:true,schema:negotiationSchema }} } : { tools:gameTools }),
-        include: ['reasoning.encrypted_content'], reasoning: { effort: reasoningEffort === 'ultra' ? 'high' : reasoningEffort === 'medium' ? 'medium' : 'low' }, max_output_tokens: reasoningEffort === 'ultra' ? 5_000 : 2_400,
+        include: ['reasoning.encrypted_content'], reasoning: { effort }, max_output_tokens,
       }),
-      signal: AbortSignal.timeout(deadline ? Math.max(1,Math.min(30_000,deadline-Date.now())) : 30_000),
+      signal: AbortSignal.timeout(timeout_ms),
     });
     if (!response.ok) throw new Error(`OpenAI request failed with HTTP ${response.status}. Check API access, model availability and usage limits.`);
     const data=await response.json();
+    trace?.usage(data.usage);
     if (!diplomacy) return data;
     const content=data.output?.find(item=>item.type==='message')?.content?.find(item=>item.type==='output_text');
     return decodeNegotiation(content?.text);
@@ -171,10 +178,12 @@ async function timedDecision(provider,model,input,options,deadline) {
   } finally { clearTimeout(timer); }
 }
 
-export async function playTurn(seat, turn, exchange, provider, log = console.log, maxRounds = 8, routes, worldRevision, deadline) {
+export async function playTurn(seat, turn, exchange, provider, log = console.log, maxRounds = 8, routes, worldRevision, deadline, trace) {
   const started = Date.now();
   const totalDeadline = deadline ?? started + 60_000;
-  const execute = (command, args = {}) => exchange(command, args, seat.player, turn, worldRevision);
+  const execute = (command, args = {}, callId) => trace
+    ? exchange(command, args, seat.player, turn, worldRevision, callId)
+    : exchange(command, args, seat.player, turn, worldRevision);
   let requestedReady = false;
   let successfulCalls = 0;
   let rounds = 0;
@@ -247,6 +256,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
       // response would leave a city or research idle. The model chooses all orders.
       if (round === 0 && calls.length === 1 && calls[0].name === 'ready' && roundLimit > 1 &&
           (state.briefing?.cities?.length || state.briefing?.research?.can_research?.length)) {
+        trace?.disposition(calls[0],'deferred');
         input.push({type:'function_call_output',call_id:calls[0].call_id,output:JSON.stringify({
           deferred:'Idle production or research remains. Issue useful orders toward hegemony before ready. Official results do not end this campaign.'
         })});
@@ -274,7 +284,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
               if (seceded || !subject?.armed_revolt || subject.deal !== args.deal || subject.other !== args.master ||
                   worldRevision === undefined) throw new Error('No matching current subject treaty for armed revolt.');
             }
-            output = await execute(call.name, args);
+            output = await execute(call.name, args, call.call_id);
             if (call.name === 'revolt' || (call.name === 'cancel' && output?.independent)) seceded = true;
             successfulCalls += 1;
             if (['move','do'].includes(call.name)) candidates.delete(args.id);
@@ -295,6 +305,8 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
           if (['research', 'build', 'do', 'move', 'answer', 'offer', 'revolt', 'cancel'].includes(call.name)) needsCorrection = true;
           output = { error: error.message };
         }
+        trace?.disposition(call,output?.error ? 'rejected' : output?.deferred ? 'deferred' :
+          call.name === 'ready' ? 'end_requested' : 'acknowledged');
         input.push({ type: 'function_call_output', call_id: call.call_id, output: compact(output) });
       }
     }
@@ -370,9 +382,11 @@ async function main(args) {
   const providerName = process.env.CIVAI_GPT_PROVIDER ?? 'chatgpt';
   const fast = process.env.CIVAI_FAST === '1';
   let modelDefault = process.env.OPENAI_MODEL?.trim() || undefined;
-  let provider;
+  let provider, actionSchema;
   if (providerName === 'chatgpt') {
-    const { openCodexProvider } = await import('./codex-provider.mjs');
+    const codex = await import('./codex-provider.mjs');
+    const { openCodexProvider } = codex;
+    actionSchema = codex.actionSchema;
     modelDefault = process.env.CIVAI_CHATGPT_MODEL?.trim() || undefined;
     const { openCodexSessionProvider } = await import('./codex-session.mjs');
     const create = process.env.CIVAI_ROLE_SESSIONS === '0' ? openCodexProvider : openCodexSessionProvider;
@@ -384,6 +398,8 @@ async function main(args) {
     throw new Error('Choose chatgpt or openai-api in CIVAI_GPT_PROVIDER.');
   }
   const seats = verifySeats(JSON.parse(await readFile(config.seats, 'utf8')), modelDefault, providerName === 'openai-api');
+  const research = createResearchLog(config.bridge, { instructions, provider:providerName, fast, actionSchema });
+  if (research) console.log('Local research capture enabled. Prompts and private in-game diplomacy are saved in this match. No automatic uploads.');
   if (providerName === 'chatgpt') {
     const models = [...new Set(seats.map((seat) => seat.model ?? 'Codex default'))].join(', ');
     console.log(`ChatGPT: ${models} / ${process.env.CIVAI_REASONING_EFFORT || 'adaptive'} reasoning / ${fast ? 'Fast requested' : 'standard speed'} / ${provider.reset ? 'private per-player sessions' : 'single requests'}`);
@@ -404,6 +420,8 @@ async function main(args) {
    while (running) {
     try {
       const state = await exchange('ping');
+      const reset = sessionResetNeeded(previous,state);
+      research?.world(state,state.human_eliminated ? 'human_eliminated' : reset ? 'world_or_seats_changed' : undefined);
       if (state.human_eliminated) {
         if (!previous?.human_eliminated) {
           generation++;
@@ -420,7 +438,7 @@ async function main(args) {
         await sleep(750);
         continue;
       }
-      if (sessionResetNeeded(previous, state)) {
+      if (reset) {
         generation++;
         await provider.reset?.();
         await Promise.allSettled([...inflight.values()]);
@@ -442,20 +460,26 @@ async function main(args) {
         const {player} = seat;
         if (inflight.has(player) || (!id && (retryAfter.get(player) ?? 0)>Date.now())) continue;
         const role=state.seats.find(s=>s.player===player);
-        const decide=(model,input,options)=>provider(model,input,{...options,turn:state.turn,
-          civId:role.civ_id ?? role.civilization,leaderId:role.leader_id ?? role.leader});
+        const job = research?.job(state,role,id);
+        const mailbox = job?.mailbox(exchange) ?? exchange;
+        const decide=(model,input,options)=>{
+          const settings = {...options,turn:state.turn,civId:role.civ_id ?? role.civilization,leaderId:role.leader_id ?? role.leader};
+          return job ? job.decide(provider,model,input,settings) : provider(model,input,settings);
+        };
         const task = (async () => {
           try {
             if (id) {
               routes.delete(player);
-              await negotiate(seat,id,state,exchange,decide);
+              await negotiate(seat,id,state,mailbox,decide);
             } else {
               if (!deadlines.has(player)) deadlines.set(player,Date.now()+60_000);
-              await playTurn(seat,state.turn,exchange,decide,console.log,8,routes,state.world_revision,deadlines.get(player));
+              await playTurn(seat,state.turn,mailbox,decide,console.log,8,routes,state.world_revision,deadlines.get(player),job);
               if (generation===epoch) completed.set(player,state.turn);
             }
+            job?.finish();
             retryAfter.delete(player);
           } catch (error) {
+            job?.finish(error);
             if (generation!==epoch) return;
             routes.delete(player);
             if (!id) retryAfter.set(player,Date.now()+10_000);
@@ -480,7 +504,7 @@ async function main(args) {
     await sleep(320);
    }
   } finally {
-    await provider.close?.();
+    try { await provider.close?.(); } finally { research?.close(); }
   }
 }
 

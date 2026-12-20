@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-20-holy-rome",
+  "title": "Holy Rome · Two vassals and a conquest",
+  "source": "historical",
+  "submitted_by_github": "rucdatascience",
+  "started_local": "2026-12-19T22:43:05",
+  "first_turn": 264,
+  "last_turn": 379,
+  "width": 36,
+  "height": 22,
+  "players": [
+    {
+      "player": 0,
+      "replay_index": 0,
+      "leader": "Charlemagne",
+      "name": "Yahuis",
+      "civ": "Holy Rome",
+      "actor": "human",
+      "player_handle": "Yahuis",
+      "github_login": "rucdatascience",
+      "leader_xml": "LEADER_CHARLEMAGNE",
+      "color_id": 109
+    },
+    {
+      "player": 1,
+      "replay_index": 1,
+      "leader": "Hammurabi",
+      "name": "Hammurabi",
+      "civ": "Babylon",
+      "actor": "gpt",
+      "leader_xml": "LEADER_HAMMURABI",
+      "color_id": 102
+    },
+    {
+      "player": 2,
+      "replay_index": 2,
+      "leader": "Pericles",
+      "name": "Pericles",
+      "civ": "Greece",
+      "actor": "gpt",
+      "leader_xml": "LEADER_PERICLES",
+      "color_id": 94
+    },
+    {
+      "player": 3,
+      "replay_index": 3,
+      "leader": "Ramesses II",
+      "name": "Ramesses II",
+      "civ": "Egypt",
+      "actor": "gpt",
+      "leader_xml": "LEADER_RAMESSES",
+      "color_id": 90
+    },
+    {
+      "player": 4,
+      "replay_index": 4,
+      "leader": "Isabella",
+      "name": "Isabella",
+      "civ": "Spain",
+      "actor": "gpt",
+      "leader_xml": "LEADER_ISABELLA",
+      "color_id": 82
+    },
+    {
+      "player": 5,
+      "replay_index": 5,
+      "leader": "Mehmed II",
+      "name": "Mehmed II",
+      "civ": "Ottomans",
+      "actor": "gpt",
+      "leader_xml": "LEADER_MEHMED",
+      "color_id": 63
+    },
+    {
+      "player": 6,
+      "replay_index": 6,
+      "leader": "Roosevelt",
+      "name": "Roosevelt",
+      "civ": "America",
+      "actor": "gpt",
+      "leader_xml": "LEADER_FRANKLIN_ROOSEVELT",
+      "color_id": 53
+    },
+    {
+      "player": 18,
+      "replay_index": 7,
+      "leader": "Barbarian",
+      "name": "Barbarian",
+      "civ": "Barbarians",
+      "actor": "barbarian",
+      "leader_xml": "LEADER_BARBARIAN",
+      "color_id": 51
+    }
+  ],
+  "victory": {
+    "turn": 379,
+    "player": 0,
+    "message_seq": 2158,
+    "type": "VICTORY_CONQUEST"
+  },
+  "totals": {
+    "checkpoints": 25,
+    "checkpoint_turns": 24,
+    "replay_messages": 2159,
+    "official_messages": 2159,
+    "score_rows": 928,
+    "observations": 6843,
+    "chat_copies": 238,
+    "metered_requests": 919
+  },
+  "worldbuilder_turns": [
+    264,
+    378
+  ],
+  "usage_turn_range": [
+    265,
+    379
+  ],
+  "prompt_evidence": "source_templates",
+  "coverage": "Historical logs, native saves and replay. No exhaustive order stream, full model transcripts or frame-by-frame reconstruction.",
+  "sharing": "The player provided the public game handle and GitHub attribution, and authorized the release of in-game names, game dialogue, replays and saves. No provider account records included."
+}

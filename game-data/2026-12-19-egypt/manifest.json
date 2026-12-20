@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-19-egypt",
+  "title": "Egypt · A space victory and the wars that followed",
+  "source": "historical",
+  "submitted_by_github": "rucdatascience",
+  "started_local": "2026-12-19T10:50:20",
+  "first_turn": 0,
+  "last_turn": 235,
+  "width": 36,
+  "height": 22,
+  "players": [
+    {
+      "player": 0,
+      "replay_index": 0,
+      "leader": "Julius Caesar",
+      "name": "Julius Caesar",
+      "civ": "Rome",
+      "actor": "gpt",
+      "leader_xml": "LEADER_JULIUS_CAESAR",
+      "color_id": 68
+    },
+    {
+      "player": 1,
+      "replay_index": 1,
+      "leader": "Hatshepsut",
+      "name": "Hatshepsut",
+      "civ": "Egypt",
+      "actor": "human",
+      "player_handle": "Yahuis",
+      "github_login": "rucdatascience",
+      "leader_xml": "LEADER_HATSHEPSUT",
+      "color_id": 90
+    },
+    {
+      "player": 2,
+      "replay_index": 2,
+      "leader": "Asoka",
+      "name": "Asoka",
+      "civ": "India",
+      "actor": "gpt",
+      "leader_xml": "LEADER_ASOKA",
+      "color_id": 84
+    },
+    {
+      "player": 3,
+      "replay_index": 3,
+      "leader": "Qin Shi Huang",
+      "name": "Qin Shi Huang",
+      "civ": "China",
+      "actor": "gpt",
+      "leader_xml": "LEADER_QIN_SHI_HUANG",
+      "color_id": 66
+    },
+    {
+      "player": 4,
+      "replay_index": 4,
+      "leader": "Genghis Khan",
+      "name": "Genghis Khan",
+      "civ": "Mongolia",
+      "actor": "native_ai",
+      "leader_xml": "LEADER_GENGHIS_KHAN",
+      "color_id": 55
+    },
+    {
+      "player": 5,
+      "replay_index": 5,
+      "leader": "Washington",
+      "name": "Washington",
+      "civ": "America",
+      "actor": "gpt",
+      "leader_xml": "LEADER_WASHINGTON",
+      "color_id": 53
+    },
+    {
+      "player": 6,
+      "replay_index": 6,
+      "leader": "Huayna Capac",
+      "name": "Huayna Capac",
+      "civ": "Inca",
+      "actor": "native_ai",
+      "leader_xml": "LEADER_HUAYNA_CAPAC",
+      "color_id": 72
+    },
+    {
+      "player": 18,
+      "replay_index": 7,
+      "leader": "Barbarian",
+      "name": "Barbarian",
+      "civ": "Barbarians",
+      "actor": "barbarian",
+      "leader_xml": "LEADER_BARBARIAN",
+      "color_id": 51
+    }
+  ],
+  "victory": {
+    "turn": 119,
+    "player": 5,
+    "message_seq": 1606,
+    "type": "VICTORY_SPACE_RACE"
+  },
+  "totals": {
+    "checkpoints": 34,
+    "checkpoint_turns": 31,
+    "replay_messages": 2814,
+    "official_messages": 1607,
+    "score_rows": 1888,
+    "observations": 7281,
+    "chat_copies": 290,
+    "metered_requests": 166
+  },
+  "worldbuilder_turns": [
+    0,
+    38,
+    209
+  ],
+  "usage_turn_range": [
+    209,
+    235
+  ],
+  "prompt_evidence": "source_templates",
+  "coverage": "Historical logs, native saves and replay. No exhaustive order stream, full model transcripts or frame-by-frame reconstruction.",
+  "sharing": "The player provided the public game handle and GitHub attribution, and authorized the release of in-game names, game dialogue, replays and saves. No provider account records included."
+}

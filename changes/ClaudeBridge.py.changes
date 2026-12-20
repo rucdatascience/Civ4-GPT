@@ -1,11 +1,15 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 5 @@
+@@ 10 0 9 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
 import CivaiPolitics as Politics
 import CivaiSovereignty as Sovereignty
+try:
+	import CivaiResearch as Research
+except Exception:
+	Research = None
 @@ 18 3 41 @@
 BRIDGE_VERSION = 179
 
@@ -131,6 +135,9 @@ def humanEliminated():
 				and (controlled or claims.has_key(u.getID())),
 @@ 580 0 1 @@
 		"world_revision": g_worldRevision,
+@@ 958 0 2 @@
+	if kind in ("revolt", "independence") and d.get("subject") == getClaudePlayer():
+		research("secession", kind, d.get("subject"), d.get("master"), d.get("treaty"))
 @@ 988 0 20 @@
 def receiveHumanChat(sender, text, via):
 	i = getClaudePlayer()
@@ -174,10 +181,19 @@ def receiveHumanChat(sender, text, via):
 @@ 1170 24 0 @@
 @@ 1201 6 1 @@
 	return False
-@@ 1483 42 0 @@
-@@ 1526 0 2 @@
+@@ 1483 42 8 @@
+def research(mode, *args):
+	# A single engine observer, outside the per-seat visibility loop.
+	if Research is not None:
+		try:
+			Research.record(sys.modules["ClaudeBridge"], mode, *args)
+		except Exception:
+			pass
+
+@@ 1526 0 3 @@
 	if not engineReady():
 		return
+	research("event", tag, args)
 @@ 1527 13 1 @@
 		forEachSeat(recordEvent, tag, args)
 @@ 1577 0 37 @@
@@ -419,6 +435,8 @@ def cmdRevolt(args):
 			if not gc.getTeam(gc.getPlayer(v).getTeam()).isVassal(gc.getPlayer(m).getTeam()):
 				raise ValueError("The engine did not confirm submission.")
 			Politics.record(B, "submission", v, m, kind)
+@@ 3815 0 1 @@
+	research("deal", a, b, giveA, giveB)
 @@ 3839 0 1 @@
 	relation = Politics.validateSubmission(sys.modules["ClaudeBridge"], iMe, other, give, get)
 @@ 3902 0 4 @@
@@ -581,13 +599,14 @@ def selectionReady():
 @@ 5363 2 0 @@
 @@ 5445 1 1 @@
 	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
-@@ 5449 9 38 @@
+@@ 5449 9 39 @@
 g_startedSeats = set()
 
-def resetSeatLifecycle():
+def resetSeatLifecycle(reason="load"):
 	# Each new map and loaded save starts with a fresh engine turn gate.
 	global g_worldRevision
 	g_worldRevision = newWorldRevision()
+	research("reset", reason)
 	Live.reset()
 	g_startedSeats.clear()
 	g_queueWaiting.clear()
@@ -959,8 +978,13 @@ def validateArguments(cmd, args):
 			raise ValueError("ping takes no arguments")
 		validateArguments(cmd, args)
 @@ 5774 2 0 @@
-@@ 5777 1 1 @@
+@@ 5777 1 3 @@
+			if seat is not None:
+				research("order", rid)
 			reply = {"id": rid, "ok": True, "result": COMMANDS[cmd](args)}
+@@ 5779 0 2 @@
+			if seat is not None:
+				research("order", None)
 @@ 5780 5 4 @@
 	except Exception, err:
 		log("request %s failed:\n%s" % (rid, "".join(traceback.format_exception(*sys.exc_info()))))
@@ -969,7 +993,7 @@ def validateArguments(cmd, args):
 @@ 5816 2 2 @@
 		names = sorted(n for n in os.listdir(IN_DIR) if REQUEST_FILE.match(n))
 		if gameReady() and not humanEliminated():
-@@ 5823 0 9 @@
+@@ 5823 0 10 @@
 			if engineReady() and agentPlayers():
 				try:
 					ensureSimultaneousTurns()
@@ -978,6 +1002,7 @@ def validateArguments(cmd, args):
 					forEachSeat(seatUpkeep, bool(names))
 				except:
 					log("seat upkeep FAILED:\n%s" % "".join(traceback.format_exception(*sys.exc_info())))
+		research("poll")
 		for n in names[:32]:
 @@ 5824 19 1 @@
 				handleRequest(n)

@@ -9,7 +9,7 @@ B.log("CIVAI bridge v%s loaded" % B.BRIDGE_VERSION)
 @@ 39 17 0 @@
 @@ 60 2 0 @@
 @@ 95 1 1 @@
-		B.resetSeatLifecycle()
+		B.resetSeatLifecycle("new")
 @@ 99 2 1 @@
 		B.resetSeatLifecycle()
 @@ 102 6 0 @@

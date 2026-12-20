@@ -7,6 +7,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import { openMailbox } from '../model-runner/civai-runner.mjs';
+import { startCheckpoints } from './checkpoints.mjs';
 import {
   buildSeats, defaultMatches, defaultRunner, gameEnvironment, matchPaths, prepare, readPicks,
   requireAbsolute, requireMatch, start, withMatchLock, writeAtomic,
@@ -95,7 +96,7 @@ async function play(match, executable, activeMatch, identifier, mode, values) {
   process.once('SIGTERM', interrupt);
   const observe = gameLifetime();
   const closed = new Error('Beyond the Sword has closed.');
-  let checkExit, child, probing = false;
+  let checkExit, child, checkpoints, probing = false;
   const record = event => appendFile(join(match.directory, 'launcher.log'),
     new Date().toISOString() + ' ' + event + '\n').catch(() => {});
   function watchExit() {
@@ -118,8 +119,9 @@ async function play(match, executable, activeMatch, identifier, mode, values) {
   try {
     await record(mode + (existing ? ' attach' : ' launch'));
     const exchange = await openMailbox(match.bridge, existing ? 8_000 : 2_500);
+    if (existing) await confirmOpenMatch(exchange);
+    checkpoints = await startCheckpoints(match.directory);
     if (existing) {
-      await confirmOpenMatch(exchange);
       observe(true);
       watchExit();
       console.log('Reconnecting GPT to the open game.');
@@ -159,6 +161,7 @@ async function play(match, executable, activeMatch, identifier, mode, values) {
     clearInterval(checkExit);
     process.removeListener('SIGINT', interrupt);
     process.removeListener('SIGTERM', interrupt);
+    await checkpoints?.close();
   }
 }
 

@@ -32,13 +32,13 @@
   "CIVAI/Assets/Python/ClaudeBridge.py": {
     "delta": "ClaudeBridge.py.changes",
     "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
-    "to": "ee78567859e4ccb5879bd3f8ee27b8c6d577434faab0a4b177c469385cf8d2d2",
+    "to": "c48dccf10a5ae468a8cd42998113621357f11cb25fb29b777f617f4a9c5235fe",
     "finalLF": true
   },
   "CIVAI/Assets/Python/ClaudeEventManager.py": {
     "delta": "ClaudeEventManager.py.changes",
     "from": "7f58485fcf19b8d69afb10690f8d2f69b284792fa95a2b1b390ae8782c240d43",
-    "to": "e273aed51ea7dc83b9002290b24b0ca35dd403a8d1f082c4c519a0a304d726d4",
+    "to": "4b3c9defd21430e06a179b05e6906478641c287f6daef2158944840dc065e12a",
     "finalLF": true
   },
   "CIVAI/Assets/XML/Text/CIVAI_GameText.xml": {

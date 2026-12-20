@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "accept",
+        "decline",
+        "counter",
+        "reply"
+      ]
+    },
+    "text": {
+      "type": "string"
+    },
+    "gpt_gives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16
+    },
+    "human_gives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "decision",
+    "text",
+    "gpt_gives",
+    "human_gives"
+  ]
+}

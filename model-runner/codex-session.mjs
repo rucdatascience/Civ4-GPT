@@ -222,6 +222,8 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
   const sessions = new Map();
   const busy = new Set();
   const catalogs = new WeakMap();
+  // Trace only a local ordinal, never the service's thread identifier.
+  let sessionNumber = 0;
   let starting;
   let generation = 0;
   let unavailable = false;
@@ -244,16 +246,18 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
     const selected = model ? catalog.find((entry) => entry.model === model) : catalog.find((entry) => entry.isDefault);
     if (model && catalog.length && !selected) throw modelUnavailable(model);
     const requested = model ?? selected?.model;
+    const policy = gamePolicy + ' You control only game slot ' + player + '.';
     const result = await host.request('thread/start', {
       cwd:host.cwd, model:requested, modelProvider:'openai', serviceTier:fast ? 'fast' : 'default',
       allowProviderModelFallback:false,
       approvalPolicy:'never', sandbox:'read-only', ephemeral:true, environments:[],
       isolatedDynamicTools:true, dynamicTools:[], baseInstructions:instructions,
-      developerInstructions:gamePolicy + ' You control only game slot ' + player + '.',
+      developerInstructions:policy,
     });
     const id = validateSession(result, requested, fast);
     if ([...sessions.values()].some(s => s.id === id)) throw new Error('Duplicate game thread.');
-    return {host,id,player,model,modelInfo:catalog.find((entry) => entry.model === result.model),count:0};
+    return {host,id,player,model,modelInfo:catalog.find((entry) => entry.model === result.model),count:0,
+      session:++sessionNumber,policy,selectedModel:result.model,serviceTier:result.serviceTier};
   }
   async function getResponse(model, input, options = {}) {
     const {player, turn, reasoningEffort = 'low', civId, leaderId} = options;
@@ -298,6 +302,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       }
       if (!s) return await fallback(model,input,options);
       let text = turnMessage(s,input);
+      const messageLength = text.length;
       if (!s.count && Number.isSafeInteger(turn)) {
         try { text=(await history({player,turn,civId,leaderId}))+text; }
         catch { log('History unavailable for slot '+player+'. Using current game state.'); }
@@ -306,8 +311,13 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       const remaining=options.deadline ? options.deadline-Date.now() : timeoutMs;
       if (remaining<=0) throw new Error('GPT game decision timed out.');
       const effort = supportedEffort(reasoningEffort, s.modelInfo);
-      const reply = await s.host.run(s.id, text, effort, Math.min(remaining,timeoutMs,options.diplomacy?45_000:timeoutMs), options.diplomacy ? negotiationSchema : actionSchema);
+      const budget = Math.min(remaining,timeoutMs,options.diplomacy?45_000:timeoutMs);
+      options.trace?.request({backend:'codex-session', text, effort, timeout_ms:budget, selected_model:s.selectedModel,
+        service_tier:s.serviceTier, session:s.session, session_request:s.count+1, rotated,
+        history_chars:text.length-messageLength, policy:s.count ? undefined : s.policy});
+      const reply = await s.host.run(s.id, text, effort, budget, options.diplomacy ? negotiationSchema : actionSchema);
       const u = reply.usage;
+      options.trace?.usage(u);
       if (u) onUsage({player,turn,usage:u,diplomacy:!!options.diplomacy,rotated});
       if (generation !== epoch) throw new Error('Stale game session.');
       const decoded = options.diplomacy ? decodeNegotiation(reply.text) : decodeCodexActions(reply.text);

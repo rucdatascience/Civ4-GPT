@@ -181,6 +181,7 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
     let pending = '';
     let diagnostics = '';
     let message = '';
+    let usage;
     let completed = false;
     let failure;
     let bytes = 0;
@@ -208,6 +209,7 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
       } else if (event.type === 'item.completed' && event.item?.type === 'agent_message') {
         message = event.item.text;
       } else if (event.type === 'turn.completed') {
+        usage = event.usage;
         completed = true;
       } else if (event.type === 'error' || event.type === 'turn.failed') {
         diagnostics = (diagnostics + (event.error?.message ?? event.message ?? '')).slice(-16_000);
@@ -234,7 +236,7 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
       handleLine(pending);
       if (failure) reject(failure);
       else if (code !== 0 || !completed || typeof message !== 'string' || !message) reject(codexFailure(diagnostics));
-      else resolve(message);
+      else resolve({message,usage});
     });
     child.stdin.end(prompt);
   });
@@ -242,7 +244,7 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
 
 export function openCodexProvider({ instructions = defaultInstructions, timeoutMs = 30_000, fast = false } = {}) {
   let cliLookup;
-  return async function getResponse(model, input, { reasoningEffort = 'medium', diplomacy = false, deadline } = {}) {
+  return async function getResponse(model, input, { reasoningEffort = 'medium', diplomacy = false, deadline, trace } = {}) {
     if (model !== undefined && !isGptModel(model)) {
       throw new Error('An OpenAI GPT model ID is required.');
     }
@@ -260,8 +262,11 @@ export function openCodexProvider({ instructions = defaultInstructions, timeoutM
       const args = codexInvocation(directory, schemaPath, model, reasoningEffort, fast);
       const remaining = deadline ? Math.min(timeoutMs,deadline-Date.now()) : timeoutMs;
       if (remaining<=0) throw new Error('GPT game decision timed out.');
-      const response = await runCodex(executable, directory, args, prompt, remaining);
-      return diplomacy ? decodeNegotiation(response) : decodeCodexActions(response);
+      trace?.request({backend:'codex-exec',text:prompt,timeout_ms:remaining,
+        effort:reasoningEffort === 'ultra' ? 'high':reasoningEffort});
+      const {message,usage} = await runCodex(executable, directory, args, prompt, remaining);
+      trace?.usage(usage);
+      return diplomacy ? decodeNegotiation(message) : decodeCodexActions(message);
     } finally {
       await rm(schemaPath, { force: true });
       await rmdir(directory);

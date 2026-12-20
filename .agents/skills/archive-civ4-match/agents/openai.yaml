@@ -1,0 +1,4 @@
+interface:
+  display_name: "Civ4-GPT Match Archive"
+  short_description: "Package, verify and summarize a Civ4-GPT match"
+  default_prompt: "Use $archive-civ4-match to prepare a local, reviewed Civ4-GPT dataset folder and an evidence-based match report."

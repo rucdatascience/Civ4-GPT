@@ -1,0 +1,8891 @@
+Version=11
+BeginGame
+	Era=ERA_ANCIENT
+	Speed=GAMESPEED_QUICK
+	Calendar=CALENDAR_DEFAULT
+	MPOption=MPOPTION_SIMULTANEOUS_TURNS
+	Victory=VICTORY_TIME
+	Victory=VICTORY_CONQUEST
+	Victory=VICTORY_DOMINATION
+	Victory=VICTORY_CULTURAL
+	Victory=VICTORY_SPACE_RACE
+	Victory=VICTORY_DIPLOMATIC
+	GameTurn=209
+	MaxTurns=460
+	MaxCityElimination=0
+	NumAdvancedStartPoints=0
+	TargetScore=0
+	StartYear=-4000
+	Description=
+	ModPath=
+EndGame
+BeginTeam
+	TeamID=0
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=1, EspionageAmount=90
+	EspionageTeam=2, EspionageAmount=1064
+	EspionageTeam=3, EspionageAmount=53
+	EspionageTeam=4, EspionageAmount=32
+	EspionageTeam=5, EspionageAmount=30
+	EspionageTeam=6, EspionageAmount=3
+	EspionageEverAmount=284
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=4
+	ContactWithTeam=5
+	ContactWithTeam=6
+	AtWar=3
+	AtWar=5
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=1
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=0, EspionageAmount=87
+	EspionageTeam=2, EspionageAmount=940
+	EspionageTeam=3, EspionageAmount=825
+	EspionageTeam=4, EspionageAmount=22
+	EspionageTeam=5, EspionageAmount=761
+	EspionageTeam=6, EspionageAmount=6
+	EspionageEverAmount=2645
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=4
+	ContactWithTeam=5
+	ContactWithTeam=6
+	AtWar=5
+	OpenBordersWithTeam=2
+	ProjectType=PROJECT_MANHATTAN_PROJECT
+	ProjectType=PROJECT_THE_INTERNET
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=2
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=0, EspionageAmount=58
+	EspionageTeam=1, EspionageAmount=2065
+	EspionageTeam=3, EspionageAmount=964
+	EspionageTeam=4, EspionageAmount=22
+	EspionageTeam=5, EspionageAmount=116
+	EspionageTeam=6, EspionageAmount=23
+	EspionageEverAmount=1252
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=4
+	ContactWithTeam=5
+	ContactWithTeam=6
+	OpenBordersWithTeam=1
+	OpenBordersWithTeam=3
+	OpenBordersWithTeam=5
+	ProjectType=PROJECT_SDI
+	ProjectType=PROJECT_APOLLO_PROGRAM
+	ProjectType=PROJECT_SS_COCKPIT
+	ProjectType=PROJECT_SS_LIFE_SUPPORT
+	ProjectType=PROJECT_SS_STASIS_CHAMBER
+	ProjectType=PROJECT_SS_DOCKING_BAY
+	ProjectType=PROJECT_SS_ENGINE
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_THRUSTERS
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=3
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=0, EspionageAmount=69
+	EspionageTeam=1, EspionageAmount=112
+	EspionageTeam=2, EspionageAmount=98
+	EspionageTeam=4, EspionageAmount=46
+	EspionageTeam=5, EspionageAmount=4727
+	EspionageTeam=6, EspionageAmount=12
+	EspionageEverAmount=5064
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=4
+	ContactWithTeam=5
+	ContactWithTeam=6
+	AtWar=0
+	AtWar=4
+	OpenBordersWithTeam=2
+	OpenBordersWithTeam=5
+	ProjectType=PROJECT_SDI
+	ProjectType=PROJECT_APOLLO_PROGRAM
+	ProjectType=PROJECT_SS_COCKPIT
+	ProjectType=PROJECT_SS_LIFE_SUPPORT
+	ProjectType=PROJECT_SS_STASIS_CHAMBER
+	ProjectType=PROJECT_SS_DOCKING_BAY
+	ProjectType=PROJECT_SS_ENGINE
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_THRUSTERS
+	ProjectType=PROJECT_SS_THRUSTERS
+	ProjectType=PROJECT_SS_THRUSTERS
+	ProjectType=PROJECT_SS_THRUSTERS
+	ProjectType=PROJECT_SS_THRUSTERS
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=4
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=0, EspionageAmount=23
+	EspionageTeam=1, EspionageAmount=15
+	EspionageTeam=2, EspionageAmount=38
+	EspionageTeam=3, EspionageAmount=80
+	EspionageEverAmount=156
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=4
+	AtWar=3
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=5
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=0, EspionageAmount=44
+	EspionageTeam=1, EspionageAmount=109
+	EspionageTeam=2, EspionageAmount=56
+	EspionageTeam=3, EspionageAmount=1854
+	EspionageTeam=6, EspionageAmount=110
+	EspionageEverAmount=2233
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=5
+	ContactWithTeam=6
+	AtWar=0
+	AtWar=1
+	AtWar=6
+	OpenBordersWithTeam=2
+	OpenBordersWithTeam=3
+	ProjectType=PROJECT_SDI
+	ProjectType=PROJECT_APOLLO_PROGRAM
+	ProjectType=PROJECT_SS_COCKPIT
+	ProjectType=PROJECT_SS_LIFE_SUPPORT
+	ProjectType=PROJECT_SS_STASIS_CHAMBER
+	ProjectType=PROJECT_SS_DOCKING_BAY
+	ProjectType=PROJECT_SS_ENGINE
+	ProjectType=PROJECT_SS_ENGINE
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_CASING
+	ProjectType=PROJECT_SS_THRUSTERS
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=6
+	Tech=TECH_MYSTICISM
+	Tech=TECH_MEDITATION
+	Tech=TECH_POLYTHEISM
+	Tech=TECH_PRIESTHOOD
+	Tech=TECH_MONOTHEISM
+	Tech=TECH_MONARCHY
+	Tech=TECH_LITERATURE
+	Tech=TECH_CODE_OF_LAWS
+	Tech=TECH_DRAMA
+	Tech=TECH_FEUDALISM
+	Tech=TECH_THEOLOGY
+	Tech=TECH_MUSIC
+	Tech=TECH_CIVIL_SERVICE
+	Tech=TECH_GUILDS
+	Tech=TECH_DIVINE_RIGHT
+	Tech=TECH_NATIONALISM
+	Tech=TECH_MILITARY_TRADITION
+	Tech=TECH_CONSTITUTION
+	Tech=TECH_LIBERALISM
+	Tech=TECH_DEMOCRACY
+	Tech=TECH_CORPORATION
+	Tech=TECH_FASCISM
+	Tech=TECH_UTOPIA
+	Tech=TECH_MASS_MEDIA
+	Tech=TECH_ECOLOGY
+	Tech=TECH_FISHING
+	Tech=TECH_THE_WHEEL
+	Tech=TECH_AGRICULTURE
+	Tech=TECH_POTTERY
+	Tech=TECH_AESTHETICS
+	Tech=TECH_SAILING
+	Tech=TECH_WRITING
+	Tech=TECH_MATHEMATICS
+	Tech=TECH_ALPHABET
+	Tech=TECH_CALENDAR
+	Tech=TECH_CURRENCY
+	Tech=TECH_PHILOSOPHY
+	Tech=TECH_PAPER
+	Tech=TECH_BANKING
+	Tech=TECH_EDUCATION
+	Tech=TECH_PRINTING_PRESS
+	Tech=TECH_ECONOMICS
+	Tech=TECH_ASTRONOMY
+	Tech=TECH_CHEMISTRY
+	Tech=TECH_SCIENTIFIC_METHOD
+	Tech=TECH_PHYSICS
+	Tech=TECH_BIOLOGY
+	Tech=TECH_MEDICINE
+	Tech=TECH_ELECTRICITY
+	Tech=TECH_COMBUSTION
+	Tech=TECH_FISSION
+	Tech=TECH_FLIGHT
+	Tech=TECH_ADVANCED_FLIGHT
+	Tech=TECH_PLASTICS
+	Tech=TECH_COMPOSITES
+	Tech=TECH_STEALTH
+	Tech=TECH_GENETICS
+	Tech=TECH_FIBER_OPTICS
+	Tech=TECH_FUSION
+	Tech=TECH_HUNTING
+	Tech=TECH_MINING
+	Tech=TECH_ARCHERY
+	Tech=TECH_MASONRY
+	Tech=TECH_ANIMAL_HUSBANDRY
+	Tech=TECH_BRONZE_WORKING
+	Tech=TECH_HORSEBACK_RIDING
+	Tech=TECH_IRON_WORKING
+	Tech=TECH_METAL_CASTING
+	Tech=TECH_COMPASS
+	Tech=TECH_CONSTRUCTION
+	Tech=TECH_MACHINERY
+	Tech=TECH_ENGINEERING
+	Tech=TECH_OPTICS
+	Tech=TECH_GUNPOWDER
+	Tech=TECH_REPLACEABLE_PARTS
+	Tech=TECH_MILITARY_SCIENCE
+	Tech=TECH_RIFLING
+	Tech=TECH_STEAM_POWER
+	Tech=TECH_STEEL
+	Tech=TECH_ASSEMBLY_LINE
+	Tech=TECH_RAILROAD
+	Tech=TECH_ARTILLERY
+	Tech=TECH_INDUSTRIALISM
+	Tech=TECH_RADIO
+	Tech=TECH_REFRIGERATION
+	Tech=TECH_SUPERCONDUCTORS
+	Tech=TECH_COMPUTERS
+	Tech=TECH_LASER
+	Tech=TECH_ROCKETRY
+	Tech=TECH_SATELLITES
+	Tech=TECH_ROBOTICS
+	Tech=TECH_FUTURE_TECH
+	EspionageTeam=2, EspionageAmount=68
+	EspionageTeam=5, EspionageAmount=92
+	EspionageEverAmount=216
+	ContactWithTeam=0
+	ContactWithTeam=1
+	ContactWithTeam=2
+	ContactWithTeam=3
+	ContactWithTeam=5
+	ContactWithTeam=6
+	AtWar=5
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=7
+	ContactWithTeam=7
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=8
+	ContactWithTeam=8
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=9
+	ContactWithTeam=9
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=10
+	ContactWithTeam=10
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=11
+	ContactWithTeam=11
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=12
+	ContactWithTeam=12
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=13
+	ContactWithTeam=13
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=14
+	ContactWithTeam=14
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=15
+	ContactWithTeam=15
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=16
+	ContactWithTeam=16
+	RevealMap=0
+EndTeam
+BeginTeam
+	TeamID=17
+	ContactWithTeam=17
+	RevealMap=0
+EndTeam
+BeginPlayer
+	Team=0
+	LeaderType=LEADER_JULIUS_CAESAR
+	LeaderName=Julius Caesar
+	CivDesc=Roman Empire
+	CivShortDesc=Rome
+	CivAdjective=Roman
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Laurels.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_ROME
+	Color=PLAYERCOLOR_DARK_PURPLE
+	ArtStyle=ARTSTYLE_GRECO_ROMAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=130
+	StateReligion=
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_UNIVERSAL_SUFFRAGE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_SLAVERY
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_STATE_PROPERTY
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PAGANISM
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=1
+	LeaderType=LEADER_HATSHEPSUT
+	LeaderName=Hatshepsut
+	CivDesc=Egyptian Empire
+	CivShortDesc=Egypt
+	CivAdjective=Egyptian
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_EyeOfRa.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_EGYPT
+	Color=PLAYERCOLOR_YELLOW
+	ArtStyle=ARTSTYLE_MIDDLE_EAST
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=3904
+	StateReligion=
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_UNIVERSAL_SUFFRAGE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_FREE_SPEECH
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_EMANCIPATION
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_ENVIRONMENTALISM
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_FREE_RELIGION
+	AttitudePlayer=2, AttitudeExtra=1
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=2
+	LeaderType=LEADER_ASOKA
+	LeaderName=Asoka
+	CivDesc=Indian Empire
+	CivShortDesc=India
+	CivAdjective=Indian
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_WheelOfLaw.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_INDIA
+	Color=PLAYERCOLOR_PURPLE
+	ArtStyle=ARTSTYLE_ASIAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=1011
+	StateReligion=
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_UNIVERSAL_SUFFRAGE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CASTE_SYSTEM
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_STATE_PROPERTY
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_FREE_RELIGION
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=3
+	LeaderType=LEADER_QIN_SHI_HUANG
+	LeaderName=Qin Shi Huang
+	CivDesc=Chinese Empire
+	CivShortDesc=China
+	CivAdjective=Chinese
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Dragon.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_CHINA
+	Color=PLAYERCOLOR_DARK_PINK
+	ArtStyle=ARTSTYLE_ASIAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=586
+	StateReligion=
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_UNIVERSAL_SUFFRAGE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CASTE_SYSTEM
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_STATE_PROPERTY
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_FREE_RELIGION
+	AttitudePlayer=2, AttitudeExtra=1
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=4
+	LeaderType=LEADER_GENGHIS_KHAN
+	LeaderName=Genghis Khan
+	CivDesc=Mongolian Empire
+	CivShortDesc=Mongolia
+	CivAdjective=Mongolian
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Horse.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_MONGOL
+	Color=PLAYERCOLOR_BROWN
+	ArtStyle=ARTSTYLE_ASIAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=3
+	StateReligion=RELIGION_BUDDHISM
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_POLICE_STATE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CASTE_SYSTEM
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_STATE_PROPERTY
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PACIFISM
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=5
+	LeaderType=LEADER_WASHINGTON
+	LeaderName=Washington
+	CivDesc=American Empire
+	CivShortDesc=America
+	CivAdjective=American
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Star.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_AMERICA
+	Color=PLAYERCOLOR_BLUE
+	ArtStyle=ARTSTYLE_EUROPEAN
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=317
+	StateReligion=
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_UNIVERSAL_SUFFRAGE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_CASTE_SYSTEM
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_STATE_PROPERTY
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_FREE_RELIGION
+	AttitudePlayer=2, AttitudeExtra=1
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=6
+	LeaderType=LEADER_HUAYNA_CAPAC
+	LeaderName=Huayna Capac
+	CivDesc=Incan Empire
+	CivShortDesc=Inca
+	CivAdjective=Incan
+	FlagDecal=Art/Interface/TeamColor/FlagDECAL_Sun.dds
+	WhiteFlag=0
+	CivType=CIVILIZATION_INCA
+	Color=PLAYERCOLOR_DARK_YELLOW
+	ArtStyle=ARTSTYLE_SOUTH_AMERICA
+	PlayableCiv=1
+	MinorNationStatus=0
+	StartingGold=296
+	StateReligion=RELIGION_HINDUISM
+	StartingEra=ERA_FUTURE
+	RandomStartLocation=false
+	CivicOption=CIVICOPTION_GOVERNMENT, Civic=CIVIC_HEREDITARY_RULE
+	CivicOption=CIVICOPTION_LEGAL, Civic=CIVIC_BUREAUCRACY
+	CivicOption=CIVICOPTION_LABOR, Civic=CIVIC_EMANCIPATION
+	CivicOption=CIVICOPTION_ECONOMY, Civic=CIVIC_STATE_PROPERTY
+	CivicOption=CIVICOPTION_RELIGION, Civic=CIVIC_PACIFISM
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=7
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=8
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=9
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=10
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=11
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=12
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=13
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=14
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=15
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=16
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginPlayer
+	Team=17
+	LeaderType=NONE
+	CivType=NONE
+	Color=NONE
+	ArtStyle=NONE
+	Handicap=HANDICAP_NOBLE
+EndPlayer
+BeginMap
+	grid width=36
+	grid height=22
+	top latitude=90
+	bottom latitude=-90
+	wrap X=1
+	wrap Y=0
+	world size=WORLDSIZE_DUEL
+	climate=CLIMATE_TEMPERATE
+	sealevel=SEALEVEL_MEDIUM
+	num plots written=792
+	num signs written=0
+	Randomize Resources=false
+EndMap
+
+### Plot Info ###
+BeginPlot
+	x=0,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=18
+	BonusType=BONUS_FISH
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=0,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=17
+	BonusType=BONUS_WHALE
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=19
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=20
+	BonusType=BONUS_GEMS
+	TerrainType=TERRAIN_SNOW
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=1,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=9
+	BonusType=BONUS_FISH
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=16
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=18
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=19
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=2,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=12
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=13
+	RiverNSDirection=2
+	isWOfRiver
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=14
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=15
+	BonusType=BONUS_WINE
+	ImprovementType=IMPROVEMENT_WINERY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=16
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=17
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=TXT_KEY_CITY_NAME_BOSTON
+		CityPopulation=15
+		ProductionUnit=UNIT_MODERN_ARMOR
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_AMERICAN_MALL
+		ReligionType=RELIGION_CHRISTIANITY
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player5Culture=4090
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=18
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=19
+	isNOfRiver
+	RiverWEDirection=3
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=20
+	BonusType=BONUS_OIL
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=3,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=10
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=TXT_KEY_CITY_NAME_PHILADELPHIA
+		CityPopulation=20
+		ProductionBuilding=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_AMERICAN_MALL
+		ReligionType=RELIGION_CHRISTIANITY
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player5Culture=1656
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=11
+	BonusType=BONUS_SHEEP
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=12
+	BonusType=BONUS_STONE
+	ImprovementType=IMPROVEMENT_QUARRY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=13
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=14
+	isNOfRiver
+	RiverWEDirection=3
+	TerrainType=TERRAIN_DESERT
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=15
+	RiverNSDirection=2
+	isWOfRiver
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=16
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=17
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=18
+	BonusType=BONUS_DEER
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=19
+	isNOfRiver
+	RiverWEDirection=3
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=4,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=6
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=8
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=10
+	BonusType=BONUS_BANANA
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=13
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=14
+	RiverNSDirection=2
+	isWOfRiver
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=TXT_KEY_CITY_NAME_NEW_YORK
+		CityPopulation=8
+		ProductionUnit=UNIT_MOBILE_ARTILLERY
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_AMERICAN_MALL
+		BuildingType=BUILDING_LEVEE
+		ReligionType=RELIGION_HINDUISM
+		Player5Culture=1816
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=15
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=16
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=17
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=18
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=19
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=5,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=5
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=6
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=7
+	BonusType=BONUS_SILVER
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=5
+		Damage=0
+		Level=2, Experience=5
+		PromotionType=PROMOTION_BLITZ
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=TXT_KEY_CITY_NAME_CUZCO
+		CityPopulation=13
+		ProductionUnit=UNIT_MODERN_ARMOR
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_AMERICAN_MALL
+		BuildingType=BUILDING_OXFORD_UNIVERSITY
+		ReligionType=RELIGION_HINDUISM
+		HolyCityReligionType=RELIGION_HINDUISM
+		FreeSpecialistType=SPECIALIST_GREAT_MERCHANT
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_GENERAL
+		Player5Culture=6883
+		Player6Culture=306
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=8
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=9
+	ImprovementType=IMPROVEMENT_LUMBERMILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=11
+	BonusType=BONUS_CRAB
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=13
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=14
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=15
+	BonusType=BONUS_CORN
+	ImprovementType=IMPROVEMENT_FARM
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=16
+	ImprovementType=IMPROVEMENT_LUMBERMILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=19
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=6,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=3
+	BonusType=BONUS_GEMS
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=4
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=5
+		CityName=TXT_KEY_CITY_NAME_ATLANTA
+		CityPopulation=19
+		ProductionBuilding=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_THEATRE
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player5Culture=1593
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=5
+	RiverNSDirection=2
+	isWOfRiver
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=6
+	RiverNSDirection=2
+	isWOfRiver
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=7
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=8
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_WATERMILL
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=9
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=12
+	BonusType=BONUS_SUGAR
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=14
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=15
+	BonusType=BONUS_COAL
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=16
+	isNOfRiver
+	RiverWEDirection=1
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=17
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=7,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=3
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=4
+	ImprovementType=IMPROVEMENT_LUMBERMILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=5
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_PIG
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=6
+	ImprovementType=IMPROVEMENT_WATERMILL
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=7
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=8
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=9
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=15
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=15
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=5
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=8
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=8
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=0
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=10
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SPY, UnitOwner=5
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMMANDO
+		FacingDirection=2
+		Sleep
+		UnitAIType=UNITAI_SPY
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_WASHINGTON
+		CityPopulation=8
+		ProductionBuilding=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_PYRAMID
+		BuildingType=BUILDING_SISTINE_CHAPEL
+		BuildingType=BUILDING_GREAT_DAM
+		BuildingType=BUILDING_PENTAGON
+		BuildingType=BUILDING_MAUSOLEUM_OF_MAUSSOLLOS
+		ReligionType=RELIGION_CHRISTIANITY
+		HolyCityReligionType=RELIGION_CHRISTIANITY
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player5Culture=12357
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=16
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_ALUMINUM
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=17
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=19
+	TerrainType=TERRAIN_SNOW
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=8,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=1
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=2
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=6
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=7
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=8
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=5
+		Damage=41
+		Level=2, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=2
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=14
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=15
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=16
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=17
+	BonusType=BONUS_WHALE
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=18
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=9,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=1
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=7
+	BonusType=BONUS_IRON
+	FeatureType=FEATURE_FALLOUT, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=8
+	BonusType=BONUS_COAL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=84
+		Level=2, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=6
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_CHICAGO
+		CityPopulation=7
+		ProductionBuilding=BUILDING_BARRACKS
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_OBSERVATORY
+		ReligionType=RELIGION_CHRISTIANITY
+		Player5Culture=309
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=18
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=10,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=7
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_FLANKING1
+		FacingDirection=5
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=17
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=18
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=19
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=11,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=12,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=10
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=7
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=13,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=15
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=18
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=19
+	BonusType=BONUS_SHEEP
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=20
+	BonusType=BONUS_WHALE
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=14,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=9
+	BonusType=BONUS_IVORY
+	ImprovementType=IMPROVEMENT_FOREST_PRESERVE
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=10
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=11
+	BonusType=BONUS_GEMS
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=3, Experience=6
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=3, Experience=6
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_FLANKING1
+		FacingDirection=1
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=50
+		Level=2, Experience=7
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=6
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_HELIOPOLIS
+		CityPopulation=14
+		ProductionUnit=UNIT_TACTICAL_NUKE
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_DRYDOCK
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_JAIL
+		BuildingType=BUILDING_NATIONAL_PARK
+		BuildingType=BUILDING_ORACLE
+		BuildingType=BUILDING_MOAI_STATUES
+		ReligionType=RELIGION_JUDAISM
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player1Culture=9127
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=13
+	BonusType=BONUS_HORSE
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=14
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=18
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=19
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		FacingDirection=7
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_GUANGZHOU
+		CityPopulation=18
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_SUPERMARKET
+		ReligionType=RELIGION_CONFUCIANISM
+		Player3Culture=1596
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=15,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=9
+	ImprovementType=IMPROVEMENT_FOREST_PRESERVE
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=10
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=11
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=13
+	BonusType=BONUS_DYE
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=14
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=0
+		Level=3, Experience=6
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_CUMAE
+		CityPopulation=19
+		ProductionUnit=UNIT_JET_FIGHTER
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_DRYDOCK
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_PUBLIC_TRANSPORTATION
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_HERMITAGE
+		ReligionType=RELIGION_JUDAISM
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player0Culture=101
+		Player1Culture=5865
+		Player5Culture=239
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=15
+	ImprovementType=IMPROVEMENT_LUMBERMILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=16
+	RiverNSDirection=0
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_WATERMILL
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=18
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=16,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=8
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=3
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=5
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=7
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_MEMPHIS
+		CityPopulation=12
+		ProductionUnit=UNIT_TACTICAL_NUKE
+		BuildingType=BUILDING_VERSAILLES
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_DRYDOCK
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_HYDRO_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_PUBLIC_TRANSPORTATION
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_LEVEE
+		BuildingType=BUILDING_CORPORATION_4
+		ReligionType=RELIGION_BUDDHISM
+		CorporationType=CORPORATION_4
+		HeadquarterCorporationType=CORPORATION_4
+		Player1Culture=14062
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=9
+	isNOfRiver
+	RiverWEDirection=3
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=10
+	BonusType=BONUS_GOLD
+	FeatureType=FEATURE_OASIS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=11
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=14
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=15
+	BonusType=BONUS_WHEAT
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=16
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_TOWN
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=18
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=20
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_OFFSHORE_PLATFORM
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=17,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=5
+	BonusType=BONUS_IRON
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=3
+		Sleep
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=1
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_DRILL1
+		PromotionType=PROMOTION_DRILL2
+		FacingDirection=5
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_ELEPHANTINE
+		CityPopulation=19
+		ProductionUnit=UNIT_TACTICAL_NUKE
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_DRYDOCK
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_PUBLIC_TRANSPORTATION
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_JAIL
+		BuildingType=BUILDING_GLOBE_THEATRE
+		BuildingType=BUILDING_IRON_WORKS
+		BuildingType=BUILDING_HANGING_GARDEN
+		BuildingType=BUILDING_MILITARY_ACADEMY
+		BuildingType=BUILDING_SHWEDAGON_PAYA
+		BuildingType=BUILDING_CORPORATION_2
+		BuildingType=BUILDING_CORPORATION_5
+		ReligionType=RELIGION_CHRISTIANITY
+		CorporationType=CORPORATION_2
+		HeadquarterCorporationType=CORPORATION_2
+		CorporationType=CORPORATION_5
+		HeadquarterCorporationType=CORPORATION_5
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player1Culture=18308
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=6
+	BonusType=BONUS_URANIUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=7
+	BonusType=BONUS_SPICES
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=8
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=9
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=10
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=11
+	BonusType=BONUS_DYE
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=13
+	BonusType=BONUS_CRAB
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=14
+	BonusType=BONUS_WINE
+	ImprovementType=IMPROVEMENT_WINERY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=15
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=16
+	BonusType=BONUS_PIG
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=18
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=19
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=18,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=5
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=6
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_HORSE
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=7
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=8
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	BonusType=BONUS_STONE
+	ImprovementType=IMPROVEMENT_QUARRY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=9
+	RiverNSDirection=0
+	isWOfRiver
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=10
+	RiverNSDirection=0
+	isWOfRiver
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=13
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=15
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=8
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_INTERCEPTION1
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_ROME
+		CityPopulation=17
+		ProductionProcess=PROCESS_CULTURE
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_HYDRO_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_LEVEE
+		BuildingType=BUILDING_INTELLIGENCE_AGENCY
+		BuildingType=BUILDING_NATIONAL_SECURITY
+		BuildingType=BUILDING_NATIONAL_EPIC
+		BuildingType=BUILDING_GLOBE_THEATRE
+		ReligionType=RELIGION_CONFUCIANISM
+		HolyCityReligionType=RELIGION_CONFUCIANISM
+		FreeSpecialistType=SPECIALIST_GREAT_MERCHANT
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		Player0Culture=914
+		Player3Culture=7525
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=16
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=19
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=4
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_NEAPOLIS
+		CityPopulation=19
+		ProductionProcess=PROCESS_RESEARCH
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_CONFUCIANISM
+		Player0Culture=60
+		Player3Culture=3407
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=19,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=4
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_MEDIC1
+		FacingDirection=4
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=7
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_FORT
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=8
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=9
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=10
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_TACTICAL_NUKE, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ICBM
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=3
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=2
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=1
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_STEALTH_BOMBER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=1
+		Damage=0
+		Level=3, Experience=5
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_COMBAT2
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=1
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=1
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=1
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginCity
+		CityOwner=1
+		CityName=TXT_KEY_CITY_NAME_THEBES
+		CityPopulation=17
+		ProductionUnit=UNIT_TACTICAL_NUKE
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_DRYDOCK
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_HYDRO_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_PUBLIC_TRANSPORTATION
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_THEATRE
+		BuildingType=BUILDING_BROADCAST_TOWER
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_JAIL
+		BuildingType=BUILDING_LEVEE
+		BuildingType=BUILDING_JEWISH_SHRINE
+		BuildingType=BUILDING_WALL_STREET
+		BuildingType=BUILDING_RED_CROSS
+		BuildingType=BUILDING_GREAT_WALL
+		ReligionType=RELIGION_JUDAISM
+		HolyCityReligionType=RELIGION_JUDAISM
+		FreeSpecialistType=SPECIALIST_GREAT_PRIEST
+		Player1Culture=9750
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=11
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=14
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=15
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=16
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=17
+	BonusType=BONUS_URANIUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=18
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=19
+	BonusType=BONUS_DEER
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=20,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=5
+	BonusType=BONUS_BANANA
+	FeatureType=FEATURE_JUNGLE, FeatureVariety=0
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=8
+	BonusType=BONUS_GOLD
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=11
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=13
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=14
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=15
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=16
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=18
+	BonusType=BONUS_COW
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=19
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=21,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=8
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_OFFSHORE_PLATFORM
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_MEDIC1
+		FacingDirection=3
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=10
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=11
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=12
+	BonusType=BONUS_INCENSE
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=14
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_ARTILLERY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_ATTACK_CITY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_ANTIUM
+		CityPopulation=9
+		ProductionProcess=PROCESS_RESEARCH
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_HYDRO_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_LEVEE
+		ReligionType=RELIGION_CONFUCIANISM
+		Player0Culture=146
+		Player3Culture=3104
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=15
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=16
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=17
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=18
+	RiverNSDirection=0
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=19
+	RiverNSDirection=0
+	isWOfRiver
+	BonusType=BONUS_SHEEP
+	ImprovementType=IMPROVEMENT_PASTURE
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=20
+	BonusType=BONUS_CRAB
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=22,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=8
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=9
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=10
+	ImprovementType=IMPROVEMENT_FORT
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=11
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_FORT
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=12
+	TerrainType=TERRAIN_DESERT
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=13
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=14
+	FeatureType=FEATURE_OASIS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=15
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=16
+	BonusType=BONUS_URANIUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=17
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=18
+	isNOfRiver
+	RiverWEDirection=3
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=0
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=19
+	ImprovementType=IMPROVEMENT_LUMBERMILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=0
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=20
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=23,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_STEALTH_DESTROYER, UnitOwner=1
+		Damage=0
+		Level=2, Experience=4
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=2
+		UnitAIType=UNITAI_RESERVE_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=8
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=9
+	BonusType=BONUS_COW
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=10
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=11
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=12
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=13
+	TerrainType=TERRAIN_DESERT
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=14
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=15
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=16
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=17
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=18
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=3
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_KARAKORUM
+		CityPopulation=14
+		ProductionProcess=PROCESS_WEALTH
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_IRON_WORKS
+		BuildingType=BUILDING_EIFFEL_TOWER
+		BuildingType=BUILDING_BROADWAY
+		BuildingType=BUILDING_CRISTO_REDENTOR
+		ReligionType=RELIGION_BUDDHISM
+		HolyCityReligionType=RELIGION_BUDDHISM
+		Player3Culture=6655
+		Player4Culture=142
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=19
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=20
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=24,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=7
+	BonusType=BONUS_DYE
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=8
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_WORKER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=9
+	BonusType=BONUS_IVORY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=5
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=6
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_ARTILLERY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK_CITY
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_GUNSHIP, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=5
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_DELHI
+		CityPopulation=19
+		ProductionProcess=PROCESS_RESEARCH
+		BuildingType=BUILDING_GREAT_PALACE
+		BuildingType=BUILDING_BUNKER
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_HERMITAGE
+		BuildingType=BUILDING_NOTRE_DAME
+		BuildingType=BUILDING_SPACE_ELEVATOR
+		ReligionType=RELIGION_ISLAM
+		HolyCityReligionType=RELIGION_ISLAM
+		Player2Culture=698
+		Player3Culture=5091
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=10
+	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=11
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=12
+	RiverNSDirection=2
+	isWOfRiver
+	BonusType=BONUS_INCENSE
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=13
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=14
+	BonusType=BONUS_HORSE
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=15
+	BonusType=BONUS_STONE
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=16
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=18
+	BonusType=BONUS_HORSE
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=19
+	BonusType=BONUS_OIL
+	ImprovementType=IMPROVEMENT_WELL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=20
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=25,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=8
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=9
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=10
+	RiverNSDirection=2
+	isWOfRiver
+	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=11
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=12
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=13
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=14
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=15
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=16
+	ImprovementType=IMPROVEMENT_FARM
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=17
+	isNOfRiver
+	RiverWEDirection=1
+	BonusType=BONUS_DEER
+	ImprovementType=IMPROVEMENT_CAMP
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=18
+	BonusType=BONUS_FUR
+	ImprovementType=IMPROVEMENT_LUMBERMILL
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=19
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=20
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=26,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=9
+	BonusType=BONUS_CLAM
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=10
+	BonusType=BONUS_MARBLE
+	ImprovementType=IMPROVEMENT_QUARRY
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=11
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_WATERMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=12
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=13
+	BonusType=BONUS_RICE
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=14
+	isNOfRiver
+	RiverWEDirection=1
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_JET_FIGHTER, UnitOwner=3
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=4
+		Intercept
+		UnitAIType=UNITAI_DEFENSE_AIR
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=1, Experience=5
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=0
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SAM_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=1
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SPY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_COMMANDO
+		FacingDirection=3
+		Sleep
+		UnitAIType=UNITAI_SPY
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_BEIJING
+		CityPopulation=22
+		ProductionUnit=UNIT_GUNSHIP
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_BARRACKS
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_HYDRO_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		BuildingType=BUILDING_LEVEE
+		BuildingType=BUILDING_INTELLIGENCE_AGENCY
+		BuildingType=BUILDING_NATIONAL_SECURITY
+		BuildingType=BUILDING_OXFORD_UNIVERSITY
+		BuildingType=BUILDING_TAJ_MAHAL
+		BuildingType=BUILDING_STATUE_OF_LIBERTY
+		BuildingType=BUILDING_ROCKNROLL
+		BuildingType=BUILDING_HOLLYWOOD
+		BuildingType=BUILDING_UNITED_NATIONS
+		ReligionType=RELIGION_TAOISM
+		HolyCityReligionType=RELIGION_TAOISM
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_GENERAL
+		Player3Culture=12782
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=15
+	BonusType=BONUS_SILK
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=16
+	BonusType=BONUS_PIG
+	ImprovementType=IMPROVEMENT_PASTURE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=17
+	RiverNSDirection=0
+	isNOfRiver
+	RiverWEDirection=1
+	isWOfRiver
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=18
+	FeatureType=FEATURE_FOREST, FeatureVariety=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=19
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=27,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=2
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=3
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=4
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=7
+	BonusType=BONUS_SPICES
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=8
+	BonusType=BONUS_BANANA
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=9
+	BonusType=BONUS_RICE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_COMBAT1
+		PromotionType=PROMOTION_BLITZ
+		FacingDirection=3
+		Sleep
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MOBILE_SAM, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_COUNTER
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_BOMBAY
+		CityPopulation=23
+		ProductionProcess=PROCESS_RESEARCH
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_NUCLEAR_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_MARKET
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_BANK
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_COURTHOUSE
+		ReligionType=RELIGION_ISLAM
+		Player2Culture=346
+		Player3Culture=2625
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=11
+	BonusType=BONUS_SPICES
+	ImprovementType=IMPROVEMENT_PLANTATION
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=12
+	isNOfRiver
+	RiverWEDirection=1
+	ImprovementType=IMPROVEMENT_FARM
+	FeatureType=FEATURE_FLOOD_PLAINS, FeatureVariety=0
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=13
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=15
+	BonusType=BONUS_COAL
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=16
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=17
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=18
+	isNOfRiver
+	RiverWEDirection=1
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=19
+	FeatureType=FEATURE_FOREST, FeatureVariety=2
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=28,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=6
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=7
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=9
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=14
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=15
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=18
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=19
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=29,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=3
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=4
+	BonusType=BONUS_IRON
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=8
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=10
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=12
+	ImprovementType=IMPROVEMENT_WINDMILL
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=13
+	BonusType=BONUS_RICE
+	ImprovementType=IMPROVEMENT_FARM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=18
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=3
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_PATALIPUTRA
+		CityPopulation=13
+		ProductionBuilding=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_SUPERMARKET
+		BuildingType=BUILDING_MOAI_STATUES
+		ReligionType=RELIGION_BUDDHISM
+		Player2Culture=164
+		Player3Culture=2057
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=19
+	TerrainType=TERRAIN_SNOW
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=30,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=1
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=3
+	BonusType=BONUS_URANIUM
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_TRANSPORT, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_ASSAULT_SEA
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=2
+		Damage=0
+		Level=1, Experience=2
+		PromotionType=PROMOTION_MARCH
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_INDIAN_FAST_WORKER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_WORKER
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_SETTLER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=7
+		Sleep
+		UnitAIType=UNITAI_SETTLE
+	EndUnit
+	BeginCity
+		CityOwner=2
+		CityName=TXT_KEY_CITY_NAME_VIJAYANAGARA
+		CityPopulation=8
+		ProductionBuilding=BUILDING_BUNKER
+		BuildingType=BUILDING_PALACE
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_AQUEDUCT
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_NUCLEAR_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_COLOSSEUM
+		BuildingType=BUILDING_MOAI_STATUES
+		ReligionType=RELIGION_ISLAM
+		FreeSpecialistType=SPECIALIST_GREAT_PRIEST
+		FreeSpecialistType=SPECIALIST_GREAT_ENGINEER
+		FreeSpecialistType=SPECIALIST_GREAT_GENERAL
+		Player2Culture=1501
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=4
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=2
+		Damage=0
+		Level=2, Experience=2
+		PromotionType=PROMOTION_COMBAT1
+		FacingDirection=5
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=8
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=11
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=12
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=13
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=14
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_GRASS
+	PlotType=2
+	BeginUnit
+		UnitType=UNIT_MODERN_ARMOR, UnitOwner=3
+		Damage=0
+		Level=2, Experience=3
+		PromotionType=PROMOTION_BLITZ
+		PromotionType=PROMOTION_CITY_RAIDER1
+		FacingDirection=1
+		UnitAIType=UNITAI_ATTACK
+	EndUnit
+	BeginUnit
+		UnitType=UNIT_MECHANIZED_INFANTRY, UnitOwner=3
+		Damage=0
+		Level=1, Experience=0
+		PromotionType=PROMOTION_MARCH
+		PromotionType=PROMOTION_CITY_GARRISON1
+		PromotionType=PROMOTION_DRILL1
+		FacingDirection=4
+		Sleep
+		UnitAIType=UNITAI_CITY_DEFENSE
+	EndUnit
+	BeginCity
+		CityOwner=3
+		CityName=TXT_KEY_CITY_NAME_SHANGHAI
+		CityPopulation=18
+		ProductionProcess=PROCESS_RESEARCH
+		BuildingType=BUILDING_BOMB_SHELTER
+		BuildingType=BUILDING_GRANARY
+		BuildingType=BUILDING_HOSPITAL
+		BuildingType=BUILDING_RECYCLING_CENTER
+		BuildingType=BUILDING_LIGHTHOUSE
+		BuildingType=BUILDING_HARBOR
+		BuildingType=BUILDING_CUSTOM_HOUSE
+		BuildingType=BUILDING_AIRPORT
+		BuildingType=BUILDING_FORGE
+		BuildingType=BUILDING_FACTORY
+		BuildingType=BUILDING_COAL_PLANT
+		BuildingType=BUILDING_INDUSTRIAL_PARK
+		BuildingType=BUILDING_LIBRARY
+		BuildingType=BUILDING_UNIVERSITY
+		BuildingType=BUILDING_OBSERVATORY
+		BuildingType=BUILDING_LABORATORY
+		BuildingType=BUILDING_CHINESE_PAVILLION
+		BuildingType=BUILDING_GROCER
+		BuildingType=BUILDING_SUPERMARKET
+		ReligionType=RELIGION_TAOISM
+		Player3Culture=1349
+	EndCity
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=15
+	BonusType=BONUS_COPPER
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_RAILROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=17
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=19
+	TerrainType=TERRAIN_TUNDRA
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=20
+	TerrainType=TERRAIN_SNOW
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=31,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=1
+	BonusType=BONUS_WHALE
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=3
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=4
+	BonusType=BONUS_ALUMINUM
+	ImprovementType=IMPROVEMENT_MINE
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_DESERT
+	PlotType=1
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=5
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=7
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=8
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=9
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=12
+	BonusType=BONUS_WHALE
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=13
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=14
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=15
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=16
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=17
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=18
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=19
+	BonusType=BONUS_WHALE
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=32,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=3
+	BonusType=BONUS_FISH
+	ImprovementType=IMPROVEMENT_FISHING_BOATS
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	BeginUnit
+		UnitType=UNIT_MISSILE_CRUISER, UnitOwner=2
+		Damage=0
+		Level=1, Experience=0
+		FacingDirection=5
+		UnitAIType=UNITAI_ATTACK_SEA
+	EndUnit
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=4
+	ImprovementType=IMPROVEMENT_WORKSHOP
+	RouteType=ROUTE_ROAD
+	TerrainType=TERRAIN_PLAINS
+	PlotType=2
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=6
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=33,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=2
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=3
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=5
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=19
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=34,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=0
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=1
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=2
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=3
+	TerrainType=TERRAIN_GRASS
+	PlotType=0
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=4
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=5
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=6
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=7
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=8
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=9
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=10
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=11
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=12
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=13
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=14
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=15
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=16
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=17
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=18
+	TerrainType=TERRAIN_OCEAN
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=19
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=20
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+BeginPlot
+	x=35,y=21
+	FeatureType=FEATURE_ICE, FeatureVariety=0
+	TerrainType=TERRAIN_COAST
+	PlotType=3
+	TeamReveal=1,2,3,5,
+EndPlot
+
+### Sign Info ###

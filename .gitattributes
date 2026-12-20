@@ -3,3 +3,8 @@
 *.ps1 text eol=crlf
 *.changes text eol=lf whitespace=-blank-at-eol,-blank-at-eof
 *.svg text eol=lf
+*.CivBeyondSwordSave binary
+*.CivBeyondSwordReplay binary
+*.CivBeyondSwordWBSave binary
+*.ndjson text eol=lf
+SHA256SUMS text eol=lf

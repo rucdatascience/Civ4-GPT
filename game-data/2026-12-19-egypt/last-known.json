@@ -1,0 +1,4706 @@
+{
+  "0": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "11": "answered yes on turn 45",
+        "10": "answered no on turn 45",
+        "13": "answered yes on turn 62",
+        "7": "answered yes on turn 42",
+        "9": "answered no on turn 45",
+        "8": "answered no on turn 44"
+      },
+      "next": 16
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": -1
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        11,
+        18,
+        20
+      ],
+      "own_anarchy_until": 43,
+      "budget": [
+        80,
+        0,
+        20,
+        0
+      ],
+      "own_lock_until": 48
+    },
+    "claims": {
+      "32769": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "212999": {
+        "target": null
+      },
+      "57347": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          6,
+          -1
+        ]
+      },
+      "147466": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "24577": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "204800": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "196620": {
+        "target": [
+          23,
+          13
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "139273": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "106504": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "40962": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "188423": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "49155": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "90116": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "163851": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          15,
+          -1
+        ]
+      },
+      "180235": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "221195": {
+        "target": [
+          16,
+          13
+        ]
+      },
+      "65540": {
+        "target": [
+          24,
+          18
+        ]
+      },
+      "114697": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "81926": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "131081": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "73733": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "122888": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "98311": {
+        "target": [
+          23,
+          14
+        ]
+      },
+      "155658": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "0:16385": [
+        [
+          0,
+          113
+        ]
+      ],
+      "0:40963": [
+        [
+          0,
+          56
+        ]
+      ],
+      "0:32770": [
+        [
+          0,
+          113
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "0:8192": [
+        [
+          0,
+          80
+        ]
+      ],
+      "0:24578": [
+        [
+          1,
+          51
+        ]
+      ]
+    }
+  },
+  "2": {
+    "offers": {
+      "open": {},
+      "next": 5
+    },
+    "proposals": {
+      "open": {
+        "35": {
+          "comment": "event",
+          "wants": [],
+          "from": 2,
+          "text": "A volcano has erupted near Vijayanagara, spewing deadly ash clouds, lava flows, and mud- and debris-filled snow melts.",
+          "turn": 182,
+          "data": 2334739,
+          "options": [],
+          "gives": []
+        }
+      },
+      "closed": {
+        "11": "answered yes on turn 46",
+        "12": "answered yes on turn 56",
+        "14": "answered no on turn 70",
+        "22": "answered yes on turn 121",
+        "16": "nobody answered it by the end of turn 86",
+        "46": "answered no on turn 211",
+        "47": "answered no on turn 212",
+        "58": "answered no on turn 231",
+        "56": "answered no on turn 230",
+        "51": "answered no on turn 218",
+        "43": "answered no on turn 207",
+        "50": "nobody answered it by the end of turn 216",
+        "5": "answered no on turn 30",
+        "17": "answered yes on turn 88",
+        "48": "answered no on turn 214",
+        "9": "answered no on turn 45",
+        "54": "answered yes on turn 226",
+        "21": "answered yes on turn 117"
+      },
+      "next": 59
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [
+        "5:5",
+        "3:5",
+        "2:5"
+      ],
+      "attention": [],
+      "ready_turn": 232
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 219,
+      "own_lock_until": 224,
+      "budget": [
+        100,
+        0,
+        0,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 2,
+      "civId": "CIVILIZATION_INDIA",
+      "leaderId": "LEADER_ASOKA",
+      "turn": 232,
+      "start": 182,
+      "earlier": {
+        "founded": {
+          "count": 16,
+          "latest": "168 Chicago Washington"
+        },
+        "met": {
+          "count": 6,
+          "latest": "54 Washington"
+        },
+        "tech": {
+          "count": 91,
+          "latest": "15 FUTURE_TECH"
+        },
+        "war": {
+          "count": 11,
+          "latest": "116 Qin Shi Huang vs Washington"
+        },
+        "unit": {
+          "count": 53
+        },
+        "transfer": {
+          "count": 18,
+          "latest": "95 Cumae Washington to Hatshepsut"
+        },
+        "battle": {
+          "count": 23,
+          "latest": "118 Washington beat Asoka"
+        },
+        "built": {
+          "count": 49
+        },
+        "trade with": {
+          "count": 12,
+          "latest": "123 Washington we gave open borders got open borders"
+        },
+        "peace": {
+          "count": 8,
+          "latest": "121 Qin Shi Huang with Washington"
+        },
+        "deal ended": {
+          "count": 2
+        },
+        "launch": {
+          "count": 2,
+          "latest": "120 Qin Shi Huang"
+        }
+      },
+      "recent": [
+        [
+          189,
+          "built COLOSSEUM Asoka"
+        ],
+        [
+          191,
+          "tech FUTURE_TECH"
+        ],
+        [
+          202,
+          "launch | launch us"
+        ],
+        [
+          203,
+          "built BOMB_SHELTER Asoka"
+        ],
+        [
+          204,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          205,
+          "war Hatshepsut vs Washington | transfer Washington Washington to Hatshepsut"
+        ],
+        [
+          208,
+          "transfer Chicago Washington to Hatshepsut"
+        ],
+        [
+          210,
+          "transfer Philadelphia Washington to Hatshepsut | built BUNKER Asoka"
+        ],
+        [
+          211,
+          "built LIBRARY Asoka"
+        ],
+        [
+          212,
+          "transfer Cuzco Washington to Hatshepsut | transfer Atlanta Washington to Hatshepsut | trade with Qin Shi Huang we gave defensive pact got..."
+        ],
+        [
+          213,
+          "built BARRACKS Asoka"
+        ],
+        [
+          214,
+          "unit MARINE"
+        ],
+        [
+          215,
+          "war Qin Shi Huang vs Hatshepsut | peace Hatshepsut with Qin Shi Huang | transfer Boston Washington to Hatshepsut | deal ended"
+        ],
+        [
+          216,
+          "transfer New York Washington to Hatshepsut | deal ended | founded Varanasi Asoka | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          217,
+          "unit GUIDED_MISSILE"
+        ],
+        [
+          218,
+          "trade with Qin Shi Huang we gave defensive pact got defensive pact | unit GUIDED_MISSILE"
+        ],
+        [
+          219,
+          "unit WORKBOAT"
+        ],
+        [
+          220,
+          "unit TACTICAL_NUKE | built GRANARY Asoka"
+        ],
+        [
+          221,
+          "unit ARTILLERY | built LIGHTHOUSE Asoka"
+        ],
+        [
+          223,
+          "unit TACTICAL_NUKE | built BOMB_SHELTER Asoka"
+        ],
+        [
+          224,
+          "unit MARINE | built BARRACKS Asoka"
+        ],
+        [
+          225,
+          "war Qin Shi Huang vs Hatshepsut | deal ended"
+        ],
+        [
+          226,
+          "transfer Thebes Hatshepsut to Qin Shi Huang | war Asoka vs Hatshepsut | transfer Heliopolis Hatshepsut to Qin Shi Huang | transfer Cumae ..."
+        ],
+        [
+          227,
+          "transfer Memphis Hatshepsut to Qin Shi Huang | transfer Chicago Hatshepsut to Qin Shi Huang | unit GUIDED_MISSILE | built DRYDOCK Asoka"
+        ],
+        [
+          228,
+          "transfer Boston Hatshepsut to Asoka | transfer Atlanta Hatshepsut to Qin Shi Huang | battle Asoka beat Hatshepsut | unit PARATROOPER"
+        ],
+        [
+          229,
+          "transfer Cuzco Hatshepsut to Qin Shi Huang | transfer Philadelphia Hatshepsut to Qin Shi Huang | transfer Washington Hatshepsut to Qin Sh..."
+        ],
+        [
+          230,
+          "transfer New York Hatshepsut to Qin Shi Huang | unit TACTICAL_NUKE"
+        ],
+        [
+          231,
+          "war Qin Shi Huang vs Asoka | transfer Vijayanagara Asoka to Qin Shi Huang | battle Asoka beat Qin Shi Huang | battle Qin Shi Huang beat A..."
+        ]
+      ]
+    },
+    "claims": {
+      "270349": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "286725": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "131078": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "606216": {
+        "target": null
+      },
+      "360454": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "278543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "57347": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "344069": {
+        "target": [
+          27,
+          12
+        ]
+      },
+      "147464": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "327686": {
+        "target": [
+          27,
+          12
+        ]
+      },
+      "442375": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "65539": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "114688": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          0,
+          -1
+        ]
+      },
+      "24577": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "385030": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "483337": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "614411": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "262149": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "434177": {
+        "target": null
+      },
+      "368645": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "524303": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "8192": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "352270": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "245774": {
+        "target": null
+      },
+      "155654": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "311307": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "417802": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "163848": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          15,
+          25,
+          19
+        ]
+      },
+      "81925": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "335877": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "40963": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "213003": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "581641": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          4,
+          17
+        ]
+      },
+      "540674": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "532487": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          8,
+          15
+        ]
+      },
+      "466958": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "188426": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          3,
+          -1,
+          -1
+        ]
+      },
+      "49156": {
+        "target": [
+          28,
+          9
+        ]
+      },
+      "196617": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "425999": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "647173": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "589827": {
+        "target": null
+      },
+      "180233": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          15,
+          26,
+          20
+        ]
+      },
+      "253967": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "565258": {
+        "target": [
+          3,
+          17
+        ]
+      },
+      "90113": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "491526": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "393221": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "516111": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "221196": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "557060": {
+        "target": [
+          3,
+          17
+        ]
+      },
+      "622602": {
+        "target": [
+          3,
+          17
+        ]
+      },
+      "106499": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "32770": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "172038": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "237581": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "598021": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          3,
+          10
+        ]
+      },
+      "573449": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "638986": {
+        "target": [
+          0,
+          19
+        ]
+      },
+      "319496": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "475149": {
+        "target": null
+      },
+      "294915": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "655368": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "139271": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "229388": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "409604": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "450564": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "458755": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "303116": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "401420": {
+        "target": [
+          0,
+          12
+        ]
+      },
+      "73731": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "204808": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "499727": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          7,
+          -1
+        ]
+      },
+      "122885": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          6,
+          -1
+        ]
+      },
+      "548878": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "376838": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "507919": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "630791": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "2:40963": [
+        [
+          0,
+          113
+        ],
+        [
+          0,
+          113
+        ]
+      ],
+      "2:57344": [
+        [
+          1,
+          12
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "2:24578": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "2:16385": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          113
+        ]
+      ],
+      "2:49155": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "2:8192": [
+        [
+          0,
+          56
+        ]
+      ],
+      "2:32768": [
+        [
+          0,
+          113
+        ],
+        [
+          0,
+          56
+        ]
+      ]
+    }
+  },
+  "3": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "30": "resolution chosen: U.N. Election (Diplomatic Victory) (Requires 202 of 326 Total Votes)",
+        "60": "answered no on turn 217",
+        "61": "answered yes on turn 218",
+        "62": "resolution chosen: U.N. Resolution #427 (Global Civic - Free Religion) (Requires 141 of 278 Total Votes)",
+        "64": "resolution chosen: U.N. Resolution #3312 (Global Civic - Universal Suffrage) (Requires 138 of 271 Total Votes) (PASSED)",
+        "67": "resolution chosen: U.N. Resolution #3312 (Global Civic - Universal Suffrage) (Requires 129 of 253 Total Votes) (PASSED)",
+        "32": "resolution chosen: U.N. Resolution #1284 (Nuclear Non-Proliferation Treaty - Cannot Build Nuclear Weapons) (Requires 171 of 337 Total Votes)",
+        "26": "resolution chosen: U.N. Resolution #1284 (Nuclear Non-Proliferation Treaty - Cannot Build Nuclear Weapons) (Requires 159 of 313 Total Votes)",
+        "20": "resolution chosen: U.N. Resolution #104 (Single Currency - +1 Trade Route (ǌ) in All Cities) (Requires 153 of 301 Total Votes)",
+        "49": "resolution chosen: Stop the war against Washington (Requires 218 of 353 Total Votes)",
+        "47": "resolution chosen: U.N. Election (Diplomatic Victory) (Requires 231 of 373 Total Votes)",
+        "43": "resolution chosen: U.N. Resolution #1284 (Nuclear Non-Proliferation Treaty - Cannot Build Nuclear Weapons) (Requires 187 of 367 Total Votes)",
+        "41": "resolution chosen: U.N. Resolution #1284 (Nuclear Non-Proliferation Treaty - Cannot Build Nuclear Weapons) (Requires 185 of 363 Total Votes)",
+        "9": "nobody answered it by the end of turn 72",
+        "8": "answered no on turn 70",
+        "72": "resolution chosen: U.N. Resolution #104 (Single Currency - +1 Trade Route (ǌ) in All Cities) (Requires 107 of 210 Total Votes) (PASSED)",
+        "71": "answered no on turn 232",
+        "11": "answered no on turn 84",
+        "10": "answered no on turn 80",
+        "13": "answered yes on turn 86",
+        "15": "nobody answered it by the end of turn 121",
+        "14": "nobody answered it by the end of turn 88",
+        "55": "answered no on turn 212",
+        "54": "answered yes on turn 212",
+        "57": "resolution chosen: Stop the war against Washington (Requires 200 of 323 Total Votes)",
+        "23": "resolution chosen: U.N. Resolution #523 (Open Markets - Trade Routes (ǌ) with All Foreign Cities) (Requires 158 of 310 Total Votes)",
+        "37": "resolution chosen: U.N. Resolution #427 (Global Civic - Free Religion) (Requires 179 of 351 Total Votes)",
+        "50": "answered no on turn 207",
+        "34": "resolution chosen: U.N. Resolution #3312 (Global Civic - Universal Suffrage) (Requires 174 of 342 Total Votes)",
+        "18": "resolution chosen: U.N. Election (Diplomatic Victory) (Requires 182 of 294 Total Votes)"
+      },
+      "next": 75
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [
+        "5:5",
+        "3:5",
+        "2:5"
+      ],
+      "attention": [],
+      "ready_turn": -1
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 80,
+      "budget": [
+        90,
+        0,
+        10,
+        0
+      ],
+      "own_lock_until": 85
+    },
+    "campaign-history": {
+      "player": 3,
+      "civId": "CIVILIZATION_CHINA",
+      "leaderId": "LEADER_QIN_SHI_HUANG",
+      "turn": 234,
+      "start": 184,
+      "earlier": {
+        "met": {
+          "count": 6,
+          "latest": "61 Washington"
+        },
+        "founded": {
+          "count": 16,
+          "latest": "168 Chicago Washington"
+        },
+        "tech": {
+          "count": 100,
+          "latest": "183 FUTURE_TECH"
+        },
+        "unit": {
+          "count": 86
+        },
+        "war": {
+          "count": 11,
+          "latest": "116 Qin Shi Huang vs Washington"
+        },
+        "battle": {
+          "count": 49,
+          "latest": "119 Washington beat Qin Shi Huang"
+        },
+        "transfer": {
+          "count": 18,
+          "latest": "95 Cumae Washington to Hatshepsut"
+        },
+        "built": {
+          "count": 203
+        },
+        "peace": {
+          "count": 8,
+          "latest": "121 Qin Shi Huang with Washington"
+        },
+        "trade with": {
+          "count": 7,
+          "latest": "121 Washington we gave peace got peace"
+        },
+        "deal ended": {
+          "count": 1
+        },
+        "launch": {
+          "count": 3,
+          "latest": "120 us"
+        }
+      },
+      "recent": [
+        [
+          187,
+          "tech FUTURE_TECH"
+        ],
+        [
+          190,
+          "tech FUTURE_TECH | built MOAI_STATUES Qin Shi Huang"
+        ],
+        [
+          191,
+          "built BOMB_SHELTER Qin Shi Huang x3"
+        ],
+        [
+          192,
+          "built BOMB_SHELTER Qin Shi Huang x2"
+        ],
+        [
+          193,
+          "built BOMB_SHELTER Qin Shi Huang x3 | built GROCER Qin Shi Huang"
+        ],
+        [
+          194,
+          "unit WORKBOAT | built BOMB_SHELTER Qin Shi Huang"
+        ],
+        [
+          195,
+          "tech FUTURE_TECH | unit MECHANIZED_INFANTRY | unit JET_FIGHTER | built SUPERMARKET Qin Shi Huang"
+        ],
+        [
+          196,
+          "unit GUNSHIP"
+        ],
+        [
+          198,
+          "built BOMB_SHELTER Qin Shi Huang"
+        ],
+        [
+          199,
+          "tech FUTURE_TECH"
+        ],
+        [
+          200,
+          "built FACTORY Qin Shi Huang"
+        ],
+        [
+          202,
+          "launch Asoka"
+        ],
+        [
+          203,
+          "tech FUTURE_TECH"
+        ],
+        [
+          204,
+          "built COAL_PLANT Qin Shi Huang"
+        ],
+        [
+          205,
+          "war Hatshepsut vs Washington | transfer Washington Washington to Hatshepsut | unit MODERN_ARMOR"
+        ],
+        [
+          206,
+          "built LIBRARY Qin Shi Huang"
+        ],
+        [
+          207,
+          "tech FUTURE_TECH | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          208,
+          "transfer Chicago Washington to Hatshepsut | trade with Washington we gave open borders got open borders | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          210,
+          "transfer Philadelphia Washington to Hatshepsut | unit GUNSHIP"
+        ],
+        [
+          211,
+          "unit TACTICAL_NUKE x2"
+        ],
+        [
+          212,
+          "transfer Cuzco Washington to Hatshepsut | transfer Atlanta Washington to Hatshepsut | trade with Asoka we gave defensive pact got defensi..."
+        ],
+        [
+          213,
+          "unit TACTICAL_NUKE x2 | unit MOBILE_ARTILLERY | unit TRANSPORT x2 | unit MISSILE_CRUISER"
+        ],
+        [
+          214,
+          "unit TACTICAL_NUKE x4 | unit TRANSPORT x2"
+        ],
+        [
+          215,
+          "war Qin Shi Huang vs Hatshepsut | peace Hatshepsut with Qin Shi Huang | transfer Boston Washington to Hatshepsut | trade with Hatshepsut ..."
+        ],
+        [
+          216,
+          "transfer New York Washington to Hatshepsut | deal ended | founded Varanasi Asoka | unit MODERN_ARMOR | unit TACTICAL_NUKE x2 | unit MARINE"
+        ],
+        [
+          217,
+          "unit MARINE"
+        ],
+        [
+          218,
+          "trade with Asoka we gave defensive pact got defensive pact | unit MOBILE_ARTILLERY | unit MOBILE_SAM | unit MARINE | unit MODERN_ARMOR x2..."
+        ],
+        [
+          219,
+          "unit TACTICAL_NUKE | unit MARINE x2"
+        ],
+        [
+          220,
+          "unit TACTICAL_NUKE x2 | unit TRANSPORT | unit MISSILE_CRUISER"
+        ],
+        [
+          221,
+          "unit MARINE x2 | unit TACTICAL_NUKE"
+        ],
+        [
+          222,
+          "tech FUTURE_TECH | unit MODERN_ARMOR | unit MARINE | unit MOBILE_ARTILLERY"
+        ],
+        [
+          223,
+          "unit MODERN_ARMOR | unit TACTICAL_NUKE x4 | unit MARINE | unit MISSILE_CRUISER"
+        ],
+        [
+          224,
+          "unit MODERN_ARMOR | unit MISSILE_CRUISER | unit TACTICAL_NUKE x3"
+        ],
+        [
+          225,
+          "war Qin Shi Huang vs Hatshepsut | unit MARINE | unit MOBILE_SAM | unit TACTICAL_NUKE x2"
+        ],
+        [
+          226,
+          "transfer Thebes Hatshepsut to Qin Shi Huang | war Asoka vs Hatshepsut | transfer Heliopolis Hatshepsut to Qin Shi Huang | transfer Cumae ..."
+        ],
+        [
+          227,
+          "transfer Memphis Hatshepsut to Qin Shi Huang | transfer Chicago Hatshepsut to Qin Shi Huang | battle Qin Shi Huang beat Hatshepsut x3 | u..."
+        ],
+        [
+          228,
+          "transfer Boston Hatshepsut to Asoka | transfer Atlanta Hatshepsut to Qin Shi Huang | battle Qin Shi Huang beat Hatshepsut | unit MODERN_A..."
+        ],
+        [
+          229,
+          "transfer Cuzco Hatshepsut to Qin Shi Huang | transfer Philadelphia Hatshepsut to Qin Shi Huang | transfer Washington Hatshepsut to Qin Sh..."
+        ],
+        [
+          230,
+          "transfer New York Hatshepsut to Qin Shi Huang | battle Qin Shi Huang beat Hatshepsut x2 | unit MODERN_ARMOR | unit JET_FIGHTER | unit MOB..."
+        ],
+        [
+          231,
+          "war Qin Shi Huang vs Asoka | transfer Vijayanagara Asoka to Qin Shi Huang | battle Asoka beat Qin Shi Huang | battle Qin Shi Huang beat A..."
+        ],
+        [
+          232,
+          "transfer Boston Asoka to Qin Shi Huang | transfer Varanasi Asoka to Qin Shi Huang | battle Qin Shi Huang beat Asoka x5 | battle Asoka bea..."
+        ],
+        [
+          233,
+          "unit MODERN_ARMOR | unit MARINE x3 | built GRANARY Qin Shi Huang"
+        ]
+      ]
+    },
+    "claims": {
+      "1392732": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "1826817": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "974901": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1122374": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "442397": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "1294416": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1073216": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          16,
+          14
+        ]
+      },
+      "524323": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "368663": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "778241": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "614444": {
+        "target": null
+      },
+      "1777778": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "622637": {
+        "target": [
+          2,
+          9
+        ]
+      },
+      "679978": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1859705": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "196621": {
+        "target": [
+          22,
+          14
+        ]
+      },
+      "1433697": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          19,
+          5
+        ]
+      },
+      "1499236": {
+        "target": null
+      },
+      "1007672": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          16,
+          14
+        ]
+      },
+      "319489": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1605718": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          16,
+          4
+        ]
+      },
+      "1146953": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          16,
+          13
+        ]
+      },
+      "303122": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "188428": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "1204248": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          17,
+          8
+        ]
+      },
+      "450590": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "294924": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "1851512": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "696346": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "598058": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "819210": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1171531": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          8,
+          15
+        ]
+      },
+      "737281": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "466976": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1155146": {
+        "target": [
+          18,
+          5
+        ]
+      },
+      "1187917": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1482855": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          18,
+          5
+        ]
+      },
+      "1351767": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          15,
+          11
+        ]
+      },
+      "1040444": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          18,
+          5
+        ]
+      },
+      "966708": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1302609": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "335891": {
+        "target": [
+          25,
+          9
+        ]
+      },
+      "1679431": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          2,
+          -1
+        ]
+      },
+      "417818": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "139267": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1695850": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "81927": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1515626": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          20,
+          11
+        ]
+      },
+      "1564766": {
+        "target": null
+      },
+      "1581160": {
+        "target": null
+      },
+      "458783": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1818742": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "499741": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "106497": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "98310": {
+        "target": [
+          23,
+          15
+        ]
+      },
+      "811045": {
+        "target": null
+      },
+      "1597528": {
+        "target": null
+      },
+      "933938": {
+        "target": null
+      },
+      "1286223": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          17,
+          8
+        ]
+      },
+      "57348": {
+        "target": [
+          22,
+          14
+        ]
+      },
+      "712717": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1835059": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "131076": {
+        "target": [
+          28,
+          13
+        ]
+      },
+      "507933": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "1368153": {
+        "target": null
+      },
+      "1261623": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1548367": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1556576": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          5,
+          19
+        ]
+      },
+      "24576": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          21,
+          -1
+        ]
+      },
+      "606251": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1663000": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "401430": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1278030": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "704530": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "155657": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "311305": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "491553": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1523819": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          16,
+          14
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "90116": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          1,
+          -1
+        ]
+      },
+      "278546": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "860171": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "745473": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1130567": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          18,
+          5
+        ]
+      },
+      "1532002": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "901166": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "1228872": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "655387": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "483361": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "1785971": {
+        "target": [
+          15,
+          11
+        ]
+      },
+      "1237056": {
+        "target": null
+      },
+      "1400925": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          16,
+          14
+        ]
+      },
+      "1761392": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "32770": {
+        "target": null
+      },
+      "1081409": {
+        "target": null
+      },
+      "1646667": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1269823": {
+        "target": [
+          7,
+          4
+        ]
+      },
+      "1654881": {
+        "target": null
+      },
+      "688148": {
+        "target": null
+      },
+      "1310802": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "639023": {
+        "target": null
+      },
+      "1712235": {
+        "target": null
+      },
+      "475165": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "843815": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "565286": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1089602": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "1441890": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          16,
+          14
+        ]
+      },
+      "1097795": {
+        "target": [
+          7,
+          4
+        ]
+      },
+      "385043": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          1,
+          -1
+        ]
+      },
+      "557093": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1327188": {
+        "target": null
+      },
+      "720920": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1474662": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          19,
+          5
+        ]
+      },
+      "1466469": {
+        "target": null
+      },
+      "327692": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "204813": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "581672": {
+        "target": [
+          10,
+          8
+        ]
+      },
+      "1335381": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          15,
+          11
+        ]
+      },
+      "516130": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1032251": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "286721": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "393239": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1876090": {
+        "target": null
+      },
+      "1056830": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          10,
+          12
+        ]
+      },
+      "237583": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "147464": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          27,
+          4
+        ]
+      },
+      "376856": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "630830": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "114694": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1376346": {
+        "target": null
+      },
+      "794649": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "671779": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "1318995": {
+        "target": [
+          20,
+          11
+        ]
+      },
+      "352277": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "245776": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1638487": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          11,
+          10,
+          8
+        ]
+      },
+      "1163293": {
+        "target": null
+      },
+      "753707": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "892978": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "1630265": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "761884": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "1745006": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1802356": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1794099": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "180235": {
+        "target": [
+          22,
+          14
+        ]
+      },
+      "253969": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1613874": {
+        "target": null
+      },
+      "729100": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "852004": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "647216": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "663600": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1458276": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "1810549": {
+        "target": null
+      },
+      "409625": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1507433": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1138760": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          18,
+          5
+        ]
+      },
+      "983094": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1114181": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          20,
+          11
+        ]
+      },
+      "122884": {
+        "target": [
+          26,
+          14
+        ]
+      },
+      "1704012": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          14,
+          -1
+        ]
+      },
+      "827408": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1736813": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1105988": {
+        "target": [
+          7,
+          4
+        ]
+      },
+      "1450083": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "221188": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1220679": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          15,
+          11
+        ]
+      },
+      "1245240": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1843319": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "1589351": {
+        "target": null
+      },
+      "1024058": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          17,
+          8
+        ]
+      },
+      "770049": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "999479": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          20,
+          11
+        ]
+      },
+      "360470": {
+        "target": [
+          25,
+          9
+        ]
+      },
+      "1212485": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "925735": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1196105": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1179724": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          20,
+          11
+        ]
+      },
+      "1720413": {
+        "target": null
+      },
+      "229390": {
+        "target": null
+      },
+      "1015865": {
+        "target": [
+          20,
+          6
+        ]
+      },
+      "573479": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "884785": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "172042": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "958515": {
+        "target": [
+          31,
+          3
+        ]
+      },
+      "1384539": {
+        "target": null
+      },
+      "876593": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "1728620": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "40963": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "213003": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "344084": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "950323": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "49156": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "426011": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "532509": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          3,
+          -1,
+          -1
+        ]
+      },
+      "909358": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "434204": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1687637": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          5,
+          -1
+        ]
+      },
+      "1065023": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          20,
+          11
+        ]
+      },
+      "1343574": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "1425504": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          20,
+          10
+        ]
+      },
+      "1417311": {
+        "target": null
+      },
+      "589865": {
+        "target": [
+          4,
+          10
+        ]
+      },
+      "991287": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          10,
+          -1
+        ]
+      },
+      "802854": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          10,
+          20
+        ]
+      },
+      "65541": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "835587": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "942131": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          10,
+          -1
+        ]
+      },
+      "1253436": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "548901": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "1540179": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "540708": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "1884283": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          12,
+          17
+        ]
+      },
+      "868398": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "1572922": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          12,
+          -1
+        ]
+      },
+      "1753199": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          9,
+          -1
+        ]
+      },
+      "786460": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1491048": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          12,
+          17,
+          8
+        ]
+      },
+      "73734": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          10,
+          -1
+        ]
+      },
+      "1048637": {
+        "target": null
+      },
+      "163849": {
+        "target": [
+          26,
+          10
+        ]
+      },
+      "917550": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1769585": {
+        "target": null
+      },
+      "1622118": {
+        "target": null
+      },
+      "1671197": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          2,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "3:32769": [
+        [
+          3,
+          0
+        ]
+      ],
+      "3:131085": [
+        [
+          1,
+          28
+        ]
+      ],
+      "3:122892": [
+        [
+          1,
+          71
+        ]
+      ],
+      "3:155664": [
+        [
+          0,
+          53
+        ]
+      ],
+      "3:65541": [
+        [
+          3,
+          0
+        ]
+      ],
+      "3:213015": [
+        [
+          3,
+          2
+        ]
+      ],
+      "3:90120": [
+        [
+          1,
+          63
+        ]
+      ],
+      "3:114699": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:196629": [
+        [
+          1,
+          28
+        ]
+      ],
+      "3:81927": [
+        [
+          3,
+          0
+        ]
+      ],
+      "3:98313": [
+        [
+          1,
+          67
+        ]
+      ],
+      "3:163857": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:73734": [
+        [
+          1,
+          26
+        ]
+      ],
+      "3:106506": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:147471": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:49155": [
+        [
+          0,
+          88
+        ]
+      ],
+      "3:40962": [
+        [
+          3,
+          0
+        ]
+      ],
+      "3:8192": [
+        [
+          1,
+          111
+        ]
+      ],
+      "3:57348": [
+        [
+          3,
+          0
+        ]
+      ],
+      "3:24578": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:16385": [
+        [
+          1,
+          28
+        ]
+      ],
+      "3:172050": [
+        [
+          1,
+          13
+        ]
+      ],
+      "3:139278": [
+        [
+          1,
+          30
+        ]
+      ],
+      "3:204822": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:188436": [
+        [
+          1,
+          13
+        ]
+      ],
+      "3:180243": [
+        [
+          1,
+          13
+        ]
+      ]
+    }
+  },
+  "5": {
+    "offers": {
+      "open": {},
+      "next": 4
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "11": "answered yes on turn 86",
+        "10": "answered no on turn 85",
+        "13": "nobody answered it by the end of turn 86",
+        "12": "nobody answered it by the end of turn 86",
+        "15": "answered no on turn 97",
+        "17": "nobody answered it by the end of turn 121",
+        "19": "answered yes on turn 122",
+        "18": "answered yes on turn 121",
+        "41": "answered yes on turn 208",
+        "1": "answered yes on turn 19",
+        "3": "nobody answered it by the end of turn 56",
+        "7": "answered yes on turn 63",
+        "6": "answered yes on turn 62",
+        "9": "nobody answered it by the end of turn 72",
+        "20": "answered yes on turn 123"
+      },
+      "next": 45
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [
+        "5:5",
+        "3:5",
+        "2:5"
+      ],
+      "attention": [],
+      "ready_turn": 216
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 45,
+      "budget": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "own_lock_until": 50
+    },
+    "campaign-history": {
+      "player": 5,
+      "civId": "CIVILIZATION_AMERICA",
+      "leaderId": "LEADER_WASHINGTON",
+      "turn": 215,
+      "start": 165,
+      "earlier": {
+        "founded": {
+          "count": 15,
+          "latest": "136 Atlanta Washington"
+        },
+        "tech": {
+          "count": 93,
+          "latest": "163 FUTURE_TECH"
+        },
+        "unit": {
+          "count": 64
+        },
+        "met": {
+          "count": 5,
+          "latest": "61 Qin Shi Huang"
+        },
+        "trade with": {
+          "count": 11,
+          "latest": "123 Asoka we gave open borders got open borders"
+        },
+        "transfer": {
+          "count": 18,
+          "latest": "95 Cumae Washington to Hatshepsut"
+        },
+        "built": {
+          "count": 145
+        },
+        "war": {
+          "count": 9,
+          "latest": "116 Qin Shi Huang vs Washington"
+        },
+        "battle": {
+          "count": 26,
+          "latest": "119 Washington beat Qin Shi Huang"
+        },
+        "deal ended": {
+          "count": 3
+        },
+        "peace": {
+          "count": 6,
+          "latest": "121 Qin Shi Huang with Washington"
+        },
+        "launch": {
+          "count": 3,
+          "latest": "120 Qin Shi Huang"
+        }
+      },
+      "recent": [
+        [
+          165,
+          "unit SETTLER | unit WORKBOAT"
+        ],
+        [
+          166,
+          "unit WORKBOAT"
+        ],
+        [
+          167,
+          "built AMERICAN_MALL Washington | built AIRPORT Washington"
+        ],
+        [
+          168,
+          "founded Chicago Washington"
+        ],
+        [
+          169,
+          "built VERSAILLES Hatshepsut"
+        ],
+        [
+          170,
+          "tech FUTURE_TECH | built GRANARY Washington"
+        ],
+        [
+          171,
+          "built INDUSTRIAL_PARK Washington | built LIGHTHOUSE Washington"
+        ],
+        [
+          172,
+          "built THEATRE Washington | built FORGE Washington"
+        ],
+        [
+          176,
+          "tech FUTURE_TECH"
+        ],
+        [
+          180,
+          "built FACTORY Washington"
+        ],
+        [
+          181,
+          "tech FUTURE_TECH | built HARBOR Washington"
+        ],
+        [
+          183,
+          "built CUSTOM_HOUSE Washington"
+        ],
+        [
+          186,
+          "built AIRPORT Washington"
+        ],
+        [
+          187,
+          "tech FUTURE_TECH | built LIBRARY Washington"
+        ],
+        [
+          190,
+          "built UNIVERSITY Washington"
+        ],
+        [
+          192,
+          "built INDUSTRIAL_PARK Washington"
+        ],
+        [
+          193,
+          "tech FUTURE_TECH | built BOMB_SHELTER Washington"
+        ],
+        [
+          195,
+          "built RECYCLING_CENTER Washington"
+        ],
+        [
+          197,
+          "built OBSERVATORY Washington"
+        ],
+        [
+          199,
+          "tech FUTURE_TECH"
+        ],
+        [
+          200,
+          "built LABORATORY Washington"
+        ],
+        [
+          201,
+          "built OXFORD_UNIVERSITY Washington"
+        ],
+        [
+          202,
+          "launch Asoka"
+        ],
+        [
+          204,
+          "tech FUTURE_TECH"
+        ],
+        [
+          205,
+          "war Hatshepsut vs Washington | transfer Washington Washington to Hatshepsut | deal ended | battle Hatshepsut beat Washington"
+        ],
+        [
+          207,
+          "battle Washington beat Hatshepsut | unit GUNSHIP | built BOMB_SHELTER Washington x2"
+        ],
+        [
+          208,
+          "transfer Chicago Washington to Hatshepsut | trade with Qin Shi Huang we gave open borders got open borders | unit GUNSHIP x2 | unit MODER..."
+        ],
+        [
+          210,
+          "transfer Philadelphia Washington to Hatshepsut | battle Hatshepsut beat Washington x2 | unit MODERN_ARMOR | built BOMB_SHELTER Washington"
+        ],
+        [
+          211,
+          "battle Hatshepsut beat Washington | unit MOBILE_ARTILLERY | built BOMB_SHELTER Washington"
+        ],
+        [
+          212,
+          "transfer Cuzco Washington to Hatshepsut | transfer Atlanta Washington to Hatshepsut | battle Hatshepsut beat Washington x3 | unit GUNSHIP..."
+        ],
+        [
+          213,
+          "unit GUIDED_MISSILE"
+        ],
+        [
+          214,
+          "built BOMB_SHELTER Washington x2"
+        ]
+      ]
+    },
+    "claims": {
+      "212998": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "442396": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "368660": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "614442": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "622635": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "802820": {
+        "target": [
+          4,
+          10
+        ]
+      },
+      "786464": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "163849": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          4,
+          -1
+        ]
+      },
+      "98307": {
+        "target": [
+          6,
+          7
+        ]
+      },
+      "294926": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "188426": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "319502": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          3,
+          -1,
+          -1
+        ]
+      },
+      "409624": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "598057": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "81925": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          21,
+          -1
+        ]
+      },
+      "712726": {
+        "target": [
+          10,
+          8
+        ]
+      },
+      "139267": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "507935": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "303111": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "417817": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "278535": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "458782": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "147465": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "565286": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "491536": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "270343": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "57347": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "253959": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "24577": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          5,
+          -1
+        ]
+      },
+      "524307": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "606250": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "655402": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "401431": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "155657": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "335888": {
+        "target": [
+          9,
+          15
+        ]
+      },
+      "753689": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "499731": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "245771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "483361": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "32770": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "196619": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "114694": {
+        "target": [
+          17,
+          8
+        ]
+      },
+      "204811": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          16,
+          19
+        ]
+      },
+      "679980": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "819230": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "475168": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "720924": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "327695": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "581672": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "286727": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "516130": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "770063": {
+        "target": [
+          10,
+          8
+        ]
+      },
+      "393238": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "729116": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "262146": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "557093": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "688172": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "352274": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "106500": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          6,
+          -1
+        ]
+      },
+      "737316": {
+        "target": [
+          10,
+          8
+        ]
+      },
+      "671787": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "761883": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "532492": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "221196": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          15,
+          15,
+          11
+        ]
+      },
+      "630826": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "647210": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "794658": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "663594": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "131080": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "229389": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "745507": {
+        "target": null
+      },
+      "376850": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "639018": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "180233": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "573479": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "172042": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "704556": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "40962": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "49155": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "344081": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "426010": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "90115": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "434203": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "360467": {
+        "target": [
+          9,
+          15
+        ]
+      },
+      "778276": {
+        "target": null
+      },
+      "589861": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "385045": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "65540": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "237580": {
+        "target": null
+      },
+      "696364": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          10,
+          -1
+        ]
+      },
+      "548900": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "540707": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "73733": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          4,
+          -1
+        ]
+      },
+      "450589": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "311296": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "122887": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          25,
+          9
+        ]
+      }
+    },
+    "city_claims": {
+      "5:8192": [
+        [
+          3,
+          1
+        ]
+      ],
+      "5:16385": [
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "5:81926": [
+        [
+          0,
+          88
+        ]
+      ],
+      "5:57349": [
+        [
+          0,
+          110
+        ]
+      ],
+      "5:24578": [
+        [
+          0,
+          81
+        ]
+      ],
+      "5:73733": [
+        [
+          0,
+          81
+        ]
+      ],
+      "5:40964": [
+        [
+          1,
+          20
+        ]
+      ],
+      "5:65540": [
+        [
+          0,
+          80
+        ]
+      ],
+      "5:32771": [
+        [
+          0,
+          56
+        ]
+      ]
+    }
+  }
+}

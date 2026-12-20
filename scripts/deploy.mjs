@@ -56,11 +56,11 @@ export function deploy(exe,root,built) {
   const temp=join(root,'app-'+id), staged=join(dirname(mod),'CIVAI-'+id);
   mkdirSync(temp,{recursive:true});
   for (const dir of ['model-runner','windows-setup','scripts']) mkdirSync(join(temp,dir));
-  for (const name of ['campaign-memory','civai-runner','codex-provider','codex-session','diplomacy','game-tools','scout-trail','usage-log']) {
+  for (const name of ['campaign-memory','civai-runner','codex-provider','codex-session','diplomacy','game-tools','scout-trail','usage-log','research-log']) {
     const n='model-runner/'+name+'.mjs';
     copyFileSync(join(project,n),join(temp,n));
   }
-  for (const file of ['windows-setup/civai-play.mjs','windows-setup/civai-windows.mjs','scripts/play.mjs','Play.cmd']) {
+  for (const file of ['windows-setup/civai-play.mjs','windows-setup/checkpoints.mjs','windows-setup/civai-windows.mjs','scripts/play.mjs','Play.cmd']) {
     copyFileSync(join(project,file),join(temp,file));
   }
   const cfg={id,exe,mod:hashes(built),runtime:hashes(temp)};

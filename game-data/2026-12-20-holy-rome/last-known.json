@@ -1,0 +1,6237 @@
+{
+  "1": {
+    "proposals": {
+      "open": {},
+      "closed": {
+        "1": "answered yes on turn 268",
+        "3": "answered no on turn 285",
+        "2": "answered no on turn 284"
+      },
+      "next": 5
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 287
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        11,
+        18,
+        24
+      ],
+      "own_anarchy_until": 284,
+      "own_lock_until": 289,
+      "budget": [
+        0,
+        90,
+        10,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 1,
+      "civId": "CIVILIZATION_BABYLON",
+      "leaderId": "LEADER_HAMMURABI",
+      "turn": 286,
+      "start": 236,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Aachen an unknown civil"
+        ],
+        [
+          265,
+          "met Isabella | founded Babylon Hammurabi | founded Athens an unknown civil | founded Washington an unknown civil | founded Thebes an unkn..."
+        ],
+        [
+          266,
+          "met Ramesses II | met Pericles"
+        ],
+        [
+          267,
+          "founded Barcelona Isabella | founded Prague an unknown civil | founded Akkad Hammurabi | founded New York an unknown civil | founded Edir..."
+        ],
+        [
+          268,
+          "trade with Ramesses II we gave open borders got open borders | founded Vienna an unknown civil | founded Ankara an unknown civil | founde..."
+        ],
+        [
+          269,
+          "trade with Pericles we gave open borders got open borders | founded Boston an unknown civil | unit WORKBOAT"
+        ],
+        [
+          270,
+          "founded Dur-Kurigalzu Hammurabi | built BARRACKS Hammurabi"
+        ],
+        [
+          271,
+          "unit WORKER"
+        ],
+        [
+          272,
+          "founded Corinth Pericles | unit WORKBOAT"
+        ],
+        [
+          273,
+          "met Mehmed II | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          274,
+          "unit BOMBER | built BARRACKS Hammurabi"
+        ],
+        [
+          275,
+          "trade with Mehmed II we gave open borders got open borders"
+        ],
+        [
+          276,
+          "unit TANK | built THEATRE Hammurabi"
+        ],
+        [
+          277,
+          "unit BOMBER | unit WORKBOAT"
+        ],
+        [
+          278,
+          "unit TANK | unit MOBILE_ARTILLERY | built BARRACKS Hammurabi"
+        ],
+        [
+          279,
+          "war Hammurabi vs Isabella | founded Nuremberg an unknown civil | unit TANK"
+        ],
+        [
+          280,
+          "war Pericles vs Hammurabi | battle Isabella beat Hammurabi x4 | battle Hammurabi beat Isabella x3 | battle Pericles beat Hammurabi | unit..."
+        ],
+        [
+          281,
+          "transfer Akkad Hammurabi to Pericles | battle Pericles beat Hammurabi x3 | unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          282,
+          "war Mehmed II vs Isabella | war Ramesses II vs Hammurabi | transfer Babylon Hammurabi to Isabella | battle Isabella beat Hammurabi x3"
+        ],
+        [
+          283,
+          "transfer Barcelona Isabella to Mehmed II | transfer Madrid Isabella to Mehmed II | war Pericles vs Isabella | transfer Babylon Isabella t..."
+        ],
+        [
+          284,
+          "met Roosevelt"
+        ],
+        [
+          285,
+          "trade with Isabella we gave open borders got open borders | unit MECHANIZED_INFANTRY"
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "target": null
+      },
+      "131072": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "196624": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "147468": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "245777": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "139275": {
+        "target": [
+          22,
+          12
+        ]
+      },
+      "172046": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "237577": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "98305": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "213009": {
+        "target": null
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "target": [
+          22,
+          12
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "180238": {
+        "target": null
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "221190": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "204817": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "114690": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "163853": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          25,
+          16
+        ]
+      },
+      "155661": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "122880": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "106496": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "188431": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      }
+    },
+    "city_claims": {
+      "1:16385": [
+        [
+          0,
+          81
+        ]
+      ],
+      "1:24578": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "1:8192": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          56
+        ]
+      ]
+    }
+  },
+  "2": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "11": "answered no on turn 285",
+        "10": "answered no on turn 284",
+        "12": "nobody answered it by the end of turn 286",
+        "20": "answered yes on turn 298",
+        "14": "nobody answered it by the end of turn 287",
+        "16": "answered yes on turn 288",
+        "19": "answered no on turn 297",
+        "1": "answered yes on turn 268",
+        "3": "answered yes on turn 269",
+        "2": "answered yes on turn 269",
+        "5": "nobody answered it by the end of turn 279",
+        "4": "answered yes on turn 272",
+        "7": "answered no on turn 282",
+        "6": "answered no on turn 281",
+        "9": "answered no on turn 284",
+        "8": "answered no on turn 282",
+        "21": "answered yes on turn 303"
+      },
+      "next": 22
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 303
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        12,
+        18,
+        24
+      ],
+      "own_anarchy_until": 270,
+      "own_lock_until": 275,
+      "budget": [
+        10,
+        80,
+        10,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 2,
+      "civId": "CIVILIZATION_GREECE",
+      "leaderId": "LEADER_PERICLES",
+      "turn": 302,
+      "start": 252,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Aachen an unknown civil"
+        ],
+        [
+          265,
+          "founded Babylon an unknown civil | founded Athens Pericles | founded Washington an unknown civil | founded Thebes an unknown civil | foun..."
+        ],
+        [
+          266,
+          "met Mehmed II | met Ramesses II | met Hammurabi"
+        ],
+        [
+          267,
+          "met Isabella | founded Barcelona Isabella | founded Prague an unknown civil | founded Akkad Hammurabi | founded New York an unknown civil..."
+        ],
+        [
+          268,
+          "trade with Ramesses II we gave open borders got open borders | founded Vienna an unknown civil | founded Ankara Mehmed II | founded Sevil..."
+        ],
+        [
+          269,
+          "trade with Mehmed II we gave open borders got open borders | trade with Hammurabi we gave open borders got open borders | founded Boston ..."
+        ],
+        [
+          270,
+          "founded Dur-Kurigalzu Hammurabi"
+        ],
+        [
+          271,
+          "unit WORKBOAT"
+        ],
+        [
+          272,
+          "trade with Isabella we gave open borders got open borders | founded Corinth Pericles | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          273,
+          "built HYDRO_PLANT Pericles"
+        ],
+        [
+          274,
+          "built BARRACKS Pericles"
+        ],
+        [
+          275,
+          "unit MECHANIZED_INFANTRY | unit ARTILLERY"
+        ],
+        [
+          276,
+          "unit ARTILLERY | unit WORKBOAT"
+        ],
+        [
+          277,
+          "unit MODERN_ARMOR | unit WORKBOAT"
+        ],
+        [
+          278,
+          "met Roosevelt | unit MODERN_ARMOR | built HYDRO_PLANT Pericles"
+        ],
+        [
+          279,
+          "war Hammurabi vs Isabella | trade with Roosevelt we gave open borders got open borders | founded Nuremberg an unknown civil | unit MODERN..."
+        ],
+        [
+          280,
+          "war Pericles vs Hammurabi | battle Pericles beat Hammurabi | unit MODERN_ARMOR | unit MOBILE_ARTILLERY"
+        ],
+        [
+          281,
+          "transfer Akkad Hammurabi to Pericles | battle Pericles beat Hammurabi x3 | unit MODERN_ARMOR | unit MOBILE_SAM | built BARRACKS Pericles"
+        ],
+        [
+          282,
+          "war Mehmed II vs Isabella | war Ramesses II vs Hammurabi | transfer Babylon Hammurabi to Isabella | built BARRACKS Pericles"
+        ],
+        [
+          283,
+          "transfer Barcelona Isabella to Mehmed II | transfer Madrid Isabella to Mehmed II | war Pericles vs Isabella | transfer Babylon Isabella t..."
+        ],
+        [
+          284,
+          "battle Pericles beat Isabella | unit MODERN_ARMOR"
+        ],
+        [
+          285,
+          "battle Isabella beat Pericles x2 | battle Pericles beat Isabella x3 | unit JET_FIGHTER | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          286,
+          "tech STEALTH | unit MOBILE_ARTILLERY | unit MODERN_ARMOR | built GREEK_ODEON Pericles"
+        ],
+        [
+          287,
+          "transfer Dur-Kurigalzu Hammurabi to Ramesses II"
+        ],
+        [
+          288,
+          "peace Isabella with Pericles | trade with Isabella we gave peace got peace+209 gold | met Yahuis | built MILITARY_ACADEMY Pericles"
+        ],
+        [
+          289,
+          "founded Philadelphia Roosevelt | unit STEALTH_BOMBER"
+        ],
+        [
+          290,
+          "transfer Seville Isabella to Mehmed II | deal ended | unit GUNSHIP | unit STEALTH_BOMBER | built CORPORATION_4 Yahuis"
+        ],
+        [
+          291,
+          "war Pericles vs Ramesses II | war Roosevelt vs Pericles | deal ended | battle Pericles beat Ramesses II | unit STEALTH_BOMBER | unit JET_..."
+        ],
+        [
+          292,
+          "transfer Sparta Pericles to Roosevelt | transfer Thebes Ramesses II to Pericles | war Mehmed II vs Pericles | battle Roosevelt beat Peric..."
+        ],
+        [
+          293,
+          "transfer Thebes Pericles to Ramesses II | peace Pericles with Ramesses II | trade with Ramesses II we gave peace got peace | battle Rames..."
+        ],
+        [
+          294,
+          "battle Mehmed II beat Pericles | battle Pericles beat Roosevelt x2 | battle Roosevelt beat Pericles | unit GUNSHIP | built HOSPITAL Pericles"
+        ],
+        [
+          295,
+          "transfer Corinth Pericles to Mehmed II | founded Augsburg Yahuis | battle Mehmed II beat Pericles | battle Roosevelt beat Pericles x3 | b..."
+        ],
+        [
+          296,
+          "transfer Athens Pericles to Mehmed II | battle Mehmed II beat Pericles x13 | battle Pericles beat Mehmed II x2 | unit MOBILE_ARTILLERY | ..."
+        ],
+        [
+          297,
+          "war Roosevelt vs Mehmed II | transfer Athens Mehmed II to Roosevelt"
+        ],
+        [
+          298,
+          "peace Roosevelt with Pericles | war Yahuis vs Roosevelt | transfer New York Roosevelt to Yahuis | trade with Roosevelt we gave peace+150 ..."
+        ],
+        [
+          299,
+          "transfer Seville Mehmed II to Pericles | transfer Athens Roosevelt to Mehmed II | transfer Washington Roosevelt to Yahuis | battle Pericl..."
+        ],
+        [
+          300,
+          "transfer Boston Roosevelt to Yahuis | battle Pericles beat Mehmed II x3 | battle Mehmed II beat Pericles x3 | unit GUNSHIP x2"
+        ],
+        [
+          301,
+          "transfer Seville Pericles to Mehmed II | peace Yahuis with Roosevelt | battle Pericles beat Mehmed II x2 | battle Mehmed II beat Pericles..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "286743": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "442398": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "253971": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "131073": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "458774": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "434194": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "385056": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "483337": {
+        "target": null
+      },
+      "262164": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "196620": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "229393": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "245775": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          3,
+          -1,
+          -1
+        ]
+      },
+      "401437": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "106507": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "311322": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "172045": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "221186": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "270357": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "507913": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "147468": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "213008": {
+        "target": [
+          20,
+          16
+        ]
+      },
+      "466959": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "344081": {
+        "target": [
+          19,
+          19
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "426013": {
+        "target": [
+          18,
+          16
+        ]
+      },
+      "376863": {
+        "target": null
+      },
+      "319505": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "180238": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "368670": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "114699": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "491548": {
+        "target": null
+      },
+      "516105": {
+        "target": null
+      },
+      "303129": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "409605": {
+        "target": [
+          18,
+          16
+        ]
+      },
+      "360477": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          18,
+          7
+        ]
+      },
+      "237586": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "204815": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          31,
+          -1,
+          -1
+        ]
+      },
+      "475167": {
+        "target": null
+      },
+      "163853": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          15,
+          -1
+        ]
+      },
+      "139266": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "335899": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "352284": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "155660": {
+        "target": null
+      },
+      "450565": {
+        "target": [
+          20,
+          16
+        ]
+      },
+      "278550": {
+        "target": [
+          18,
+          16
+        ]
+      },
+      "327698": {
+        "target": [
+          18,
+          16
+        ]
+      },
+      "499743": {
+        "target": null
+      },
+      "73736": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "122891": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "188430": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "417822": {
+        "target": null
+      },
+      "294936": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "2:40964": [
+        [
+          0,
+          56
+        ]
+      ],
+      "2:57344": [
+        [
+          1,
+          55
+        ]
+      ],
+      "2:24578": [
+        [
+          0,
+          81
+        ]
+      ],
+      "2:16385": [
+        [
+          0,
+          103
+        ]
+      ],
+      "2:32771": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          81
+        ]
+      ],
+      "2:8192": [
+        [
+          0,
+          81
+        ]
+      ],
+      "2:49153": [
+        [
+          1,
+          55
+        ]
+      ]
+    }
+  },
+  "3": {
+    "proposals": {
+      "open": {},
+      "closed": {
+        "24": "answered yes on turn 378",
+        "10": "answered no on turn 300",
+        "13": "nobody answered it by the end of turn 305",
+        "20": "answered yes on turn 339",
+        "14": "answered no on turn 314",
+        "17": "answered no on turn 317",
+        "23": "answered no on turn 369",
+        "19": "answered yes on turn 319",
+        "18": "answered no on turn 317",
+        "1": "answered yes on turn 283",
+        "3": "answered no on turn 284",
+        "2": "answered no on turn 284",
+        "5": "answered no on turn 287",
+        "4": "answered no on turn 285",
+        "7": "answered yes on turn 293",
+        "9": "answered no on turn 299",
+        "25": "answered no on turn 379",
+        "21": "answered yes on turn 351"
+      },
+      "next": 26
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 379
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        6,
+        13,
+        19,
+        24
+      ],
+      "own_anarchy_until": 314,
+      "own_lock_until": 319,
+      "budget": [
+        80,
+        0,
+        20,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 3,
+      "civId": "CIVILIZATION_EGYPT",
+      "leaderId": "LEADER_RAMESSES",
+      "turn": 378,
+      "start": 328,
+      "earlier": {
+        "founded": {
+          "count": 26,
+          "latest": "317 Ulm Yahuis"
+        },
+        "met": {
+          "count": 6,
+          "latest": "281 Roosevelt"
+        },
+        "unit": {
+          "count": 66
+        },
+        "trade with": {
+          "count": 11,
+          "latest": "319 Mehmed II we gave peace got peace+100 gold"
+        },
+        "built": {
+          "count": 14
+        },
+        "war": {
+          "count": 16,
+          "latest": "323 Roosevelt vs Ramesses II"
+        },
+        "transfer": {
+          "count": 27,
+          "latest": "317 Athens Mehmed II to Roosevelt"
+        },
+        "peace": {
+          "count": 10,
+          "latest": "319 Yahuis with Mehmed II"
+        },
+        "tech": {
+          "count": 2,
+          "latest": "311 GENETICS"
+        },
+        "battle": {
+          "count": 71,
+          "latest": "326 Ramesses II beat Roosevelt"
+        },
+        "deal ended": {
+          "count": 3
+        }
+      },
+      "recent": [
+        [
+          328,
+          "battle Roosevelt beat Ramesses II x6 | battle Ramesses II beat Roosevelt | unit MODERN_ARMOR | unit MOBILE_ARTILLERY"
+        ],
+        [
+          329,
+          "transfer Athens Roosevelt to Ramesses II | battle Roosevelt beat Ramesses II | battle Ramesses II beat Roosevelt"
+        ],
+        [
+          330,
+          "transfer Athens Ramesses II to Roosevelt | peace Ramesses II with Roosevelt | trade with Roosevelt we gave peace+150 gold got peace | bat..."
+        ],
+        [
+          331,
+          "unit GUNSHIP x2"
+        ],
+        [
+          332,
+          "unit MODERN_ARMOR | unit MOBILE_SAM"
+        ],
+        [
+          333,
+          "unit MOBILE_ARTILLERY x2 | unit WORKBOAT"
+        ],
+        [
+          334,
+          "war Mehmed II vs Roosevelt | transfer Corinth Roosevelt to Mehmed II | transfer Athens Roosevelt to Mehmed II | unit MODERN_ARMOR"
+        ],
+        [
+          335,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          336,
+          "war Yahuis vs Mehmed II | transfer Dur-Kurigalzu Mehmed II to Yahuis | unit MODERN_ARMOR | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          337,
+          "war Ramesses II vs Mehmed II | unit MOBILE_ARTILLERY | unit STEALTH_BOMBER"
+        ],
+        [
+          338,
+          "transfer Akkad Mehmed II to Ramesses II | transfer Sparta Roosevelt to Mehmed II | battle Ramesses II beat Mehmed II x4 | unit MODERN_ARMOR"
+        ],
+        [
+          339,
+          "peace Mehmed II with Ramesses II | transfer Babylon Mehmed II to Yahuis | peace Yahuis with Mehmed II | trade with Mehmed II we gave peac..."
+        ],
+        [
+          340,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          341,
+          "unit GUNSHIP | unit MODERN_ARMOR"
+        ],
+        [
+          342,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          343,
+          "transfer Philadelphia Roosevelt to Mehmed II | unit MODERN_ARMOR x2"
+        ],
+        [
+          344,
+          "unit MOBILE_ARTILLERY | built BARRACKS Ramesses II | built THEATRE Ramesses II"
+        ],
+        [
+          345,
+          "unit STEALTH_BOMBER | unit MODERN_ARMOR"
+        ],
+        [
+          346,
+          "unit STEALTH_BOMBER | built THEATRE Ramesses II"
+        ],
+        [
+          347,
+          "unit JET_FIGHTER | unit MOBILE_ARTILLERY | unit MOBILE_SAM"
+        ],
+        [
+          348,
+          "unit JET_FIGHTER | unit STEALTH_BOMBER | unit GUNSHIP"
+        ],
+        [
+          349,
+          "war Mehmed II vs Ramesses II | transfer Memphis Ramesses II to Mehmed II | war Yahuis vs Mehmed II | transfer Seville Mehmed II to Yahuis..."
+        ],
+        [
+          350,
+          "transfer Memphis Mehmed II to Ramesses II | peace Yahuis with Mehmed II | battle Ramesses II beat Mehmed II x5 | unit GUNSHIP"
+        ],
+        [
+          351,
+          "peace Mehmed II with Ramesses II | trade with Mehmed II we gave peace got peace+150 gold | unit MOBILE_ARTILLERY"
+        ],
+        [
+          352,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          353,
+          "unit MOBILE_ARTILLERY | unit MODERN_ARMOR"
+        ],
+        [
+          354,
+          "unit MOBILE_ARTILLERY | unit MECHANIZED_INFANTRY | unit MODERN_ARMOR"
+        ],
+        [
+          355,
+          "unit MOBILE_ARTILLERY | unit TRANSPORT"
+        ],
+        [
+          356,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          357,
+          "unit GUNSHIP"
+        ],
+        [
+          358,
+          "unit MODERN_ARMOR x2 | unit GUNSHIP"
+        ],
+        [
+          359,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          360,
+          "unit GUNSHIP"
+        ],
+        [
+          361,
+          "war Mehmed II vs Ramesses II | transfer Akkad Ramesses II to Mehmed II | battle Mehmed II beat Ramesses II x15 | battle Ramesses II beat ..."
+        ],
+        [
+          362,
+          "battle Ramesses II beat Mehmed II | unit MODERN_ARMOR"
+        ],
+        [
+          363,
+          "unit GUNSHIP x2 | unit MODERN_ARMOR"
+        ],
+        [
+          364,
+          "unit JET_FIGHTER"
+        ],
+        [
+          365,
+          "unit MODERN_ARMOR x2 | unit GUNSHIP"
+        ],
+        [
+          367,
+          "battle Ramesses II beat Mehmed II | unit MODERN_ARMOR | unit MOBILE_SAM | unit GUNSHIP"
+        ],
+        [
+          368,
+          "battle Mehmed II beat Ramesses II x2 | unit JET_FIGHTER"
+        ],
+        [
+          369,
+          "battle Ramesses II beat Mehmed II | unit MODERN_ARMOR"
+        ],
+        [
+          370,
+          "built LIGHTHOUSE Ramesses II"
+        ],
+        [
+          371,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          372,
+          "unit JET_FIGHTER x2 | unit MODERN_ARMOR"
+        ],
+        [
+          373,
+          "built BUNKER Ramesses II"
+        ],
+        [
+          374,
+          "battle Mehmed II beat Ramesses II x7 | battle Ramesses II beat Mehmed II x5 | unit GUNSHIP"
+        ],
+        [
+          375,
+          "battle Ramesses II beat Mehmed II | unit GUNSHIP | unit JET_FIGHTER | built BUNKER Ramesses II"
+        ],
+        [
+          376,
+          "war Yahuis vs Mehmed II | transfer Akkad Mehmed II to Yahuis | unit MOBILE_ARTILLERY"
+        ],
+        [
+          377,
+          "transfer Philadelphia Mehmed II to Yahuis | transfer Edirne Mehmed II to Yahuis | transfer Barcelona Mehmed II to Yahuis | unit MOBILE_SAM"
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "1114142": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "245785": {
+        "target": null
+      },
+      "1130530": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "917537": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "933923": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "843796": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "204821": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "196628": {
+        "target": null
+      },
+      "368666": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "327702": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "1236994": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1327127": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "385051": {
+        "target": null
+      },
+      "483332": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "139277": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "417807": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "688133": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "1384454": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "786461": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1155098": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "98306": {
+        "target": null
+      },
+      "696345": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "target": null
+      },
+      "909344": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "81929": {
+        "target": null
+      },
+      "507926": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1343516": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1179677": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "802837": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "163856": {
+        "target": [
+          28,
+          8
+        ]
+      },
+      "819217": {
+        "target": [
+          23,
+          11
+        ]
+      },
+      "335897": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          3,
+          -1,
+          -1
+        ]
+      },
+      "868372": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "155663": {
+        "target": [
+          21,
+          11
+        ]
+      },
+      "1138711": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "106497": {
+        "target": [
+          28,
+          9
+        ]
+      },
+      "753692": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "122891": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "720901": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "466961": {
+        "target": null
+      },
+      "663566": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "1073177": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "491531": {
+        "target": null
+      },
+      "1228808": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "704514": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "114688": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "303108": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          31,
+          14
+        ]
+      },
+      "1163275": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "1007659": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "655362": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "532505": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "974888": {
+        "target": [
+          23,
+          11
+        ]
+      },
+      "1220650": {
+        "target": [
+          18,
+          6
+        ]
+      },
+      "1081346": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "884748": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "761867": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "278542": {
+        "target": null
+      },
+      "712707": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "1064988": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1277961": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1056780": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "262151": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1286145": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "589847": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "860166": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "311319": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "901151": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "294915": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "1187873": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "737305": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "499720": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1171488": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "1245203": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1015852": {
+        "target": [
+          23,
+          11
+        ]
+      },
+      "1261568": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "835608": {
+        "target": null
+      },
+      "286728": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "524299": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "1294345": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "557069": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "983081": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          30,
+          -1,
+          -1
+        ]
+      },
+      "352275": {
+        "target": null
+      },
+      "827398": {
+        "target": [
+          23,
+          11
+        ]
+      },
+      "614402": {
+        "target": null
+      },
+      "1024000": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1040397": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "991274": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "548893": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "270351": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "630787": {
+        "target": null
+      },
+      "950309": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "876544": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "770077": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "778267": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "729102": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "598019": {
+        "target": null
+      },
+      "434205": {
+        "target": [
+          15,
+          11
+        ]
+      },
+      "1376263": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "147470": {
+        "target": [
+          21,
+          11
+        ]
+      },
+      "1335332": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1318924": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1269803": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1032228": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "1359892": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "131084": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "409627": {
+        "target": null
+      },
+      "475147": {
+        "target": null
+      },
+      "647195": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "319495": {
+        "target": null
+      },
+      "1212439": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "180242": {
+        "target": [
+          17,
+          12
+        ]
+      },
+      "1368075": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "376835": {
+        "target": null
+      },
+      "540688": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "942116": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1146887": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "1105926": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "606217": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "1097759": {
+        "target": [
+          15,
+          12
+        ]
+      },
+      "925730": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "516117": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1048596": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "360472": {
+        "target": null
+      },
+      "450575": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "458753": {
+        "target": null
+      },
+      "671759": {
+        "target": [
+          23,
+          11
+        ]
+      },
+      "1310733": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1196064": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1122314": {
+        "target": [
+          18,
+          6
+        ]
+      },
+      "237592": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "966695": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "794625": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "229399": {
+        "target": null
+      },
+      "1089541": {
+        "target": [
+          20,
+          10
+        ]
+      },
+      "892958": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "811017": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "40964": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "851987": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "213008": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "1253406": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "565253": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "426012": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "999465": {
+        "target": [
+          23,
+          11
+        ]
+      },
+      "172049": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "1351708": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "393244": {
+        "target": [
+          21,
+          11
+        ]
+      },
+      "622620": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "679959": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "344076": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          1,
+          -1
+        ]
+      },
+      "442384": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "573468": {
+        "target": null
+      },
+      "581637": {
+        "target": null
+      },
+      "638981": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "745482": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "401437": {
+        "target": [
+          21,
+          11
+        ]
+      },
+      "221206": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1204262": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "958502": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "73736": {
+        "target": null
+      },
+      "188435": {
+        "target": [
+          21,
+          8
+        ]
+      },
+      "1302559": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "3:40960": [
+        [
+          0,
+          110
+        ]
+      ],
+      "3:65539": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:8192": [
+        [
+          0,
+          81
+        ],
+        [
+          0,
+          81
+        ]
+      ],
+      "3:32771": [
+        [
+          0,
+          81
+        ]
+      ],
+      "3:24578": [
+        [
+          0,
+          100
+        ]
+      ],
+      "3:16385": [
+        [
+          0,
+          80
+        ]
+      ],
+      "3:73729": [
+        [
+          0,
+          81
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "3:49156": [
+        [
+          1,
+          51
+        ]
+      ],
+      "3:57347": [
+        [
+          0,
+          56
+        ]
+      ]
+    }
+  },
+  "4": {
+    "proposals": {
+      "open": {},
+      "closed": {
+        "1": "answered yes on turn 271",
+        "3": "answered yes on turn 283",
+        "2": "answered no on turn 282",
+        "5": "answered yes on turn 285",
+        "4": "nobody answered it by the end of turn 284",
+        "6": "answered no on turn 287"
+      },
+      "next": 7
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": -1
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        3,
+        7,
+        11,
+        18,
+        24
+      ],
+      "own_anarchy_until": 289,
+      "own_lock_until": 294,
+      "budget": [
+        100,
+        0,
+        0,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 4,
+      "civId": "CIVILIZATION_SPAIN",
+      "leaderId": "LEADER_ISABELLA",
+      "turn": 288,
+      "start": 238,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Aachen an unknown civil"
+        ],
+        [
+          265,
+          "met Mehmed II | met Hammurabi | founded Babylon an unknown civil | founded Athens an unknown civil | founded Washington an unknown civil ..."
+        ],
+        [
+          267,
+          "met Pericles | founded Barcelona Isabella | founded Prague an unknown civil | founded Akkad Hammurabi | founded New York an unknown civil..."
+        ],
+        [
+          268,
+          "founded Vienna an unknown civil | founded Ankara Mehmed II | founded Seville Isabella | founded Sparta Pericles | unit WORKBOAT"
+        ],
+        [
+          269,
+          "founded Boston an unknown civil | built BARRACKS Isabella"
+        ],
+        [
+          270,
+          "met Ramesses II | founded Dur-Kurigalzu Hammurabi"
+        ],
+        [
+          271,
+          "trade with Ramesses II we gave open borders got open borders | unit ARTILLERY"
+        ],
+        [
+          272,
+          "trade with Pericles we gave open borders got open borders | founded Corinth Pericles"
+        ],
+        [
+          274,
+          "built HYDRO_PLANT Isabella"
+        ],
+        [
+          275,
+          "unit ARTILLERY"
+        ],
+        [
+          276,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          277,
+          "unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          278,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          279,
+          "war Hammurabi vs Isabella | founded Nuremberg an unknown civil | unit ARTILLERY | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          280,
+          "war Pericles vs Hammurabi | battle Isabella beat Hammurabi x4 | battle Hammurabi beat Isabella x3 | unit MECHANIZED_INFANTRY | unit AIRSH..."
+        ],
+        [
+          281,
+          "transfer Akkad Hammurabi to Pericles | unit SAM_INFANTRY | unit GUIDED_MISSILE | built MILITARY_ACADEMY Isabella"
+        ],
+        [
+          282,
+          "war Mehmed II vs Isabella | war Ramesses II vs Hammurabi | transfer Babylon Hammurabi to Isabella | battle Mehmed II beat Isabella | batt..."
+        ],
+        [
+          283,
+          "transfer Barcelona Isabella to Mehmed II | transfer Madrid Isabella to Mehmed II | war Pericles vs Isabella | transfer Babylon Isabella t..."
+        ],
+        [
+          284,
+          "met Roosevelt | battle Mehmed II beat Isabella x4 | battle Isabella beat Mehmed II x2 | battle Pericles beat Isabella | unit MECHANIZED_I..."
+        ],
+        [
+          285,
+          "trade with Hammurabi we gave open borders got open borders | battle Isabella beat Pericles x2 | battle Pericles beat Isabella x3"
+        ],
+        [
+          286,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          287,
+          "transfer Dur-Kurigalzu Hammurabi to Ramesses II | unit MECHANIZED_INFANTRY"
+        ]
+      ]
+    },
+    "claims": {
+      "245780": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "114689": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "196626": {
+        "target": null
+      },
+      "106497": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "147468": {
+        "target": [
+          27,
+          11
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "262164": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "229395": {
+        "target": [
+          25,
+          9
+        ]
+      },
+      "172047": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "213004": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "270352": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "278548": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "98304": {
+        "target": [
+          22,
+          12
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "81929": {
+        "target": null
+      },
+      "221195": {
+        "target": null
+      },
+      "139276": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "237580": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "286735": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "163854": {
+        "target": null
+      },
+      "294917": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "131083": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "155661": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "180240": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "73736": {
+        "target": null
+      },
+      "122882": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "188433": {
+        "target": [
+          27,
+          14
+        ]
+      }
+    },
+    "city_claims": {
+      "4:8192": [],
+      "4:24578": [
+        [
+          0,
+          56
+        ]
+      ],
+      "4:16385": [
+        [
+          0,
+          113
+        ]
+      ]
+    }
+  },
+  "5": {
+    "proposals": {
+      "open": {
+        "4": {
+          "comment": "event",
+          "wants": [],
+          "from": 5,
+          "text": "There are riots taking place near the Greek city of Babylon. Our agents stand ready to add fuel to these fires, to stir up additional trouble.",
+          "turn": 285,
+          "data": 90120,
+          "options": [],
+          "gives": []
+        }
+      },
+      "closed": {
+        "24": "answered no on turn 341",
+        "25": "answered no on turn 344",
+        "26": "answered no on turn 351",
+        "21": "nobody answered it by the end of turn 331",
+        "22": "answered no on turn 336",
+        "23": "answered no on turn 340",
+        "28": "answered no on turn 362",
+        "1": "answered yes on turn 275",
+        "3": "nobody answered it by the end of turn 285",
+        "2": "answered yes on turn 275",
+        "5": "answered no on turn 286",
+        "6": "answered no on turn 288",
+        "9": "answered no on turn 294",
+        "8": "answered no on turn 293",
+        "11": "answered no on turn 296",
+        "10": "answered no on turn 295",
+        "13": "answered no on turn 301",
+        "12": "nobody answered it by the end of turn 298",
+        "15": "answered no on turn 302",
+        "14": "nobody answered it by the end of turn 302",
+        "17": "answered no on turn 308",
+        "16": "answered no on turn 303",
+        "19": "answered no on turn 310",
+        "18": "answered no on turn 309",
+        "31": "nobody answered it by the end of turn 364",
+        "30": "nobody answered it by the end of turn 363",
+        "35": "answered no on turn 375",
+        "34": "answered no on turn 372",
+        "33": "answered no on turn 369",
+        "32": "answered no on turn 368"
+      },
+      "next": 37
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 379
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        3,
+        6,
+        14,
+        18,
+        24
+      ],
+      "own_anarchy_until": 286,
+      "own_lock_until": 291,
+      "budget": [
+        70,
+        0,
+        30,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 5,
+      "civId": "CIVILIZATION_OTTOMAN",
+      "leaderId": "LEADER_MEHMED",
+      "turn": 378,
+      "start": 328,
+      "earlier": {
+        "founded": {
+          "count": 26,
+          "latest": "317 Ulm Yahuis"
+        },
+        "met": {
+          "count": 6,
+          "latest": "289 Yahuis"
+        },
+        "unit": {
+          "count": 97
+        },
+        "built": {
+          "count": 36
+        },
+        "trade with": {
+          "count": 7,
+          "latest": "319 Yahuis we gave peace got peace"
+        },
+        "war": {
+          "count": 16,
+          "latest": "323 Roosevelt vs Ramesses II"
+        },
+        "transfer": {
+          "count": 27,
+          "latest": "317 Athens Mehmed II to Roosevelt"
+        },
+        "battle": {
+          "count": 117,
+          "latest": "318 Mehmed II beat Ramesses II"
+        },
+        "peace": {
+          "count": 10,
+          "latest": "319 Yahuis with Mehmed II"
+        },
+        "tech": {
+          "count": 3,
+          "latest": "322 FUSION"
+        }
+      },
+      "recent": [
+        [
+          329,
+          "transfer Athens Roosevelt to Ramesses II"
+        ],
+        [
+          330,
+          "transfer Athens Ramesses II to Roosevelt | peace Ramesses II with Roosevelt"
+        ],
+        [
+          334,
+          "war Mehmed II vs Roosevelt | transfer Corinth Roosevelt to Mehmed II | transfer Athens Roosevelt to Mehmed II | battle Mehmed II beat Roo..."
+        ],
+        [
+          335,
+          "unit MODERN_ARMOR x3 | unit MARINE | unit MECHANIZED_INFANTRY | unit MOBILE_ARTILLERY"
+        ],
+        [
+          336,
+          "war Yahuis vs Mehmed II | transfer Dur-Kurigalzu Mehmed II to Yahuis | battle Roosevelt beat Mehmed II x3 | battle Mehmed II beat Rooseve..."
+        ],
+        [
+          337,
+          "war Ramesses II vs Mehmed II | battle Roosevelt beat Mehmed II x2 | battle Yahuis beat Mehmed II x4 | battle Mehmed II beat Yahuis x2 | u..."
+        ],
+        [
+          338,
+          "transfer Akkad Mehmed II to Ramesses II | transfer Sparta Roosevelt to Mehmed II | battle Ramesses II beat Mehmed II x4 | battle Mehmed I..."
+        ],
+        [
+          339,
+          "peace Mehmed II with Ramesses II | transfer Babylon Mehmed II to Yahuis | peace Yahuis with Mehmed II | trade with Ramesses II we gave pe..."
+        ],
+        [
+          340,
+          "unit MOBILE_ARTILLERY | unit MODERN_ARMOR x2"
+        ],
+        [
+          341,
+          "unit MODERN_ARMOR x2 | unit JET_FIGHTER | unit MOBILE_SAM"
+        ],
+        [
+          342,
+          "battle Mehmed II beat Roosevelt | unit STEALTH_BOMBER | unit MODERN_ARMOR | unit MECHANIZED_INFANTRY x2 | unit MISSILE_CRUISER"
+        ],
+        [
+          343,
+          "transfer Philadelphia Roosevelt to Mehmed II | battle Mehmed II beat Roosevelt x6 | unit TRANSPORT"
+        ],
+        [
+          344,
+          "unit MODERN_ARMOR x3 | unit STEALTH_BOMBER | unit MISSILE_CRUISER | built FORGE Mehmed II"
+        ],
+        [
+          345,
+          "unit GUNSHIP | unit MODERN_ARMOR | unit MOBILE_ARTILLERY x2 | unit MECHANIZED_INFANTRY | built BARRACKS Mehmed II"
+        ],
+        [
+          346,
+          "unit STEALTH_BOMBER | unit MODERN_ARMOR | unit TRANSPORT"
+        ],
+        [
+          347,
+          "unit PARATROOPER | unit JET_FIGHTER | unit MODERN_ARMOR x2 | unit MOBILE_ARTILLERY | unit MISSILE_CRUISER"
+        ],
+        [
+          348,
+          "unit JET_FIGHTER | unit MOBILE_ARTILLERY | unit MOBILE_SAM | unit MODERN_ARMOR | unit GUNSHIP | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          349,
+          "war Mehmed II vs Ramesses II | transfer Memphis Ramesses II to Mehmed II | war Yahuis vs Mehmed II | transfer Seville Mehmed II to Yahuis..."
+        ],
+        [
+          350,
+          "transfer Memphis Mehmed II to Ramesses II | peace Yahuis with Mehmed II | trade with Yahuis we gave peace got peace | battle Ramesses II ..."
+        ],
+        [
+          351,
+          "peace Mehmed II with Ramesses II | trade with Ramesses II we gave peace+150 gold got peace | unit MODERN_ARMOR x3 | unit MOBILE_ARTILLERY..."
+        ],
+        [
+          352,
+          "unit MOBILE_ARTILLERY | unit MODERN_ARMOR x2 | unit MARINE | built THEATRE Mehmed II"
+        ],
+        [
+          353,
+          "unit STEALTH_BOMBER | unit MODERN_ARMOR | unit TRANSPORT"
+        ],
+        [
+          354,
+          "tech FUTURE_TECH | unit JET_FIGHTER | unit STEALTH_BOMBER | unit MOBILE_ARTILLERY x4 | unit MODERN_ARMOR"
+        ],
+        [
+          355,
+          "unit STEALTH_BOMBER | unit MODERN_ARMOR x3 | built FORGE Mehmed II"
+        ],
+        [
+          356,
+          "unit JET_FIGHTER | unit STEALTH_BOMBER | unit MOBILE_SAM | built BARRACKS Mehmed II"
+        ],
+        [
+          357,
+          "unit MOBILE_ARTILLERY | unit MOBILE_SAM | unit MECHANIZED_INFANTRY x2 | unit MODERN_ARMOR"
+        ],
+        [
+          358,
+          "unit JET_FIGHTER x2 | unit MODERN_ARMOR | unit MOBILE_ARTILLERY"
+        ],
+        [
+          359,
+          "unit JET_FIGHTER x2 | unit MODERN_ARMOR | unit GUNSHIP | unit MOBILE_ARTILLERY | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          360,
+          "unit MODERN_ARMOR x2 | unit JET_FIGHTER | built BUNKER Mehmed II"
+        ],
+        [
+          361,
+          "war Mehmed II vs Ramesses II | transfer Akkad Ramesses II to Mehmed II | battle Mehmed II beat Ramesses II x15 | battle Ramesses II beat ..."
+        ],
+        [
+          362,
+          "battle Ramesses II beat Mehmed II | unit MODERN_ARMOR | unit JET_FIGHTER | unit MOBILE_ARTILLERY"
+        ],
+        [
+          363,
+          "unit MODERN_ARMOR x2 | unit MOBILE_SAM x2 | unit MISSILE_CRUISER x2"
+        ],
+        [
+          364,
+          "unit JET_FIGHTER | unit MODERN_ARMOR"
+        ],
+        [
+          365,
+          "unit MOBILE_SAM"
+        ],
+        [
+          367,
+          "battle Ramesses II beat Mehmed II | unit MOBILE_ARTILLERY | unit MODERN_ARMOR | built OTTOMAN_HAMMAM Mehmed II"
+        ],
+        [
+          368,
+          "battle Mehmed II beat Ramesses II x2 | unit STEALTH_BOMBER | unit GUNSHIP | unit MOBILE_SAM"
+        ],
+        [
+          369,
+          "battle Ramesses II beat Mehmed II"
+        ],
+        [
+          370,
+          "unit STEALTH_BOMBER | unit TRANSPORT"
+        ],
+        [
+          371,
+          "unit MISSILE_CRUISER x2 | unit GUNSHIP | unit MODERN_ARMOR | unit MOBILE_ARTILLERY | built COAL_PLANT Mehmed II"
+        ],
+        [
+          372,
+          "unit STEALTH_BOMBER | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          373,
+          "unit MODERN_ARMOR | built GRANARY Mehmed II"
+        ],
+        [
+          374,
+          "battle Mehmed II beat Ramesses II x7 | battle Ramesses II beat Mehmed II x5 | unit STEALTH_BOMBER | unit MODERN_ARMOR | unit MOBILE_ARTIL..."
+        ],
+        [
+          375,
+          "battle Ramesses II beat Mehmed II | unit JET_FIGHTER | unit MOBILE_ARTILLERY | unit MODERN_ARMOR | built BARRACKS Mehmed II"
+        ],
+        [
+          376,
+          "war Yahuis vs Mehmed II | transfer Akkad Mehmed II to Yahuis | battle Yahuis beat Mehmed II x17 | battle Mehmed II beat Yahuis x2 | unit ..."
+        ],
+        [
+          377,
+          "transfer Philadelphia Mehmed II to Yahuis | transfer Edirne Mehmed II to Yahuis | transfer Barcelona Mehmed II to Yahuis | battle Yahuis ..."
+        ]
+      ]
+    },
+    "claims": {
+      "1081359": {
+        "target": null
+      },
+      "90122": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1040406": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "1482821": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1826894": {
+        "target": null
+      },
+      "1228882": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1605730": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "507935": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "1695853": {
+        "target": null
+      },
+      "901184": {
+        "target": null
+      },
+      "2097224": {
+        "target": null
+      },
+      "2285604": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "524325": {
+        "target": [
+          15,
+          13
+        ]
+      },
+      "835640": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1007658": {
+        "target": null
+      },
+      "1745011": {
+        "target": null
+      },
+      "1810511": {
+        "target": null
+      },
+      "327706": {
+        "target": null
+      },
+      "1433612": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1925177": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "303128": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "2220106": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "139275": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "1613923": {
+        "target": null
+      },
+      "1376340": {
+        "target": null
+      },
+      "958534": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "2556013": {
+        "target": null
+      },
+      "1802314": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "188429": {
+        "target": [
+          19,
+          19
+        ]
+      },
+      "278550": {
+        "target": [
+          21,
+          11
+        ]
+      },
+      "1581151": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1048629": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1630309": {
+        "target": null
+      },
+      "98304": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1704046": {
+        "target": null
+      },
+      "942148": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "237579": {
+        "target": null
+      },
+      "565279": {
+        "target": null
+      },
+      "2457636": {
+        "target": null
+      },
+      "1417278": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "1138761": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1400904": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1171533": {
+        "target": [
+          28,
+          8
+        ]
+      },
+      "1499222": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1245236": {
+        "target": [
+          30,
+          14
+        ]
+      },
+      "761900": {
+        "target": null
+      },
+      "81929": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1155147": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1196034": {
+        "target": null
+      },
+      "1024023": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "2080786": {
+        "target": null
+      },
+      "1892465": {
+        "target": null
+      },
+      "163854": {
+        "target": [
+          23,
+          16
+        ]
+      },
+      "720946": {
+        "target": null
+      },
+      "1278026": {
+        "target": null
+      },
+      "983099": {
+        "target": null
+      },
+      "466981": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "2539631": {
+        "target": null
+      },
+      "335899": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "1941604": {
+        "target": null
+      },
+      "1818652": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "1720432": {
+        "target": null
+      },
+      "745494": {
+        "target": null
+      },
+      "499742": {
+        "target": null
+      },
+      "106497": {
+        "target": [
+          23,
+          16
+        ]
+      },
+      "2334778": {
+        "target": null
+      },
+      "2506873": {
+        "target": null
+      },
+      "294935": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "1794131": {
+        "target": null
+      },
+      "1491029": {
+        "target": null
+      },
+      "1212496": {
+        "target": null
+      },
+      "2375735": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          15,
+          19,
+          9
+        ]
+      },
+      "884798": {
+        "target": null
+      },
+      "1540186": {
+        "target": null
+      },
+      "491534": {
+        "target": null
+      },
+      "1294420": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "729139": {
+        "target": null
+      },
+      "319513": {
+        "target": null
+      },
+      "2015338": {
+        "target": null
+      },
+      "1548379": {
+        "target": null
+      },
+      "557076": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1916945": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "966716": {
+        "target": null
+      },
+      "442404": {
+        "target": [
+          27,
+          13
+        ]
+      },
+      "999437": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1851468": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1089587": {
+        "target": null
+      },
+      "1327187": {
+        "target": null
+      },
+      "655402": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "475174": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "2269241": {
+        "target": null
+      },
+      "311308": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "1966116": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "1777691": {
+        "target": null
+      },
+      "1015826": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "417825": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "532507": {
+        "target": null
+      },
+      "2416704": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "892991": {
+        "target": null
+      },
+      "1564765": {
+        "target": null
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "2465833": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "2031686": {
+        "target": null
+      },
+      "2392096": {
+        "target": null
+      },
+      "1769547": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "1409090": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1957912": {
+        "target": null
+      },
+      "860219": {
+        "target": null
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "1114127": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "2007142": {
+        "target": [
+          25,
+          14
+        ]
+      },
+      "2072588": {
+        "target": null
+      },
+      "2170999": {
+        "target": null
+      },
+      "925762": {
+        "target": null
+      },
+      "1761397": {
+        "target": null
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "196619": {
+        "target": null
+      },
+      "1654888": {
+        "target": null
+      },
+      "1712239": {
+        "target": null
+      },
+      "2039841": {
+        "target": null
+      },
+      "1368142": {
+        "target": null
+      },
+      "598027": {
+        "target": null
+      },
+      "286732": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "1982506": {
+        "target": null
+      },
+      "204816": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "2433109": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "2187385": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "401429": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "385041": {
+        "target": null
+      },
+      "2326654": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1318989": {
+        "target": null
+      },
+      "581668": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1990686": {
+        "target": null
+      },
+      "1687660": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1146954": {
+        "target": [
+          17,
+          16
+        ]
+      },
+      "2342951": {
+        "target": null
+      },
+      "1237075": {
+        "target": [
+          28,
+          8
+        ]
+      },
+      "991249": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "2236431": {
+        "target": null
+      },
+      "1441863": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "253972": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "1056838": {
+        "target": null
+      },
+      "2056265": {
+        "target": null
+      },
+      "2310268": {
+        "target": null
+      },
+      "2064450": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1064991": {
+        "target": [
+          28,
+          8
+        ]
+      },
+      "1884258": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1523800": {
+        "target": null
+      },
+      "114690": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "606210": {
+        "target": [
+          31,
+          14
+        ]
+      },
+      "2277431": {
+        "target": null
+      },
+      "794642": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "2408529": {
+        "target": null
+      },
+      "688174": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1384490": {
+        "target": null
+      },
+      "1286211": {
+        "target": [
+          15,
+          13
+        ]
+      },
+      "147468": {
+        "target": [
+          28,
+          11
+        ]
+      },
+      "2130027": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "753709": {
+        "target": null
+      },
+      "1646695": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "802869": {
+        "target": null
+      },
+      "409632": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1458243": {
+        "target": null
+      },
+      "245779": {
+        "target": null
+      },
+      "2482282": {
+        "target": null
+      },
+      "1597537": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1261596": {
+        "target": null
+      },
+      "270357": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "540695": {
+        "target": null
+      },
+      "827410": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "933955": {
+        "target": [
+          31,
+          15
+        ]
+      },
+      "1163340": {
+        "target": [
+          28,
+          8
+        ]
+      },
+      "2113549": {
+        "target": [
+          27,
+          16
+        ]
+      },
+      "917569": {
+        "target": null
+      },
+      "2351215": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1589344": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1876057": {
+        "target": null
+      },
+      "516125": {
+        "target": null
+      },
+      "483349": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "393229": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "2498686": {
+        "target": [
+          27,
+          16
+        ]
+      },
+      "1753204": {
+        "target": null
+      },
+      "770079": {
+        "target": null
+      },
+      "2211862": {
+        "target": null
+      },
+      "2424939": {
+        "target": null
+      },
+      "1466430": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "2359345": {
+        "target": null
+      },
+      "1859629": {
+        "target": null
+      },
+      "630823": {
+        "target": null
+      },
+      "2383938": {
+        "target": null
+      },
+      "1310751": {
+        "target": null
+      },
+      "1351725": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "663595": {
+        "target": null
+      },
+      "852026": {
+        "target": null
+      },
+      "1835088": {
+        "target": null
+      },
+      "131083": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "2596936": {
+        "target": null
+      },
+      "1949730": {
+        "target": null
+      },
+      "155661": {
+        "target": null
+      },
+      "352285": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "843833": {
+        "target": [
+          31,
+          14
+        ]
+      },
+      "2023516": {
+        "target": null
+      },
+      "2154537": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "1736818": {
+        "target": null
+      },
+      "344092": {
+        "target": null
+      },
+      "614424": {
+        "target": null
+      },
+      "2105398": {
+        "target": null
+      },
+      "819255": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "622611": {
+        "target": null
+      },
+      "1900626": {
+        "target": null
+      },
+      "1187897": {
+        "target": [
+          15,
+          13
+        ]
+      },
+      "1450021": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "639016": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1908785": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "360478": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "376852": {
+        "target": null
+      },
+      "1269821": {
+        "target": null
+      },
+      "2203663": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "909325": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "737332": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1032236": {
+        "target": null
+      },
+      "712753": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1785906": {
+        "target": null
+      },
+      "589852": {
+        "target": null
+      },
+      "2523232": {
+        "target": null
+      },
+      "434211": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1474617": {
+        "target": null
+      },
+      "262164": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "1122315": {
+        "target": null
+      },
+      "647209": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          15,
+          16,
+          11
+        ]
+      },
+      "1622116": {
+        "target": [
+          16,
+          12
+        ]
+      },
+      "1572958": {
+        "target": null
+      },
+      "2146344": {
+        "target": null
+      },
+      "229394": {
+        "target": null
+      },
+      "1359910": {
+        "target": [
+          27,
+          16
+        ]
+      },
+      "1531993": {
+        "target": [
+          27,
+          10
+        ]
+      },
+      "1998925": {
+        "target": null
+      },
+      "786450": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "172047": {
+        "target": null
+      },
+      "2162806": {
+        "target": null
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1728625": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1679467": {
+        "target": [
+          16,
+          11
+        ]
+      },
+      "1425492": {
+        "target": null
+      },
+      "213009": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "1253406": {
+        "target": null
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1073185": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "1105931": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "426018": {
+        "target": null
+      },
+      "778270": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "876605": {
+        "target": [
+          31,
+          15
+        ]
+      },
+      "2400308": {
+        "target": null
+      },
+      "950341": {
+        "target": null
+      },
+      "1933387": {
+        "target": [
+          22,
+          11
+        ]
+      },
+      "1204303": {
+        "target": null
+      },
+      "974919": {
+        "target": [
+          15,
+          13
+        ]
+      },
+      "368671": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "180238": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "2089065": {
+        "target": null
+      },
+      "65543": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "1638502": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "696367": {
+        "target": null
+      },
+      "868412": {
+        "target": null
+      },
+      "2048103": {
+        "target": null
+      },
+      "1867813": {
+        "target": null
+      },
+      "548902": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "573473": {
+        "target": null
+      },
+      "704560": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "221202": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "1974333": {
+        "target": null
+      },
+      "811062": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "1220689": {
+        "target": null
+      },
+      "1302604": {
+        "target": null
+      },
+      "73736": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "2441308": {
+        "target": [
+          19,
+          9
+        ]
+      },
+      "122881": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "450587": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "1663081": {
+        "target": [
+          16,
+          14
+        ]
+      }
+    },
+    "city_claims": {
+      "5:57350": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:147464": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:90120": [
+        [
+          0,
+          81
+        ]
+      ],
+      "5:8192": [
+        [
+          0,
+          80
+        ]
+      ],
+      "5:40964": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:16385": [
+        [
+          0,
+          80
+        ]
+      ],
+      "5:98313": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:81927": [
+        [
+          0,
+          88
+        ]
+      ],
+      "5:131078": [
+        [
+          3,
+          0
+        ]
+      ],
+      "5:155658": [
+        [
+          1,
+          51
+        ]
+      ],
+      "5:122885": [
+        [
+          0,
+          88
+        ]
+      ],
+      "5:32771": [
+        [
+          0,
+          88
+        ]
+      ],
+      "5:24578": [],
+      "5:73733": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:49157": [
+        [
+          1,
+          28
+        ]
+      ],
+      "5:106506": [
+        [
+          0,
+          80
+        ]
+      ],
+      "5:139273": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:114693": [
+        [
+          0,
+          56
+        ]
+      ],
+      "5:163850": [
+        [
+          1,
+          30
+        ]
+      ],
+      "5:65543": [
+        [
+          1,
+          51
+        ]
+      ]
+    }
+  },
+  "6": {
+    "offers": {
+      "open": {},
+      "next": 3
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "11": "answered no on turn 309",
+        "10": "answered no on turn 308",
+        "13": "answered no on turn 318",
+        "12": "answered yes on turn 310",
+        "15": "answered yes on turn 319",
+        "21": "answered no on turn 342",
+        "17": "answered no on turn 327",
+        "16": "answered no on turn 326",
+        "19": "answered no on turn 336",
+        "18": "answered yes on turn 330",
+        "1": "answered yes on turn 279",
+        "3": "answered yes on turn 289",
+        "2": "answered yes on turn 286",
+        "5": "answered no on turn 295",
+        "4": "answered no on turn 294",
+        "6": "nobody answered it by the end of turn 298",
+        "20": "answered no on turn 339",
+        "8": "answered yes on turn 302"
+      },
+      "next": 23
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 343
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        14,
+        18,
+        24
+      ],
+      "own_anarchy_until": 323,
+      "own_lock_until": 328,
+      "budget": [
+        40,
+        0,
+        60,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 6,
+      "civId": "CIVILIZATION_AMERICA",
+      "leaderId": "LEADER_FRANKLIN_ROOSEVELT",
+      "turn": 339,
+      "start": 289,
+      "earlier": {
+        "founded": {
+          "count": 22,
+          "latest": "279 Nuremberg Yahuis"
+        },
+        "unit": {
+          "count": 20
+        },
+        "met": {
+          "count": 6,
+          "latest": "284 Isabella"
+        },
+        "built": {
+          "count": 2
+        },
+        "trade with": {
+          "count": 4,
+          "latest": "286 Yahuis we gave defensive pact+open borders got defensive pact+open borders"
+        },
+        "transfer": {
+          "count": 6,
+          "latest": "287 Dur-Kurigalzu Hammurabi to Ramesses II"
+        },
+        "tech": {
+          "count": 1,
+          "latest": "288 STEALTH"
+        },
+        "peace": {
+          "count": 1,
+          "latest": "288 Isabella with Pericles"
+        }
+      },
+      "recent": [
+        [
+          289,
+          "trade with Isabella we gave open borders got open borders | founded Philadelphia Roosevelt | unit MISSILE_CRUISER"
+        ],
+        [
+          290,
+          "transfer Seville Isabella to Mehmed II | deal ended | unit TRANSPORT | unit MECHANIZED_INFANTRY | unit STEALTH_BOMBER | built CORPORATION..."
+        ],
+        [
+          291,
+          "war Pericles vs Ramesses II | war Roosevelt vs Pericles | unit TRANSPORT | unit WORKBOAT"
+        ],
+        [
+          292,
+          "transfer Sparta Pericles to Roosevelt | transfer Thebes Ramesses II to Pericles | war Mehmed II vs Pericles | battle Roosevelt beat Peric..."
+        ],
+        [
+          293,
+          "transfer Thebes Pericles to Ramesses II | peace Pericles with Ramesses II | unit MOBILE_SAM | unit MODERN_ARMOR"
+        ],
+        [
+          294,
+          "battle Pericles beat Roosevelt x2 | battle Roosevelt beat Pericles | unit MODERN_ARMOR | unit STEALTH_BOMBER"
+        ],
+        [
+          295,
+          "transfer Corinth Pericles to Mehmed II | tech GENETICS | founded Augsburg Yahuis | battle Roosevelt beat Pericles x3 | battle Pericles be..."
+        ],
+        [
+          296,
+          "transfer Athens Pericles to Mehmed II | unit MODERN_ARMOR | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          297,
+          "war Roosevelt vs Mehmed II | transfer Athens Mehmed II to Roosevelt | battle Roosevelt beat Mehmed II x3 | unit MOBILE_ARTILLERY | built ..."
+        ],
+        [
+          298,
+          "peace Roosevelt with Pericles | war Yahuis vs Roosevelt | transfer New York Roosevelt to Yahuis | trade with Pericles we gave peace got p..."
+        ],
+        [
+          299,
+          "transfer Seville Mehmed II to Pericles | transfer Athens Roosevelt to Mehmed II | transfer Washington Roosevelt to Yahuis | battle Roosev..."
+        ],
+        [
+          300,
+          "transfer Boston Roosevelt to Yahuis | battle Roosevelt beat Mehmed II | battle Mehmed II beat Roosevelt | battle Yahuis beat Roosevelt x2"
+        ],
+        [
+          301,
+          "transfer Seville Pericles to Mehmed II | peace Yahuis with Roosevelt | trade with Yahuis we gave peace got peace | battle Roosevelt beat ..."
+        ],
+        [
+          302,
+          "peace Mehmed II with Roosevelt | trade with Mehmed II we gave peace+Genetics got peace | unit MECHANIZED_INFANTRY | built MILITARY_ACADEM..."
+        ],
+        [
+          303,
+          "war Ramesses II vs Pericles | transfer Akkad Pericles to Ramesses II | transfer Babylon Pericles to Mehmed II | trade with Pericles we ga..."
+        ],
+        [
+          304,
+          "war Mehmed II vs Ramesses II | unit ARTILLERY"
+        ],
+        [
+          305,
+          "transfer Akkad Ramesses II to Mehmed II | founded Mainz Yahuis"
+        ],
+        [
+          306,
+          "war Roosevelt vs Ramesses II | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          308,
+          "battle Roosevelt beat Ramesses II x2"
+        ],
+        [
+          309,
+          "transfer Dur-Kurigalzu Ramesses II to Mehmed II | battle Roosevelt beat Ramesses II | built AIRPORT Roosevelt"
+        ],
+        [
+          310,
+          "peace Ramesses II with Roosevelt | trade with Ramesses II we gave peace got peace+200 gold | trade with Yahuis we gave open borders+15 go..."
+        ],
+        [
+          311,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          312,
+          "war Roosevelt vs Mehmed II | war Yahuis vs Mehmed II | transfer Athens Mehmed II to Roosevelt | battle Roosevelt beat Mehmed II | unit GU..."
+        ],
+        [
+          313,
+          "transfer Athens Roosevelt to Mehmed II | battle Mehmed II beat Roosevelt x3 | unit STEALTH_BOMBER"
+        ],
+        [
+          314,
+          "transfer Corinth Mehmed II to Roosevelt | battle Roosevelt beat Mehmed II | built CORPORATION_5 Yahuis"
+        ],
+        [
+          315,
+          "battle Roosevelt beat Mehmed II | unit JET_FIGHTER | unit GUNSHIP | built BROADWAY Yahuis"
+        ],
+        [
+          316,
+          "battle Roosevelt beat Mehmed II"
+        ],
+        [
+          317,
+          "transfer Athens Mehmed II to Roosevelt | battle Roosevelt beat Mehmed II x2 | founded Ulm Yahuis"
+        ],
+        [
+          318,
+          "unit GUNSHIP"
+        ],
+        [
+          319,
+          "peace Mehmed II with Ramesses II | peace Mehmed II with Roosevelt | peace Yahuis with Mehmed II | trade with Mehmed II we gave peace got ..."
+        ],
+        [
+          321,
+          "unit MOBILE_ARTILLERY | unit MODERN_ARMOR"
+        ],
+        [
+          322,
+          "built EIFFEL_TOWER Yahuis"
+        ],
+        [
+          323,
+          "war Roosevelt vs Ramesses II"
+        ],
+        [
+          324,
+          "battle Ramesses II beat Roosevelt x2 | battle Roosevelt beat Ramesses II x2 | unit MODERN_ARMOR | unit MECHANIZED_INFANTRY | built THEATR..."
+        ],
+        [
+          325,
+          "battle Ramesses II beat Roosevelt | battle Roosevelt beat Ramesses II x4 | unit MOBILE_ARTILLERY"
+        ],
+        [
+          326,
+          "battle Roosevelt beat Ramesses II | battle Ramesses II beat Roosevelt x2 | unit STEALTH_BOMBER | built THEATRE Roosevelt"
+        ],
+        [
+          327,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          328,
+          "battle Roosevelt beat Ramesses II x6 | battle Ramesses II beat Roosevelt"
+        ],
+        [
+          329,
+          "transfer Athens Roosevelt to Ramesses II | battle Roosevelt beat Ramesses II | battle Ramesses II beat Roosevelt | unit MISSILE_CRUISER |..."
+        ],
+        [
+          330,
+          "transfer Athens Ramesses II to Roosevelt | peace Ramesses II with Roosevelt | trade with Ramesses II we gave peace got peace+150 gold | b..."
+        ],
+        [
+          331,
+          "unit MECHANIZED_INFANTRY | unit MODERN_ARMOR"
+        ],
+        [
+          332,
+          "unit JET_FIGHTER | unit MODERN_ARMOR"
+        ],
+        [
+          333,
+          "unit MOBILE_ARTILLERY | unit WORKBOAT | built THEATRE Roosevelt | built BARRACKS Roosevelt"
+        ],
+        [
+          334,
+          "war Mehmed II vs Roosevelt | transfer Corinth Roosevelt to Mehmed II | transfer Athens Roosevelt to Mehmed II | battle Mehmed II beat Roo..."
+        ],
+        [
+          335,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          336,
+          "war Yahuis vs Mehmed II | transfer Dur-Kurigalzu Mehmed II to Yahuis | battle Roosevelt beat Mehmed II x3 | battle Mehmed II beat Rooseve..."
+        ],
+        [
+          337,
+          "war Ramesses II vs Mehmed II | battle Roosevelt beat Mehmed II x2 | unit AMERICAN_NAVY_SEAL"
+        ],
+        [
+          338,
+          "transfer Akkad Mehmed II to Ramesses II | transfer Sparta Roosevelt to Mehmed II | battle Mehmed II beat Roosevelt x8"
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "245781": {
+        "target": [
+          16,
+          13
+        ]
+      },
+      "737291": {
+        "target": [
+          31,
+          15
+        ]
+      },
+      "761856": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "327708": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "196624": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "712735": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "638991": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "565274": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "606241": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "573445": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "679969": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "385026": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "368653": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "360480": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "163853": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "614430": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "106496": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "294937": {
+        "target": null
+      },
+      "655393": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "319516": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "131073": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "442375": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "589824": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "720906": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "663573": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "458760": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "548868": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "704520": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "114690": {
+        "target": null
+      },
+      "475161": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "688143": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "401420": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "499724": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "278552": {
+        "target": [
+          30,
+          14
+        ]
+      },
+      "253974": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          27,
+          -1,
+          -1
+        ]
+      },
+      "147467": {
+        "target": null
+      },
+      "696331": {
+        "target": [
+          32,
+          14
+        ]
+      },
+      "532482": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "335901": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "204817": {
+        "target": [
+          9,
+          15
+        ]
+      },
+      "311323": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "598030": {
+        "target": [
+          17,
+          16
+        ]
+      },
+      "581648": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "270359": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "139264": {
+        "target": null
+      },
+      "393227": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "483345": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "180238": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          17,
+          10
+        ]
+      },
+      "729104": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "434184": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "671766": {
+        "target": null
+      },
+      "557088": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "622608": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "491542": {
+        "target": [
+          27,
+          14
+        ]
+      },
+      "647197": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "352287": {
+        "target": null
+      },
+      "155660": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "344094": {
+        "target": [
+          18,
+          16
+        ]
+      },
+      "630799": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "745500": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "466948": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "286743": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "516118": {
+        "target": [
+          16,
+          14
+        ]
+      },
+      "770048": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "778267": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "753676": {
+        "target": [
+          31,
+          15
+        ]
+      },
+      "262166": {
+        "target": null
+      },
+      "450578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "409611": {
+        "target": null
+      },
+      "229396": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "172046": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "507915": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          22,
+          19
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "376862": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "237588": {
+        "target": null
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          13,
+          -1
+        ]
+      },
+      "540702": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          31,
+          -1,
+          -1
+        ]
+      },
+      "221203": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "303130": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "524316": {
+        "target": [
+          17,
+          16
+        ]
+      },
+      "213010": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "73736": {
+        "target": null
+      },
+      "122881": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "188431": {
+        "target": [
+          16,
+          14
+        ]
+      }
+    },
+    "city_claims": {
+      "6:81920": [
+        [
+          1,
+          7
+        ]
+      ],
+      "6:40964": [
+        [
+          0,
+          80
+        ],
+        [
+          0,
+          88
+        ]
+      ],
+      "6:24578": [
+        [
+          0,
+          56
+        ]
+      ],
+      "6:16385": [],
+      "6:73728": [
+        [
+          0,
+          80
+        ]
+      ],
+      "6:32771": [
+        [
+          0,
+          81
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "6:65538": [
+        [
+          1,
+          13
+        ]
+      ],
+      "6:57346": [
+        [
+          0,
+          88
+        ]
+      ],
+      "6:8192": []
+    }
+  }
+}

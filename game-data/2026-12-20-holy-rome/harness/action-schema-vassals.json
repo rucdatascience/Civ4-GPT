@@ -1,0 +1,1373 @@
+{
+  "type": "object",
+  "properties": {
+    "actions": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "description": "Review our empire and visible opponents.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "status"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read the revealed tiles and settlement sites around X, Y. North increases Y.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "area"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer"
+                  },
+                  "y": {
+                    "type": "integer"
+                  },
+                  "r": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "r"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect one revealed tile.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "tile"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer"
+                  },
+                  "y": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect a known city by its exact name.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "city"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect a leader by name, civilization, or player number as text.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "player"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect one of our units.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "unit"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "List legal named orders for one of our units. Supply both target coordinates to check actions such as recon, ranged bombardment or airlift for that plot.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "actions"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "x": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "y": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Estimate an attack on the tile, optionally for a specific unit.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "odds"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer"
+                  },
+                  "y": {
+                    "type": "integer"
+                  },
+                  "id": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Move to x,y now. An attack requires attack=true. For each peacefully exploring scout or warrior, give up to three FUTURE turn steps in trail, each an ordered list of compass headings, e.g. [\"NE,N,E\",\"E,NE,SE\",\"SE,E,S\"]. Use null for other moves.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "move"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "x": {
+                    "type": "integer"
+                  },
+                  "y": {
+                    "type": "integer"
+                  },
+                  "stack": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "attack": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "trail": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "x",
+                  "y",
+                  "stack",
+                  "attack",
+                  "trail"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Issue a named order returned by actions, such as FOUND, FORTIFY or BUILD_FARM. Use x and y for a tile and unit for a friendly unit target.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "do"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "action": {
+                    "type": "string"
+                  },
+                  "x": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "y": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "target": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "queue": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stack": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "action",
+                  "x",
+                  "y",
+                  "unit",
+                  "target",
+                  "queue",
+                  "stack"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "List currently legal technologies if tech is null. Otherwise choose or queue that technology.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "research"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "tech": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "queue": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "tech",
+                  "queue"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Set item in a city by name or use \"@new\" for the city just founded in place. A null item lists production options. Set queue or check only if needed.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "build"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "item": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "queue": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "first": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "check": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "item",
+                  "queue",
+                  "first",
+                  "check"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect hurry options, or use buy or whip with how.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "hurry"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "how": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "how"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Manage citizens. Enter the city name words followed by X Y, specialist and count (+1), or auto. City name alone shows assignments.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "work"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "words": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "words"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "With null show budget, or set slider pairs e.g. [\"research\",\"70\",\"gold\",\"30\"].",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "budget"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "set": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "set"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect civics if names is null, or adopt the listed civics.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "civics"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "names": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "names"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Inspect state religion if name is null, or adopt this religion. Use \"none\" to drop it.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "religion"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read the Civilopedia for an item, optionally show the tech path.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "rules"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "path"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read the latest messages delivered to our leader.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "chat"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "count"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Send in-game diplomatic text. Use an exact known leader with to, or null for public in-game chat.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "say"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read known diplomatic relations.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "relations"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read incoming deals, requests, elections, events and free technology choices.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "proposals"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Answer a proposal ID. Use yes/no, the displayed option, or its number as text.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "answer"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "answer": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "answer"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Review the legal items for a trade with the known player.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "tradeable"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "player": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "player"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Offer a deal based on tradeable. Use gold:<amount>, gold_per_turn:<amount>, tech:<name>, resource:<name>, city:<name>, war:<player>, peace_with:<player>, or a bare treaty name such as open_borders, vassal, surrender or peace. Omit explanations shown in parentheses.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "offer"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "player": {
+                    "type": "string"
+                  },
+                  "give": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "get": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "player",
+                  "give",
+                  "get"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Review unanswered outbound deals.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "offers"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read ongoing deals.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "deals"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Cancel a deal. For peaceful independence use the exact subject.deal number as text when can_leave is true.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "cancel"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "what": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "what"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "As a subject, break your vassal treaty and declare WAR on your master. Use subject.deal and master slot subject.other only when armed_revolt is true. No peaceful-release requirement.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "revolt"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "deal": {
+                    "type": "integer"
+                  },
+                  "master": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "deal",
+                  "master"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Declare war against a known leader. Set check=true to preview only.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "war"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "player": {
+                    "type": "string"
+                  },
+                  "check": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "player",
+                  "check"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Raze one of our recently captured cities, if allowed.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "raze"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Review espionage with both fields null, or provide both a known leader and its spending weight.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "espionage"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "leader": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "weight": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "leader",
+                  "weight"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Read victory conditions and progress.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "victory"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Review the space race screen, or launch if launch=true and we can launch.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "spaceship"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {
+                  "launch": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "launch"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "Review current voting bodies. Use proposals and answer to respond to a vote.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "votes"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "description": "End our civilization’s turn after issuing the necessary game orders.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "ready"
+                ]
+              },
+              "args": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "args"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "actions"
+  ],
+  "additionalProperties": false
+}
