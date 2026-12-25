@@ -79,19 +79,29 @@ async function startServer(fast) {
   const cwd = await mkdtemp(join(tmpdir(), 'civai-roles-'));
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => allowedEnvironment.has(k.toUpperCase())));
   const child = spawn(exe, serverArgs(fast), { cwd, env, windowsHide:true, shell:false, stdio:['pipe','pipe','ignore'] });
+  return openGameTransport(child, cwd, () => rmdir(cwd));
+}
+
+const interruption = Symbol('pending cancellation');
+const interruptGrace = 1500;
+
+// Kept separate from process startup so offline tests exercise the actual
+// event routing, including delayed terminal events and stale replies.
+export async function openGameTransport(child, cwd, cleanup = async () => {}) {
   const pending = new Map();
   const active = new Map();
+  const expiredTurns = new Set();
   let serial = 0;
   let stopped = false;
   const closed = new Promise(resolve => child.once('close', () => {
     stop();
-    rmdir(cwd).catch(() => {}).finally(resolve);
+    cleanup().catch(() => {}).finally(resolve);
   }));
   function stop(err = new Error('Codex game session closed.')) {
     if (stopped) return;
     stopped = true;
     for (const p of pending.values()) p.reject(err);
-    for (const p of active.values()) p.reject(err);
+    for (const p of active.values()) { p.interrupted?.(false); p.reject(err); }
     pending.clear();
     active.clear();
     child.stdin.end();
@@ -117,14 +127,21 @@ async function startServer(fast) {
   }
   function handleEvent(track, method, params) {
     const id = params.turnId ?? params.turn?.id;
-    if (id !== track.id) return;
+    if (id !== track.id || (params.turn && params.turn.id !== track.id)) return;
+    // The deadline already expired. Never accept more output for this turn.
     const item = params.item;
-    if (method === 'item/started' || method === 'item/completed') {
-      if (!['userMessage','agentMessage','reasoning','contextCompaction'].includes(item?.type)) {
-        track.reject(new Error('Unexpected tool or action in the isolated game thread.'));
-      } else if (method === 'item/completed' && item.type === 'agentMessage') {
-        track.text = item.text;
-      }
+    if ((method === 'item/started' || method === 'item/completed') &&
+        !['userMessage','agentMessage','reasoning','contextCompaction'].includes(item?.type)) {
+      track.interrupted?.(false);
+      track.reject(new Error('Unexpected tool or action in the isolated game thread.'));
+      return;
+    }
+    if (track.interrupted) {
+      if (method === 'turn/completed') track.interrupted(params.turn?.status === 'interrupted');
+      return;
+    }
+    if (method === 'item/completed' && item.type === 'agentMessage') {
+      track.text = item.text;
     } else if (method === 'thread/tokenUsage/updated') {
       track.usage = params.tokenUsage?.last;
     } else if (method === 'turn/completed') {
@@ -162,27 +179,54 @@ async function startServer(fast) {
     }
   });
 
+  // The interrupt RPC only acknowledges receipt. Reuse requires the matching
+  // terminal event as well. Run this in the background, outside the expired
+  // decision budget. A same-seat retry will wait only for the bounded drain.
+  async function interrupt(threadId, track) {
+    expiredTurns.add(JSON.stringify([threadId,track.id]));
+    const terminal = Promise.withResolvers();
+    track.interrupted = terminal.resolve;
+    const timer = setTimeout(() => terminal.resolve(false), interruptGrace);
+    try {
+      const ack = await request('turn/interrupt',{threadId,turnId:track.id},interruptGrace);
+      if (!ack || typeof ack !== 'object' || Array.isArray(ack) || ack.success === false) return false;
+      return await terminal.promise;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+      if (active.get(threadId) === track) active.delete(threadId);
+    }
+  }
   async function run(threadId, text, effort, timeoutMs, schema = actionSchema) {
     if (active.has(threadId)) throw new Error('Turn already in progress.');
     const {promise,resolve,reject} = Promise.withResolvers();
     const track = {resolve,reject,early:[]};
     active.set(threadId,track);
-    const timer = setTimeout(() => reject(new Error('GPT game decision timed out.')),timeoutMs);
+    const expired = new Error('GPT game decision timed out.');
+    const timer = setTimeout(() => reject(expired),timeoutMs);
     request('turn/start', { threadId, effort, outputSchema:schema,
       input:[{type:'text',text}] }).then((reply) => {
       track.id = reply?.turn?.id;
-      if (!track.id) throw new Error('Missing Codex game turn ID.');
+      if (!track.id || typeof track.id !== 'string') throw new Error('Missing Codex game turn ID.');
+      if (expiredTurns.has(JSON.stringify([threadId,track.id]))) throw new Error('Reused expired game turn ID.');
+      if (active.get(threadId) !== track) {
+        // The deadline preceded the start reply. This thread is never reused.
+        request('turn/interrupt',{threadId,turnId:track.id},interruptGrace).catch(() => {});
+        return;
+      }
       for (const e of track.early) handleEvent(track,e.method,e.params);
       track.early.length = 0;
     }).catch(reject);
     try {
       return await promise;
     } catch (error) {
-      if (track.id) request('turn/interrupt',{threadId,turnId:track.id},3000).catch(() => {});
+      if (track.id && error === expired) error[interruption] = interrupt(threadId, track);
+      else if (track.id) request('turn/interrupt',{threadId,turnId:track.id},3000).catch(() => {});
       throw error;
     } finally {
       clearTimeout(timer);
-      active.delete(threadId);
+      if (!track.interrupted && active.get(threadId) === track) active.delete(threadId);
     }
   }
   try {
@@ -210,7 +254,7 @@ function turnMessage(session, input) {
     const results = delta.filter(item => item.type === 'function_call_output');
     if (results.length) {
       const outcomes = results.map(r => ({ order:session.orders.get(r.call_id), result:r.output }));
-      return 'Current-turn order results in execution order. Continue with only the remaining orders.\n' + JSON.stringify(outcomes);
+      return 'Current-turn order results in execution order. Continue with only the remaining orders. Issue concrete orders now from the available information before making any further checks. Finish with ready when done.\n' + JSON.stringify(outcomes);
     }
   }
   return JSON.stringify(input);
@@ -260,7 +304,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       session:++sessionNumber,policy,selectedModel:result.model,serviceTier:result.serviceTier};
   }
   async function getResponse(model, input, options = {}) {
-    const {player, turn, reasoningEffort = 'low', civId, leaderId} = options;
+    const {player, turn, reasoningEffort = 'low', civId, leaderId, worldRevision} = options;
     if (!Number.isInteger(player) || player < 0 || player > 17 || (model !== undefined && !isGptModel(model)) ||
         !['low','medium','ultra'].includes(reasoningEffort)) throw new Error('Invalid game session settings.');
     if (busy.has(player)) throw new Error('Concurrent requests for the same civilization.');
@@ -269,9 +313,17 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
     let s = sessions.get(player);
     try {
       if (s && (s.host.stopped || s.model !== model || turn<s.lastTurn ||
-          s.civId!==civId || s.leaderId!==leaderId)) {
+          s.civId!==civId || s.leaderId!==leaderId || s.worldRevision!==worldRevision)) {
         discard(s);
         s = undefined;
+      }
+      if (s?.recovering) {
+        const retained = await s.recovering;
+        if (epoch !== generation) throw new Error('Stale game session.');
+        if (!retained || s.host.stopped || sessions.get(player) !== s) {
+          if (sessions.get(player) === s) discard(s);
+          s = undefined;
+        }
       }
       // Only retire a private thread at a game-turn boundary. All follow-ups,
       // including price corrections and rejections, stay in their original thread.
@@ -291,7 +343,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
           }
           s = await newSession(host,player,model);
           if (epoch !== generation) throw new Error('Stale game session.');
-          Object.assign(s,{firstTurn:turn,civId,leaderId});
+          Object.assign(s,{firstTurn:turn,civId,leaderId,worldRevision,attempts:0});
           sessions.set(player,s);
         } catch (error) {
           if (epoch !== generation) throw new Error('Stale game session.');
@@ -302,6 +354,12 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       }
       if (!s) return await fallback(model,input,options);
       let text = turnMessage(s,input);
+      if (s.recovering) {
+        // Preserve the last successful input offset. An interrupted follow-up
+        // did not consume or apply orders, so repeat its result delta.
+        text = 'Previous request cancelled. Ignore any unfinished reply. No orders from that reply ran. Keep all earlier confirmed actions. Use the following current data and do not repeat accepted orders.\n' + text;
+        s.recovering = undefined;
+      }
       const messageLength = text.length;
       if (!s.count && Number.isSafeInteger(turn)) {
         try { text=(await history({player,turn,civId,leaderId}))+text; }
@@ -312,8 +370,9 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       if (remaining<=0) throw new Error('GPT game decision timed out.');
       const effort = supportedEffort(reasoningEffort, s.modelInfo);
       const budget = Math.min(remaining,timeoutMs,options.diplomacy?45_000:timeoutMs);
+      s.attempts++;
       options.trace?.request({backend:'codex-session', text, effort, timeout_ms:budget, selected_model:s.selectedModel,
-        service_tier:s.serviceTier, session:s.session, session_request:s.count+1, rotated,
+        service_tier:s.serviceTier, session:s.session, session_request:s.attempts, rotated,
         history_chars:text.length-messageLength, policy:s.count ? undefined : s.policy});
       const reply = await s.host.run(s.id, text, effort, budget, options.diplomacy ? negotiationSchema : actionSchema);
       const u = reply.usage;
@@ -328,11 +387,21 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       s.lastTurn=turn;
       s.contextTokens=u?.totalTokens ?? u?.inputTokens ?? s.contextTokens ?? 0;
       if (Number.isSafeInteger(u?.cachedInputTokens) && Number.isSafeInteger(u?.inputTokens)) {
-        log('GPT slot '+player+', request '+s.count+': '+u.cachedInputTokens+'/'+u.inputTokens+' input tokens cached.');
+        log('GPT slot '+player+', request '+s.attempts+': '+u.cachedInputTokens+'/'+u.inputTokens+' input tokens cached.');
       }
-      return { ...decoded, usage:u, sessionRequest:s.count };
+      return { ...decoded, usage:u, sessionRequest:s.attempts };
     } catch (error) {
-      if (s && sessions.get(player) === s) discard(s);
+      if (s && sessions.get(player) === s) {
+        if (error?.[interruption] && worldRevision && civId != null && leaderId != null && Number.isSafeInteger(turn)) {
+          s.lastTurn = turn;
+          s.recovering = error[interruption].then(confirmed => {
+            const keep = confirmed && generation === epoch && sessions.get(player) === s && !s.host.stopped;
+            if (!keep && sessions.get(player) === s) discard(s);
+            try { options.trace?.recovery?.(keep ? 'retained' : 'discarded'); } catch { /* Optional diagnostics. */ }
+            return keep;
+          });
+        } else discard(s);
+      }
       throw error;
     } finally {
       busy.delete(player);

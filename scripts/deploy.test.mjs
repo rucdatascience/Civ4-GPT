@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { archive, deploy, verify, target } from './deploy.mjs';
 
-test('clean installation, collision guard, verification, archive, reinstallation and save preservation', t=>{
+test('clean installation, collision guard, verification, archive, reinstallation and save preservation', async t=>{
   const base=mkdtempSync(join(tmpdir(),'civ4-gpt-'));
   t.after(()=>rmSync(base,{recursive:true,force:true}));
   const game=join(base,'模拟 Steam game'), exe=join(game,'Civ4BeyondSword.exe');
@@ -17,6 +18,9 @@ test('clean installation, collision guard, verification, archive, reinstallation
   writeFileSync(join(built,'Assets','CvGameCoreDLL.dll'),'mod');
   const cfg=deploy(exe,root,built);
   assert.equal(verify(root).id,cfg.id);
+  const installed=await import(pathToFileURL(join(root,'app','model-runner','civai-runner.mjs')).href);
+  assert.equal(typeof installed.playTurn,'function');
+  assert.match(installed.instructions,/time-critical orders first/);
   assert.throws(()=>deploy(exe,root,built),/preserved/);
   const dll=join(target(exe),'Assets','CvGameCoreDLL.dll');
   writeFileSync(dll,'changed');

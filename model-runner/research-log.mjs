@@ -147,6 +147,9 @@ export function createResearchLog(bridge, { instructions, provider, fast = false
                 schema:ticket ? 'diplomacy' : backend === 'openai-api' ? 'api_tools' : 'codex_orders'});
             } catch { unavailable(); }
           },
+          recovery(status) {
+            if (status === 'retained' || status === 'discarded') record('session_recovery',{request_id,status});
+          },
           usage(u) { try { usage = counts(u); } catch { unavailable(); } },
         };
         try {
@@ -180,6 +183,12 @@ export function createResearchLog(bridge, { instructions, provider, fast = false
             throw e;
           }
         };
+      },
+      budget({total,opening,followUp},parallel_limit) {
+        record('turn_budget',{total_ms:total,opening_ms:opening,follow_up_ms:followUp,parallel_limit});
+      },
+      outcome(confirmed_orders,limited,retried) {
+        record('turn_outcome',{confirmed_orders,limited,retried});
       },
       disposition(call,outcome) {
         record('order_result',{request_id:request,call_id:call.call_id,command:call.name,outcome});

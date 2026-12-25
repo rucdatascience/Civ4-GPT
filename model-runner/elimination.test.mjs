@@ -19,19 +19,25 @@ const defeated = { ...state, human_eliminated: true, diplomacy: [{ player: 1, id
 // Use the actual CLI and mailbox with an in-process provider that never starts Codex.
 const providerStub = `
   export function openCodexSessionProvider() {
-    let pending;
-    const provider = async () => {
+    const pending = new Map();
+    const provider = async (_model, _input, {player}) => {
       process.send('planning');
-      return new Promise((resolve, reject) => { pending = reject; });
+      return new Promise((resolve, reject) => { pending.set(player, {resolve,reject}); });
     };
+    process.on('message', player => {
+      const job=pending.get(player);
+      if (!job) return;
+      pending.delete(player);
+      job.resolve({output:[{type:'function_call',name:'ready',call_id:'test',arguments:'{}'}]});
+    });
+    process.channel.unref();
     provider.reset = async () => {
-      if (pending) {
-        pending(new Error('Stale game session.'));
-        pending = undefined;
+      if (!pending.size) process.send('reset');
+      for (const job of pending.values()) {
+        job.reject(new Error('Stale game session.'));
         process.send('cancelled');
-      } else {
-        process.send('reset');
       }
+      pending.clear();
     };
     return provider;
   }
@@ -60,7 +66,7 @@ async function waitFor(check, description) {
   assert.fail('Timed out waiting for ' + description);
 }
 
-async function startRunner(t, flags = []) {
+async function startRunner(t, flags = [], players = [1]) {
   const directory = await mkdtemp(join(tmpdir(), 'civai-elimination-'));
   const inbox = join(directory, 'in');
   const outbox = join(directory, 'out');
@@ -76,7 +82,7 @@ async function startRunner(t, flags = []) {
   });
   await Promise.all([mkdir(inbox), mkdir(outbox)]);
   const seats = join(directory, 'seats.json');
-  await writeFile(seats, JSON.stringify({ seats: [{ player: 1, provider: 'openai', model: 'gpt-test' }] }));
+  await writeFile(seats, JSON.stringify({ seats: players.map(player=>({ player, provider:'openai', model:'gpt-test' })) }));
 
   child = fork(runner, ['--bridge', directory, '--seats', seats, ...flags], {
     execArgv: ['--import', preload],
@@ -101,7 +107,7 @@ async function startRunner(t, flags = []) {
     // The runner removes its request only after consuming the reply.
     await waitFor(async () => !(await readdir(inbox)).includes(file), command + ' mailbox response');
   }
-  return { answer, events, exited, output: () => output, child, inbox };
+  return { answer, outbox, events, exited, output: () => output, child, inbox };
 }
 
 test('an already defeated game schedules neither pending turns nor diplomatic replies', async (t) => {
@@ -125,4 +131,39 @@ test('live defeat cancels an in-flight decision once and leaves subsequent defea
   await run.answer('ping', defeated);
   await run.answer('ping', defeated);
   assert.deepEqual(run.events, ['reset', 'planning', 'cancelled']);
+});
+
+test('nine opponents share six initial places and a defeat cancels all active and waiting work',{timeout:15000},async t=>{
+  const players=Array.from({length:9},(_,i)=>i+1);
+  const world={...state,pending_players:players,seats:players.map(player=>({...state.seats[0],player}))};
+  const run=await startRunner(t,[],players);
+  await run.answer('ping',world);
+  const admitted=new Set();
+  async function receive(){
+    const file=await waitFor(async()=>(await readdir(run.inbox)).find(n=>n.endsWith('.json')),'batch request');
+    const req=JSON.parse(await readFile(join(run.inbox,file),'utf8'));
+    let result;
+    if(req.cmd==='brief'){
+      assert.ok(!admitted.has(req.player),'same seat started twice');
+      admitted.add(req.player);
+      result={me:req.player,turn:world.turn,world_revision:world.world_revision,briefing:{}};
+    } else if(req.cmd==='ping') result=world;
+    else assert.equal(req.cmd,'ready');
+    const target=join(run.outbox,file);
+    await writeFile(target+'.tmp',JSON.stringify({ok:true,id:req.id,result:result??{}}));
+    await rename(target+'.tmp',target);
+    await waitFor(async()=>!(await readdir(run.inbox)).includes(file),'batch acknowledgement');
+    return req.cmd;
+  }
+  while(admitted.size<6) await receive();
+  await waitFor(()=>run.events.filter(e=>e==='planning').length===6,'six active opponents');
+  assert.equal(await receive(),'ping');
+  const first=admitted.values().next().value;
+  run.child.send(first);
+  while(admitted.size<7) await receive();
+  await waitFor(()=>run.events.filter(e=>e==='planning').length===7,'seventh seat admitted');
+  await run.answer('ping',{...world,human_eliminated:true});
+  await waitFor(()=>run.events.filter(e=>e==='cancelled').length===6,'six active tasks cancelled');
+  await run.answer('ping',{...world,human_eliminated:true});
+  assert.equal(run.events.filter(e=>e==='planning').length,7);
 });

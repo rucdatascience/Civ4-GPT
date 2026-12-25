@@ -70,6 +70,8 @@ By default, the new recorder writes to the match directory on the player's machi
 | `research/checkpoints.jsonl` and `research/checkpoints/` | New or changed stable CIVAI autosaves are copied during play. The watcher does not change save frequency or capture manual saves. The optional export includes validated files and an index. A save missed between scans cannot be inferred. |
 | `bridge/pN/{chat,events}.jsonl` and usage | Optional observer records export to `pN-chat.ndjson`, `pN-events.ndjson` and `usage.ndjson`. Seat N is the observer. |
 
+Newer recordings include `turn_budget` (time limits in milliseconds and the current concurrency limit), `turn_outcome` (acknowledged orders, whether the controller ran out of time and whether it retried) and, when a timed-out thread can be checked, `session_recovery` (retained or discarded). These rows are optional in older traces. A controller job can end successfully after a timeout with no new orders. Check tool arguments and results before counting an inspection as an action. A retained thread does not guarantee a cache hit.
+
 Use `mailbox_id` to join a dispatched tool request to synchronous engine activity when present. For each branch, apply `map_chunk` rows by plot index `y × width + x`. Accept a scan after `map_end`. A pass can span several turns. Use the sample times and report incomplete passes. With a reviewed live export, run `node scripts/archive.mjs scene FOLDER TURN [WORLD_REVISION]` to inspect the most recent recorded snapshot, tiles and events. The historical HTML viewer expects the separate replay and score files above.
 
 ## What counts as an action?

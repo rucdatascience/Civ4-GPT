@@ -85,6 +85,8 @@ test('a corrected order, private negotiation and rotated session record the real
   assert.deepEqual(rows[0].schemas.codex_orders,actionSchema);
   assert.equal(rows.at(-1).kind,'session_end');
   assert.equal(find('world').length,2);
+  assert.deepEqual(find('turn_budget').map(r=>[r.opening_ms,r.follow_up_ms,r.total_ms]),[[60000,45000,120000],[60000,45000,120000]]);
+  assert.deepEqual(find('turn_outcome').map(r=>[r.confirmed_orders,r.limited,r.retried]),[[1,false,false],[0,false,false]]);
   const calls = find('model_request');
   assert.deepEqual(calls.map(r=>r.prompt),prompts);
   assert.deepEqual(calls.map(r=>[r.session,r.session_request,r.rotated]),[[1,1,false],[1,2,false],[1,3,false],[2,1,true]]);
