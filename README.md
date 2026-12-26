@@ -57,7 +57,7 @@ Stock Civ IV already has resource trades and military planning. What changes is 
 | What you want to do | How to do it |
 | --- | --- |
 | Address everyone | Press **Ctrl + Shift + C** and type a message. All GPT leaders you’ve met can receive it. |
-| Contact the US privately | Open American diplomacy and select **Chat / negotiate**, or start your message with `@America`. If names overlap, use the diplomacy screen. |
+| Contact the US privately | Click **@ Leader** or type `@` in Chat. Select America from the list of leaders you’ve met. Type part of a leader or civilization name to filter, then press Space or Enter when only one remains. Check the **Private** header before clicking **Send**. |
 | Ask a follow-up | Click **Negotiate further** after a reply and propose new terms. |
 | Sign an agreement | Present formal terms on the trade screen. Check both sides and click **Confirm deal**. The game rechecks legality. |
 
@@ -71,9 +71,17 @@ Messages trigger model requests, so replies can take a moment. Keeping a promise
 
 ### What did they actually promise?
 
-Open **History** (`Ctrl + Shift + H`) to reread your correspondence. **Research → Reveal** shows private messages exchanged by GPT leaders. **Failed only** isolates unsuccessful sends. This view contains spoilers. Opening it does not forward messages or change what another leader knows.
+Open **History** (`Ctrl + Shift + H`) and choose how much of the match to see.
 
-The controller resolves a recipient to a unique player slot and checks for new diplomacy while a decision is in flight. An ambiguous address stays unsent. If a new proposal changes the situation, the leader can reconsider before committing.
+| View | What you can check |
+| --- | --- |
+| **All · Chat · Game log** | Review your correspondence alongside the game’s visible notifications, including war declarations, combat, city news and diplomacy. Proposals, counteroffers and signed deals have separate entries. |
+| **Research → Reveal** | Read private exchanges between GPT players or select **Failed only** to see undelivered letters. |
+| **Research → Reveal → World events** | Browse diplomacy, war, empire development and orders. Compare the action a leader tried with the engine’s reply. Several observers can record one event. |
+
+Research views contain spoilers. They do not forward letters to other leaders. Records stay in the local match folder across restarts. Loading an older save cannot recover notifications already discarded by the game before recording started. The [data guide](game-data/) describes the raw files, including snapshots and large tool results kept outside the in-game list.
+
+You can change the recipient with **@ Leader** without rewriting the message. To return to a broadcast in map chat, choose **To everyone**. The controller rechecks newly met contacts if its opening list is out of date. Ambiguous addresses stay unsent. New proposals can trigger a review before a leader commits.
 
 **Before declaring war, revolting, ceding a city or surrendering**, GPT is asked who profits from a bluff, whether it can survive a broken promise and what verifiable cost the other side could pay first. A known demand gets those checks in the same negotiation. A major order first proposed during a turn is held for a focused review. If time runs out, the order stays unexecuted. Routine turns incur no extra model call for this review.
 

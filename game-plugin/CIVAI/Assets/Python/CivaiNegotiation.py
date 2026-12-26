@@ -19,7 +19,21 @@ def reset():
 	history.clear()
 
 def notice(text):
-	bridge().CyInterface().addImmediateMessage(text, "")
+	B = bridge()
+	B.CyInterface().addImmediateMessage(text, "")
+	if hasattr(B, "Notices"):
+		B.Notices.note(B, B.gc.getGame().getActivePlayer(), text, u"Diplomacy")
+
+
+def recordTerms(B, human, seat, label, gives, wants):
+	# Record the actual terms, separate from the leader's words. A proposal
+	# or counteroffer is not a completed agreement.
+	try:
+		B.Notices.note(B, human, u"You give: %s. You receive: %s." %
+			(describe(B, gives, human), describe(B, wants, seat)),
+			u"%s / %s" % (B.realName(seat), label))
+	except Exception:
+		pass
 
 def clean(text, multiline=False):
 	text = (u"%s" % text).replace(u"<", u"(").replace(u">", u")").replace(u"\r\n", u"\n").replace(u"\r", u"\n").strip()
@@ -51,6 +65,8 @@ def add(human, seat, mode, gives, wants, message=u""):
 	active.pop(seat, None)
 	pending[seat] = {"human":human, "seat":seat, "id":serial[0], "revision":B.g_worldRevision,
 		"turn":B.gc.getGame().getGameTurn(), "mode":mode, "gives":list(gives), "wants":list(wants), "message":clean(message, True)}
+	if mode in ("offer","quote"):
+		recordTerms(B, human, seat, mode == "offer" and u"Your proposal" or u"Price inquiry", gives, wants)
 	B.log("live diplomacy: received %s #%d for player %d" % (mode, serial[0], seat))
 
 def requests(B):
@@ -165,6 +181,10 @@ def respond(args):
 	hist = history.setdefault((seat,human),[])
 	hist.append({"turn":row["turn"],"human":row["message"],"decision":choice,"response":body,"status":"not confirmed"})
 	del hist[:-4]
+	if binding:
+		recordTerms(B, human, seat, titles[choice] + u" (pending)", gives, wants)
+	elif choice == "decline" and hasattr(B, "Notices"):
+		B.Notices.note(B, human, text, u"%s / Declined" % B.realName(seat))
 	B.writeChat("claude",text,"private human reply")
 	B.writeEvent("live_reply",{"id":row["id"],"decision":choice,"to":human})
 	B.log("live diplomacy: %s #%d for player %d" % (choice,row["id"],seat))
@@ -218,11 +238,16 @@ def replyApply(human,data,result):
 				hist[-1]["status"] = "deal completed"
 			B.writeEvent("deal_done",{"with":B.pname(human),"live":n,"gave":[B.itemText(x,seat) for x in wants],
 				"got":[B.itemText(x,human) for x in gives]})
+			recordTerms(B, human, seat, u"Agreed", gives, wants)
 			notice(u"Deal concluded with %s." % B.realName(seat))
 		finally:
 			B.actAs(prev)
 	elif (binding and button==1) or (not binding and button==0):
+		if binding:
+			recordTerms(B, human, seat, u"Not signed / negotiating", *row["terms"])
 		compose(human,seat)
+	elif binding:
+		recordTerms(B, human, seat, u"Not signed", *row["terms"])
 	return 0
 
 def begin(argsList=-1):

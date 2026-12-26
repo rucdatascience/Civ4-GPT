@@ -66,12 +66,12 @@ deal = Stub(isNone=no, getID=lambda: 88, getInitialGameTurn=lambda: 100,
 	getFirstPlayer=lambda: 1, getSecondPlayer=lambda: 0,
 	getLengthFirstTrades=lambda: 1, getFirstTrade=lambda i: Stub(ItemType=3, iData=1),
 	getLengthSecondTrades=lambda: 0, getSecondTrade=lambda i: None)
-game = Stub(isGameMultiPlayer=no, isFinalInitialized=yes, getGameTurn=lambda: turn[0],
+game = Stub(getActivePlayer=lambda: 0, civaiTurnLog=lambda: [(104, 2, u"Visible to human only")], isGameMultiPlayer=no, isFinalInitialized=yes, getGameTurn=lambda: turn[0],
 	getGameTurnYear=lambda: 1500 + turn[0], getTurnYear=lambda i: i + 1500, getStartTurn=lambda: 99,
 	getGameSpeedType=lambda: 1, isVictoryValid=yes, isOption=no, getGameState=lambda: 0,
 	getWinner=lambda: -1, getVictory=lambda: -1, getPlayerScore=lambda i: 100 - i,
 	getIndexAfterLastDeal=lambda: 1, getDeal=lambda i: deal)
-gc = Stub(getGame=lambda: game, getMap=lambda: world, getMAX_PLAYERS=lambda: 4, getPlayer=player,
+gc = Stub(getMAX_CIV_PLAYERS=lambda: 4, getGame=lambda: game, getMap=lambda: world, getMAX_PLAYERS=lambda: 4, getPlayer=player,
 	getTeam=team, getLeaderHeadInfo=item, getCivilizationInfo=item, getNumCivicOptionInfos=lambda: 1,
 	getNumVictoryInfos=lambda: 1, getVictoryInfo=item, getNumGameOptionInfos=lambda: 2,
 	getNumUnitInfos=lambda: 2, getUnitInfo=item, getNumTechInfos=lambda: 2, getTechInfo=item)
@@ -147,6 +147,8 @@ def verify():
 	B.research("deal", 1, 0, [("vassal", -1)], [])
 	B.research("secession", "revolt", 1, 0, "vassal")
 	B.safeRecordEvent("victory", [0, 1])
+	assert B.Notices.messages(B, 0)[0][5] == u"Visible to human only"
+	assert "Visible to human only" not in open(trace, "rb").read()
 	events = dict((r["data"]["event"], r) for r in rows("event"))
 	assert events["unitMove"]["mailbox_id"] == "runner-22"
 	assert events["unitMove"]["actor"] == "gpt"

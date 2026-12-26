@@ -359,8 +359,18 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             }
           } else {
             if (call.name === 'say' && args.to != null) {
-              try { args.to = recipient(args.to,state.players); }
-              catch (error) {
+              try {
+                // A scout can meet another leader during this very batch.
+                // Retry just the address lookup. Never retry the message itself.
+                try { args.to = recipient(args.to,state.players); }
+                catch (unresolved) {
+                  if (!watching || !args.to.trim() || !state.players?.some(p=>p.met===false)) throw unresolved;
+                  const {contacts} = await execute('chat_contacts');
+                  if (!Array.isArray(contacts) || !contacts.length) throw unresolved;
+                  args.to = recipient(args.to,contacts);
+                }
+              } catch (error) {
+                if (/stale world revision|stale turn|active GPT seat|not taken control|mailbox|must be loaded/i.test(error.message)) throw error;
                 // Do not dispatch ambiguous text. Only the spoiler log can see it.
                 if (watching) await execute('undelivered',args,call.call_id);
                 throw error;

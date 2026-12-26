@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdtemp,readFile,writeFile,appendFile,mkdir,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,writeFile,appendFile,mkdir,rm,link} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {constants as z,deflateSync} from 'node:zlib';
@@ -49,6 +49,46 @@ test('offline export respects branches, completed map passes and inclusion rules
   await appendFile(join(out,'README.md'),'edited');
   await assert.rejects(verify(out),/checksum/);
   await verify(out,true);
+});
+test('optional human notices and failed sends preserve duplicates and rewind boundaries in separate streams',async t=>{
+  const {match,out}=await sample(t);
+  const notice={turn:20,time:'',kind:5,text:'Combat won'};
+  const logs={
+    'human-notices-1':[notice,notice,{turn:21,rewind_to:21},{turn:21,time:'09:29:01',label:'Terms',text:'已达成和平'}],
+    'failed-say':[{turn:21,time:'09:29:15',from:2,to:'1',text:'Private proposal',status:'failed'},
+      {turn:21,from:'system',rewind_to:21}]
+  };
+  for (const [name,rows] of Object.entries(logs)) {
+    await writeFile(join(match,'bridge',name+'.jsonl'),rows.map(r=>JSON.stringify(r)).join('\r\n'));
+  }
+  const ignored=['human-notices-2','human-notices-3','human-notices-01','human-notices-99','failed-say-backup'];
+  for (const name of ignored) await writeFile(join(match,'bridge',name+'.jsonl'),'out of scope');
+  const meta=await exportMatch(match,out);
+  const seal=await readFile(join(out,'SHA256SUMS'),'utf8');
+  for (const [name,rows] of Object.entries(logs)) {
+    assert.equal(meta.totals[name],rows.length);
+    const data=await readFile(join(out,name+'.ndjson'),'utf8');
+    assert.deepEqual(data.trimEnd().split('\n').map(JSON.parse),rows);
+    assert.ok(seal.includes('  '+name+'.ndjson\n'));
+  }
+  for (const name of ignored) await assert.rejects(readFile(join(out,name+'.ndjson')),{code:'ENOENT'});
+  await verify(out);
+  await appendFile(join(out,'failed-say.ndjson'),JSON.stringify(logs['failed-say'][0])+'\n');
+  await assert.rejects(verify(out,true),/count mismatch for failed-say/);
+  await writeFile(join(out,'human-notices-2.ndjson'),'{}\n');
+  await assert.rejects(verify(out,true),/matching human seat/);
+});
+test('history sidecars obey ordinary-file and privacy checks before sealing a draft',async t=>{
+  const {match,out}=await sample(t);
+  for (const name of ['human-notices-1','failed-say']) {
+    const input=join(match,'bridge',name+'.jsonl'),dest=out+'-'+name;
+    await writeFile(input,JSON.stringify({turn:20,text:'Contact me at private@example.invalid'}));
+    await assert.rejects(exportMatch(match,dest),/Possible credential/);
+    await assert.rejects(readFile(join(dest,'SHA256SUMS')),{code:'ENOENT'});
+    await rm(input);
+  }
+  await link(join(match,'auth.json'),join(match,'bridge','human-notices-1.jsonl'));
+  await assert.rejects(exportMatch(match,out),/ordinary file/);
 });
 test('human credits and public contributor can differ and never transfer to AI seats',async t=>{
   const {match,out}=await sample(t);

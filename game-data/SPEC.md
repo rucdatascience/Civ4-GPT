@@ -38,6 +38,7 @@ Every public submission identifies the human seat and the GitHub contributor sep
 | `checkpoints.json` | Index of approved native saves with turn, relative path, byte count and SHA-256. Use an empty array if none are shared. |
 | Historical evidence | Preserve official replay, settings, scores, observer copies, chat, usage and harness templates. Report gaps. Cite `replay.seq` and `(observer, seq)`. |
 | Live evidence | `engine.ndjson` orders events by `(world_revision, seq)`. `gpt.ndjson` orders controller records by `(run_id, seq)`. Keep branch boundaries, errors and partial map scans explicit. Do not invent missing actions. |
+| Optional game history | `human-notices-N.ndjson` belongs to human seat N. `failed-say.ndjson` contains failed attempts. Preserve repeated entries and `rewind_to` markers. For an active timeline, each marker supersedes earlier entries in its stream at and after that turn. Keep the originals for branch analysis. Review names and message text before sharing. |
 | `SHA256SUMS` | Cover all other files in the match after review. Regenerate whenever a report, credit or record changes. |
 
 Export flags map to `player_handle`, `github_login` and `submitted_by_github` respectively. Use actual names with permission. For more than one human, assign player credits to the correct seats in the draft manually.

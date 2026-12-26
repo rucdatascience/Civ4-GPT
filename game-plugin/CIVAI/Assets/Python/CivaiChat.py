@@ -2,12 +2,16 @@
 import os
 import sys
 import time
+import CivaiNotices as Notices
+import CivaiJournal as Journal
 
 SCREEN = 5926
 WIDTH, HEIGHT = 844, 516
 VISIBLE, PAGE = 13, 5
 NATIVE_ROWS = 6
 drafts = {}
+targets = {}
+PICK_SIZE = 12
 _window = None
 
 
@@ -23,6 +27,7 @@ def active():
 
 def reset():
 	drafts.clear()
+	targets.clear()
 	if active():
 		_window.close()
 
@@ -58,6 +63,13 @@ def addressee(B, human, word):
 	return None
 
 
+def anyAddress(text):
+	for word in text.split():
+		if word.startswith(u"@") or word.startswith(u"\uff20"):
+			return True
+	return False
+
+
 def send(B, human, seat, text, revision, turn):
 	"""Return an actionable error to the editor. Empty string means sent."""
 	if not playable(B, human) or revision != B.g_worldRevision or turn != B.gc.getGame().getGameTurn():
@@ -65,11 +77,25 @@ def send(B, human, seat, text, revision, turn):
 	if len(text) > B.Live.CHAT_LIMIT:
 		return u"Message too long. Shorten the draft before sending."
 	text = B.Live.clean(text, True)
+	# An IME can supply a full-width at sign. Never let a private
+	# address fall through to the public broadcast path.
+	if text.startswith(u"\uff20"):
+		text = u"@" + text[1:]
+	if seat is not None and text.startswith(u"@"):
+		parts = text[1:].split(None, 1)
+		if len(parts) < 2 or addressee(B, human, parts[0]) != seat:
+			return u"Address differs from the selected leader. Use @ Leader to change the recipient."
+		text = parts[1].strip()
 	if not text:
 		return u"Write a message first."
+	if seat is None and not text.startswith(u"@") and anyAddress(text):
+		return u"Choose a private recipient with @ Leader before sending."
 	if seat is not None:
 		if not B.Live.valid(B, human, seat):
 			return u"That leader is no longer available."
+		if text.lower() == u"!go" or text.lower().startswith(u"!accept") or text.lower().startswith(u"!decline"):
+			B.asSeatOf(seat, B.receiveHumanChat, human, text, "popup")
+			return u""
 		if B.Live.current(B, B.Live.pending.get(seat)):
 			return u"Waiting for this leader's previous response. Your draft is saved."
 		B.asSeatOf(seat, B.writeChat, "player", text, "you")
@@ -325,6 +351,13 @@ class Window:
 		self.rev, self.turn = B.g_worldRevision, B.gc.getGame().getGameTurn()
 		self.key = (self.rev, human, seat)
 		self.text, self.cursor = drafts.get(self.key, (u"", 0))
+		# Keep the address with the draft even when the native input popup
+		# closes and reopens this window. Never infer it from a button label.
+		self.target = targets.get(self.key, seat)
+		self.shift = set()
+		self.choices = {}
+		self.stream = None
+		self.category = "all"
 		self.offset = 0
 		self.widths = {}
 		self.keys = keymap(B.InputTypes)
@@ -350,9 +383,9 @@ class Window:
 		self.button("CivaiClose", u"Close", 695, 120)
 		self.mode(self.history)
 
-	def button(self, name, title, x, w):
+	def button(self, name, title, x, w, y=453, h=37):
 		B = self.B
-		self.screen.setButtonGFC(name, title, "", x, 453, w, 37, B.WidgetTypes.WIDGET_GENERAL, -1, -1,
+		self.screen.setButtonGFC(name, title, "", x, y, w, h, B.WidgetTypes.WIDGET_GENERAL, -1, -1,
 			B.ButtonStyles.BUTTON_STYLE_STANDARD)
 
 	def label(self, name, text, y, size=3):
@@ -360,57 +393,164 @@ class Window:
 		self.screen.setLabel(name, "Background", u"<font=%d>%s</font>" % (size, text), 1, 36, y, -0.1,
 			B.FontTypes.GAME_FONT, B.WidgetTypes.WIDGET_GENERAL, -1, -1)
 
+	def leader(self, seat):
+		p = self.B.gc.getPlayer(seat)
+		return u"%s  /  %s  (#%d)" % (plain(p.getCivilizationShortDescription(0)),
+			plain(self.B.realName(seat)), seat)
+
+	def pick(self, query=u"", offset=0):
+		self.mode(False, "pick")
+		self.query = query
+		B = self.B
+		rows = []
+		for i in B.agentPlayers():
+			if not B.Live.valid(B, self.human, i):
+				continue
+			p = B.gc.getPlayer(i)
+			label = self.leader(i)
+			names = [B.realName(i), p.getName(), p.getCivilizationShortDescription(0),
+				p.getCivilizationAdjective(0), unicode(i)]
+			if query and not [w for name in names for w in name.lower().split() if w.startswith(query.lower())]:
+				continue
+			rows.append((label, i))
+		rows.sort()
+		self.results = [i for label,i in rows]
+		self.offset = max(0, min(offset, ((len(rows)-1)//PICK_SIZE)*PICK_SIZE))
+		self.label("CivaiCaption", u"Private message    /    @%s|" % plain(query), 18, 3)
+		self.label("CivaiHint", u"Click a leader or type a name to filter. Space or Enter selects a single match.", 54, 2)
+		for n, (label, seat) in enumerate(rows[self.offset:self.offset+PICK_SIZE]):
+			# BtS strips trailing digits from widget names.
+			key = "CivaiTo" + chr(65 + seat)
+			self.choices[key] = seat
+			if len(label) > 41:
+				label = label[:30] + u"... (#%d)" % seat
+			self.button(key, label, 36+(n%2)*393, 379, 99+(n//2)*50, 43)
+		if not rows:
+			self.label("CivaiLine0", query and u"No match. Use Backspace to edit the name." or
+				u"No living GPT leaders have been contacted yet.", 181, 3)
+		self.label("CivaiStatus", u"%d contacts    |    Page %d / %d    |    Back keeps your message unchanged" %
+			(len(rows), self.offset//PICK_SIZE+1, max(1,(len(rows)+PICK_SIZE-1)//PICK_SIZE)), 415, 2)
+		self.button("CivaiBack", u"Back", 29, 145)
+		if self.target is not None and self.seat is None:
+			self.button("CivaiAll", u"To everyone", 186, 155)
+		if self.offset:
+			self.button("CivaiPrev", u"Previous", 355, 143)
+		if self.offset + PICK_SIZE < len(rows):
+			self.button("CivaiNext", u"Next", 510, 140)
+
+	def address(self, target):
+		if target is not None and not self.B.Live.valid(self.B, self.human, target):
+			self.pick(self.query)
+			self.label("CivaiStatus", u"That leader is unavailable. Choose another recipient.", 415, 2)
+			return
+		self.target = target
+		targets[self.key] = target
+		self.mode(False)
+
+	def pickKey(self, key):
+		if key == "ESCAPE" or (key == "BACKSPACE" and not self.query):
+			self.mode(False)
+		elif key == "BACKSPACE":
+			self.pick(self.query[:-1])
+		elif key in ("PGUP", "PGDN"):
+			self.pick(self.query, self.offset + (key == "PGUP" and -PICK_SIZE or PICK_SIZE))
+		elif key in (u" ", "RETURN", "NUMPADENTER", "TAB"):
+			if len(self.results) == 1:
+				self.address(self.results[0])
+			else:
+				self.label("CivaiStatus", u"Click one matching leader, or edit the search with Backspace.", 415, 2)
+		elif len(key) == 1 and len(self.query) < 28 and key != u"@":
+			self.pick(self.query + key)
+
 	def mode(self, history, scope="mail"):
 		self.history, self.scope = history, scope
+		self.stream = None
+		self.offset = 0
+		for name in self.choices:
+			self.screen.deleteWidget(name)
+		self.choices = {}
 		self.letters = []
 		s = self.screen
 		for item in ("History", "Type", "Native", "NewLine", "Send", "Older", "Newer", "Letters",
-				"Research", "Reveal", "Failures"):
+				"Research", "Reveal", "Failures", "Pick", "Prev", "Next", "Back", "All",
+				"Mail", "Notices", "Combined", "Events", "Private", "Every", "Diplomacy", "War", "Empire", "Orders"):
 			s.deleteWidget("Civai" + item)
 		for row in range(VISIBLE):
 			s.deleteWidget("CivaiLine%d" % row)
+		if scope == "pick":
+			return
 		if history and scope == "warning":
-			self.button("CivaiHistory", u"My mail", 29, 145)
+			self.button("CivaiHistory", u"My history", 29, 145)
 			self.button("CivaiReveal", u"Reveal", 503, 145)
 			self.label("CivaiCaption", u"Research view    /    Spoilers", 18, 4)
 			self.label("CivaiHint", u"Single player only", 54, 2)
-			self.label("CivaiLine0", u"This reveals private messages between GPT leaders, including", 135)
+			self.label("CivaiLine0", u"Reveal private messages, orders and world events, including", 135)
 			self.label("CivaiLine1", u"unmet rivals, secret alliances and plans that could affect your game.", 165)
 			self.label("CivaiLine2", u"Failed sends may contain proposals no one else received.", 220)
 			self.label("CivaiLine3", u"Viewing this record sends no messages and changes no agreements.", 250)
-			self.label("CivaiStatus", u"Choose Reveal to continue, or My mail to return.", 415, 2)
+			self.label("CivaiStatus", u"Choose Reveal to continue, or My history to return.", 415, 2)
 			return
 		if history:
-			self.button("CivaiNewer", u"Newer", 344, 145)
-			self.button("CivaiOlder", u"Older", 503, 145)
-			if scope in ("research", "failures"):
-				self.button("CivaiHistory", u"My mail", 29, 145)
-				self.button("CivaiFailures", scope == "research" and u"Failed only" or u"All GPT", 190, 140)
+			self.button("CivaiNewer", u"Newer", 470, 95)
+			self.button("CivaiOlder", u"Older", 576, 95)
+			if scope == "events":
+				self.button("CivaiHistory", u"My history", 29, 123)
+				self.button("CivaiPrivate", u"GPT mail", 164, 130)
+				self.label("CivaiCaption", u"World events", 17, 3)
+				for tag, label, x, w in (("Every","All",220,72),("Diplomacy","Diplomacy",300,135),
+						("War","War",443,85),("Empire","Empire",536,113),("Orders","Orders",657,136)):
+					self.button("Civai"+tag, unicode(label), x, w, 12, 36)
+				self.label("CivaiHint", u"%s    |    Newest first    |    An order can fail. Check its result before counting it." %
+					self.category.title(), 54, 2)
+				self.stream = Journal.stream(self.B, self.human, self.category)
+			elif scope in ("research", "failures"):
+				self.button("CivaiHistory", u"My history", 29, 123)
+				self.button("CivaiFailures", scope == "research" and u"Failed only" or u"All GPT", 164, 130)
+				self.button("CivaiEvents", u"World events", 306, 148)
 				self.label("CivaiCaption", u"Research    /    GPT diplomacy", 18, 4)
 				self.label("CivaiHint", u"Delivered means a copy reached a GPT inbox. A leader may still be deciding.", 54, 2)
 				self.letters = researchMessages(self.B, self.human)
 				if scope == "failures":
 					self.letters = [r for r in self.letters if r[4].startswith(u"[Failed]")]
 			else:
-				self.button("CivaiType", u"Write", 29, 145)
-				self.button("CivaiResearch", u"Research", 190, 140)
-				self.label("CivaiCaption", u"GPT correspondence", 18, 4)
-				self.label("CivaiHint", u"Newest first    |    Page Up / Down to browse    |    Scroll to read longer letters", 54, 2)
-				self.letters = messages(self.B, self.human, self.seat)
+				self.button("CivaiType", u"Write", 29, 122)
+				self.button("CivaiResearch", u"Research", 165, 138)
+				self.button("CivaiCombined", u"All", 428, 92, 12, 36)
+				self.button("CivaiMail", u"Chat", 532, 110, 12, 36)
+				self.button("CivaiNotices", u"Game log", 654, 150, 12, 36)
+				title = {"mail":u"All", "chat":u"Chat", "notices":u"Game log"}[scope]
+				self.label("CivaiCaption", u"History    /    " + title, 18, 4)
+				self.label("CivaiHint", u"Newest first    |    Page Up / Down to browse    |    Research reveals hidden events", 54, 2)
+				if scope != "notices":
+					self.letters = messages(self.B, self.human, self.seat)
+				if scope != "chat":
+					self.letters.extend(Notices.messages(self.B, self.human))
+					self.letters.sort(key=lambda r:(r[0], r[1]), reverse=True)
 			self.page(0)
 		else:
 			self.button("CivaiHistory", u"History", 29, 145)
 			self.button("CivaiNative", u"Insert text", 190, 140)
 			self.button("CivaiNewLine", u"New line", 344, 145)
 			self.button("CivaiSend", u"Send", 503, 145)
-			title = u"All known GPT leaders    /    @Leader for private messages"
-			if self.seat is not None:
-				title = u"Private talks with %s" % plain(self.B.realName(self.seat))
+			self.button("CivaiPick", u"@ Leader", 627, 178, 13, 39)
+			title = u"To everyone    /    All known GPT leaders"
+			if self.target is not None:
+				title = u"Private    /    @" + self.leader(self.target)[:46]
 			self.label("CivaiCaption", title, 18, 3)
-			self.label("CivaiHint", u"New line or Tab to break a line    |    Arrows to edit    |    Click Send    |    Close keeps a draft", 54, 2)
+			self.label("CivaiHint", u"Type @ or click @ Leader to choose    |    Enter or Tab for a new line    |    Click Send", 54, 2)
 			self.paint()
 
 	def page(self, offset):
+		# Read just the next page and one lookahead row. Event and model
+		# traces can be hundreds of MB even on a small map.
+		while self.stream is not None and len(self.letters) <= offset + PAGE:
+			try:
+				self.letters.append(self.stream.next())
+			except StopIteration:
+				self.stream = None
+			except Exception, err:
+				self.B.log("Game history: %s" % err)
+				self.stream = None
 		self.offset = max(0, min(offset, ((len(self.letters)-1)//PAGE)*PAGE))
 		rows = self.letters[self.offset:self.offset+PAGE]
 		body = u"\n\n".join([u"<font=3><color=255,210,128,255>T%d   %s    %s</color></font>\n<font=3>%s</font>" %
@@ -419,8 +559,12 @@ class Window:
 			body = u"No messages recorded in this view."
 		self.screen.deleteWidget("CivaiLetters")
 		self.screen.addMultilineText("CivaiLetters", body, 37, 98, WIDTH-74, 289, self.B.WidgetTypes.WIDGET_GENERAL, -1, -1, 1)
-		self.label("CivaiStatus", u"Page %d / %d    |    %d messages" %
-			(self.offset//PAGE+1, max(1, (len(self.letters)+PAGE-1)//PAGE), len(self.letters)), 415, 2)
+		if self.stream is not None:
+			status = u"Page %d    |    Older events available" % (self.offset//PAGE+1)
+		else:
+			status = u"Page %d / %d    |    %d records" % (self.offset//PAGE+1,
+				max(1,(len(self.letters)+PAGE-1)//PAGE), len(self.letters))
+		self.label("CivaiStatus", status, 415, 2)
 
 	def measure(self, ch):
 		if not self.widths.has_key(ch):
@@ -480,11 +624,12 @@ class Window:
 		self.paint()
 
 	def submit(self):
-		error = send(self.B, self.human, self.seat, self.text, self.rev, self.turn)
+		error = send(self.B, self.human, self.target, self.text, self.rev, self.turn)
 		if error:
 			self.paint(error)
 		else:
 			drafts.pop(self.key, None)
+			targets.pop(self.key, None)
 			self.close()
 
 	def handleInput(self, event):
@@ -493,27 +638,62 @@ class Window:
 			return 0
 		if event.getNotifyCode() == B.NotifyCode.NOTIFY_CHARACTER:
 			# Civ sends both the key press and the key release for a screen.
+			code = event.getData()
+			if code in (getattr(B.InputTypes, "KB_LSHIFT", None), getattr(B.InputTypes, "KB_RSHIFT", None)):
+				if event.getID():
+					self.shift.add(code)
+				else:
+					self.shift.discard(code)
+				return 1
 			if event.getID() == 0 or event.isAltKeyDown():
 				return 1
 			pair = self.keys.get(event.getData())
 			if not pair:
 				return 1
-			key = pair[int(bool(event.isShiftKeyDown()))]
+			key = pair[int(bool(self.shift or event.isShiftKeyDown()))]
+			if self.scope == "pick":
+				if not event.isCtrlKeyDown():
+					self.pickKey(key)
+				return 1
 			if key == "ESCAPE":
 				self.close()
 			elif self.history:
 				if self.scope != "warning" and key in ("PGUP", "PGDN"):
 					self.page(self.offset + (key == "PGUP" and -PAGE or PAGE))
 			elif not event.isCtrlKeyDown():
-				self.edit(key)
+				if key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
+					self.pick()
+				else:
+					self.edit(key)
 			return 1
 		if event.getNotifyCode() != B.NotifyCode.NOTIFY_CLICKED:
 			return 0
 		action = event.getFunctionName()
 		if action == "CivaiClose":
 			self.close()
-		elif action == "CivaiResearch" and self.history and self.scope == "mail":
+		elif self.scope == "pick":
+			if action in self.choices:
+				self.address(self.choices[action])
+			elif action == "CivaiAll" and self.seat is None:
+				self.address(None)
+			elif action == "CivaiBack":
+				self.mode(False)
+			elif action in ("CivaiPrev", "CivaiNext"):
+				self.pick(self.query, self.offset + (action == "CivaiPrev" and -PICK_SIZE or PICK_SIZE))
+		elif action == "CivaiPick" and not self.history:
+			self.pick()
+		elif action == "CivaiResearch" and self.history and self.scope in ("mail","chat","notices"):
 			self.mode(True, "warning")
+		elif action in ("CivaiCombined", "CivaiNotices", "CivaiMail") and self.history and self.scope in ("mail","chat","notices"):
+			self.mode(True, {"CivaiCombined":"mail", "CivaiNotices":"notices", "CivaiMail":"chat"}[action])
+		elif action == "CivaiPrivate" and self.scope == "events":
+			self.mode(True, "research")
+		elif action == "CivaiEvents" and self.scope in ("research","failures"):
+			self.category = "all"
+			self.mode(True, "events")
+		elif self.scope == "events" and action in ("CivaiEvery","CivaiDiplomacy","CivaiWar","CivaiEmpire","CivaiOrders"):
+			self.category = action == "CivaiEvery" and "all" or action[5:].lower()
+			self.mode(True, "events")
 		elif action == "CivaiReveal" and self.history and self.scope == "warning":
 			self.mode(True, "research")
 		elif action == "CivaiFailures" and self.scope in ("research", "failures"):
@@ -549,6 +729,7 @@ class Window:
 		if _window is self:
 			_window = None
 		self.screen = None
+		self.stream = None
 		self.scope = "mail"
 		self.letters = []
 		screens = sys.modules.get("CvScreensInterface")

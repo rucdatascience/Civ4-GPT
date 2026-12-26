@@ -32,7 +32,7 @@
   "CIVAI/Assets/Python/ClaudeBridge.py": {
     "delta": "ClaudeBridge.py.changes",
     "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
-    "to": "d81efabeee2f2705b8d1c4215ae51b0a4800d6f66780656865f825560748472b",
+    "to": "f517523111d300172ff8bf711d317a60b35f75523ebac3e88f2d8c3ed4222c9c",
     "finalLF": true
   },
   "CIVAI/Assets/Python/ClaudeEventManager.py": {
@@ -45,6 +45,12 @@
     "delta": "CIVAI_GameText.xml.changes",
     "from": "1350e2a9e754e4790af921631b65fd96b7ef25f5325b576f93c6e7b280b78959",
     "to": "15c60aad522ba4f0637a9f4f98638c5ad86251f00819fb58986d259ca42a404b",
+    "finalLF": true
+  },
+  "sdk/CyGameInterface.cpp": {
+    "delta": "CyGameInterface.cpp.changes",
+    "from": "8a7ec75c991143657b86ae42b789d1f8cb3bac2c18d44e01c3e1c9ca00aff253",
+    "to": "158d1e07cafaa22a6ebbb24783c0ce98c5759b657732e8b6b3a71b1b26095f7b",
     "finalLF": true
   }
 }

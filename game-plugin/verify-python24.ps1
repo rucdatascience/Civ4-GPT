@@ -58,7 +58,7 @@ try {
         Write-Output ('Python 2.4 compiled ' + $source.Name)
     }
     if (-not $CompileOnly) {
-        foreach ($test in 'verify-mailbox.py','verify-campaign.py','verify-trade-terms.py','verify-diplo-ui.py','verify-sovereignty.py','verify-politics.py','verify-research.py','verify-council.py','verify-chat.py') {
+        foreach ($test in 'verify-mailbox.py','verify-campaign.py','verify-trade-terms.py','verify-diplo-ui.py','verify-sovereignty.py','verify-politics.py','verify-research.py','verify-council.py','verify-notices.py','verify-journal.py','verify-chat.py') {
             $verification = "import os`nexecfile(os.path.join(os.environ['CIVAI_VERIFY_DIR'], '$test'), {'__name__':'__main__'})`n"
             if ([CivPython]::PyRun_SimpleString($verification) -ne 0) {
                 throw "Python 2.4 verification failed in $test"

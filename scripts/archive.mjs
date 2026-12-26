@@ -98,6 +98,15 @@ function validateAttribution(meta) {
       throw Error('Expected a public in-game nickname of up to 64 characters.');
   }
 }
+// These are local sidecars, separate from GPT mailboxes. Only look for the
+// exact notice paths belonging to human seats confirmed by the roster.
+function historyNames(players) {
+  const names=new Set(['failed-say']);
+  for (const {player,actor} of players) {
+    if (actor==='human' && Number.isSafeInteger(player) && player>=0) names.add('human-notices-'+player);
+  }
+  return names;
+}
 export async function verify(root,seal=false) {
   await plain(root,true);
   const files=await inventory(root), entries=[];
@@ -111,11 +120,13 @@ export async function verify(root,seal=false) {
   } else if (meta.source!=='live' || !files.includes('engine.ndjson') || !files.includes('gpt.ndjson')) {
     throw Error('Expected a recorded game and GPT trace.');
   }
-  const live=meta.source==='live', totals=new Map();
+  const live=meta.source==='live', totals=new Map(), history=historyNames(meta.players);
   for (const path of files) {
     const f=join(root,path);
     if (path.endsWith('.ndjson')) {
       const name=path.slice(0,-7), previous=new Map();
+      if (live && name.startsWith('human-notices-') && !history.has(name))
+        throw Error('No matching human seat for '+path);
       const field=live && (name==='engine'?'world_revision':name==='gpt'?'run_id':null);
       let n=0, first=Infinity, last=-Infinity;
       for await(const row of readRows(f)) {
@@ -132,7 +143,7 @@ export async function verify(root,seal=false) {
       if (field==='world_revision' &&
           (first!==meta.first_turn || last!==meta.last_turn || previous.size!==meta.branch_count))
         throw Error('Manifest turn range or branch count differs from engine.ndjson.');
-      if (live && (field || /^(usage|p\d+-(chat|events))$/.test(name))) totals.set(name,n);
+      if (live && (field || history.has(name) || /^(usage|p\d+-(chat|events))$/.test(name))) totals.set(name,n);
     } else if (/\.(json|md|CivBeyondSwordWBSave)$/.test(path)) {
       const s=await readFile(f,'utf8');
       if (path==='README.md' && !s.trim()) throw Error('Empty README.md');
@@ -206,6 +217,10 @@ export async function exportMatch(match,out,includeSaves=false,{player_handle,gi
   if (!totals.gpt || !totals.engine || !roles.size) throw Error('No usable game roster or model trace.');
   const usage=await source(match,'bridge/token-usage.jsonl');
   if (usage) await stream(usage,'usage');
+  for (const name of historyNames(roles.values())) {
+    const f=await source(match,'bridge/'+name+'.jsonl');
+    if (f) await stream(f,name);
+  }
   for (const seat of (await readdir(join(match,'bridge'))).filter(s=>/^p\d+$/.test(s))) {
     for (const kind of ['events','chat']) {
       const f=await source(match,'bridge/'+seat+'/'+kind+'.jsonl');

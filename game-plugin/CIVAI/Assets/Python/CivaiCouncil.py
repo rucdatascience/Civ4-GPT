@@ -25,6 +25,8 @@ def localHuman(B):
 
 def notice(B, text):
 	B.CyInterface().addImmediateMessage(text, "")
+	if hasattr(B, "Notices"):
+		B.Notices.note(B, B.gc.getGame().getActivePlayer(), text, u"Council")
 
 
 def name(B, seat):

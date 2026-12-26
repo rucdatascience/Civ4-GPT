@@ -198,3 +198,23 @@ test('a binding live proposal is re-evaluated against fresh terms only after an 
   assert.doesNotMatch(prompts[0],/Cumae/);
   assert.match(prompts[1],/evacuating Cumae/);
 });
+
+test('a first contact made after the opening brief can receive one private message on the same turn',async()=>{
+  const players=[{id:0,met:false},{id:1,met:true,name:'Scout'}];
+  const contacts=[{id:0,met:true,human:true,name:'Alice',civ:'China'}];
+  for (const to of ['0','Human player (China)','Alice (China)']) {
+    const result=await run([[['say',{to,text:'Trade?'}],ready]],
+      name=>name==='chat_contacts'?{contacts}:undefined,{players});
+    assert.deepEqual(result.calls.map(c=>c[0]),['brief','chat_contacts','say','ready']);
+    assert.deepEqual(result.calls[2][1],{to:'0',text:'Trade?'});
+  }
+});
+
+test('a stale address is never broadcast when a live check cannot identify one known seat',async()=>{
+  for (const contacts of [[],[{id:3,met:true,name:'Ragnar'},{id:4,met:true,name:'Ragnar'}]]) {
+    const {calls}=await run([[['say',{to:'Ragnar',text:'Private terms.'}],ready],[ready]],
+      name=>name==='chat_contacts'?{contacts}:undefined,{players:[{id:3,met:false}]});
+    assert.equal(calls.filter(c=>c[0]==='undelivered').length,1);
+    assert.ok(!calls.some(c=>c[0]==='say'));
+  }
+});

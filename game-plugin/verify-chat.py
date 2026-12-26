@@ -47,6 +47,7 @@ class Context:
 
 class Flags:
 	KB_A, KB_RETURN, KB_BACKSPACE, KB_DOWN, KB_UP, KB_TAB, KB_NUMPADENTER = range(7)
+	KB_LSHIFT, KB_RSHIFT, KB_2, KB_SPACE, KB_R, KB_O, KB_U, KB_ESCAPE = range(10, 18)
 	NOTIFY_CHARACTER, NOTIFY_CLICKED = 8, 9
 	BUTTON_STYLE_STANDARD = WIDGET_GENERAL = POPUPSTATE_IMMEDIATE = 1
 	PANEL_STYLE_MAIN = PANEL_STYLE_IN = GAME_FONT = 2
@@ -74,21 +75,24 @@ class Screen:
 		return 768
 	def setLabel(self, name, group, text, *args):
 		self.labels[name] = text
+	def setButtonGFC(self, name, text, *args):
+		self.labels[name] = text
 	def addMultilineText(self, name, text, *args):
 		self.labels[name] = text
 	def deleteWidget(self, name):
 		self.labels.pop(name, None)
 	def unused(self, *args):
 		pass
-	addPanel = setButtonGFC = setDimensions = showWindowBackground = unused
+	addPanel = setDimensions = showWindowBackground = unused
 	addImmediateMessage = unused
 	def determineWidth(self, text):
 		return 12
 
 
 class Input:
-	def __init__(self, key, ctrl=False, down=True):
+	def __init__(self, key, ctrl=False, down=True, shift=False):
 		self.key, self.ctrl, self.down = key, ctrl, down
+		self.shift = shift
 	def getNotifyCode(self):
 		if isinstance(self.key, str):
 			return Flags.NOTIFY_CLICKED
@@ -98,8 +102,9 @@ class Input:
 	def isCtrlKeyDown(self):
 		return self.ctrl
 	def isShiftKeyDown(self):
+		return self.shift
+	def isAltKeyDown(self):
 		return False
-	isAltKeyDown = isShiftKeyDown
 	def getData(self):
 		return self.key
 	getFunctionName = getData
@@ -265,6 +270,124 @@ def verify(B):
 	assert chat.wrap(u"abcdef\n\nab", 3, lambda c: 1) == [(0,3),(3,6),(7,7),(8,10)]
 
 
+def verifyPicker(B):
+	chat = B.Chat
+	B.Live.reset()
+	B.chatBegin()
+	ui = chat._window
+	body = u"Protect the port.\nWe can send oil."
+	ui.edit(body)
+	assert "CivaiPick" in ui.screen.labels
+	ui.handleInput(Input("CivaiPick"))
+	assert ui.scope == "pick" and sorted(ui.choices.values()) == [1, 2]
+	# Alexander is alive but unmet. Do not expose him in the picker.
+	assert u"Alexander" not in u" ".join(ui.screen.labels.values())
+	name = [k for k, seat in ui.choices.items() if seat == 2][0]
+	assert name in ui.screen.labels
+	ui.handleInput(Input(name))
+	assert ui.target == 2 and ui.text == body and not B.Live.pending
+	ui.handleInput(Input("CivaiClose"))
+	B.chatBegin()
+	ui = chat._window
+	assert ui.target == 2 and ui.text == body
+	ui.handleInput(Input("CivaiPick"))
+	ui.handleInput(Input("CivaiBack"))
+	assert ui.target == 2 and ui.text == body
+	ui.handleInput(Input("CivaiPick"))
+	ui.handleInput(Input("CivaiAll"))
+	assert ui.target is None and ui.text == body and not B.Live.pending
+	ui.handleInput(Input("CivaiPick"))
+	ui.handleInput(Input([k for k, seat in ui.choices.items() if seat == 2][0]))
+	# Losing a selected seat while composing must never fall back to broadcast.
+	agents = B.agentPlayers
+	try:
+		B.agentPlayers = lambda: [1, 3]
+		ui.handleInput(Input("CivaiSend"))
+		assert ui.text == body and chat.active() and not B.Live.pending
+	finally:
+		B.agentPlayers = agents
+	ui.handleInput(Input("CivaiSend"))
+	assert not chat.active() and B.Live.pending.keys() == [2]
+	assert B.Live.pending[2]["message"] == body
+	assert body in [r[5] for r in chat.messages(B, 0, 2)]
+	assert body not in [r[5] for r in chat.messages(B, 0, 1)]
+	B.Live.reset()
+	assert chat.send(B, 0, None, u"\uff20unknown private", B.g_worldRevision, 301)
+	assert not B.Live.pending
+	# Some BtS builds send Shift as its own key. Others include a modifier flag.
+	for held, letter, accept, seat in [(True, Flags.KB_O, Flags.KB_SPACE, 1),
+			(False, Flags.KB_U, Flags.KB_RETURN, 2)]:
+		B.chatBegin()
+		ui = chat._window
+		if held:
+			ui.handleInput(Input(Flags.KB_LSHIFT))
+		ui.handleInput(Input(Flags.KB_2, shift=not held))
+		ui.handleInput(Input(Flags.KB_2, down=False))
+		if held:
+			ui.handleInput(Input(Flags.KB_LSHIFT, down=False))
+		assert ui.scope == "pick" and not ui.text
+		ui.handleInput(Input(Flags.KB_R))
+		assert sorted(ui.choices.values()) == [1, 2]
+		ui.handleInput(Input(letter))
+		assert ui.choices.values() == [seat]
+		ui.handleInput(Input(accept))
+		assert ui.target == seat and not ui.text and not B.Live.pending
+		ui.handleInput(Input(Flags.KB_A))
+		assert ui.text == u"a"
+		ui.handleInput(Input("CivaiSend"))
+		assert B.Live.pending.keys() == [seat] and B.Live.pending[seat]["message"] == u"a"
+		B.Live.reset()
+	chat.reset()
+
+
+def verifyHistory(B):
+	import CivaiJournal
+	import CivaiNotices
+	chat = B.Chat
+	stream, notices = CivaiJournal.stream, CivaiNotices.messages
+	seen = []
+	def events(bridge, human, category):
+		assert bridge is B and human == 0
+		seen.append(category)
+		for n in range(chat.PAGE * 2):
+			yield (301-n, u"09:30", 2, n, u"Orders", u"Hidden %s %d" % (category, n))
+	try:
+		CivaiJournal.stream = events
+		CivaiNotices.messages = lambda b,h: [(301, u"09:29", 0, 1, u"Game", u"Granary built")]
+		chat.showHistory()
+		ui = chat._window
+		assert ui.scope == "mail" and u"Granary built" in [r[5] for r in ui.letters]
+		ui.handleInput(Input("CivaiNotices"))
+		assert ui.scope == "notices" and u"Granary built" in ui.screen.labels["CivaiLetters"]
+		ui.handleInput(Input("CivaiMail"))
+		assert ui.scope == "chat" and u"Granary built" not in [r[5] for r in ui.letters]
+		ui.handleInput(Input("CivaiCombined"))
+		assert ui.scope == "mail" and u"Granary built" in [r[5] for r in ui.letters]
+		ui.handleInput(Input("CivaiEvents"))
+		ui.handleInput(Input("CivaiWar"))
+		assert not seen
+		ui.handleInput(Input("CivaiResearch"))
+		assert ui.scope == "warning" and not seen
+		ui.handleInput(Input("CivaiReveal"))
+		ui.handleInput(Input("CivaiEvents"))
+		assert ui.scope == "events" and seen[-1] == "all"
+		assert u"Hidden all 0" in ui.screen.labels["CivaiLetters"]
+		ui.handleInput(Input("CivaiOlder"))
+		assert u"Hidden all %d" % chat.PAGE in ui.screen.labels["CivaiLetters"]
+		ui.handleInput(Input("CivaiNewer"))
+		assert u"Hidden all 0" in ui.screen.labels["CivaiLetters"]
+		ui.handleInput(Input("CivaiWar"))
+		assert ui.category == "war" and seen[-1] == "war"
+		assert u"Hidden war 0" in ui.screen.labels["CivaiLetters"]
+		ui.handleInput(Input("CivaiClose"))
+		chat.showHistory()
+		assert u"Hidden " not in chat._window.screen.labels["CivaiLetters"]
+		assert not B.Live.pending
+	finally:
+		CivaiJournal.stream, CivaiNotices.messages = stream, notices
+		chat.reset()
+
+
 parent = os.path.realpath(tempfile.gettempdir())
 home = os.path.realpath(tempfile.mkdtemp(prefix="civai-chat-", dir=parent))
 saved = dict([(key, sys.modules.get(key)) for key in ("ClaudeBridge", "CvPythonExtensions", "CvScreensInterface")])
@@ -293,7 +416,9 @@ try:
 	B.writeEvent = lambda k,d: B.events.append((k,d))
 	B.Live.reset()
 	verify(B)
-	print "Python 2.4 verified editor, drafts, live chat, history privacy, research opt-in and delivery receipts."
+	verifyPicker(B)
+	verifyHistory(B)
+	print "Python 2.4 verified editor, private recipients, drafts, notices, event pages, history privacy and delivery receipts."
 finally:
 	for key, value in saved.items():
 		if value is None:

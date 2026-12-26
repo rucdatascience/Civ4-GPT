@@ -703,6 +703,15 @@ def verifyInbox():
 	def call(label, cmd, args, player=1):
 		return transact("inbox_" + label, {"cmd":cmd, "player":player, "turn":7,
 			"world_revision":B.g_worldRevision, "args":args})
+	team = B.gc.getTeam(B.gc.getPlayer(1).getTeam())
+	oldMet = team.isHasMet
+	team.isHasMet = lambda other: other == B.gc.getPlayer(0).getTeam()
+	try:
+		contacts = call("latest", "chat_contacts", {})["result"]["contacts"]
+		assert [p["id"] for p in contacts] == [0] and contacts[0]["human"]
+		assert not call("not_met", "say", {"to":"3","text":"Private."})["ok"]
+	finally:
+		team.isHasMet = oldMet
 	for n, target in enumerate([u"Yahuis (China)", u"Human player (China)", u"0", 0, u"Ragnar (Vikings)"]):
 		reply = call("private_%d" % n, "say", {"to":target, "text":u"Propose peace."})
 		assert reply["ok"] and reply["result"]["shown"], repr(reply)

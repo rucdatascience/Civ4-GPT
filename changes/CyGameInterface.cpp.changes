@@ -1,0 +1,27 @@
+@@ 10 0 24 @@
+
+// Return a snapshot of the local player's turn log. Replay events are global
+// and may disclose events hidden by fog of war. No player ID is accepted.
+static python::list civaiTurnLog(CyGame& self)
+{
+	python::list rows;
+	CvGame* game = self.getGame();
+	if (game == NULL || !game->isFinalInitialized() || game->isGameMultiPlayer())
+		return rows;
+	const PlayerTypes active = game->getActivePlayer();
+	if (active < 0 || active >= MAX_CIV_PLAYERS)
+		return rows;
+	const CvPlayer& human = GET_PLAYER(active);
+	if (!human.isHuman() || !human.isAlive())
+		return rows;
+	const CvMessageQueue& log = human.getGameMessages();
+	for (CvMessageQueue::const_iterator it = log.begin(); it != log.end(); ++it)
+	{
+		const wchar_t* text = it->getDescription();
+		if (text != NULL && text[0] != 0)
+			rows.append(python::make_tuple(it->getTurn(), (int)it->getMessageType(), std::wstring(text)));
+	}
+	return rows;
+}
+@@ 240 0 1 @@
+		.def("civaiTurnLog", &civaiTurnLog, "list () - Current single-player human's turn log")

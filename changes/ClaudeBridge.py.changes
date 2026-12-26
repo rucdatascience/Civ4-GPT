@@ -1,11 +1,12 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 11 @@
+@@ 10 0 12 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
 import CivaiCouncil as Council
 import CivaiChat as Chat
+import CivaiNotices as Notices
 import CivaiPolitics as Politics
 import CivaiSovereignty as Sovereignty
 try:
@@ -13,7 +14,7 @@ try:
 except Exception:
 	Research = None
 @@ 18 3 41 @@
-BRIDGE_VERSION = 180
+BRIDGE_VERSION = 181
 
 def newWorldRevision():
 	token = hexlify(os.urandom(16))
@@ -86,13 +87,16 @@ def controllablePlayer(i):
 	production = loadCityClaims()
 @@ 268 0 1 @@
 			"production_delegated": cityKey(city) in production and production[cityKey(city)] is None,
-@@ 361 0 4 @@
+@@ 361 0 5 @@
 	try:
+		Notices.rewind(sys.modules["ClaudeBridge"], now)
 		Chat.rewind(sys.modules["ClaudeBridge"], now)
 	except Exception, err:
 		log("research correspondence rewind: %s" % err)
 @@ 377 1 1 @@
 		if d.get(cityKey(cy)) is not None:
+@@ 405 0 1 @@
+			Notices.capture(sys.modules["ClaudeBridge"])
 @@ 452 2 2 @@
 IN_DIR = os.path.join(OUT_DIR, "in")
 REPLY_DIR = os.path.join(OUT_DIR, "out")
@@ -238,10 +242,12 @@ def research(mode, *args):
 			Research.record(sys.modules["ClaudeBridge"], mode, *args)
 		except Exception:
 			pass
-@@ 1526 0 3 @@
+@@ 1526 0 5 @@
 	if not engineReady():
 		return
 	research("event", tag, args)
+	if tag in ("EndGameTurn", "OnPreSave", "GameEnd", "victory"):
+		Notices.capture(sys.modules["ClaudeBridge"])
 @@ 1527 13 1 @@
 		forEachSeat(recordEvent, tag, args)
 @@ 1577 0 37 @@
@@ -409,7 +415,20 @@ def livePriceQuery(human, seat, peace):
 		log("GPT map controls installed")
 	except:
 		log("GPT map controls FAILED: %s" % sys.exc_info()[1])
-@@ 2102 0 7 @@
+@@ 2102 0 20 @@
+def cmdChatContacts(args):
+	# A move or a new settlement may have established contact after the
+	# opening brief. Return only current contacts, never a hidden name.
+	me, team = myIds()
+	ours = gc.getTeam(team)
+	rows = []
+	for i in range(gc.getMAX_CIV_PLAYERS()):
+		p = gc.getPlayer(i)
+		if i != me and p.isAlive() and ours.isHasMet(p.getTeam()):
+			rows.append({"id":i, "name":realName(i), "civ":p.getCivilizationShortDescription(0),
+				"human":p.isHuman(), "met":True})
+	return {"contacts":rows}
+
 def recordFailedSay(args):
 	try:
 		Chat.failed(sys.modules["ClaudeBridge"], getClaudePlayer(), args)
@@ -738,7 +757,7 @@ def selectionReady():
 @@ 5363 2 0 @@
 @@ 5445 1 1 @@
 	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
-@@ 5449 9 41 @@
+@@ 5449 9 42 @@
 g_startedSeats = set()
 
 def resetSeatLifecycle(reason="load"):
@@ -749,6 +768,7 @@ def resetSeatLifecycle(reason="load"):
 	research("reset", reason)
 	Live.reset()
 	Chat.reset()
+	Notices.reset()
 	g_startedSeats.clear()
 	g_queueWaiting.clear()
 	g_modelAsk["pending"] = -1
@@ -1040,7 +1060,8 @@ def cmdBrief(args):
 	state["briefing"] = briefing
 	state["inbox_revision"] = g_diplomaticInbox.get(state["me"], (0, []))[0]
 	return state
-@@ 5698 0 5 @@
+@@ 5698 0 6 @@
+	"chat_contacts": cmdChatContacts,
 	"undelivered": recordFailedSay,
 	"inbox": cmdInbox,
 	"live_read": cmdLiveRead,
@@ -1156,7 +1177,7 @@ def validateArguments(cmd, args):
 @@ 5816 2 2 @@
 		names = sorted(n for n in os.listdir(IN_DIR) if REQUEST_FILE.match(n))
 		if gameReady() and not humanEliminated():
-@@ 5823 0 10 @@
+@@ 5823 0 12 @@
 			if engineReady() and agentPlayers():
 				try:
 					ensureSimultaneousTurns()
@@ -1166,6 +1187,8 @@ def validateArguments(cmd, args):
 				except:
 					log("seat upkeep FAILED:\n%s" % "".join(traceback.format_exception(*sys.exc_info())))
 		research("poll")
+		if engineReady() and gameReady():
+			Notices.poll(sys.modules["ClaudeBridge"])
 		for n in names[:32]:
 @@ 5824 1 1 @@
 				handleRequest(n)
