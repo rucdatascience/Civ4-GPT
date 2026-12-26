@@ -27,11 +27,12 @@ function checkReport(markdown, meta) {
   assert.ok(numbers.some(n => +n >= meta.first_turn && +n <= meta.last_turn), 'Cite a recorded turn in the report');
 }
 
-async function checkHistorical(dir, meta, seats) {
+async function checkProjections(dir, meta, seats) {
   const json = async name => JSON.parse(await readFile(join(dir, name + '.json'), 'utf8'));
   const settings = await json('settings');
   const saves = await json('checkpoints');
-  const { first_turn: first, last_turn: last, victory } = meta;
+  const { first_turn: first, last_turn: last } = meta;
+  const victory = meta.native_victory ?? meta.victory;
   assert.deepEqual([settings.initial_turn, settings.recorded_through_turn], [first, last]);
   assert.equal(seats.get(settings.active_player)?.actor, 'human');
   const totals = { checkpoints: saves.length, checkpoint_turns: new Set(saves.map(s => s.turn)).size,
@@ -103,7 +104,45 @@ async function checkHistorical(dir, meta, seats) {
     high = Math.max(high, row.turn);
   }
   if (totals.metered_requests) assert.deepEqual(meta.usage_turn_range, [low, high]);
-  assert.deepEqual(meta.totals, totals);
+  if (meta.source === 'historical') return assert.deepEqual(meta.totals, totals);
+  assert.equal(victory.turn, meta.victory.turn);
+  assert.equal(settings.saved_winner_team, meta.victory.team);
+  assert.equal(settings.saved_victory_id, meta.victory.victory);
+  assert.equal(totals.checkpoints, meta.totals.checkpoints);
+  assert.equal(totals.checkpoint_turns, meta.capture.checkpoint_turns);
+  assert.equal(totals.metered_requests, meta.totals.usage);
+  assert.equal(totals.replay_messages, meta.projections.replay);
+  assert.equal(totals.score_rows, meta.projections.scores);
+  assert.equal(totals.observations, meta.projections.observations);
+  assert.equal(totals.chat_copies, meta.projections.chat);
+}
+
+async function checkDiplomacy(dir, meta) {
+  // Keep the public index tied to the controller's actual reply and delivery receipt.
+  const jobs = new Map();
+  for await (const row of readRows(join(dir, 'gpt.ndjson'))) {
+    if (row.mode !== 'diplomacy') continue;
+    const key = row.run_id + '/' + (row.job_id ?? row.seq);
+    if (row.kind === 'job_start') jobs.set(key, {start: row});
+    const job = jobs.get(key);
+    if (row.kind === 'model_response') job.response = row;
+    if (row.kind === 'tool_result' && row.command === 'live_reply') job.receipt = row;
+  }
+  assert.equal(jobs.size, meta.projections.diplomacy_jobs);
+  let delivered = 0;
+  for await (const row of readRows(join(dir, 'diplomacy.ndjson'))) {
+    const key = meta.harness_version.run_id + '/' + row.job_id;
+    const {start, response, receipt} = jobs.get(key);
+    assert.deepEqual([row.player, row.turn], [start.player, start.turn]);
+    assert.equal(row.response_seq, response?.seq ?? null);
+    assert.deepEqual(row.generated, response?.negotiation ?? null);
+    assert.equal(row.delivery_seq, receipt?.seq ?? null);
+    assert.equal(row.delivered, Boolean(receipt?.ok && receipt.result?.delivered));
+    if (row.delivered) delivered++;
+    jobs.delete(key);
+  }
+  assert.equal(jobs.size, 0);
+  assert.equal(delivered, meta.projections.delivered_live_replies);
 }
 
 for (const { name } of folders) {
@@ -117,7 +156,7 @@ for (const { name } of folders) {
     if ((await readdir(dir)).includes('README.zh-CN.md')) checkReport(await readFile(join(dir, 'README.zh-CN.md'), 'utf8'), meta);
     const seats = new Map(meta.players.map(p => [p.player, p]));
     assert.ok(seats.size && seats.size === meta.players.length, 'Missing or duplicate seats');
-    if (meta.source === 'historical') return checkHistorical(dir, meta, seats);
+    if (meta.source === 'historical') return checkProjections(dir, meta, seats);
     assert.equal(meta.source, 'live');
     // The exporter uses the last recorded victory, even when earlier branches won too.
     let victory = null;
@@ -126,6 +165,8 @@ for (const { name } of folders) {
         victory = {turn: row.turn, world_revision: row.world_revision, seq: row.seq, ...row.data};
     }
     assert.deepEqual(meta.victory, victory);
+    if (meta.native_victory) await checkProjections(dir, meta, seats);
+    if (meta.projections?.diplomacy_jobs) await checkDiplomacy(dir, meta);
   });
   // Includes native saves, file hashes, live record counts and IDs per branch/run.
   test(name + ' passes archive verification', async () => { await verify(dir); });

@@ -98,21 +98,25 @@ In a recorded game, the human player demanded submission from the last two rival
 | --- | --- | --- | --- |
 | [Egypt · After the Space Race](game-data/2026-12-19-egypt/) | 1 human, 4 GPT, 2 stock AI | GPT-led America won the Space Race on turn 119. The player kept going. By turn 216, America was gone. Who turned the tide? | Turns 0–235 · 34 saves |
 | [Holy Rome · Two paths to submission](game-data/2026-12-20-holy-rome/) | 1 human, 6 GPT | Six seconds after making peace with Egypt, the Ottomans offered their former enemy 350 gold to declare war on the player. Did Egypt agree? | Turns 264–379 · 25 saves |
+| [China · The second front that never opened](game-data/2026-12-25-china/) | 1 human, 8 GPT | Rome asked China to attack Ragnar. Two “OK” messages later, China took Ragnar under its protection. Did Rome see the reversal coming? | Turns 264–315 · 53 saves |
 
 **Human player and dataset contributor**　Yahuis · [@rucdatascience](https://github.com/rucdatascience)
 
-Across these two games the archive contains **4,973 world events, 2,816 seat-by-turn metric rows, 14,124 observations from individual leaders and 528 copies of messages**. One event may reach several leaders. These are two observational case studies, so differences in outcome cannot establish which type of player is stronger.
+Across three games the archive contains **112 native saves, 6,232 replay events, 3,336 seat-turn metrics, 19,999 leader observations and 1,107 message copies**. Several leaders can observe the same event. These cases let you examine individual decisions. Ranking players would require controlled trials.
 
 ### See the map before and after a deal
 
-No game installation, account or model calls are required. Download or clone this repository, run these commands from its root with Node.js 24+, and open the two HTML files at the printed paths. Drag the turn slider to compare borders, scores, battles and conversations.
+No game installation, account or model calls are required. Download or clone this repository, run these commands from its root with Node.js 24+, and open the HTML files at the printed paths. Drag the turn slider to compare borders, scores, battles and conversations.
 
 ```powershell
 node scripts/explore.mjs game-data/2026-12-19-egypt
 node scripts/explore.mjs game-data/2026-12-20-holy-rome
+node scripts/explore.mjs game-data/2026-12-25-china
 ```
 
-The historical matches include native replays, save checkpoints, chat and **game prompt templates reconstructed from controller backups**. The map follows recorded ownership changes. Exact positions and queues are recoverable at saved checkpoints. Some orders and the full prompts for individual historical calls were never logged.
+Egypt and Holy Rome include native replays, save checkpoints, chat and **game prompt templates reconstructed from controller backups**. The map follows recorded ownership changes. Exact positions and queues are recoverable at saved checkpoints. Some orders and the full prompts for individual historical calls were never logged.
+
+**The China game records live decisions.** Inspect [the actual negotiation and delivery receipts](game-data/2026-12-25-china/diplomacy.ndjson#L54-L57), [Rome’s failed peace message](game-data/2026-12-25-china/key-gpt.ndjson#L17-L18) and [the signed treaties](game-data/2026-12-25-china/key-engine.ndjson#L22-L25). The archive includes the prompts, visible responses, tool calls and a native save for every turn.
 
 ### Add your next game
 

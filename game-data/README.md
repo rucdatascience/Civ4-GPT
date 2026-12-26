@@ -2,21 +2,22 @@
 
 [Dataset specification / 数据集规范](SPEC.md) · [English project guide](../README.md) · [中文项目介绍](../README.zh-CN.md) · [Submit a game / 贡献对局](../CONTRIBUTING.md)
 
-**One folder represents one world.** Repeated loads of that world stay together. The date is the last local day of play. The two founding cases were recorded during development on Windows with Beyond the Sword 3.19, Noble difficulty, Quick speed and a 36 × 22 map. Each includes an English and Chinese match report.
+**One folder represents one world.** Repeated loads of that world stay together. The date is the last local day of play. The first three cases were recorded during development on Windows with Beyond the Sword 3.19, Noble difficulty, Quick speed and a 36 × 22 map. Each includes an English and Chinese match report.
 
 | Case | Reports | Seats H / GPT / stock | Official result | Recorded turns | Native saves |
 | --- | --- | --- | --- | --- | --- |
 | Egypt · 19 Dec | [English](2026-12-19-egypt/) · [中文](2026-12-19-egypt/README.zh-CN.md) | 1 / 4 / 2 | America, Space Race, T119 | 0–235 | 34 across 31 turns |
 | Holy Rome · 19–20 Dec | [English](2026-12-20-holy-rome/) · [中文](2026-12-20-holy-rome/README.zh-CN.md) | 1 / 6 / 0 | Holy Rome, Conquest, T379 | 264–379 | 25 across 24 turns |
+| China · 25 Dec | [English](2026-12-25-china/) · [中文](2026-12-25-china/README.zh-CN.md) | 1 / 8 / 0 | China, Conquest, T315 | 264–315 | 53 across 52 turns |
 
-Both games were played and contributed by **Yahuis** ([@rucdatascience](https://github.com/rucdatascience)). In Egypt the human controlled seat 1. In Holy Rome the human controlled seat 0.
+All three games were played and contributed by **Yahuis** ([@rucdatascience](https://github.com/rucdatascience)). In Egypt the human controlled seat 1. In Holy Rome and China the human controlled seat 0.
 
 ### Player attribution
 
 | Manifest field | Meaning |
 | --- | --- |
 | `players[].player` | Game seat in this match. Use this key to join events and scores. |
-| `players[].name` and `leader` | Historical name and leader as recorded. The first game uses the leader's name where the second uses the player's nickname. |
+| `players[].name` and `leader` | Historical name and leader as recorded. The first game uses the leader's name where the next two use the player's nickname. |
 | `players[].player_handle` | Public game nickname supplied by the human player. |
 | `players[].github_login` | Public GitHub handle of that player when explicitly confirmed. |
 | `submitted_by_github` | Public GitHub handle of the person who contributed the files. This may be a different person. |
@@ -30,11 +31,13 @@ Run from the repository root with Node.js 24+. The browser report is a self-cont
 ```powershell
 node scripts/explore.mjs game-data/2026-12-19-egypt
 node scripts/explore.mjs game-data/2026-12-20-holy-rome
+node scripts/explore.mjs game-data/2026-12-25-china
 node scripts/archive.mjs check game-data/2026-12-20-holy-rome
 python scripts/read_replay.py game-data/2026-12-19-egypt
+python scripts/read_replay.py game-data/2026-12-25-china
 ```
 
-The optional Python 3 checker compares each derived replay event and metric to the original replay and a matched late save. It is designed for these historical BtS v4 files. The official replay alone stops at victory. The Egypt save adds 1,207 more messages, starting **on the victory turn itself**.
+The optional Python 3 checker compares each derived replay event and metric to the original replay and a matched late save. It supports the BtS v4 files in these three cases. The official replay alone stops at victory. The Egypt save adds 1,207 more messages, starting **on the victory turn itself**.
 
 **To reopen an exact saved position**, choose a file from `checkpoints.json`, copy it under a new name into the game's single-player save folder, load the matching CIVAI mod and open the copy in Single Player → Load Game. Use a separate local match for experiments. Do not overwrite a campaign or mix another world's controller memory into it. Gameplay after load can diverge. A saved victory may open on the results screen. WorldBuilder exports are scenario snapshots with fewer details.
 
@@ -72,14 +75,16 @@ By default, the new recorder writes to the match directory on the player's machi
 
 Newer recordings include `turn_budget` (time limits in milliseconds and the current concurrency limit), `turn_outcome` (acknowledged orders, whether the controller ran out of time and whether it retried) and, when a timed-out thread can be checked, `session_recovery` (retained or discarded). These rows are optional in older traces. A controller job can end successfully after a timeout with no new orders. Check tool arguments and results before counting an inspection as an action. A retained thread does not guarantee a cache hit.
 
-Use `mailbox_id` to join a dispatched tool request to synchronous engine activity when present. For each branch, apply `map_chunk` rows by plot index `y × width + x`. Accept a scan after `map_end`. A pass can span several turns. Use the sample times and report incomplete passes. With a reviewed live export, run `node scripts/archive.mjs scene FOLDER TURN [WORLD_REVISION]` to inspect the most recent recorded snapshot, tiles and events. The historical HTML viewer expects the separate replay and score files above.
+Use `mailbox_id` to join a dispatched tool request to synchronous engine activity when present. For each branch, apply `map_chunk` rows by plot index `y × width + x`. Accept a scan after `map_end`. A pass can span several turns. Use the sample times and report incomplete passes. With a reviewed live export, run `node scripts/archive.mjs scene FOLDER TURN [WORLD_REVISION]` to inspect the most recent recorded snapshot, tiles and events. The offline viewer also works with a live recording that includes the replay, scores, observations and chat projections above.
+
+The [China archive](2026-12-25-china/) includes both formats. `victory` retains the engine callback and `native_victory` records the corresponding native replay result. The compact [diplomacy index](2026-12-25-china/diplomacy.ndjson) lists each live job, its input, generated reply, delivery status and original sequence references. Times there are UTC+8. The `key-engine` and `key-gpt` excerpts preserve the original rows and sequence IDs. Do not add these copies to the raw counts. Compare [T314 before and after three surrenders](2026-12-25-china/checkpoints.json) to study how quickly a coalition can unravel.
 
 ## What counts as an action?
 
 - `human`, `gpt` and `native_ai` identify control of a civilization. `barbarian`, `engine`, `controller` and `unknown` describe independent game entities, resolved events, orchestration and missing attribution. An automated worker still belongs to its seat. A combat winner may have been defending.
 - Cross-check private offers against accepted terms, transfers, wars and subsequent state. The research observer can see the entire map. Keep it separate from each model's information set to avoid leaking future or hidden information into evaluations.
 - Plain-language promises, model outputs and save files cannot recover private reasoning. There is no complete record of raw clicks, every internal AI calculation, every intermediate unit position or the random outcomes of a hypothetical replay.
-- These two selected matches use changing policies, different eras and different opponents. Results support case analysis. Comparing model quality requires repeated trials with controlled starting states and documented model settings.
+- These three selected matches use changing policies, different eras and different opponents. Results support case analysis. Comparing model quality requires repeated trials with controlled starting states and documented model settings.
 
 ## Sharing and citation
 

@@ -1,0 +1,797 @@
+{"note":"CIVAI controls this civilization's turn and its diplomacy.","turn":264,"kind":"engine_control","time":"21:49:53","year":1984}
+{"reasons":["turn"],"turn":264,"kind":"claude_wake","time":"21:49:53","year":1984}
+{"kind":"city_founded","name":"Beijing","time":"21:50:09","y":14,"turn":264,"year":1984,"owner":"an unknown civilization","x":27}
+{"reasons":["turn"],"turn":265,"kind":"claude_wake","time":"21:52:49","year":1985}
+{"turn":265,"kind":"my_turn_begins","time":"21:52:49","year":1985}
+{"gate":true,"kind":"player_turn_begins","year":1986,"time":"21:52:49","turn":266}
+{"kind":"city_founded","name":"Kyoto","time":"21:53:15","y":18,"turn":265,"year":1985,"owner":"an unknown civilization","x":24}
+{"kind":"city_founded","name":"Madrid","time":"21:53:16","y":9,"turn":265,"year":1985,"owner":"an unknown civilization","x":25}
+{"kind":"city_founded","name":"Aksum","time":"21:53:23","y":7,"turn":265,"year":1985,"owner":"an unknown civilization","x":6}
+{"kind":"city_founded","name":"Persepolis","time":"21:53:25","y":15,"turn":265,"year":1985,"owner":"Darius I (Persia)","x":8}
+{"kind":"city_founded","name":"Amsterdam","time":"21:53:26","y":18,"turn":265,"year":1985,"owner":"an unknown civilization","x":21}
+{"turn":265,"kind":"claude_ready","time":"21:53:33","by":"claude","year":1985}
+{"kind":"city_founded","name":"Rome","time":"21:53:38","y":15,"turn":265,"year":1985,"owner":"an unknown civilization","x":19}
+{"kind":"city_founded","name":"Nidaros","time":"21:53:57","y":10,"turn":265,"year":1985,"owner":"an unknown civilization","x":19}
+{"reasons":["turn"],"turn":266,"kind":"claude_wake","time":"21:54:03","year":1986}
+{"gate":true,"kind":"player_turn_begins","year":1987,"time":"21:54:03","turn":267}
+{"turn":266,"kind":"my_turn_begins","time":"21:54:03","year":1986}
+{"kind":"city_founded","name":"Athens","time":"21:54:03","y":15,"turn":266,"year":1986,"owner":"Alexander (Greece)","x":5}
+{"kind":"city_founded","name":"Sparta","time":"21:54:03","y":12,"turn":266,"year":1986,"owner":"Alexander (Greece)","x":7}
+{"kind":"improvement_built","time":"21:54:12","improvement":"Mine","turn":266,"year":1986,"y":15,"x":7}
+{"kind":"improvement_built","time":"21:54:12","improvement":"Mine","turn":266,"year":1986,"y":16,"x":8}
+{"their_number":1,"kind":"deal_offered","give":["open borders"],"turn":266,"get":["open borders"],"to":"Alexander (Greece)","time":"21:54:12","year":1986}
+{"turn":266,"kind":"claude_ready","time":"21:54:13","by":"claude","year":1986}
+{"kind":"unit_arrived","time":"21:54:13","turn":266,"year":1986,"y":15,"x":8,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:54:13","turn":266,"year":1986,"y":15,"x":8,"id":49157,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"21:54:13","turn":266,"year":1986,"y":15,"x":8,"id":16385,"unit":"UNIT_SETTLER"}
+{"kind":"unit_arrived","time":"21:54:13","turn":266,"year":1986,"y":15,"x":8,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"city_founded","name":"Corinth","time":"21:54:20","y":12,"turn":266,"year":1986,"owner":"Alexander (Greece)","x":4}
+{"kind":"city_founded","name":"Shanghai","time":"21:54:35","y":17,"turn":266,"year":1986,"owner":"an unknown civilization","x":28}
+{"reasons":["turn"],"turn":267,"kind":"claude_wake","time":"21:54:49","year":1987}
+{"turn":267,"kind":"my_turn_begins","time":"21:54:49","year":1987}
+{"city":"Persepolis","kind":"unit_built","time":"21:54:49","turn":267,"year":1987,"id":98304,"unit":"UNIT_WORKBOAT"}
+{"gate":true,"kind":"player_turn_begins","year":1988,"time":"21:54:50","turn":268}
+{"kind":"improvement_built","time":"21:54:50","improvement":"Workshop","turn":267,"year":1987,"y":14,"x":7}
+{"kind":"improvement_built","time":"21:54:57","improvement":"Fishing Boats","turn":267,"year":1987,"y":14,"x":9}
+{"turn":267,"kind":"claude_ready","time":"21:54:57","by":"claude","year":1987}
+{"kind":"unit_arrived","time":"21:54:57","turn":267,"year":1987,"y":17,"x":7,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:54:57","turn":267,"year":1987,"y":14,"x":7,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"city_founded","name":"Barcelona","time":"21:54:59","y":10,"turn":267,"year":1987,"owner":"an unknown civilization","x":22}
+{"kind":"city_founded","name":"Gondar","time":"21:55:08","y":8,"turn":267,"year":1987,"owner":"an unknown civilization","x":9}
+{"kind":"city_founded","name":"Guangzhou","time":"21:55:09","y":11,"turn":267,"year":1987,"owner":"an unknown civilization","x":28}
+{"kind":"city_founded","name":"Uppsala","time":"21:55:12","y":10,"turn":267,"year":1987,"owner":"an unknown civilization","x":15}
+{"kind":"city_founded","name":"Antium","time":"21:55:25","y":15,"turn":267,"year":1987,"owner":"an unknown civilization","x":22}
+{"kind":"city_founded","name":"Cumae","time":"21:55:25","y":15,"turn":267,"year":1987,"owner":"an unknown civilization","x":16}
+{"by":"Alexander (Greece)","time":"21:55:28","kind":"deal_declined","id":1,"turn":267,"year":1987,"got":["open borders"],"with":"Alexander (Greece)","why":null,"gave":["open borders"]}
+{"reasons":["turn"],"turn":268,"kind":"claude_wake","time":"21:55:47","year":1988}
+{"gate":true,"kind":"player_turn_begins","year":1989,"time":"21:55:47","turn":269}
+{"turn":268,"kind":"my_turn_begins","time":"21:55:47","year":1988}
+{"city":"Persepolis","kind":"borders_expanded","year":1988,"time":"21:55:47","turn":268}
+{"city":"Persepolis","kind":"unit_built","time":"21:55:47","turn":268,"year":1988,"id":106496,"unit":"UNIT_GALLEON"}
+{"city":"Persepolis","kind":"city_queue_done","time":"21:55:47","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":268,"year":1988}
+{"kind":"city_founded","name":"Haithabu","time":"21:55:59","y":6,"turn":268,"year":1988,"owner":"an unknown civilization","x":19}
+{"turn":268,"kind":"first_contact","time":"21:56:07","with":["Augustus Caesar (Rome)"],"year":1988}
+{"turn":268,"kind":"claude_ready","time":"21:56:07","by":"claude","year":1988}
+{"kind":"city_founded","name":"Utrecht","time":"21:56:25","y":19,"turn":268,"year":1988,"owner":"an unknown civilization","x":18}
+{"reasons":["turn"],"turn":269,"kind":"claude_wake","time":"21:56:27","year":1989}
+{"turn":269,"kind":"my_turn_begins","time":"21:56:27","year":1989}
+{"city":"Persepolis","kind":"unit_built","time":"21:56:27","turn":269,"year":1989,"id":114699,"unit":"UNIT_WORKBOAT"}
+{"city":"Persepolis","kind":"city_queue_done","time":"21:56:27","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":269,"year":1989}
+{"gate":true,"kind":"player_turn_begins","year":1990,"time":"21:56:27","turn":270}
+{"turn":269,"kind":"first_contact","time":"21:56:35","with":["Zara Yaqob (Ethiopia)"],"year":1989}
+{"kind":"improvement_built","time":"21:56:35","improvement":"Fishing Boats","turn":269,"year":1989,"y":15,"x":9}
+{"their_number":4,"kind":"deal_offered","give":["open borders"],"turn":269,"get":["open borders"],"to":"Augustus Caesar (Rome)","time":"21:56:35","year":1989}
+{"kind":"proposal","text":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"21:56:37","turn":269,"year":1989,"answer":"civ answer 1 yes|no (open until the end of next turn)","id":1}
+{"turn":269,"kind":"first_contact","time":"21:56:40","with":["Willem van Oranje (Netherlands)"],"year":1989}
+{"turn":269,"kind":"claude_ready","time":"21:56:40","by":"claude","year":1989}
+{"kind":"unit_arrived","time":"21:56:40","turn":269,"year":1989,"y":18,"x":14,"id":106496,"unit":"UNIT_GALLEON"}
+{"kind":"unit_arrived","time":"21:56:40","turn":269,"year":1989,"y":15,"x":8,"id":73736,"unit":"UNIT_WORKER"}
+{"reasons":["turn"],"turn":270,"kind":"claude_wake","time":"21:57:08","year":1990}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_HINDUISM","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_BUDDHISM","time":"21:57:08","by":"Darius I (Persia)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_CONFUCIANISM","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_TAOISM","time":"21:57:08","by":"Zara Yaqob (Ethiopia)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_JUDAISM","time":"21:57:08","by":"Augustus Caesar (Rome)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_CHRISTIANITY","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_ISLAM","time":"21:57:08","by":"Alexander (Greece)"}
+{"turn":270,"kind":"my_turn_begins","time":"21:57:08","year":1990}
+{"gate":true,"kind":"player_turn_begins","year":1991,"time":"21:57:08","turn":271}
+{"kind":"improvement_built","time":"21:57:08","improvement":"Workshop","turn":270,"year":1990,"y":16,"x":9}
+{"kind":"proposal","text":"Zara Yaqob (Ethiopia) offers a deal: you get open borders; they get open borders","time":"21:57:16","turn":270,"year":1990,"answer":"civ answer 2 yes|no (open until the end of next turn)","id":2}
+{"kind":"proposal","text":"Willem van Oranje (Netherlands) offers a deal: you get open borders; they get open borders","time":"21:57:19","turn":270,"year":1990,"answer":"civ answer 3 yes|no (open until the end of next turn)","id":3}
+{"kind":"city_founded","name":"Pasargadae","time":"21:57:21","y":19,"turn":270,"year":1990,"owner":"Darius I (Persia)","x":15}
+{"kind":"deal_done","their_proposal":1,"turn":270,"time":"21:57:21","year":1990,"got":["open borders"],"with":"Augustus Caesar (Rome)","gave":["open borders"]}
+{"what":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"21:57:21","kind":"proposal_answered","id":1,"turn":270,"result":["deal made"],"year":1990,"answer":"yes","why":null}
+{"their_number":1,"kind":"deal_offered","give":["open borders"],"turn":270,"get":["open borders"],"to":"Zara Yaqob (Ethiopia)","time":"21:57:21","year":1990}
+{"their_number":4,"kind":"deal_offered","give":["open borders"],"turn":270,"get":["open borders"],"to":"Willem van Oranje (Netherlands)","time":"21:57:21","year":1990}
+{"turn":270,"kind":"claude_ready","time":"21:57:27","by":"claude","year":1990}
+{"by":"Augustus Caesar (Rome)","time":"21:57:31","kind":"deal_declined","id":4,"turn":270,"year":1990,"got":["open borders"],"with":"Augustus Caesar (Rome)","why":null,"gave":["open borders"]}
+{"reasons":["turn"],"turn":271,"kind":"claude_wake","time":"21:57:34","year":1991}
+{"turn":271,"kind":"my_turn_begins","time":"21:57:34","year":1991}
+{"building":"BUILDING_HYDRO_PLANT","city":"Persepolis","kind":"building_built","time":"21:57:34","turn":271,"year":1991,"owner":"Darius I (Persia)"}
+{"gate":true,"kind":"player_turn_begins","year":1992,"time":"21:57:34","turn":272}
+{"kind":"improvement_built","time":"21:57:34","improvement":"Watermill","turn":271,"year":1991,"y":16,"x":7}
+{"turn":271,"kind":"first_contact","time":"21:57:34","with":["Tokugawa (Japan)"],"year":1991}
+{"kind":"proposal","text":"Tokugawa (Japan) offers a deal: you get open borders; they get open borders","time":"21:57:43","turn":271,"year":1991,"answer":"civ answer 4 yes|no (open until the end of next turn)","id":4}
+{"turn":271,"kind":"first_contact","time":"21:57:44","with":["Isabella (Spain)"],"year":1991}
+{"by":"Willem van Oranje (Netherlands)","time":"21:57:50","kind":"deal_done","id":4,"turn":271,"year":1991,"got":["open borders"],"with":"Willem van Oranje (Netherlands)","why":null,"gave":["open borders"]}
+{"kind":"deal_done","their_proposal":2,"turn":271,"time":"21:57:59","year":1991,"got":["open borders"],"with":"Zara Yaqob (Ethiopia)","gave":["open borders"]}
+{"what":"Zara Yaqob (Ethiopia) offers a deal: you get open borders; they get open borders","time":"21:57:59","kind":"proposal_answered","id":2,"turn":271,"result":["deal made"],"year":1991,"answer":"yes","why":null}
+{"their_number":3,"kind":"deal_offered","give":["defensive pact"],"turn":271,"get":["defensive pact"],"to":"Zara Yaqob (Ethiopia)","time":"21:58:06","year":1991}
+{"turn":271,"kind":"claude_ready","time":"21:58:06","by":"claude","year":1991}
+{"kind":"unit_arrived","time":"21:58:07","turn":271,"year":1991,"y":17,"x":9,"id":106496,"unit":"UNIT_GALLEON"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I spotted two Greek mechanized infantry and mobile artillery at (6,14), with a bomber in Athens. Please let me know if Greece attacks you; I am interested in coordinating our defense.","time":"21:58:35","private":true,"turn":271,"year":1991}
+{"by":"Zara Yaqob (Ethiopia)","time":"21:58:38","kind":"deal_declined","id":1,"turn":271,"year":1991,"got":["open borders"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":["open borders"]}
+{"reasons":["turn"],"turn":272,"kind":"claude_wake","time":"21:58:39","year":1992}
+{"what":"Willem van Oranje (Netherlands) offers a deal: you get open borders; they get open borders","time":"21:58:39","kind":"proposal_answered","id":3,"turn":272,"result":[],"year":1992,"answer":"no","why":"no answer in time"}
+{"turn":272,"kind":"my_turn_begins","time":"21:58:39","year":1992}
+{"city":"Persepolis","kind":"unit_built","time":"21:58:39","turn":272,"year":1992,"id":122881,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Pasargadae","kind":"unit_built","time":"21:58:39","turn":272,"year":1992,"id":131083,"unit":"UNIT_WORKBOAT"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"21:58:39","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":272,"year":1992}
+{"gate":true,"kind":"player_turn_begins","year":1993,"time":"21:58:39","turn":273}
+{"kind":"city_founded","name":"The Hague","time":"21:58:47","y":20,"turn":272,"year":1992,"owner":"Willem van Oranje (Netherlands)","x":27}
+{"kind":"city_founded","name":"Seville","time":"21:58:48","y":3,"turn":272,"year":1992,"owner":"Isabella (Spain)","x":31}
+{"kind":"proposal","text":"Isabella (Spain) offers a deal: you get open borders; they get open borders","time":"21:58:49","turn":272,"year":1992,"answer":"civ answer 5 yes|no (open until the end of next turn)","id":5}
+{"kind":"deal_done","their_proposal":4,"turn":272,"time":"21:58:51","year":1992,"got":["open borders"],"with":"Tokugawa (Japan)","gave":["open borders"]}
+{"what":"Tokugawa (Japan) offers a deal: you get open borders; they get open borders","time":"21:58:51","kind":"proposal_answered","id":4,"turn":272,"result":["deal made"],"year":1992,"answer":"yes","why":null}
+{"their_number":3,"kind":"deal_offered","give":["open borders"],"turn":272,"get":["open borders"],"to":"Isabella (Spain)","time":"21:58:51","year":1992}
+{"kind":"improvement_built","time":"21:58:58","improvement":"Fishing Boats","turn":272,"year":1992,"y":18,"x":14}
+{"turn":272,"kind":"first_contact","time":"21:58:58","with":["Ragnar (Vikings)"],"year":1992}
+{"turn":272,"kind":"claude_ready","time":"21:59:02","by":"claude","year":1992}
+{"kind":"unit_arrived","time":"21:59:02","turn":272,"year":1992,"y":16,"x":8,"id":57350,"unit":"UNIT_WORKER"}
+{"by":"Zara Yaqob (Ethiopia)","time":"21:59:17","kind":"deal_done","id":3,"turn":272,"year":1992,"got":["defensive pact"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":["defensive pact"]}
+{"reasons":["turn"],"turn":273,"kind":"claude_wake","time":"21:59:18","year":1993}
+{"gate":true,"kind":"player_turn_begins","year":1994,"time":"21:59:18","turn":274}
+{"turn":273,"kind":"my_turn_begins","time":"21:59:18","year":1993}
+{"city":"Persepolis","kind":"unit_built","time":"21:59:18","turn":273,"year":1993,"id":139275,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Pasargadae","kind":"borders_expanded","year":1993,"time":"21:59:18","turn":273}
+{"kind":"proposal","text":"Ragnar (Vikings) offers a deal: you get open borders; they get open borders","time":"21:59:26","turn":273,"year":1993,"answer":"civ answer 6 yes|no (open until the end of next turn)","id":6}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Our defensive pact commits us to intervene if Alexander attacks you. Greece now has two mechanized infantry, a tank and mobile artillery at (6,14), plus two bombers and mechanized infantry in Athens. I am building armor and will continue monitoring their deployment.","time":"21:59:28","private":true,"turn":273,"year":1993}
+{"kind":"deal_done","their_proposal":5,"turn":273,"time":"21:59:37","year":1993,"got":["open borders"],"with":"Isabella (Spain)","gave":["open borders"]}
+{"what":"Isabella (Spain) offers a deal: you get open borders; they get open borders","time":"21:59:37","kind":"proposal_answered","id":5,"turn":273,"result":["deal made"],"year":1993,"answer":"yes","why":null}
+{"their_number":5,"kind":"deal_offered","give":["open borders"],"turn":273,"get":["open borders"],"to":"Ragnar (Vikings)","time":"21:59:37","year":1993}
+{"turn":273,"kind":"claude_ready","time":"21:59:44","by":"claude","year":1993}
+{"by":"Isabella (Spain)","time":"22:00:09","kind":"deal_declined","id":3,"turn":273,"year":1993,"got":["open borders"],"with":"Isabella (Spain)","why":null,"gave":["open borders"]}
+{"reasons":["turn"],"turn":274,"kind":"claude_wake","time":"22:00:09","year":1994}
+{"turn":274,"kind":"my_turn_begins","time":"22:00:09","year":1994}
+{"city":"Persepolis","kind":"borders_expanded","year":1994,"time":"22:00:09","turn":274}
+{"city":"Persepolis","kind":"unit_built","time":"22:00:09","turn":274,"year":1994,"id":147468,"unit":"UNIT_ARTILLERY"}
+{"city":"Pasargadae","kind":"unit_built","time":"22:00:09","turn":274,"year":1994,"id":155661,"unit":"UNIT_WORKER"}
+{"gate":true,"kind":"player_turn_begins","year":1995,"time":"22:00:09","turn":275}
+{"by":"Ragnar (Vikings)","time":"22:00:15","kind":"deal_done","id":5,"turn":274,"year":1994,"got":["open borders"],"with":"Ragnar (Vikings)","why":null,"gave":["open borders"]}
+{"kind":"improvement_built","time":"22:00:45","improvement":"Pasture","turn":274,"year":1994,"y":19,"x":14}
+{"turn":274,"kind":"claude_ready","time":"22:00:45","by":"claude","year":1994}
+{"kind":"unit_arrived","time":"22:00:45","turn":274,"year":1994,"y":15,"x":8,"id":57350,"unit":"UNIT_WORKER"}
+{"reasons":["turn"],"turn":275,"kind":"claude_wake","time":"22:00:46","year":1995}
+{"what":"Ragnar (Vikings) offers a deal: you get open borders; they get open borders","time":"22:00:46","kind":"proposal_answered","id":6,"turn":275,"result":[],"year":1995,"answer":"no","why":"no answer in time"}
+{"turn":275,"kind":"my_turn_begins","time":"22:00:46","year":1995}
+{"city":"Persepolis","kind":"unit_built","time":"22:00:46","turn":275,"year":1995,"id":163854,"unit":"UNIT_GUIDED_MISSILE"}
+{"gate":true,"kind":"player_turn_begins","year":1996,"time":"22:00:46","turn":276}
+{"kind":"city_founded","name":"Lalibela","time":"22:00:55","y":4,"turn":275,"year":1995,"owner":"Zara Yaqob (Ethiopia)","x":7}
+{"turn":275,"kind":"claude_ready","time":"22:01:01","by":"claude","year":1995}
+{"kind":"unit_arrived","time":"22:01:01","turn":275,"year":1995,"y":3,"x":8,"id":106496,"unit":"UNIT_GALLEON"}
+{"reasons":["turn"],"turn":276,"kind":"claude_wake","time":"22:01:39","year":1996}
+{"gate":true,"kind":"player_turn_begins","year":1997,"time":"22:01:39","turn":277}
+{"turn":276,"kind":"my_turn_begins","time":"22:01:39","year":1996}
+{"city":"Persepolis","kind":"unit_built","time":"22:01:39","turn":276,"year":1996,"id":172047,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"improvement_built","time":"22:01:39","improvement":"Fort","turn":276,"year":1996,"y":17,"x":8}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Lalibela was founded at (7,4) before your message arrived, so the gems site is no longer available. I remain committed to our defensive pact. Greece now has two tanks, mechanized infantry and mobile artillery at (6,14), with additional artillery in Corinth.","time":"22:01:49","private":true,"turn":276,"year":1996}
+{"turn":276,"kind":"claude_ready","time":"22:02:00","by":"claude","year":1996}
+{"reasons":["turn"],"turn":277,"kind":"claude_wake","time":"22:02:02","year":1997}
+{"gate":true,"kind":"player_turn_begins","year":1998,"time":"22:02:02","turn":278}
+{"turn":277,"kind":"my_turn_begins","time":"22:02:02","year":1997}
+{"city":"Persepolis","kind":"unit_built","time":"22:02:02","turn":277,"year":1997,"id":180240,"unit":"UNIT_GUIDED_MISSILE"}
+{"kind":"improvement_built","time":"22:02:19","improvement":"Farm","turn":277,"year":1997,"y":16,"x":9}
+{"turn":277,"kind":"claude_ready","time":"22:02:19","by":"claude","year":1997}
+{"turn":277,"kind":"first_contact","time":"22:02:40","with":["Yahuis (China)"],"year":1997}
+{"reasons":["turn"],"turn":278,"kind":"claude_wake","time":"22:02:56","year":1998}
+{"turn":278,"kind":"my_turn_begins","time":"22:02:57","year":1998}
+{"city":"Persepolis","kind":"unit_built","time":"22:02:57","turn":278,"year":1998,"id":188433,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:02:57","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":278,"year":1998}
+{"gate":true,"kind":"player_turn_begins","year":1999,"time":"22:02:57","turn":279}
+{"kind":"improvement_built","time":"22:02:57","improvement":"Mine","turn":278,"year":1998,"y":18,"x":15}
+{"kind":"improvement_built","time":"22:02:57","improvement":"Farm","turn":278,"year":1998,"y":16,"x":7}
+{"kind":"improvement_built","time":"22:03:03","improvement":"Workshop","turn":278,"year":1998,"y":16,"x":9}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Our armor, mechanized infantry and mobile artillery are assembled on the northern frontier, with a jet fighter available for air defense. We will honor our pact if Alexander attacks.","time":"22:03:04","private":true,"turn":278,"year":1998}
+{"kind":"city_founded","name":"Nanjing","time":"22:03:04","y":14,"turn":278,"year":1998,"owner":"Yahuis (China)","x":31}
+{"turn":278,"kind":"claude_ready","time":"22:03:09","by":"claude","year":1998}
+{"kind":"unit_arrived","time":"22:03:09","turn":278,"year":1998,"y":7,"x":30,"id":106496,"unit":"UNIT_GALLEON"}
+{"kind":"war_declared","time":"22:03:18","against":"Tokugawa","turn":278,"year":1998,"team":"Willem van Oranje"}
+{"kind":"city_changed_hands","from":"Tokugawa (Japan)","name":"Kyoto","turn":278,"conquest":1,"time":"22:03:18","to":"Willem van Oranje (Netherlands)","year":1998,"y":18,"x":24}
+{"reasons":["turn"],"turn":279,"kind":"claude_wake","time":"22:03:41","year":1999}
+{"turn":279,"kind":"my_turn_begins","time":"22:03:41","year":1999}
+{"city":"Persepolis","kind":"unit_built","time":"22:03:41","turn":279,"year":1999,"id":196626,"unit":"UNIT_WORKBOAT"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:03:41","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":279,"year":1999}
+{"gate":true,"kind":"player_turn_begins","year":2000,"time":"22:03:41","turn":280}
+{"kind":"city_founded","name":"Cordoba","time":"22:03:54","y":7,"turn":279,"year":1999,"owner":"Isabella (Spain)","x":28}
+{"turn":279,"kind":"claude_ready","time":"22:04:13","by":"claude","year":1999}
+{"kind":"unit_arrived","time":"22:04:14","turn":279,"year":1999,"y":14,"x":7,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:04:14","turn":279,"year":1999,"y":14,"x":7,"id":65543,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:04:14","turn":279,"year":1999,"y":15,"x":8,"id":73736,"unit":"UNIT_WORKER"}
+{"reasons":["turn"],"turn":280,"kind":"claude_wake","time":"22:04:27","year":2000}
+{"gate":true,"kind":"player_turn_begins","year":2001,"time":"22:04:27","turn":281}
+{"turn":280,"kind":"my_turn_begins","time":"22:04:27","year":2000}
+{"city":"Persepolis","kind":"unit_built","time":"22:04:27","turn":280,"year":2000,"id":204819,"unit":"UNIT_ARTILLERY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:04:27","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":280,"year":2000}
+{"city":"Pasargadae","kind":"unit_built","time":"22:04:27","turn":280,"year":2000,"id":213012,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"war_declared","time":"22:04:38","against":"Willem van Oranje","turn":280,"year":2000,"team":"Augustus Caesar"}
+{"turn":280,"kind":"claude_ready","time":"22:04:43","by":"claude","year":2000}
+{"kind":"unit_arrived","time":"22:04:43","turn":280,"year":2000,"y":18,"x":16,"id":155661,"unit":"UNIT_WORKER"}
+{"reasons":["turn"],"turn":281,"kind":"claude_wake","time":"22:11:04","year":2001}
+{"turn":281,"kind":"my_turn_begins","time":"22:11:04","year":2001}
+{"gate":true,"kind":"player_turn_begins","year":2002,"time":"22:11:04","turn":282}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Yes. Let's prepare a coordinated offensive against Greece. I'll advance on Corinth from the south while you contain their main stack and threaten Athens. I'm building additional mobile artillery and air defenses. Let's review readiness in five turns and agree on a declaration turn before either of us attacks.","time":"22:11:12","private":true,"turn":281,"year":2001}
+{"kind":"war_declared","time":"22:11:21","against":"Isabella","turn":281,"year":2001,"team":"Ragnar"}
+{"kind":"war_declared","time":"22:11:30","against":"Isabella","turn":281,"year":2001,"team":"Yahuis"}
+{"kind":"city_changed_hands","from":"Isabella (Spain)","name":"Barcelona","turn":281,"conquest":1,"time":"22:11:33","to":"Ragnar (Vikings)","year":2001,"y":10,"x":22}
+{"turn":281,"kind":"claude_ready","time":"22:11:38","by":"claude","year":2001}
+{"kind":"city_changed_hands","from":"Isabella (Spain)","name":"Madrid","turn":281,"conquest":1,"time":"22:13:49","to":"Yahuis (China)","year":2001,"y":9,"x":25}
+{"kind":"city_changed_hands","from":"Isabella (Spain)","name":"Cordoba","turn":281,"conquest":1,"time":"22:14:38","to":"Yahuis (China)","year":2001,"y":7,"x":28}
+{"kind":"peace_made","time":"22:15:26","against":"Isabella","turn":281,"year":2001,"team":"Yahuis"}
+{"kind":"peace_made","time":"22:15:26","against":"Ragnar","turn":281,"year":2001,"team":"Isabella"}
+{"reasons":["turn"],"turn":282,"kind":"claude_wake","time":"22:15:51","year":2002}
+{"gate":true,"kind":"player_turn_begins","year":2003,"time":"22:15:51","turn":283}
+{"turn":282,"kind":"my_turn_begins","time":"22:15:51","year":2002}
+{"building":"BUILDING_BARRACKS","city":"Persepolis","kind":"building_built","time":"22:15:51","turn":282,"year":2002,"owner":"Darius I (Persia)"}
+{"city":"Pasargadae","kind":"borders_expanded","year":2002,"time":"22:15:51","turn":282}
+{"city":"Pasargadae","kind":"great_person","time":"22:15:51","turn":282,"year":2002,"id":221205,"unit":"UNIT_ENGINEER"}
+{"kind":"unit_waiting","time":"22:15:51","note":"waits for your orders (civ actions 221205); civ release 221205 hands it to the built-in AI","turn":282,"year":2002,"y":19,"x":15,"id":221205,"unit":"UNIT_ENGINEER"}
+{"kind":"improvement_built","time":"22:15:51","improvement":"Workshop","turn":282,"year":2002,"y":18,"x":16}
+{"turn":282,"kind":"claude_ready","time":"22:16:14","by":"claude","year":2002}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Latest reconnaissance at (6,14): three mechanized infantry, four tanks, four mobile artillery and a gunship. Keep Persepolis heavily defended. Greece's southern approach is a narrow land bridge through (5,10) and (4,11).","time":"22:16:23","private":true,"turn":282,"year":2002}
+{"reasons":["turn"],"turn":283,"kind":"claude_wake","time":"22:17:12","year":2003}
+{"turn":283,"kind":"my_turn_begins","time":"22:17:13","year":2003}
+{"city":"Persepolis","kind":"unit_built","time":"22:17:13","turn":283,"year":2003,"id":229397,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:17:13","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":283,"year":2003}
+{"building":"BUILDING_THEATRE","city":"Pasargadae","kind":"building_built","time":"22:17:13","turn":283,"year":2003,"owner":"Darius I (Persia)"}
+{"gate":true,"kind":"player_turn_begins","year":2004,"time":"22:17:13","turn":284}
+{"kind":"improvement_built","time":"22:17:22","improvement":"Whaling Boats","turn":283,"year":2003,"y":17,"x":9}
+{"turn":283,"kind":"claude_ready","time":"22:17:28","by":"claude","year":2003}
+{"kind":"proposal","text":"Augustus Caesar (Rome) offers a deal: you get 150 gold; they get war on Willem van Oranje (Netherlands)","time":"22:17:54","turn":283,"year":2003,"answer":"civ answer 7 yes|no (open until the end of next turn)","id":7}
+{"kind":"message_from_leader","from":"Augustus Caesar (Rome)","text":"Darius, Utrecht lies close to Pasargadae with only one visible defender. Rome will pay 150 gold for your entry against the Dutch while their main force guards Amsterdam.","time":"22:17:54","private":true,"turn":283,"year":2003}
+{"reasons":["turn"],"turn":284,"kind":"claude_wake","time":"22:17:57","year":2004}
+{"gate":true,"kind":"player_turn_begins","year":2005,"time":"22:17:57","turn":285}
+{"turn":284,"kind":"my_turn_begins","time":"22:17:57","year":2004}
+{"city":"Persepolis","kind":"unit_built","time":"22:17:57","turn":284,"year":2004,"id":237586,"unit":"UNIT_SAM_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:17:57","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":284,"year":2004}
+{"building":"BUILDING_BARRACKS","city":"Pasargadae","kind":"building_built","time":"22:17:57","turn":284,"year":2004,"owner":"Darius I (Persia)"}
+{"what":"Augustus Caesar (Rome) offers a deal: you get 150 gold; they get war on Willem van Oranje (Netherlands)","time":"22:18:15","kind":"proposal_answered","id":7,"turn":284,"result":[],"year":2004,"answer":"no","why":null}
+{"turn":284,"kind":"claude_ready","time":"22:18:24","by":"claude","year":2004}
+{"kind":"unit_arrived","time":"22:18:24","turn":284,"year":2004,"y":15,"x":8,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:18:24","turn":284,"year":2004,"y":15,"x":8,"id":65543,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:18:24","turn":284,"year":2004,"y":15,"x":8,"id":73736,"unit":"UNIT_WORKER"}
+{"reasons":["turn"],"turn":285,"kind":"claude_wake","time":"22:18:39","year":2005}
+{"gate":true,"kind":"player_turn_begins","year":2006,"time":"22:18:39","turn":286}
+{"turn":285,"kind":"my_turn_begins","time":"22:18:39","year":2005}
+{"city":"Persepolis","kind":"borders_expanded","year":2005,"time":"22:18:39","turn":285}
+{"city":"Persepolis","kind":"unit_built","time":"22:18:39","turn":285,"year":2005,"id":245782,"unit":"UNIT_ARTILLERY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:18:39","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":285,"year":2005}
+{"turn":285,"kind":"claude_ready","time":"22:18:52","by":"claude","year":2005}
+{"kind":"war_declared","time":"22:19:11","against":"Augustus Caesar","turn":285,"year":2005,"team":"Ragnar"}
+{"reasons":["turn"],"turn":286,"kind":"claude_wake","time":"22:20:30","year":2006}
+{"gate":true,"kind":"player_turn_begins","year":2007,"time":"22:20:30","turn":287}
+{"turn":286,"kind":"my_turn_begins","time":"22:20:30","year":2006}
+{"city":"Persepolis","kind":"unit_built","time":"22:20:30","turn":286,"year":2006,"id":253975,"unit":"UNIT_ARTILLERY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:20:30","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":286,"year":2006}
+{"city":"Pasargadae","kind":"unit_built","time":"22:20:30","turn":286,"year":2006,"id":262168,"unit":"UNIT_ARTILLERY"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"22:20:30","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":286,"year":2006}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Turn 286 assessment: Greece still has four mechanized infantry, four tanks and five mobile artillery at (6,14), plus two gunships near Corinth. I am assembling five modern armor, three mobile artillery and supporting infantry and SAM. Can you concentrate artillery and mechanized infantry for a coordinated strike on their main stack? I propose reassessing on turn 290 before declaring.","time":"22:20:43","private":true,"turn":286,"year":2006}
+{"kind":"city_changed_hands","from":"Augustus Caesar (Rome)","name":"Cumae","turn":286,"conquest":1,"time":"22:20:54","to":"Ragnar (Vikings)","year":2006,"y":15,"x":16}
+{"turn":286,"kind":"claude_ready","time":"22:20:57","by":"claude","year":2006}
+{"kind":"unit_arrived","time":"22:20:57","turn":286,"year":2006,"y":11,"x":21,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":287,"kind":"claude_wake","time":"22:21:58","year":2007}
+{"turn":287,"kind":"my_turn_begins","time":"22:21:58","year":2007}
+{"city":"Persepolis","kind":"unit_built","time":"22:21:58","turn":287,"year":2007,"id":270361,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:21:58","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":287,"year":2007}
+{"gate":true,"kind":"player_turn_begins","year":2008,"time":"22:21:58","turn":288}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I confirm turn 292 for a coordinated attack. I expect at least six modern armor, four mobile artillery, two mechanized infantry and a mobile SAM on the Corinth front, with fighter cover. Greece now has five tanks and fourteen units total at (6,14). Please concentrate on that stack and Athens while I push north through (5,10) toward Corinth. Let's exchange final positions on turn 291.","time":"22:22:16","private":true,"turn":287,"year":2007}
+{"kind":"peace_made","time":"22:22:18","against":"Willem van Oranje","turn":287,"year":2007,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"22:22:18","against":"Ragnar","turn":287,"year":2007,"team":"Augustus Caesar"}
+{"their_number":13,"kind":"deal_offered","give":["250 gold"],"turn":287,"get":["Genetics"],"to":"Ragnar (Vikings)","time":"22:22:21","year":2007}
+{"turn":287,"kind":"claude_ready","time":"22:22:22","by":"claude","year":2007}
+{"kind":"unit_arrived","time":"22:22:22","turn":287,"year":2007,"y":15,"x":19,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":288,"kind":"claude_wake","time":"22:23:57","year":2008}
+{"turn":288,"kind":"my_turn_begins","time":"22:23:57","year":2008}
+{"city":"Persepolis","kind":"unit_built","time":"22:23:58","turn":288,"year":2008,"id":278554,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:23:58","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":288,"year":2008}
+{"gate":true,"kind":"player_turn_begins","year":2009,"time":"22:23:58","turn":289}
+{"kind":"espionage_against_us","text":"enemy infiltrators carried out STEAL_TREASURY at Persepolis (the game does not say whose)","time":"22:24:11","mission":"STEAL_TREASURY","turn":288,"year":2008,"where":"Persepolis"}
+{"kind":"unexplained_change","turn":288,"time":"22:24:13","we_got":[],"window":"human","we_gave":["263 gold"],"permanent":[],"year":2008,"with":"Yahuis (China)"}
+{"turn":288,"kind":"claude_ready","time":"22:24:18","by":"claude","year":2008}
+{"by":"Ragnar (Vikings)","time":"22:24:23","kind":"deal_declined","id":13,"turn":288,"year":2008,"got":["Genetics"],"with":"Ragnar (Vikings)","why":null,"gave":["250 gold"]}
+{"kind":"proposal","text":"Willem van Oranje (Netherlands) asks YOU to become their vassal. You receive nothing, they receive vassal.","time":"22:24:27","turn":288,"year":2008,"answer":"civ answer 8 yes|no (open until the end of next turn)","id":8}
+{"reasons":["turn"],"turn":289,"kind":"claude_wake","time":"22:24:40","year":2009}
+{"turn":289,"kind":"my_turn_begins","time":"22:24:40","year":2009}
+{"city":"Persepolis","kind":"unit_built","time":"22:24:40","turn":289,"year":2009,"id":286747,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:24:40","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":289,"year":2009}
+{"city":"Pasargadae","kind":"unit_built","time":"22:24:40","turn":289,"year":2009,"id":294940,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"22:24:40","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":289,"year":2009}
+{"gate":true,"kind":"player_turn_begins","year":2010,"time":"22:24:40","turn":290}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Greece moved artillery south: just two mobile artillery remain with the four mechanized infantry and five tanks at (6,14). Corinth now has four mobile artillery, with two mechanized infantry, three gunships and another artillery at (4,11). Athens has three bombers. I have one jet fighter in range and will try to support your hill assault on turn 292.","time":"22:24:50","private":true,"turn":289,"year":2009}
+{"what":"Willem van Oranje (Netherlands) asks YOU to become their vassal. You receive nothing, they receive vassal.","time":"22:25:02","kind":"proposal_answered","id":8,"turn":289,"result":[],"year":2009,"answer":"no","why":null}
+{"kind":"proposal","text":"Alexander (Greece) offers a deal: you get Stealth, 150 gold; they get war on Willem van Oranje (Netherlands)","time":"22:25:10","turn":289,"year":2009,"answer":"civ answer 9 yes|no (open until the end of next turn)","id":9}
+{"turn":289,"kind":"claude_ready","time":"22:25:23","by":"claude","year":2009}
+{"kind":"unit_arrived","time":"22:25:23","turn":289,"year":2009,"y":15,"x":8,"id":106496,"unit":"UNIT_GALLEON"}
+{"kind":"unit_arrived","time":"22:25:23","turn":289,"year":2009,"y":19,"x":23,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":290,"kind":"claude_wake","time":"22:26:37","year":2010}
+{"turn":290,"kind":"my_turn_begins","time":"22:26:37","year":2010}
+{"city":"Persepolis","kind":"unit_built","time":"22:26:37","turn":290,"year":2010,"id":303133,"unit":"UNIT_ARTILLERY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:26:37","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":290,"year":2010}
+{"gate":true,"kind":"player_turn_begins","year":2011,"time":"22:26:37","turn":291}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Turn 290 review: the Greek iron hill stack remains at eleven units. Athens has gained a tank, artillery and gunship alongside its three bombers. I have fifteen ground units staged and expect two stealth bombers by next turn. I plan one bomber strike against the iron hill on turn 292 and the other against the southern gunship stack.","time":"22:26:43","private":true,"turn":290,"year":2010}
+{"what":"Alexander (Greece) offers a deal: you get Stealth, 150 gold; they get war on Willem van Oranje (Netherlands)","time":"22:26:58","kind":"proposal_answered","id":9,"turn":290,"result":[],"year":2010,"answer":"no","why":null}
+{"turn":290,"kind":"claude_ready","time":"22:27:06","by":"claude","year":2010}
+{"kind":"unit_arrived","time":"22:27:06","turn":290,"year":2010,"y":18,"x":24,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":291,"kind":"claude_wake","time":"22:38:49","year":2011}
+{"gate":true,"kind":"player_turn_begins","year":2012,"time":"22:38:49","turn":292}
+{"turn":291,"kind":"my_turn_begins","time":"22:38:49","year":2011}
+{"city":"Persepolis","kind":"unit_built","time":"22:38:49","turn":291,"year":2011,"id":311326,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:38:49","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":291,"year":2011}
+{"kind":"proposal","text":"event: Our scientists have developed better ways of processing coal fuel. Our economy stands ready to benefit from this development.; options: 313: Put it to use at our Coal-fueled power plants. Production is power!; Coal Plant: +4 production | 314: I suppose we can make our Drydocks a more healthy place to work and slightly more productive, then.; Drydock: +2 production; Drydock: +1 health","time":"22:38:49","turn":291,"year":2011,"answer":"civ answer 10 <option number> (no answer by the end of next turn: the first option)","id":10}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Turn 291: Corinth is down to one mechanized infantry. At (4,11) Greece has two mechanized infantry, three gunships and one mobile artillery. I have six modern armor, five mobile artillery, three mechanized infantry and two mobile SAMs for the southern attack. Both stealth bombers are ready. I propose we proceed on 292 with both bombers striking (6,14) before your artillery attacks. Please confirm or flag a delay now.","time":"22:39:26","private":true,"turn":291,"year":2011}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Important: Greece now has a defensive pact with Ragnar. Ragnar also has a pact with China. If you can withstand Viking intervention, declare on Greece first on 292 and I will follow immediately against Greece once its pact triggers. Otherwise let's delay until we can isolate Greece. Please confirm your decision.","time":"22:39:33","private":true,"turn":291,"year":2011}
+{"what":"event: Our scientists have developed better ways of processing coal fuel. Our economy stands ready to benefit from this development.; options: 313: Put it to use at our Coal-fueled power plants. Production is power!; Coal Plant: +4 production | 314: I suppose we can make our Drydocks a more healthy place to work and slightly more productive, then.; Drydock: +2 production; Drydock: +1 health","time":"22:39:34","kind":"proposal_answered","turn":291,"result":["chose: Put it to use at our Coal-fueled power plants. Production is power!"],"year":2011,"answer":"313","id":10}
+{"kind":"proposal","text":"Willem van Oranje (Netherlands) offers a deal: you get defensive pact; they get defensive pact","time":"22:39:41","turn":291,"year":2011,"answer":"civ answer 11 yes|no (open until the end of next turn)","id":11}
+{"their_number":15,"kind":"deal_offered","give":["135 gold"],"turn":291,"get":["war on Willem van Oranje (Netherlands)"],"to":"Ragnar (Vikings)","time":"22:39:44","year":2011}
+{"turn":291,"kind":"claude_ready","time":"22:39:44","by":"claude","year":2011}
+{"kind":"unit_arrived","time":"22:39:44","turn":291,"year":2011,"y":19,"x":25,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":292,"kind":"claude_wake","time":"22:39:51","year":2012}
+{"turn":292,"kind":"my_turn_begins","time":"22:39:51","year":2012}
+{"gate":true,"kind":"player_turn_begins","year":2013,"time":"22:39:52","turn":293}
+{"by":"Ragnar (Vikings)","time":"22:40:02","kind":"deal_declined","id":15,"turn":292,"year":2012,"got":["war on Willem van Oranje (Netherlands)"],"with":"Ragnar (Vikings)","why":null,"gave":["135 gold"]}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"I will not fight both the Dutch and Rome alone for 135 gold. Would you commit Persian forces against the Dutch if Rome breaks free?","time":"22:40:02","private":true,"turn":292,"year":2012}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Agreed. We will hold our positions and maintain our defensive pact. I will investigate Viking deployments and diplomatic options. Please warn me of any movement toward Pasargadae or a change in Greek alliances.","time":"22:40:04","private":true,"turn":292,"year":2012}
+{"what":"Willem van Oranje (Netherlands) offers a deal: you get defensive pact; they get defensive pact","time":"22:40:18","kind":"proposal_answered","id":11,"turn":292,"result":[],"year":2012,"answer":"no","why":null}
+{"turn":292,"kind":"claude_ready","time":"22:40:18","by":"claude","year":2012}
+{"kind":"unit_arrived","time":"22:40:18","turn":292,"year":2012,"y":19,"x":26,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":293,"kind":"claude_wake","time":"22:43:49","year":2013}
+{"gate":true,"kind":"player_turn_begins","year":2014,"time":"22:43:49","turn":294}
+{"turn":293,"kind":"my_turn_begins","time":"22:43:49","year":2013}
+{"city":"Persepolis","kind":"unit_built","time":"22:43:49","turn":293,"year":2013,"id":319519,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:43:49","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":293,"year":2013}
+{"turn":293,"kind":"claude_ready","time":"22:44:01","by":"claude","year":2013}
+{"kind":"unit_arrived","time":"22:44:01","turn":293,"year":2013,"y":20,"x":27,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"war_declared","time":"22:44:08","against":"Willem van Oranje","turn":293,"year":2013,"team":"Augustus Caesar"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I can absorb Viking intervention. I propose Ethiopia declares first on turn 294, then Persia immediately declares on Greece and captures Athens. Viking forces are concentrated at Cumae, with no fleet visible near our eastern coast. I will have three stealth bombers available. Please confirm your readiness before I declare.","time":"22:44:10","private":true,"turn":293,"year":2013}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"My declaration against Willem will end my defensive pact with Greece. I intend to take Utrecht immediately after Rome breaks free. Can you commit forces against Amsterdam and guarantee peace with us during the campaign?","time":"22:44:11","private":true,"turn":293,"year":2013}
+{"kind":"war_declared","time":"22:45:09","against":"Willem van Oranje","turn":293,"year":2013,"team":"Yahuis"}
+{"kind":"war_declared","time":"22:45:09","against":"Willem van Oranje","turn":293,"year":2013,"team":"Isabella"}
+{"kind":"city_changed_hands","from":"Willem van Oranje (Netherlands)","name":"The Hague","turn":293,"conquest":1,"time":"22:46:18","to":"Yahuis (China)","year":2013,"y":20,"x":27}
+{"reasons":["turn"],"turn":294,"kind":"claude_wake","time":"22:47:42","year":2014}
+{"gate":true,"kind":"player_turn_begins","year":2015,"time":"22:47:43","turn":295}
+{"turn":294,"kind":"my_turn_begins","time":"22:47:43","year":2014}
+{"building":"BUILDING_AIRPORT","city":"Persepolis","kind":"building_built","time":"22:47:43","turn":294,"year":2014,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:47:43","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":294,"year":2014}
+{"city":"Pasargadae","kind":"borders_expanded","year":2014,"time":"22:47:43","turn":294}
+{"building":"BUILDING_AIRPORT","city":"Pasargadae","kind":"building_built","time":"22:47:43","turn":294,"year":2014,"owner":"Darius I (Persia)"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"22:47:43","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":294,"year":2014}
+{"city":"Pasargadae","kind":"great_person","time":"22:47:43","turn":294,"year":2014,"id":327712,"unit":"UNIT_ARTIST"}
+{"kind":"unit_waiting","time":"22:47:43","note":"waits for your orders (civ actions 327712); civ release 327712 hands it to the built-in AI","turn":294,"year":2014,"y":19,"x":15,"id":327712,"unit":"UNIT_ARTIST"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Athens has reinforced to three mechanized infantry, two tanks and a mobile artillery. I am holding the declaration pending your confirmation. Can you attack the reduced Greek stack at (6,14) on turn 295 if I open the war and provide air support? I can attack their southern force immediately.","time":"22:48:00","private":true,"turn":294,"year":2014}
+{"kind":"proposal","text":"Willem van Oranje (Netherlands) offers a deal: you get Genetics, Fusion; they get war on Yahuis (China)","time":"22:48:04","turn":294,"year":2014,"answer":"civ answer 12 yes|no (open until the end of next turn)","id":12}
+{"turn":294,"kind":"golden_age","time":"22:48:11","year":2014}
+{"their_number":20,"kind":"deal_offered","give":["135 gold"],"turn":294,"get":["war on Willem van Oranje (Netherlands)"],"to":"Ragnar (Vikings)","time":"22:48:11","year":2014}
+{"turn":294,"kind":"claude_ready","time":"22:48:11","by":"claude","year":2014}
+{"kind":"unit_arrived","time":"22:48:11","turn":294,"year":2014,"y":16,"x":6,"id":245782,"unit":"UNIT_ARTILLERY"}
+{"kind":"unit_arrived","time":"22:48:11","turn":294,"year":2014,"y":16,"x":6,"id":253975,"unit":"UNIT_ARTILLERY"}
+{"kind":"unit_arrived","time":"22:48:11","turn":294,"year":2014,"y":18,"x":24,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"war_declared","time":"22:48:20","against":"Willem van Oranje","turn":294,"year":2014,"team":"Ragnar"}
+{"kind":"proposal","text":"Alexander (Greece) offers a deal: you get Stealth; they get war on Willem van Oranje (Netherlands)","time":"22:48:25","turn":294,"year":2014,"answer":"civ answer 13 yes|no (open until the end of next turn)","id":13}
+{"kind":"city_changed_hands","from":"Willem van Oranje (Netherlands)","name":"Utrecht","turn":294,"conquest":1,"time":"22:48:33","to":"Ragnar (Vikings)","year":2014,"y":19,"x":18}
+{"reasons":["turn"],"turn":295,"kind":"claude_wake","time":"22:50:07","year":2015}
+{"gate":true,"kind":"player_turn_begins","year":2016,"time":"22:50:07","turn":296}
+{"turn":295,"kind":"my_turn_begins","time":"22:50:07","year":2015}
+{"turn":295,"kind":"tech_learned","time":"22:50:07","tech":"TECH_FUSION","year":2015}
+{"city":"Persepolis","kind":"unit_built","time":"22:50:07","turn":295,"year":2015,"id":335904,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:50:07","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":295,"year":2015}
+{"what":"Willem van Oranje (Netherlands) offers a deal: you get Genetics, Fusion; they get war on Yahuis (China)","time":"22:50:14","kind":"proposal_answered","id":12,"turn":295,"result":[],"year":2015,"answer":"no","why":null}
+{"what":"Alexander (Greece) offers a deal: you get Stealth; they get war on Willem van Oranje (Netherlands)","time":"22:50:14","kind":"proposal_answered","id":13,"turn":295,"result":[],"year":2015,"answer":"no","why":null}
+{"kind":"war_declared","time":"22:50:17","against":"Alexander","turn":295,"year":2015,"team":"Zara Yaqob"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Ethiopia is opening the war against Greece now. Ragnar has attacked Willem. Please strike the army at (6,14) this turn; I am sending air support and attacking south of Corinth.","time":"22:50:17","private":true,"turn":295,"year":2015}
+{"turn":295,"kind":"deal_ended","time":"22:50:18","changes":["deal #385040 with Zara Yaqob (Ethiopia) ended (we gave defensive pact; they gave defensive pact)"],"year":2015}
+{"kind":"war_declared","time":"22:50:19","against":"Alexander","turn":295,"year":2015,"team":"Darius I"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2015,"loser":"Darius I (Persia)","turn":295,"time":"22:50:25","x":7,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2015,"loser":"Darius I (Persia)","turn":295,"time":"22:50:25","x":7,"y":15,"winner_unit":"UNIT_MOBILE_ARTILLERY","loser_unit":"UNIT_ARTILLERY"}
+{"turn":295,"kind":"claude_ready","time":"22:50:25","by":"claude","year":2015}
+{"kind":"unit_arrived","time":"22:50:25","turn":295,"year":2015,"y":15,"x":6,"id":32771,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:50:26","turn":295,"year":2015,"y":14,"x":7,"id":335904,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:50:26","turn":295,"year":2015,"y":19,"x":22,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"city_changed_hands","from":"Ragnar (Vikings)","name":"Utrecht","turn":295,"conquest":1,"time":"22:50:39","to":"Willem van Oranje (Netherlands)","year":2015,"y":19,"x":18}
+{"by":"Ragnar (Vikings)","time":"22:50:44","kind":"deal_declined","id":20,"turn":295,"year":2015,"got":["war on Willem van Oranje (Netherlands)"],"with":"Ragnar (Vikings)","why":null,"gave":["135 gold"]}
+{"kind":"peace_made","time":"22:50:45","against":"Yahuis","turn":295,"year":2015,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"22:50:45","against":"Willem van Oranje","turn":295,"year":2015,"team":"Isabella"}
+{"kind":"peace_made","time":"22:50:45","against":"Augustus Caesar","turn":295,"year":2015,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"22:50:45","against":"Ragnar","turn":295,"year":2015,"team":"Willem van Oranje"}
+{"reasons":["turn"],"turn":296,"kind":"claude_wake","time":"22:57:06","year":2016}
+{"turn":296,"kind":"my_turn_begins","time":"22:57:06","year":2016}
+{"city":"Persepolis","kind":"unit_built","time":"22:57:06","turn":296,"year":2016,"id":344093,"unit":"UNIT_ARTILLERY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:57:06","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":296,"year":2016}
+{"city":"Pasargadae","kind":"unit_built","time":"22:57:06","turn":296,"year":2016,"id":352268,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"22:57:06","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":296,"year":2016}
+{"gate":true,"kind":"player_turn_begins","year":2017,"time":"22:57:06","turn":297}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I see ten Greeks at (6,14) and eight at (4,11). My surviving aircraft must support the southern battle this turn. Please use your artillery against the northern stack before committing infantry, and keep Persepolis covered.","time":"22:57:17","private":true,"turn":296,"year":2016}
+{"kind":"combat","winner":"Alexander (Greece)","year":2016,"loser":"Darius I (Persia)","turn":296,"time":"22:57:22","x":7,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_TANK"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_TANK"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_TANK"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_TANK"}
+{"city":"Persepolis","kind":"great_person","time":"22:57:22","turn":296,"year":2016,"id":360469,"unit":"UNIT_GREAT_GENERAL"}
+{"kind":"unit_waiting","time":"22:57:22","note":"waits for your orders (civ actions 360469); civ release 360469 hands it to the built-in AI","turn":296,"year":2016,"y":15,"x":8,"id":360469,"unit":"UNIT_GREAT_GENERAL"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2016,"loser":"Darius I (Persia)","turn":296,"time":"22:57:22","x":7,"y":15,"winner_unit":"UNIT_MOBILE_ARTILLERY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_TANK"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:22","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_TANK"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:23","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Darius, I can pay 5 gold per turn for aluminum if you have a spare supply. This would help me counter Dutch armor near Pasargadae.","time":"22:57:27","private":true,"turn":296,"year":2016}
+{"kind":"proposal","text":"Alexander (Greece) offers a deal: you get peace; they get peace","time":"22:57:29","turn":296,"year":2016,"answer":"civ answer 14 yes|no (open until the end of next turn)","id":14}
+{"kind":"combat","winner":"Darius I (Persia)","year":2016,"loser":"Alexander (Greece)","turn":296,"time":"22:57:34","x":6,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"turn":296,"kind":"claude_ready","time":"22:57:34","by":"claude","year":2016}
+{"kind":"unit_arrived","time":"22:57:34","turn":296,"year":2016,"y":18,"x":21,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"proposal","text":"Augustus Caesar (Rome) asks YOU to become their vassal. You receive nothing, they receive vassal.","time":"22:57:51","turn":296,"year":2016,"answer":"civ answer 15 yes|no (open until the end of next turn)","id":15}
+{"kind":"message_from_leader","from":"Augustus Caesar (Rome)","text":"Darius, Rome offers protection and entry into your war against Alexander. Our armies can secure the coast near Pasargadae while you concentrate on Greece.","time":"22:57:51","private":true,"turn":296,"year":2016}
+{"reasons":["turn"],"turn":297,"kind":"claude_wake","time":"22:58:26","year":2017}
+{"turn":297,"kind":"my_turn_begins","time":"22:58:26","year":2017}
+{"city":"Persepolis","kind":"unit_built","time":"22:58:26","turn":297,"year":2017,"id":368657,"unit":"UNIT_ARTILLERY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:58:26","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":297,"year":2017}
+{"gate":true,"kind":"player_turn_begins","year":2018,"time":"22:58:26","turn":298}
+{"what":"Alexander (Greece) offers a deal: you get peace; they get peace","time":"22:58:38","kind":"proposal_answered","id":14,"turn":297,"result":[],"year":2017,"answer":"no","why":null}
+{"what":"Augustus Caesar (Rome) asks YOU to become their vassal. You receive nothing, they receive vassal.","time":"22:58:38","kind":"proposal_answered","id":15,"turn":297,"result":[],"year":2017,"answer":"no","why":null}
+{"kind":"combat","winner":"Alexander (Greece)","year":2017,"loser":"Darius I (Persia)","turn":297,"time":"22:58:47","x":6,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2017,"loser":"Darius I (Persia)","turn":297,"time":"22:58:47","x":6,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2017,"loser":"Darius I (Persia)","turn":297,"time":"22:58:47","x":6,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2017,"loser":"Darius I (Persia)","turn":297,"time":"22:58:47","x":6,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2017,"loser":"Darius I (Persia)","turn":297,"time":"22:58:54","x":6,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2017,"loser":"Darius I (Persia)","turn":297,"time":"22:58:54","x":6,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2017,"loser":"Alexander (Greece)","turn":297,"time":"22:58:54","x":5,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2017,"loser":"Alexander (Greece)","turn":297,"time":"22:58:55","x":5,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2017,"loser":"Alexander (Greece)","turn":297,"time":"22:58:55","x":5,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2017,"loser":"Alexander (Greece)","turn":297,"time":"22:58:55","x":5,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2017,"loser":"Alexander (Greece)","turn":297,"time":"22:58:55","x":5,"y":15,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_EXPLORER"}
+{"kind":"city_changed_hands","from":"Alexander (Greece)","name":"Athens","turn":297,"conquest":1,"time":"22:58:55","to":"Darius I (Persia)","year":2017,"y":15,"x":5}
+{"turn":297,"kind":"claude_ready","time":"22:58:55","by":"claude","year":2017}
+{"kind":"unit_arrived","time":"22:58:55","turn":297,"year":2017,"y":15,"x":5,"id":270361,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:58:55","turn":297,"year":2017,"y":15,"x":5,"id":213012,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:58:55","turn":297,"year":2017,"y":14,"x":6,"id":40964,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:58:55","turn":297,"year":2017,"y":14,"x":6,"id":172047,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_done","time":"22:58:55","turn":297,"year":2017,"y":16,"x":6,"id":319519,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_done","time":"22:58:55","turn":297,"year":2017,"y":16,"x":6,"id":122881,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:58:55","turn":297,"year":2017,"y":17,"x":20,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Your artillery has taken heavy losses at Athens. I propose peace on the existing borders and can pay 150 gold to end the fighting.","time":"22:58:59","private":true,"turn":297,"year":2017}
+{"kind":"proposal","text":"Alexander (Greece) offers to become YOUR vassal. You receive surrender, they receive nothing.","time":"22:59:02","turn":297,"year":2017,"answer":"civ answer 16 yes|no (open until the end of next turn)","id":16}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Sending both aircraft against Athens now. Corinth has eight defenders including two barrage artillery. I am regrouping and bringing up reinforcements before assaulting it.","time":"22:59:08","private":true,"turn":297,"year":2017}
+{"reasons":["turn"],"turn":298,"kind":"claude_wake","time":"22:59:19","year":2018}
+{"gate":true,"kind":"player_turn_begins","year":2019,"time":"22:59:19","turn":299}
+{"turn":298,"kind":"my_turn_begins","time":"22:59:19","year":2018}
+{"city":"Persepolis","kind":"unit_built","time":"22:59:19","turn":298,"year":2018,"id":376862,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"22:59:19","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":298,"year":2018}
+{"city":"Athens","kind":"city_queue_done","time":"22:59:19","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":298,"year":2018}
+{"kind":"combat","winner":"Darius I (Persia)","year":2018,"loser":"Alexander (Greece)","turn":298,"time":"22:59:37","x":5,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2018,"loser":"Alexander (Greece)","turn":298,"time":"22:59:37","x":5,"y":14,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2018,"loser":"Darius I (Persia)","turn":298,"time":"22:59:37","x":5,"y":15,"winner_unit":"UNIT_GUNSHIP","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Alexander (Greece)","year":2018,"loser":"Darius I (Persia)","turn":298,"time":"22:59:37","x":5,"y":15,"winner_unit":"UNIT_TANK","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"improvement_built","time":"22:59:37","improvement":"City Ruins","turn":298,"year":2018,"y":15,"x":5}
+{"kind":"city_changed_hands","from":"Darius I (Persia)","name":"Athens","turn":298,"conquest":1,"time":"22:59:37","to":"Alexander (Greece)","year":2018,"y":15,"x":5}
+{"kind":"peace_made","time":"22:59:40","against":"Darius I","turn":298,"year":2018,"team":"Alexander"}
+{"kind":"peace_made","time":"22:59:40","against":"Zara Yaqob","turn":298,"year":2018,"team":"Alexander"}
+{"kind":"submission","time":"22:59:40","treaty":"surrender","turn":298,"master":4,"year":2018,"subject":8}
+{"kind":"deal_done","their_proposal":16,"turn":298,"time":"22:59:40","year":2018,"got":["surrender"],"with":"Alexander (Greece)","gave":[]}
+{"what":"Alexander (Greece) offers to become YOUR vassal. You receive surrender, they receive nothing.","time":"22:59:40","kind":"proposal_answered","id":16,"turn":298,"result":["deal made"],"year":2018,"answer":"yes","why":null}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Darius, would you conclude peace with Alexander in exchange for Genetics? You have secured Athens already.","time":"22:59:47","private":true,"turn":298,"year":2018}
+{"their_number":8,"kind":"deal_offered","give":["open borders","Fusion"],"turn":298,"get":["open borders","Stealth"],"to":"Alexander (Greece)","time":"22:59:52","year":2018}
+{"their_number":13,"kind":"deal_offered","give":[],"turn":298,"get":["vassal"],"to":"Zara Yaqob (Ethiopia)","time":"22:59:52","year":2018}
+{"turn":298,"kind":"claude_ready","time":"22:59:59","by":"claude","year":2018}
+{"kind":"unit_arrived","time":"22:59:59","turn":298,"year":2018,"y":15,"x":7,"id":40964,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:59:59","turn":298,"year":2018,"y":15,"x":8,"id":319519,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:59:59","turn":298,"year":2018,"y":15,"x":8,"id":172047,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:59:59","turn":298,"year":2018,"y":15,"x":8,"id":122881,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:59:59","turn":298,"year":2018,"y":16,"x":21,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Persia now has Greece's allegiance, and Ethiopia lost its air wing at Athens. Will you renew our defensive pact and help replace those aircraft? China now has two subjects and we need a strong counterweight.","time":"23:00:05","private":true,"turn":298,"year":2018}
+{"kind":"proposal","text":"Zara Yaqob (Ethiopia) offers a deal: you get defensive pact; they get defensive pact","time":"23:00:05","turn":298,"year":2018,"answer":"civ answer 17 yes|no (open until the end of next turn)","id":17}
+{"reasons":["turn"],"turn":299,"kind":"claude_wake","time":"23:03:04","year":2019}
+{"gate":true,"kind":"player_turn_begins","year":2020,"time":"23:03:04","turn":300}
+{"turn":299,"kind":"my_turn_begins","time":"23:03:04","year":2019}
+{"city":"Persepolis","kind":"unit_built","time":"23:03:04","turn":299,"year":2019,"id":385044,"unit":"UNIT_WORKBOAT"}
+{"city":"Pasargadae","kind":"unit_built","time":"23:03:04","turn":299,"year":2019,"id":393241,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"23:03:04","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":299,"year":2019}
+{"kind":"proposal","text":"event: The locals have figured out the mating cycles of the sea turtles who flock to the shore in massive quantities. They have begun to harvest the turtles and eggs, in a way that does not endanger the long term survival of the creatures.; options: 96: Turtles! What will they think of next?; +1 food in the plot","time":"23:03:04","turn":299,"year":2019,"answer":"civ answer 18 <option number> (no answer by the end of next turn: the first option)","id":18}
+{"by":"Zara Yaqob (Ethiopia)","time":"23:03:20","kind":"deal_declined","id":13,"turn":299,"year":2019,"got":["vassal"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":[]}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Ethiopia will remain independent. I welcome a mutual defensive pact between equals and continued cooperation against the Chinese coalition.","time":"23:03:20","private":true,"turn":299,"year":2019}
+{"kind":"proposal","text":"Ragnar (Vikings) offers a deal: you get defensive pact; they get defensive pact","time":"23:03:37","turn":299,"year":2019,"answer":"civ answer 19 yes|no (open until the end of next turn)","id":19}
+{"turn":299,"kind":"tech_learned","time":"23:03:41","tech":"TECH_STEALTH","year":2019}
+{"by":"Alexander (Greece)","time":"23:03:41","kind":"deal_done","id":8,"turn":299,"year":2019,"got":["open borders","Stealth"],"with":"Alexander (Greece)","why":null,"gave":["open borders","Fusion"]}
+{"kind":"deal_done","their_proposal":17,"turn":299,"time":"23:03:51","year":2019,"got":["defensive pact"],"with":"Zara Yaqob (Ethiopia)","gave":["defensive pact"]}
+{"what":"Zara Yaqob (Ethiopia) offers a deal: you get defensive pact; they get defensive pact","time":"23:03:51","kind":"proposal_answered","id":17,"turn":299,"result":["deal made"],"year":2019,"answer":"yes","why":null}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Our oil well at (5,13) is already connected. We need our only supply to replace combat losses. We welcome cooperation and will keep our frontier defended.","time":"23:03:51","private":true,"turn":299,"year":2019}
+{"what":"event: The locals have figured out the mating cycles of the sea turtles who flock to the shore in massive quantities. They have begun to harvest the turtles and eggs, in a way that does not endanger the long term survival of the creatures.; options: 96: Turtles! What will they think of next?; +1 food in the plot","time":"23:03:51","kind":"proposal_answered","turn":299,"result":["chose: Turtles! What will they think of next?"],"year":2019,"answer":"96","id":18}
+{"kind":"deal_done","time":"23:03:51","turn":299,"year":2019,"got":[],"with":"Zara Yaqob (Ethiopia)","gave":["100 gold"]}
+{"their_number":15,"kind":"deal_offered","give":["Fusion"],"turn":299,"get":["Genetics"],"to":"Zara Yaqob (Ethiopia)","time":"23:04:01","year":2019}
+{"turn":299,"kind":"claude_ready","time":"23:04:07","by":"claude","year":2019}
+{"kind":"unit_done","time":"23:04:07","turn":299,"year":2019,"y":15,"x":8,"id":139275,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:04:07","turn":299,"year":2019,"y":15,"x":23,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":300,"kind":"claude_wake","time":"23:07:20","year":2020}
+{"gate":true,"kind":"player_turn_begins","year":2021,"time":"23:07:20","turn":301}
+{"turn":300,"kind":"my_turn_begins","time":"23:07:20","year":2020}
+{"building":"BUILDING_RECYCLING_CENTER","city":"Persepolis","kind":"building_built","time":"23:07:20","turn":300,"year":2020,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:07:20","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":300,"year":2020}
+{"kind":"war_declared","time":"23:07:46","against":"Ragnar","turn":300,"year":2020,"team":"Augustus Caesar"}
+{"turn":300,"kind":"tech_learned","time":"23:07:53","tech":"TECH_GENETICS","year":2020}
+{"by":"Zara Yaqob (Ethiopia)","time":"23:07:53","kind":"deal_done","id":15,"turn":300,"year":2020,"got":["Genetics"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":["Fusion"]}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Thank you for the gold and the renewed pact. I have no spare oil. Greece has oil at (5,13) that may be available to you as their protector.","time":"23:07:53","private":true,"turn":300,"year":2020}
+{"kind":"proposal","text":"Isabella (Spain) offers a deal: you get 185 gold; they get war on Ragnar (Vikings)","time":"23:08:07","turn":300,"year":2020,"answer":"civ answer 20 yes|no (open until the end of next turn)","id":20}
+{"their_number":12,"kind":"deal_offered","give":[],"turn":300,"get":["vassal"],"to":"Augustus Caesar (Rome)","time":"23:08:16","year":2020}
+{"turn":300,"kind":"claude_ready","time":"23:08:16","by":"claude","year":2020}
+{"kind":"unit_arrived","time":"23:08:16","turn":300,"year":2020,"y":17,"x":23,"id":24578,"unit":"UNIT_SETTLER"}
+{"reasons":["turn"],"turn":301,"kind":"claude_wake","time":"23:08:42","year":2021}
+{"what":"Ragnar (Vikings) offers a deal: you get defensive pact; they get defensive pact","time":"23:08:42","kind":"proposal_answered","id":19,"turn":301,"result":[],"year":2021,"answer":"no","why":"no answer in time"}
+{"turn":301,"kind":"my_turn_begins","time":"23:08:42","year":2021}
+{"city":"Persepolis","kind":"unit_built","time":"23:08:42","turn":301,"year":2021,"id":401435,"unit":"UNIT_GALLEON"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:08:42","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":301,"year":2021}
+{"city":"Pasargadae","kind":"unit_built","time":"23:08:42","turn":301,"year":2021,"id":409617,"unit":"UNIT_ARTILLERY"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"23:08:42","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":301,"year":2021}
+{"gate":true,"kind":"player_turn_begins","year":2022,"time":"23:08:42","turn":302}
+{"by":"Augustus Caesar (Rome)","time":"23:09:00","kind":"deal_declined","id":12,"turn":301,"year":2021,"got":["vassal"],"with":"Augustus Caesar (Rome)","why":null,"gave":[]}
+{"kind":"message_from_leader","from":"Augustus Caesar (Rome)","text":"Thank you for the offer. Rome intends to remain independent. Persian action against Ragnar would be welcome while his army is concentrated at Barcelona.","time":"23:09:00","private":true,"turn":301,"year":2021}
+{"kind":"city_changed_hands","from":"Ragnar (Vikings)","name":"Cumae","turn":301,"conquest":1,"time":"23:09:08","to":"Augustus Caesar (Rome)","year":2021,"y":15,"x":16}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"I am withdrawing from Cumae and seeking peace with Rome. I would welcome a defensive pact once the war ends. Willem now has six modern armor and four mobile artillery at (22,12).","time":"23:09:08","private":true,"turn":301,"year":2021}
+{"kind":"war_declared","time":"23:09:12","against":"Ragnar","turn":301,"year":2021,"team":"Zara Yaqob"}
+{"turn":301,"kind":"deal_ended","time":"23:09:12","changes":["deal #1024028 with Zara Yaqob (Ethiopia) ended (we gave defensive pact; they gave defensive pact)"],"year":2021}
+{"kind":"city_changed_hands","from":"Ragnar (Vikings)","name":"Uppsala","turn":301,"conquest":1,"time":"23:09:17","to":"Zara Yaqob (Ethiopia)","year":2021,"y":10,"x":15}
+{"kind":"improvement_built","time":"23:09:35","improvement":"Whaling Boats","turn":301,"year":2021,"y":20,"x":14}
+{"kind":"war_declared","time":"23:09:47","against":"Ragnar","turn":301,"year":2021,"team":"Darius I"}
+{"kind":"war_declared","time":"23:09:47","against":"Ragnar","turn":301,"year":2021,"team":"Alexander"}
+{"kind":"deal_done","their_proposal":20,"turn":301,"time":"23:09:47","year":2021,"got":["185 gold"],"with":"Isabella (Spain)","gave":["war on Ragnar (Vikings)"]}
+{"what":"Isabella (Spain) offers a deal: you get 185 gold; they get war on Ragnar (Vikings)","time":"23:09:47","kind":"proposal_answered","id":20,"turn":301,"result":["deal made"],"year":2021,"answer":"yes","why":null}
+{"turn":301,"kind":"claude_ready","time":"23:09:47","by":"claude","year":2021}
+{"kind":"unit_arrived","time":"23:09:47","turn":301,"year":2021,"y":19,"x":3,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:09:47","turn":301,"year":2021,"y":18,"x":22,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"We can expand our air force substantially with aluminum. Would you supply your aluminum for ten turns in exchange for 200 gold? Our aircraft could then support joint operations.","time":"23:09:55","private":true,"turn":301,"year":2021}
+{"kind":"war_declared","time":"23:10:41","against":"Augustus Caesar","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Augustus Caesar","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Augustus Caesar","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:10:41","against":"Zara Yaqob","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Zara Yaqob","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Zara Yaqob","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:10:41","against":"Darius I","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Darius I","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Alexander","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Alexander","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Alexander","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:10:41","against":"Darius I","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"turn":301,"kind":"deal_ended","time":"23:10:42","changes":["deal #286732 with Willem van Oranje (Netherlands) ended (we gave open borders; they gave open borders)","deal #409617 with Isabella (Spain) ended (we gave open borders; they gave open borders)"],"year":2021}
+{"reasons":["turn"],"turn":302,"kind":"claude_wake","time":"23:14:56","year":2022}
+{"gate":true,"kind":"player_turn_begins","year":2023,"time":"23:14:56","turn":303}
+{"turn":302,"kind":"my_turn_begins","time":"23:14:56","year":2022}
+{"city":"Persepolis","kind":"unit_built","time":"23:14:56","turn":302,"year":2022,"id":417812,"unit":"UNIT_GALLEON"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:14:56","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":302,"year":2022}
+{"city":"Pasargadae","kind":"great_person","time":"23:14:56","turn":302,"year":2022,"id":426007,"unit":"UNIT_GREAT_SPY"}
+{"kind":"unit_waiting","time":"23:14:56","note":"waits for your orders (civ actions 426007); civ release 426007 hands it to the built-in AI","turn":302,"year":2022,"y":19,"x":15,"id":426007,"unit":"UNIT_GREAT_SPY"}
+{"kind":"improvement_built","time":"23:14:56","improvement":"Watermill","turn":302,"year":2022,"y":16,"x":7}
+{"kind":"peace_made","time":"23:15:16","against":"Augustus Caesar","turn":302,"year":2022,"team":"Ragnar"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"My missile cruiser is moving to the coast north of Nidaros. I am reinforcing Uppsala and bringing bombers into range. I can reserve spare oil for you once secured. Where will you land?","time":"23:15:23","private":true,"turn":302,"year":2022}
+{"kind":"city_changed_hands","from":"Zara Yaqob (Ethiopia)","name":"Uppsala","turn":302,"conquest":1,"time":"23:15:25","to":"Ragnar (Vikings)","year":2022,"y":10,"x":15}
+{"kind":"message_from_leader","from":"Augustus Caesar (Rome)","text":"China has seven modern armor at (25,15) and the Dutch have eighteen units at (24,12). Amsterdam and Kyoto each have only two ground defenders. We have no aircraft or fleet available and must defend Antium.","time":"23:15:26","private":true,"turn":302,"year":2022}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Urgent: Viking counterattack at (16,10): two mobile artillery, gunship, tank and mechanized infantry. Please strike this stack first. Nidaros has three modern armor, two mechanized infantry, paratrooper, SAM, fighter and bomber. Avoid landing a small force alone.","time":"23:15:32","private":true,"turn":302,"year":2022}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Uppsala appears to have fallen before our transport could unload. Do not land unsupported. I am rebuilding the invasion force and will prioritize air strikes.","time":"23:15:37","private":true,"turn":302,"year":2022}
+{"turn":302,"kind":"claude_ready","time":"23:15:38","by":"claude","year":2022}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"China and its vassals have joined the war. Nidaros is beyond our bomber's range. We're scouting Nanjing, where we see just one Modern Armor. Please alert us to any approaching invasion fleets.","time":"23:15:42","private":true,"turn":302,"year":2022}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Isabella"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Willem van Oranje"}
+{"kind":"live_reply","turn":302,"decision":"counter","time":"23:17:13","to":0,"year":2022,"id":61}
+{"kind":"live_reply","turn":302,"decision":"counter","time":"23:17:57","to":0,"year":2022,"id":62}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:18:06","against":"Ragnar","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Isabella"}
+{"kind":"peace_made","time":"23:18:06","against":"Isabella","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"23:18:06","against":"Willem van Oranje","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"peace_made","time":"23:18:06","against":"Yahuis","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"deal_done","time":"23:18:06","turn":302,"live":62,"year":2022,"got":["peace","map","500 gold"],"with":"Yahuis (China)","gave":["peace","map"]}
+{"kind":"peace_made","time":"23:19:29","against":"Augustus Caesar","turn":302,"year":2022,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:19:29","against":"Augustus Caesar","turn":302,"year":2022,"team":"Isabella"}
+{"kind":"peace_made","time":"23:19:29","against":"Augustus Caesar","turn":302,"year":2022,"team":"Willem van Oranje"}
+{"reasons":["turn"],"turn":303,"kind":"claude_wake","time":"23:22:37","year":2023}
+{"gate":true,"kind":"player_turn_begins","year":2024,"time":"23:22:37","turn":304}
+{"turn":303,"kind":"my_turn_begins","time":"23:22:37","year":2023}
+{"building":"BUILDING_THEATRE","city":"Persepolis","kind":"building_built","time":"23:22:37","turn":303,"year":2023,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:22:37","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":303,"year":2023}
+{"kind":"improvement_built","time":"23:22:37","improvement":"Farm","turn":303,"year":2023,"y":14,"x":7}
+{"their_number":16,"kind":"deal_offered","give":[],"turn":303,"get":["vassal"],"to":"Zara Yaqob (Ethiopia)","time":"23:22:47","year":2023}
+{"turn":303,"kind":"claude_ready","time":"23:23:02","by":"claude","year":2023}
+{"kind":"unit_arrived","time":"23:23:02","turn":303,"year":2023,"y":15,"x":16,"id":417812,"unit":"UNIT_GALLEON"}
+{"kind":"unit_arrived","time":"23:23:02","turn":303,"year":2023,"y":17,"x":3,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:23:02","turn":303,"year":2023,"y":15,"x":16,"id":24578,"unit":"UNIT_SETTLER"}
+{"building":"BUILDING_CORPORATION_4","city":"Guangzhou","kind":"building_built","time":"23:23:04","turn":303,"year":2023,"owner":"Yahuis (China)"}
+{"kind":"proposal","text":"Zara Yaqob (Ethiopia) offers a deal: you get defensive pact; they get defensive pact","time":"23:23:08","turn":303,"year":2023,"answer":"civ answer 21 yes|no (open until the end of next turn)","id":21}
+{"reasons":["turn"],"turn":304,"kind":"claude_wake","time":"23:23:40","year":2024}
+{"gate":true,"kind":"player_turn_begins","year":2025,"time":"23:23:40","turn":305}
+{"turn":304,"kind":"my_turn_begins","time":"23:23:40","year":2024}
+{"building":"BUILDING_LEVEE","city":"Persepolis","kind":"building_built","time":"23:23:40","turn":304,"year":2024,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:23:40","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":304,"year":2024}
+{"city":"Pasargadae","kind":"unit_built","time":"23:23:40","turn":304,"year":2024,"id":434198,"unit":"UNIT_ARTILLERY"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"23:23:40","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":304,"year":2024}
+{"by":"Zara Yaqob (Ethiopia)","time":"23:24:06","kind":"deal_declined","id":16,"turn":304,"year":2024,"got":["vassal"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":[]}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"We can defend each other without either of us surrendering independence. Please accept the defensive pact I sent. We’ve spotted two Modern Armor, two Mechanized Infantry, Mobile Artillery and a Gunship at Uppsala.","time":"23:24:06","private":true,"turn":304,"year":2024}
+{"kind":"deal_done","their_proposal":21,"turn":304,"time":"23:24:11","year":2024,"got":["defensive pact"],"with":"Zara Yaqob (Ethiopia)","gave":["defensive pact"]}
+{"what":"Zara Yaqob (Ethiopia) offers a deal: you get defensive pact; they get defensive pact","time":"23:24:11","kind":"proposal_answered","id":21,"turn":304,"result":["deal made"],"year":2024,"answer":"yes","why":null}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"The well at (5,13) is our only oil source, so we can't spare it yet. We're developing a second source and can discuss a supply deal once it's connected.","time":"23:24:28","private":true,"turn":304,"year":2024}
+{"turn":304,"kind":"claude_ready","time":"23:24:30","by":"claude","year":2024}
+{"kind":"unit_arrived","time":"23:24:30","turn":304,"year":2024,"y":15,"x":3,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_done","time":"23:24:30","turn":304,"year":2024,"y":15,"x":8,"id":262168,"unit":"UNIT_ARTILLERY"}
+{"kind":"unit_done","time":"23:24:30","turn":304,"year":2024,"y":15,"x":8,"id":204819,"unit":"UNIT_ARTILLERY"}
+{"kind":"unit_done","time":"23:24:30","turn":304,"year":2024,"y":15,"x":8,"id":278554,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:24:30","turn":304,"year":2024,"y":19,"x":15,"id":417812,"unit":"UNIT_GALLEON"}
+{"reasons":["turn"],"turn":305,"kind":"claude_wake","time":"23:24:56","year":2025}
+{"gate":true,"kind":"player_turn_begins","year":2026,"time":"23:24:56","turn":306}
+{"turn":305,"kind":"my_turn_begins","time":"23:24:56","year":2025}
+{"building":"BUILDING_COLOSSEUM","city":"Persepolis","kind":"building_built","time":"23:24:56","turn":305,"year":2025,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:24:57","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":305,"year":2025}
+{"kind":"improvement_built","time":"23:24:57","improvement":"Workshop","turn":305,"year":2025,"y":14,"x":7}
+{"turn":305,"kind":"claude_ready","time":"23:25:11","by":"claude","year":2025}
+{"kind":"unit_arrived","time":"23:25:11","turn":305,"year":2025,"y":18,"x":16,"id":155661,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"23:25:11","turn":305,"year":2025,"y":17,"x":8,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"23:25:11","turn":305,"year":2025,"y":13,"x":6,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:25:11","turn":305,"year":2025,"y":19,"x":4,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Recon confirms one Dutch transport at Utrecht (18,19), one Roman transport at Rome (19,15), and one Viking transport at Nidaros (19,10). No invasion convoy sighted. Cumae (16,15) has only three mechanized infantry, but Rome has substantial artillery reserves.","time":"23:25:12","private":true,"turn":305,"year":2025}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"We're preparing bomber coverage for Pasargadae. Spain has a Missile Cruiser at (0,12), but we see no Dutch transports in Greek waters.","time":"23:26:12","private":true,"turn":305,"year":2025}
+{"reasons":["turn"],"turn":306,"kind":"claude_wake","time":"23:26:13","year":2026}
+{"turn":306,"kind":"my_turn_begins","time":"23:26:13","year":2026}
+{"city":"Persepolis","kind":"unit_built","time":"23:26:13","turn":306,"year":2026,"id":442397,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:26:13","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":306,"year":2026}
+{"gate":true,"kind":"player_turn_begins","year":2027,"time":"23:26:13","turn":307}
+{"turn":306,"kind":"claude_ready","time":"23:26:27","by":"claude","year":2026}
+{"kind":"unit_arrived","time":"23:26:27","turn":306,"year":2026,"y":18,"x":15,"id":155661,"unit":"UNIT_WORKER"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Spain has staged a transport, destroyer, two stealth bombers and four ground units at Nanjing (31,14), with a missile cruiser at (1,10). Please watch the western approaches with Greece.","time":"23:26:36","private":true,"turn":306,"year":2026}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Please leave the northern peninsula around (2,19) for our fourth city. We've built the railroad and are training the settler. We'll supply you with the spare oil once the second well is connected. Can you redirect your settler if it's headed there?","time":"23:26:51","private":true,"turn":306,"year":2026}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Our bomber confirms a Dutch Transport at Utrecht (18,19), with six Modern Armor, four Mobile Artillery, a Jet Fighter, Mobile SAM, Gunship and Mechanized Infantry. A Roman Transport is also at (15,15). Watch both approaches to Pasargadae.","time":"23:26:57","private":true,"turn":306,"year":2026}
+{"reasons":["turn"],"turn":307,"kind":"claude_wake","time":"23:27:04","year":2027}
+{"building":"BUILDING_PENTAGON","city":"Aksum","kind":"building_built","time":"23:27:04","turn":307,"year":2027,"owner":"Zara Yaqob (Ethiopia)"}
+{"gate":true,"kind":"player_turn_begins","year":2028,"time":"23:27:04","turn":308}
+{"turn":307,"kind":"my_turn_begins","time":"23:27:04","year":2027}
+{"building":"BUILDING_PERSIAN_APOTHECARY","city":"Persepolis","kind":"building_built","time":"23:27:04","turn":307,"year":2027,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:27:04","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":307,"year":2027}
+{"kind":"city_founded","name":"Susa","time":"23:27:04","y":19,"turn":307,"year":2027,"owner":"Darius I (Persia)","x":4}
+{"turn":307,"kind":"claude_ready","time":"23:27:15","by":"claude","year":2027}
+{"kind":"unit_arrived","time":"23:27:15","turn":307,"year":2027,"y":18,"x":1,"id":401435,"unit":"UNIT_GALLEON"}
+{"kind":"unit_arrived","time":"23:27:15","turn":307,"year":2027,"y":19,"x":4,"id":278554,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:27:15","turn":307,"year":2027,"y":20,"x":3,"id":442397,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Spanish transport and destroyer have sailed to (35,11), cruiser at (2,8). Roman transport is already at (9,14) near Persepolis. Viking transport at Uppsala with nine ground troops. Prepare for simultaneous landings when peace expires.","time":"23:27:18","private":true,"turn":307,"year":2027}
+{"kind":"city_founded","name":"Xian","time":"23:27:23","y":20,"turn":307,"year":2027,"owner":"Yahuis (China)","x":1}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Chinese settler, two Modern Armor and a Mobile SAM are at (2,19), west of your northern city. A Spanish transport and destroyer are now at (35,11), approaching our western coast.","time":"23:27:29","private":true,"turn":307,"year":2027}
+{"reasons":["turn"],"turn":308,"kind":"claude_wake","time":"23:31:42","year":2028}
+{"turn":308,"kind":"my_turn_begins","time":"23:31:42","year":2028}
+{"building":"BUILDING_DRYDOCK","city":"Persepolis","kind":"building_built","time":"23:31:42","turn":308,"year":2028,"owner":"Darius I (Persia)"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:31:42","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":308,"year":2028}
+{"city":"Susa","kind":"borders_expanded","year":2028,"time":"23:31:42","turn":308}
+{"gate":true,"kind":"player_turn_begins","year":2029,"time":"23:31:42","turn":309}
+{"kind":"improvement_built","time":"23:31:42","improvement":"Well","turn":308,"year":2028,"y":20,"x":3}
+{"turn":308,"kind":"claude_ready","time":"23:32:01","by":"claude","year":2028}
+{"kind":"unit_done","time":"23:32:01","turn":308,"year":2028,"y":20,"x":3,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unexplained_change","turn":308,"time":"23:32:03","we_got":[],"window":"human","we_gave":["424 gold"],"permanent":[],"year":2028,"with":"Yahuis (China)"}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Recon confirms a Chinese missile cruiser and transport at (34,16). Nanjing has two Chinese Modern Armor, a Mobile SAM and Spanish forces including two Stealth Bombers. Would you support a mutual defensive pact if Greece peacefully resumes independence?","time":"23:32:36","private":true,"turn":308,"year":2028}
+{"reasons":["turn"],"turn":309,"kind":"claude_wake","time":"23:32:54","year":2029}
+{"gate":true,"kind":"player_turn_begins","year":2030,"time":"23:32:54","turn":310}
+{"turn":309,"kind":"my_turn_begins","time":"23:32:54","year":2029}
+{"city":"Persepolis","kind":"unit_built","time":"23:32:54","turn":309,"year":2029,"id":491542,"unit":"UNIT_MODERN_ARMOR"}
+{"city":"Persepolis","kind":"city_queue_done","time":"23:32:54","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":309,"year":2029}
+{"building":"BUILDING_HERMITAGE","city":"Pasargadae","kind":"building_built","time":"23:32:54","turn":309,"year":2029,"owner":"Darius I (Persia)"}
+{"city":"Pasargadae","kind":"city_queue_done","time":"23:32:54","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":309,"year":2029}
+{"kind":"proposal","text":"event: Farmers outside Persepolis are complaining of bandits robbing them regularly.; options: 34: We need that food. Do whatever it takes to deal with those bandits.; Subtract 15 gold from your treasury | 35: Dispatch some of our troops to hunt down these bandits.; -5 stored  food in Persepolis; The Mobile Artillery will be busy for 2 turns, unavailable for any other duty except self-defense. | 36: We are too busy to be bothered. Leave the matter to the local authorities. (Banditry may continue); -5 stored  food in Persepolis","time":"23:32:54","turn":309,"year":2029,"answer":"civ answer 22 <option number> (no answer by the end of next turn: the first option)","id":22}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Our fighters are intercepting over Aksum and Gondar. We now have four missile cruisers and are covering both sea approaches. Greece has proposed a defensive pact after independence; please coordinate with them to maintain our common defense.","time":"23:33:04","private":true,"turn":309,"year":2029}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Spanish landing confirmed at (2,19): two Modern Armor, one Mechanized Infantry and one Mobile Artillery. Susa and your oil are exposed. Reinforce Susa immediately if possible. We're preparing gunships and artillery for a counterattack.","time":"23:33:25","private":true,"turn":309,"year":2029}
+{"what":"event: Farmers outside Persepolis are complaining of bandits robbing them regularly.; options: 34: We need that food. Do whatever it takes to deal with those bandits.; Subtract 15 gold from your treasury | 35: Dispatch some of our troops to hunt down these bandits.; -5 stored  food in Persepolis; The Mobile Artillery will be busy for 2 turns, unavailable for any other duty except self-defense. | 36: We are too busy to be bothered. Leave the matter to the local authorities. (Banditry may continue); -5 stored  food in Persepolis","time":"23:33:32","kind":"proposal_answered","turn":309,"result":["chose: We need that food. Do whatever it takes to deal with those bandits."],"year":2029,"answer":"34","id":22}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Recon update: China has another two Modern Armor, a Gunship and Mobile SAM at (1,19), in addition to the Xian garrison and Spanish army. Six Modern Armor total on this front. Pull exposed workers back and keep a counterattack reserve south of Susa.","time":"23:33:33","private":true,"turn":309,"year":2029}
+{"turn":309,"kind":"claude_ready","time":"23:33:41","by":"claude","year":2029}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":4,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":4,"id":65543,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":4,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":15,"id":155661,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":4,"id":466963,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":4,"id":491542,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":19,"x":4,"id":450562,"unit":"UNIT_MOBILE_SAM"}
+{"kind":"unit_arrived","time":"23:33:41","turn":309,"year":2029,"y":20,"x":3,"id":319519,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"reasons":["turn"],"turn":310,"kind":"claude_wake","time":"23:33:47","year":2030}
+{"gate":true,"kind":"player_turn_begins","year":2031,"time":"23:33:47","turn":311}
+{"turn":310,"kind":"my_turn_begins","time":"23:33:47","year":2030}
+{"city":"Persepolis","kind":"unit_built","time":"23:33:47","turn":310,"year":2030,"id":499735,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I am moving missile cruisers toward Corinth and the approaches to Persepolis, with two more covering the southern seas. Please report Roman transport movements immediately so we can intercept them if war begins.","time":"23:34:02","private":true,"turn":310,"year":2030}
+{"turn":310,"kind":"claude_ready","time":"23:34:03","by":"claude","year":2030}
+{"kind":"unit_arrived","time":"23:34:04","turn":310,"year":2030,"y":18,"x":4,"id":499735,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:34:04","turn":310,"year":2030,"y":15,"x":8,"id":401435,"unit":"UNIT_GALLEON"}
+{"kind":"unit_arrived","time":"23:34:04","turn":310,"year":2030,"y":15,"x":8,"id":106496,"unit":"UNIT_GALLEON"}
+{"kind":"independence","time":"23:34:43","treaty":"surrender","turn":310,"master":4,"year":2030,"subject":8}
+{"kind":"proposal","text":"Alexander (Greece) offers a deal: you get defensive pact; they get defensive pact","time":"23:34:44","turn":310,"year":2030,"answer":"civ answer 23 yes|no (open until the end of next turn)","id":23}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Greece is peacefully independent and our defensive pact offer is pending. Spanish forces at (2,19) have doubled to three Modern Armor, three Mechanized Infantry and two Mobile Artillery. Xian has four Modern Armor, two Mobile SAMs, a Gunship and four Stealth Bombers. We're covering Susa with fighters and staging a counterattack reserve at (4,18).","time":"23:34:56","private":true,"turn":310,"year":2030}
+{"reasons":["turn"],"turn":311,"kind":"claude_wake","time":"23:37:03","year":2031}
+{"gate":true,"kind":"player_turn_begins","year":2032,"time":"23:37:03","turn":312}
+{"turn":311,"kind":"my_turn_begins","time":"23:37:03","year":2031}
+{"city":"Persepolis","kind":"unit_built","time":"23:37:03","turn":311,"year":2031,"id":507925,"unit":"UNIT_JET_FIGHTER"}
+{"city":"Persepolis","kind":"great_person","time":"23:37:03","turn":311,"year":2031,"id":516112,"unit":"UNIT_ENGINEER"}
+{"kind":"unit_waiting","time":"23:37:03","note":"waits for your orders (civ actions 516112); civ release 516112 hands it to the built-in AI","turn":311,"year":2031,"y":15,"x":8,"id":516112,"unit":"UNIT_ENGINEER"}
+{"kind":"deal_done","their_proposal":23,"turn":311,"time":"23:37:11","year":2031,"got":["defensive pact"],"with":"Alexander (Greece)","gave":["defensive pact"]}
+{"what":"Alexander (Greece) offers a deal: you get defensive pact; they get defensive pact","time":"23:37:11","kind":"proposal_answered","id":23,"turn":311,"result":["deal made"],"year":2031,"answer":"yes","why":null}
+{"turn":311,"kind":"claude_ready","time":"23:37:19","by":"claude","year":2031}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I am dispatching an expedition through Sparta to reinforce Susa. Keep the rail corridor open and concentrate artillery against any invasion stack. Our defensive pacts with both Persia and Greece are active.","time":"23:37:30","private":true,"turn":311,"year":2031}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Our defensive pact is active. Recon confirms seven enemy Modern Armor, four Stealth Bombers and two Mobile Artillery on the Xian front including Spanish forces. Our counterattack reserve at (4,18) now includes a Mobile SAM, two artillery and two gunships. Please maintain interception and protect the oil.","time":"23:37:31","private":true,"turn":311,"year":2031}
+{"reasons":["turn"],"turn":312,"kind":"claude_wake","time":"23:38:24","year":2032}
+{"gate":true,"kind":"player_turn_begins","year":2033,"time":"23:38:24","turn":313}
+{"turn":312,"kind":"my_turn_begins","time":"23:38:24","year":2032}
+{"city":"Persepolis","kind":"unit_built","time":"23:38:24","turn":312,"year":2032,"id":524304,"unit":"UNIT_JET_FIGHTER"}
+{"city":"Pasargadae","kind":"unit_built","time":"23:38:24","turn":312,"year":2032,"id":532494,"unit":"UNIT_MOBILE_SAM"}
+{"city":"Susa","kind":"borders_expanded","year":2032,"time":"23:38:24","turn":312}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"I am concentrating cruisers at Persepolis and redirecting the first expeditionary group there. Keep your fighters intercepting and hold artillery in reserve for the landings.","time":"23:38:39","private":true,"turn":312,"year":2032}
+{"turn":312,"kind":"claude_ready","time":"23:38:41","by":"claude","year":2032}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Four more Chinese Modern Armor have landed at (1,19). China and Spain now have eleven Modern Armor on the Xian front, plus four Stealth Bombers. Our reserve is holding the forest south of Susa. Please keep the oil covered.","time":"23:38:48","private":true,"turn":312,"year":2032}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Recon confirms five Roman transports and one missile cruiser at (12,16). Three Ethiopian missile cruisers are now in Persepolis. Viking fleet location unconfirmed.","time":"23:38:50","private":true,"turn":312,"year":2032}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:38:56","against":"Yahuis","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Augustus Caesar","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Ragnar","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Isabella","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Willem van Oranje","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Yahuis","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Augustus Caesar","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Ragnar","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Isabella","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Willem van Oranje","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Augustus Caesar"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Ragnar"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Isabella"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Willem van Oranje"}
+{"turn":312,"kind":"deal_ended","time":"23:38:57","changes":["deal #237578 with Augustus Caesar (Rome) ended (we gave open borders; they gave open borders)","deal #1359876 with Alexander (Greece) ended (we gave defensive pact; they gave defensive pact)","deal #1277967 with Zara Yaqob (Ethiopia) ended (we gave defensive pact; they gave defensive pact)"],"year":2032}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"Eastern recon confirms five Roman transports with just one missile cruiser at (12,16). Three Viking transports and two cruisers are in Cumae. Our three fighters at Athens cover Persepolis. If war begins, prioritize sinking the Roman transports before they unload.","time":"23:39:08","private":true,"turn":312,"year":2032}
+{"reasons":["turn"],"turn":313,"kind":"claude_wake","time":"23:40:13","year":2033}
+{"turn":313,"kind":"my_turn_begins","time":"23:40:13","year":2033}
+{"city":"Persepolis","kind":"unit_built","time":"23:40:13","turn":313,"year":2033,"id":540705,"unit":"UNIT_JET_FIGHTER"}
+{"gate":true,"kind":"player_turn_begins","year":2034,"time":"23:40:14","turn":314}
+{"city":"Persepolis","kind":"great_person","time":"23:40:25","turn":313,"year":2033,"id":548897,"unit":"UNIT_GREAT_GENERAL"}
+{"kind":"unit_waiting","time":"23:40:25","note":"waits for your orders (civ actions 548897); civ release 548897 hands it to the built-in AI","turn":313,"year":2033,"y":15,"x":8,"id":548897,"unit":"UNIT_GREAT_GENERAL"}
+{"kind":"message_from_leader","from":"Alexander (Greece)","text":"We are striking the Roman stack at (8,16) with bombers and moving artillery into Persepolis. Please hit that stack with all available collateral damage before committing armor. Keep Susa on defense for now.","time":"23:40:27","private":true,"turn":313,"year":2033}
+{"kind":"combat","winner":"Augustus Caesar (Rome)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:29","x":8,"y":15,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Augustus Caesar (Rome)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:29","x":8,"y":15,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2033,"loser":"Augustus Caesar (Rome)","turn":313,"time":"23:40:30","x":8,"y":16,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2033,"loser":"Augustus Caesar (Rome)","turn":313,"time":"23:40:30","x":8,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"message_from_leader","from":"Zara Yaqob (Ethiopia)","text":"Rome has landed 20 troops at (8,16) including 6 armor and 5 artillery. I am attacking this stack with air and artillery now. Please follow up with your own artillery and armor before it hits Persepolis. Eight transports and three hostile cruisers at (9,15).","time":"23:40:30","private":true,"turn":313,"year":2033}
+{"kind":"combat","winner":"Darius I (Persia)","year":2033,"loser":"Augustus Caesar (Rome)","turn":313,"time":"23:40:30","x":8,"y":16,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"turn":313,"kind":"claude_ready","time":"23:40:34","by":"claude","year":2033}
+{"kind":"unit_done","time":"23:40:35","turn":313,"year":2033,"y":19,"x":4,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:40:35","turn":313,"year":2033,"y":15,"x":8,"id":499735,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2033,"loser":"Isabella (Spain)","turn":313,"time":"23:40:39","x":3,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:39","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:40","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_SAM"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:40","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MODERN_ARMOR"}
+{"kind":"combat","winner":"Yahuis (China)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:41:32","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Yahuis (China)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:41:40","x":4,"y":19,"winner_unit":"UNIT_GUNSHIP","loser_unit":"UNIT_EXPLORER"}
+{"kind":"improvement_built","time":"23:41:40","improvement":"City Ruins","turn":313,"year":2033,"y":19,"x":4}
+{"kind":"city_changed_hands","from":"Darius I (Persia)","name":"Susa","turn":313,"conquest":1,"time":"23:41:40","to":"Yahuis (China)","year":2033,"y":19,"x":4}
+{"kind":"combat","winner":"Darius I (Persia)","year":2033,"loser":"Yahuis (China)","turn":313,"time":"23:42:02","x":2,"y":19,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MODERN_ARMOR"}
+{"kind":"combat","winner":"Yahuis (China)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:42:02","x":3,"y":20,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Yahuis (China)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:42:02","x":3,"y":20,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"reasons":["turn"],"turn":314,"kind":"claude_wake","time":"23:43:00","year":2034}
+{"gate":true,"kind":"player_turn_begins","year":2035,"time":"23:43:00","turn":315}
+{"building":"BUILDING_BROADWAY","city":"Madrid","kind":"building_built","time":"23:43:00","turn":314,"year":2034,"owner":"Yahuis (China)"}
+{"turn":314,"kind":"my_turn_begins","time":"23:43:00","year":2034}
+{"city":"Persepolis","kind":"unit_built","time":"23:43:00","turn":314,"year":2034,"id":557087,"unit":"UNIT_GUNSHIP"}
+{"kind":"deal_offered","give":["surrender"],"turn":314,"get":[],"to":"Yahuis (China)","time":"23:43:07","year":2034,"id":1}
+{"kind":"peace_made","time":"23:43:11","against":"Yahuis","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Isabella"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:43:11","against":"Zara Yaqob","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"war_declared","time":"23:43:11","against":"Alexander","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"submission","time":"23:43:11","treaty":"surrender","turn":314,"master":0,"year":2034,"subject":4}
+{"kind":"deal_done","time":"23:43:11","turn":314,"year":2034,"got":[],"with":"Yahuis (China)","id":1,"gave":["surrender"]}
+{"turn":314,"kind":"claude_ready","time":"23:43:19","by":"claude","year":2034}
+{"kind":"unit_done","time":"23:43:19","turn":314,"year":2034,"y":15,"x":8,"id":294940,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"proposal","text":"Ragnar (Vikings) offers a deal: you get open borders; they get open borders","time":"23:43:37","turn":314,"year":2034,"answer":"civ answer 24 yes|no (open until the end of next turn)","id":24}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Open borders would let my armor pass through (5,18) and (5,17) to attack Athens directly and relieve pressure on your western border.","time":"23:43:37","private":true,"turn":314,"year":2034}
+{"kind":"peace_made","time":"23:43:42","against":"Yahuis","turn":314,"year":2034,"team":"Alexander"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Isabella"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:43:42","against":"Zara Yaqob","turn":314,"year":2034,"team":"Alexander"}
+{"kind":"unexplained_change","turn":314,"time":"23:43:43","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Alexander (Greece)"],"year":2034,"with":"Alexander (Greece)"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Isabella"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Alexander"}
+{"kind":"unexplained_change","turn":314,"time":"23:45:49","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Zara Yaqob (Ethiopia)"],"year":2034,"with":"Zara Yaqob (Ethiopia)"}
+{"reasons":["turn"],"turn":315,"kind":"claude_wake","time":"23:46:24","year":2035}
+{"turn":315,"kind":"my_turn_begins","time":"23:46:24","year":2035}
+{"city":"Persepolis","kind":"unit_built","time":"23:46:24","turn":315,"year":2035,"id":565281,"unit":"UNIT_MISSILE_CRUISER"}
+{"gate":true,"kind":"player_turn_begins","year":2036,"time":"23:46:24","turn":316}
+{"kind":"deal_done","their_proposal":24,"turn":315,"time":"23:46:39","year":2035,"got":["open borders"],"with":"Ragnar (Vikings)","gave":["open borders"]}
+{"what":"Ragnar (Vikings) offers a deal: you get open borders; they get open borders","time":"23:46:39","kind":"proposal_answered","id":24,"turn":315,"result":["deal made"],"year":2035,"answer":"yes","why":null}
+{"turn":315,"kind":"claude_ready","time":"23:46:47","by":"claude","year":2035}
+{"kind":"unexplained_change","turn":315,"time":"23:46:48","we_got":[],"window":"human","we_gave":["222 gold"],"permanent":[],"year":2035,"with":"Yahuis (China)"}
+{"kind":"proposal","text":"Alexander (Greece) offers a deal: you get open borders; they get open borders","time":"23:46:53","turn":315,"year":2035,"answer":"civ answer 25 yes|no (open until the end of next turn)","id":25}
+{"kind":"unit_arrived","time":"23:47:02","turn":315,"year":2035,"y":11,"x":13,"id":565281,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"proposal","text":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"23:47:04","turn":315,"year":2035,"answer":"civ answer 26 yes|no (open until the end of next turn)","id":26}

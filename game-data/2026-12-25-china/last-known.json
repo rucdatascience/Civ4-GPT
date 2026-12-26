@@ -1,0 +1,6314 @@
+{
+  "1": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "11": "answered no on turn 300",
+        "10": "answered yes on turn 299",
+        "13": "answered yes on turn 302",
+        "12": "answered no on turn 301",
+        "1": "answered yes on turn 267",
+        "3": "answered yes on turn 268",
+        "2": "answered no on turn 268",
+        "5": "answered yes on turn 286",
+        "4": "answered no on turn 270",
+        "7": "answered no on turn 295",
+        "9": "answered yes on turn 298",
+        "8": "answered yes on turn 295"
+      },
+      "next": 14
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 266,
+      "own_lock_until": 271,
+      "budget": [
+        60,
+        20,
+        20,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 1,
+      "civId": "CIVILIZATION_ROME",
+      "leaderId": "LEADER_AUGUSTUS",
+      "turn": 313,
+      "start": 263,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Beijing an unknown civil"
+        ],
+        [
+          265,
+          "met Willem van Oranj | founded Kyoto an unknown civil | founded Madrid an unknown civil | founded Aksum an unknown civil | founded Persep..."
+        ],
+        [
+          266,
+          "met Isabella | met Tokugawa | met Yahuis | founded Athens an unknown civil | founded Sparta an unknown civil | founded Corinth an unknown..."
+        ],
+        [
+          267,
+          "trade with Willem van Oranj we gave open borders got open borders | met Ragnar | founded Barcelona Isabella | founded Gondar an unknown c..."
+        ],
+        [
+          268,
+          "met Darius I | trade with Isabella we gave open borders got open borders | trade with Tokugawa we gave open borders got open borders | fo..."
+        ],
+        [
+          269,
+          "unit WORKER | unit WORKBOAT"
+        ],
+        [
+          270,
+          "trade with Darius I we gave open borders got open borders | trade with Ragnar we gave open borders got open borders | founded Pasargadae ..."
+        ],
+        [
+          271,
+          "built THEATRE Augustus Caesar"
+        ],
+        [
+          272,
+          "met Alexander | founded The Hague Willem van Oranj | founded Seville Isabella | unit ARTILLERY | unit SPY"
+        ],
+        [
+          273,
+          "unit GUIDED_MISSILE | built BARRACKS Augustus Caesar"
+        ],
+        [
+          274,
+          "trade with Alexander we gave open borders got open borders"
+        ],
+        [
+          275,
+          "founded Lalibela an unknown civil | unit ARTILLERY | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          276,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          277,
+          "unit SAM_INFANTRY | unit ARTILLERY"
+        ],
+        [
+          278,
+          "war Willem van Oranj vs Tokugawa | transfer Kyoto Tokugawa to Willem van Oranj | founded Nanjing Yahuis | unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          279,
+          "founded Cordoba Isabella | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          280,
+          "war Augustus Caesar vs Willem van Oranj | trade with Yahuis we gave open borders+Fish got open borders+Rice | unit GUIDED_MISSILE | unit ..."
+        ],
+        [
+          281,
+          "war Ragnar vs Isabella | war Yahuis vs Isabella | transfer Barcelona Isabella to Ragnar | transfer Madrid Isabella to Yahuis | transfer C..."
+        ],
+        [
+          282,
+          "unit GUIDED_MISSILE | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          283,
+          "unit MECHANIZED_INFANTRY | unit ARTILLERY"
+        ],
+        [
+          284,
+          "tech STEALTH"
+        ],
+        [
+          285,
+          "war Ragnar vs Augustus Caesar | deal ended | unit MECHANIZED_INFANTRY | built HYDRO_PLANT Augustus Caesar"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | met Zara Yaqob | trade with Isabella we gave Stealth got Genetics | battle Augustus Caesar bea..."
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Willem van Oranj | peace Augustus Caesar with Ragnar | submission subject 1 master 7 surrender | trade with Wi..."
+        ],
+        [
+          288,
+          "unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          289,
+          "trade with Willem van Oranj we gave Genetics+open borders got Fusion+open borders | tech FUSION | built THEATRE Augustus Caesar"
+        ],
+        [
+          290,
+          "unit WORKBOAT | built HYDRO_PLANT Augustus Caesar"
+        ],
+        [
+          291,
+          "unit ARTILLERY"
+        ],
+        [
+          292,
+          "unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | revolt subject 1 master 7 surrender | war Yahuis vs Willem van Oranj | war Isabella vs Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar | unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          296,
+          "unit GUIDED_MISSILE | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I | unit ARTILLERY"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | trade with Willem van Oranj we ..."
+        ],
+        [
+          299,
+          "trade with Zara Yaqob we gave open borders got open borders | unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar | battle Augustus Caesar beat Ragnar | unit MODERN_ARMOR"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "unit MECHANIZED_INFANTRY x2 | built CORPORATION_4 Yahuis"
+        ],
+        [
+          304,
+          "trade with Isabella we gave open borders got open borders | trade with Willem van Oranj we gave open borders got open borders | trade wit..."
+        ],
+        [
+          305,
+          "unit TRANSPORT | unit JET_FIGHTER | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          306,
+          "unit MISSILE_CRUISER"
+        ],
+        [
+          307,
+          "founded Susa Darius I | founded Xian Yahuis | unit MODERN_ARMOR | built PENTAGON Zara Yaqob | built RECYCLING_CENTER Augustus Caesar | bu..."
+        ],
+        [
+          308,
+          "unit MODERN_ARMOR | unit JET_FIGHTER | built DRYDOCK Augustus Caesar"
+        ],
+        [
+          309,
+          "unit TRANSPORT x2"
+        ],
+        [
+          310,
+          "deal ended | unit TRANSPORT x2 | unit MODERN_ARMOR"
+        ],
+        [
+          311,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ]
+      ]
+    },
+    "claims": {
+      "245780": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "598049": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "745497": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "753665": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "491544": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "327701": {
+        "target": [
+          20,
+          16
+        ]
+      },
+      "434176": {
+        "target": [
+          16,
+          15
+        ]
+      },
+      "196622": {
+        "target": [
+          21,
+          17
+        ]
+      },
+      "401414": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "139275": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "303121": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "188429": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "442383": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          6,
+          -1
+        ]
+      },
+      "565277": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "606242": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "172032": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "417795": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "720941": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "163852": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "278532": {
+        "target": [
+          21,
+          16
+        ]
+      },
+      "679976": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "106496": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "294930": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "729132": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          28,
+          11
+        ]
+      },
+      "663569": {
+        "target": null
+      },
+      "655398": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "466966": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "385038": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "368646": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "335888": {
+        "target": [
+          20,
+          16
+        ]
+      },
+      "155659": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "425997": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "532506": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "499737": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "581663": {
+        "target": null
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "286734": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "114690": {
+        "target": null
+      },
+      "204815": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "548864": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "311317": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "360450": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "253973": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          31,
+          -1,
+          -1
+        ]
+      },
+      "393234": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "147468": {
+        "target": null
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "352272": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "475159": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "671783": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "540699": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "180237": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "376843": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "270347": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          3,
+          -1,
+          -1
+        ]
+      },
+      "688169": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "630820": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "737323": {
+        "target": null
+      },
+      "557084": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "131073": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "614435": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "761894": {
+        "target": null
+      },
+      "221201": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "483350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "589856": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "450572": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "647205": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "458753": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "262163": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "622598": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "229394": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "704555": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "573470": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "40964": {
+        "target": null
+      },
+      "344085": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "213008": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "516108": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "778271": {
+        "target": null
+      },
+      "712748": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "696362": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "237587": {
+        "target": [
+          21,
+          18
+        ]
+      },
+      "319492": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "638987": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "409605": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "507905": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "122881": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "524288": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "1:16385": [
+        [
+          0,
+          88
+        ]
+      ],
+      "1:24578": [
+        [
+          0,
+          56
+        ]
+      ],
+      "1:32770": [
+        [
+          1,
+          51
+        ]
+      ],
+      "1:8192": [
+        [
+          0,
+          52
+        ]
+      ]
+    }
+  },
+  "2": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {
+        "20": {
+          "comment": "agent_offer",
+          "wants": [
+            [
+              "open_borders",
+              -1
+            ]
+          ],
+          "from": 3,
+          "turn": 315,
+          "data": 0,
+          "gives": [
+            [
+              "open_borders",
+              -1
+            ]
+          ]
+        },
+        "21": {
+          "comment": "agent_offer",
+          "wants": [
+            [
+              "open_borders",
+              -1
+            ]
+          ],
+          "from": 8,
+          "turn": 315,
+          "data": 0,
+          "gives": [
+            [
+              "open_borders",
+              -1
+            ]
+          ]
+        }
+      },
+      "closed": {
+        "11": "answered no on turn 297",
+        "10": "answered no on turn 297",
+        "13": "answered no on turn 299",
+        "12": "answered no on turn 298",
+        "15": "answered yes on turn 300",
+        "14": "answered no on turn 300",
+        "17": "answered yes on turn 304",
+        "16": "answered no on turn 304",
+        "18": "answered yes on turn 311",
+        "1": "answered no on turn 271",
+        "3": "answered yes on turn 272",
+        "2": "answered no on turn 271",
+        "5": "answered no on turn 291",
+        "4": "answered yes on turn 288",
+        "7": "answered no on turn 293",
+        "6": "answered yes on turn 292",
+        "8": "answered no on turn 294"
+      },
+      "next": 22
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        12,
+        18,
+        24
+      ],
+      "own_anarchy_until": 266,
+      "own_lock_until": 271,
+      "budget": [
+        20,
+        80,
+        0,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 2,
+      "civId": "CIVILIZATION_ETHIOPIA",
+      "leaderId": "LEADER_ZARA_YAQOB",
+      "turn": 313,
+      "start": 263,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Beijing an unknown civil"
+        ],
+        [
+          265,
+          "founded Kyoto an unknown civil | founded Madrid an unknown civil | founded Aksum Zara Yaqob | founded Persepolis an unknown civil | found..."
+        ],
+        [
+          266,
+          "met Alexander | founded Athens an unknown civil | founded Sparta Alexander | founded Corinth Alexander | founded Shanghai an unknown civil"
+        ],
+        [
+          267,
+          "trade with Alexander we gave open borders got open borders | founded Barcelona an unknown civil | founded Gondar Zara Yaqob | founded Gua..."
+        ],
+        [
+          268,
+          "founded Haithabu an unknown civil | founded Utrecht an unknown civil | unit WORKBOAT"
+        ],
+        [
+          269,
+          "met Darius I | met Ragnar | unit WORKBOAT x2"
+        ],
+        [
+          270,
+          "founded Pasargadae Darius I | built BARRACKS Zara Yaqob"
+        ],
+        [
+          271,
+          "trade with Ragnar we gave open borders got open borders | trade with Darius I we gave open borders got open borders | unit WORKER"
+        ],
+        [
+          272,
+          "trade with Darius I we gave defensive pact got defensive pact | founded The Hague an unknown civil | founded Seville an unknown civil | u..."
+        ],
+        [
+          275,
+          "founded Lalibela Zara Yaqob | unit MODERN_ARMOR"
+        ],
+        [
+          276,
+          "unit WORKBOAT | built HYDRO_PLANT Zara Yaqob"
+        ],
+        [
+          277,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          278,
+          "transfer Kyoto an unknown civil to an unknown civil | founded Nanjing an unknown civil | unit JET_FIGHTER"
+        ],
+        [
+          279,
+          "founded Cordoba an unknown civil | unit MODERN_ARMOR | built HYDRO_PLANT Zara Yaqob"
+        ],
+        [
+          280,
+          "built RECYCLING_CENTER Zara Yaqob"
+        ],
+        [
+          281,
+          "transfer Barcelona an unknown civil to Ragnar | transfer Madrid an unknown civil to an unknown civil | transfer Cordoba an unknown civil ..."
+        ],
+        [
+          282,
+          "unit MOBILE_SAM"
+        ],
+        [
+          283,
+          "unit MOBILE_ARTILLERY | built BARRACKS Zara Yaqob"
+        ],
+        [
+          284,
+          "unit MODERN_ARMOR x2 | built ACADEMY Zara Yaqob"
+        ],
+        [
+          285,
+          "built RECYCLING_CENTER Zara Yaqob"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | met Augustus Caesar | met Isabella | met Yahuis | tech STEALTH | unit MODERN_ARMOR | unit MOBI..."
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Ragnar | met Willem van Oranj | unit MOBILE_ARTILLERY"
+        ],
+        [
+          288,
+          "trade with Isabella we gave open borders got open borders | unit MODERN_ARMOR | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          289,
+          "unit MOBILE_ARTILLERY | unit MOBILE_SAM"
+        ],
+        [
+          290,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          291,
+          "unit STEALTH_BOMBER | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          292,
+          "trade with Willem van Oranj we gave open borders got open borders | unit MOBILE_ARTILLERY"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | war Yahuis vs Willem van Oranj | war Isabella vs Willem van Oranj | transfer The Hague Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar | unit MODERN_ARMOR | unit MISSILE_CRUISER"
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          296,
+          "tech GENETICS | battle Zara Yaqob beat Alexander x5 | battle Alexander beat Zara Yaqob x5 | unit MODERN_ARMOR | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I | unit MOBILE_ARTILLERY | unit MODERN_ARMOR"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | unit MODERN_ARMOR"
+        ],
+        [
+          299,
+          "trade with Augustus Caesar we gave open borders got open borders | trade with Darius I we gave defensive pact got defensive pact | unit M..."
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar | trade with Darius I we gave Genetics got Fusion | tech FUSION | unit WORKBOAT x2 | unit TRANSPORT"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "unit JET_FIGHTER | unit STEALTH_BOMBER | built CORPORATION_4 Yahuis"
+        ],
+        [
+          304,
+          "trade with Alexander we gave open borders got open borders | trade with Darius I we gave defensive pact got defensive pact | built HOSPIT..."
+        ],
+        [
+          305,
+          "unit MOBILE_SAM | built DRYDOCK Zara Yaqob | built HOSPITAL Zara Yaqob"
+        ],
+        [
+          306,
+          "unit MISSILE_CRUISER | unit TRANSPORT"
+        ],
+        [
+          307,
+          "founded Susa Darius I | founded Xian Yahuis | unit TRANSPORT | built PENTAGON Zara Yaqob"
+        ],
+        [
+          308,
+          "unit JET_FIGHTER | unit MODERN_ARMOR | built COLOSSEUM Zara Yaqob"
+        ],
+        [
+          309,
+          "tech FUTURE_TECH | unit MISSILE_CRUISER x2"
+        ],
+        [
+          310,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          311,
+          "trade with Alexander we gave defensive pact got defensive pact | unit MOBILE_SAM | unit MODERN_ARMOR x2"
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "target": null
+      },
+      "286743": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "180226": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "253971": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "491535": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          0,
+          12
+        ]
+      },
+      "319515": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "565261": {
+        "target": null
+      },
+      "663562": {
+        "target": null
+      },
+      "131073": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "147467": {
+        "target": [
+          15,
+          10
+        ]
+      },
+      "327708": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "221200": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "434178": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "114688": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "532493": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          28,
+          -1,
+          -1
+        ]
+      },
+      "262164": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "196622": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "622632": {
+        "target": null
+      },
+      "524302": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "335901": {
+        "target": null
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "229393": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "458769": {
+        "target": [
+          35,
+          15
+        ]
+      },
+      "303129": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "655404": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "417809": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "245778": {
+        "target": null
+      },
+      "155660": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "172044": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "188429": {
+        "target": null
+      },
+      "270357": {
+        "target": null
+      },
+      "466972": {
+        "target": null
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "213007": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "450579": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "581667": {
+        "target": null
+      },
+      "385036": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "376847": {
+        "target": [
+          15,
+          10
+        ]
+      },
+      "426015": {
+        "target": null
+      },
+      "614439": {
+        "target": null
+      },
+      "598053": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "516107": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "507938": {
+        "target": null
+      },
+      "139264": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "368673": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "630825": {
+        "target": null
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "483354": {
+        "target": null
+      },
+      "557081": {
+        "target": null
+      },
+      "237586": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          42,
+          -1
+        ]
+      },
+      "204814": {
+        "target": null
+      },
+      "573452": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "589860": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "475166": {
+        "target": [
+          15,
+          2
+        ]
+      },
+      "360480": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "163852": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "442393": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "352287": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "401424": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "311322": {
+        "target": [
+          6,
+          14
+        ]
+      },
+      "409600": {
+        "target": null
+      },
+      "548885": {
+        "target": null
+      },
+      "499723": {
+        "target": [
+          15,
+          10
+        ]
+      },
+      "344094": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "106496": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "122881": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "278550": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "294936": {
+        "target": null
+      }
+    },
+    "city_claims": {
+      "2:24578": [
+        [
+          0,
+          88
+        ]
+      ],
+      "2:16385": [
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          73
+        ]
+      ],
+      "2:8192": [
+        [
+          1,
+          27
+        ]
+      ]
+    }
+  },
+  "3": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "20": "answered no on turn 295",
+        "21": "answered yes on turn 303",
+        "22": "answered yes on turn 304",
+        "23": "answered no on turn 308",
+        "1": "answered no on turn 269",
+        "3": "answered yes on turn 271",
+        "2": "answered yes on turn 270",
+        "5": "answered yes on turn 274",
+        "4": "answered yes on turn 274",
+        "7": "answered yes on turn 279",
+        "6": "answered no on turn 277",
+        "9": "answered no on turn 282",
+        "8": "answered no on turn 282",
+        "11": "answered no on turn 287",
+        "10": "answered no on turn 285",
+        "13": "answered no on turn 288",
+        "12": "answered no on turn 288",
+        "15": "answered no on turn 292",
+        "14": "answered yes on turn 291",
+        "17": "nobody answered it by the end of turn 293",
+        "16": "answered no on turn 293",
+        "19": "answered no on turn 295",
+        "18": "answered no on turn 294"
+      },
+      "next": 25
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 266,
+      "own_lock_until": 271,
+      "budget": [
+        70,
+        0,
+        30,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 3,
+      "civId": "CIVILIZATION_VIKING",
+      "leaderId": "LEADER_RAGNAR",
+      "turn": 313,
+      "start": 263,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Beijing an unknown civil"
+        ],
+        [
+          265,
+          "founded Kyoto an unknown civil | founded Madrid an unknown civil | founded Aksum an unknown civil | founded Persepolis an unknown civil |..."
+        ],
+        [
+          266,
+          "met Isabella | founded Athens an unknown civil | founded Sparta an unknown civil | founded Corinth an unknown civil | founded Shanghai an..."
+        ],
+        [
+          267,
+          "met Tokugawa | met Yahuis | met Augustus Caesar | founded Barcelona Isabella | founded Gondar an unknown civil | founded Guangzhou an unk..."
+        ],
+        [
+          268,
+          "met Willem van Oranj | trade with Tokugawa we gave open borders got open borders | founded Haithabu Ragnar | founded Utrecht Willem van O..."
+        ],
+        [
+          269,
+          "trade with Willem van Oranj we gave open borders got open borders | met Zara Yaqob | unit WORKBOAT"
+        ],
+        [
+          270,
+          "trade with Augustus Caesar we gave open borders got open borders | founded Pasargadae an unknown civil | unit WORKBOAT"
+        ],
+        [
+          271,
+          "trade with Zara Yaqob we gave open borders got open borders"
+        ],
+        [
+          272,
+          "met Alexander | met Darius I | founded The Hague Willem van Oranj | founded Seville Isabella | unit WORKER | built HYDRO_PLANT Ragnar"
+        ],
+        [
+          273,
+          "built HYDRO_PLANT Ragnar"
+        ],
+        [
+          274,
+          "trade with Alexander we gave open borders got open borders | trade with Darius I we gave open borders got open borders"
+        ],
+        [
+          275,
+          "founded Lalibela Zara Yaqob | unit TANK"
+        ],
+        [
+          276,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          277,
+          "unit TANK"
+        ],
+        [
+          278,
+          "war Willem van Oranj vs Tokugawa | transfer Kyoto Tokugawa to Willem van Oranj | founded Nanjing Yahuis | unit BOMBER | unit TRANSPORT"
+        ],
+        [
+          279,
+          "trade with Alexander we gave defensive pact got defensive pact | founded Cordoba Isabella | unit BOMBER | unit MOBILE_ARTILLERY"
+        ],
+        [
+          280,
+          "war Augustus Caesar vs Willem van Oranj | unit TANK"
+        ],
+        [
+          281,
+          "war Ragnar vs Isabella | war Yahuis vs Isabella | transfer Barcelona Isabella to Ragnar | transfer Madrid Isabella to Yahuis | transfer C..."
+        ],
+        [
+          282,
+          "unit GUNSHIP"
+        ],
+        [
+          283,
+          "unit PARATROOPER"
+        ],
+        [
+          284,
+          "unit MOBILE_ARTILLERY x2"
+        ],
+        [
+          285,
+          "war Ragnar vs Augustus Caesar | trade with Yahuis we gave map got map | unit TANK"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | tech GENETICS | battle Ragnar beat Augustus Caesar x3 | built BARRACKS Ragnar"
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Willem van Oranj | peace Augustus Caesar with Ragnar | trade with Yahuis we gave defensive pact got defensive ..."
+        ],
+        [
+          288,
+          "unit TANK"
+        ],
+        [
+          289,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          290,
+          "unit MOBILE_SAM | unit MARINE | unit MOBILE_ARTILLERY"
+        ],
+        [
+          291,
+          "trade with Alexander we gave defensive pact got defensive pact | built AIRPORT Ragnar | built HYDRO_PLANT Ragnar"
+        ],
+        [
+          292,
+          "unit GUNSHIP | unit TANK"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | war Yahuis vs Willem van Oranj | war Isabella vs Willem van Oranj | transfer The Hague Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar | battle Willem van Oranj beat Ragnar x2 | battle Ragnar bea..."
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I | unit MECHANIZED_INFANTRY | built HOSPITAL Ragnar"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | tech STEALTH | unit GUNSHIP | u..."
+        ],
+        [
+          299,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar | deal ended | battle Augustus Caesar beat Ragnar | unit GUNSHIP | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "trade with Isabella we gave open borders got open borders | unit GUNSHIP | built BUNKER Ragnar | built CORPORATION_4 Yahuis | built MILIT..."
+        ],
+        [
+          304,
+          "trade with Augustus Caesar we gave open borders got open borders | built DRYDOCK Ragnar | built HARBOR Ragnar"
+        ],
+        [
+          305,
+          "unit TRANSPORT | unit MODERN_ARMOR"
+        ],
+        [
+          306,
+          "unit MISSILE_CRUISER | built GRANARY Ragnar"
+        ],
+        [
+          307,
+          "trade with Yahuis we gave map+open borders got map+open borders | founded Susa Darius I | founded Xian Yahuis | unit TRANSPORT x2 | built..."
+        ],
+        [
+          308,
+          "unit MISSILE_CRUISER"
+        ],
+        [
+          309,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          310,
+          "unit JET_FIGHTER | unit MECHANIZED_INFANTRY | unit MOBILE_ARTILLERY"
+        ],
+        [
+          311,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "253972": {
+        "target": [
+          15,
+          10
+        ]
+      },
+      "311323": {
+        "target": null
+      },
+      "647212": {
+        "target": [
+          21,
+          4
+        ]
+      },
+      "286744": {
+        "target": [
+          18,
+          19
+        ]
+      },
+      "319516": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "516110": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "376857": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          11,
+          18,
+          19
+        ]
+      },
+      "639019": {
+        "target": null
+      },
+      "131073": {
+        "target": [
+          15,
+          10
+        ]
+      },
+      "671758": {
+        "target": null
+      },
+      "327709": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "368674": {
+        "target": null
+      },
+      "262165": {
+        "target": [
+          17,
+          16
+        ]
+      },
+      "548877": {
+        "target": null
+      },
+      "335902": {
+        "target": null
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "524303": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "499732": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "229392": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "565283": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "417809": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "245779": {
+        "target": null
+      },
+      "622633": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "155659": {
+        "target": null
+      },
+      "172045": {
+        "target": null
+      },
+      "532506": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "540694": {
+        "target": null
+      },
+      "393241": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "679983": {
+        "target": null
+      },
+      "581669": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          25,
+          9
+        ]
+      },
+      "98305": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "213009": {
+        "target": [
+          18,
+          19
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "426013": {
+        "target": null
+      },
+      "483348": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "442368": {
+        "target": null
+      },
+      "196624": {
+        "target": [
+          22,
+          10
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "450584": {
+        "target": null
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "106497": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "180238": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "598054": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "385041": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          13,
+          -1
+        ]
+      },
+      "589862": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "630826": {
+        "target": null
+      },
+      "557088": {
+        "target": [
+          8,
+          15
+        ]
+      },
+      "458764": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "606247": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "147456": {
+        "target": [
+          22,
+          10
+        ]
+      },
+      "270358": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "114690": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "491543": {
+        "target": null
+      },
+      "204814": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "221202": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "409621": {
+        "target": null
+      },
+      "139264": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "352288": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "475162": {
+        "target": null
+      },
+      "401419": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "163852": {
+        "target": [
+          18,
+          19
+        ]
+      },
+      "507905": {
+        "target": null
+      },
+      "663598": {
+        "target": [
+          22,
+          10
+        ]
+      },
+      "188431": {
+        "targeted": true,
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "573476": {
+        "target": null
+      },
+      "344095": {
+        "target": null
+      },
+      "73736": {
+        "target": null
+      },
+      "466948": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "278551": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "237568": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          14,
+          18,
+          19
+        ]
+      },
+      "294937": {
+        "target": [
+          18,
+          19
+        ]
+      },
+      "122882": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "3:40964": [
+        [
+          0,
+          56
+        ]
+      ],
+      "3:8192": [
+        [
+          0,
+          88
+        ],
+        [
+          0,
+          110
+        ],
+        [
+          1,
+          73
+        ]
+      ],
+      "3:32771": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          52
+        ]
+      ],
+      "3:24578": [
+        [
+          0,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "3:16385": [
+        [
+          0,
+          53
+        ]
+      ],
+      "3:57345": [
+        [
+          0,
+          103
+        ],
+        [
+          0,
+          100
+        ]
+      ]
+    }
+  },
+  "4": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {
+        "25": {
+          "comment": "agent_offer",
+          "wants": [
+            [
+              "open_borders",
+              -1
+            ]
+          ],
+          "from": 8,
+          "turn": 315,
+          "data": 0,
+          "gives": [
+            [
+              "open_borders",
+              -1
+            ]
+          ]
+        },
+        "26": {
+          "comment": "agent_offer",
+          "wants": [
+            [
+              "open_borders",
+              -1
+            ]
+          ],
+          "from": 1,
+          "turn": 315,
+          "data": 0,
+          "gives": [
+            [
+              "open_borders",
+              -1
+            ]
+          ]
+        }
+      },
+      "closed": {
+        "11": "answered no on turn 292",
+        "24": "answered yes on turn 315",
+        "13": "answered no on turn 295",
+        "12": "answered no on turn 295",
+        "15": "answered no on turn 297",
+        "14": "answered no on turn 297",
+        "17": "answered yes on turn 299",
+        "16": "answered yes on turn 298",
+        "19": "nobody answered it by the end of turn 300",
+        "23": "answered yes on turn 311",
+        "21": "answered yes on turn 304",
+        "1": "answered yes on turn 270",
+        "3": "nobody answered it by the end of turn 271",
+        "2": "answered yes on turn 271",
+        "5": "answered yes on turn 273",
+        "4": "answered yes on turn 272",
+        "7": "answered no on turn 284",
+        "6": "nobody answered it by the end of turn 274",
+        "9": "answered no on turn 290",
+        "20": "answered yes on turn 301",
+        "8": "answered no on turn 289"
+      },
+      "next": 27
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 281,
+      "own_lock_until": 286,
+      "budget": [
+        20,
+        10,
+        70,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 4,
+      "civId": "CIVILIZATION_PERSIA",
+      "leaderId": "LEADER_DARIUS",
+      "turn": 315,
+      "start": 265,
+      "earlier": {
+        "founded": {
+          "count": 1,
+          "latest": "264 Beijing an unknown civil"
+        }
+      },
+      "recent": [
+        [
+          265,
+          "founded Kyoto an unknown civil | founded Madrid an unknown civil | founded Aksum an unknown civil | founded Persepolis Darius I | founded..."
+        ],
+        [
+          266,
+          "founded Athens Alexander | founded Sparta Alexander | founded Corinth Alexander | founded Shanghai an unknown civil"
+        ],
+        [
+          267,
+          "founded Barcelona an unknown civil | founded Gondar an unknown civil | founded Guangzhou an unknown civil | founded Uppsala an unknown ci..."
+        ],
+        [
+          268,
+          "met Augustus Caesar | founded Haithabu an unknown civil | founded Utrecht an unknown civil | unit GALLEON"
+        ],
+        [
+          269,
+          "met Zara Yaqob | met Willem van Oranj | unit WORKBOAT"
+        ],
+        [
+          270,
+          "trade with Augustus Caesar we gave open borders got open borders | founded Pasargadae Darius I"
+        ],
+        [
+          271,
+          "met Tokugawa | met Isabella | trade with Willem van Oranj we gave open borders got open borders | trade with Zara Yaqob we gave open bord..."
+        ],
+        [
+          272,
+          "trade with Tokugawa we gave open borders got open borders | met Ragnar | trade with Zara Yaqob we gave defensive pact got defensive pact ..."
+        ],
+        [
+          273,
+          "trade with Isabella we gave open borders got open borders | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          274,
+          "trade with Ragnar we gave open borders got open borders | unit ARTILLERY | unit WORKER"
+        ],
+        [
+          275,
+          "founded Lalibela Zara Yaqob | unit GUIDED_MISSILE"
+        ],
+        [
+          276,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          277,
+          "met Yahuis | unit GUIDED_MISSILE"
+        ],
+        [
+          278,
+          "war Willem van Oranj vs Tokugawa | transfer Kyoto Tokugawa to Willem van Oranj | founded Nanjing Yahuis | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          279,
+          "founded Cordoba Isabella | unit WORKBOAT"
+        ],
+        [
+          280,
+          "war Augustus Caesar vs Willem van Oranj | unit ARTILLERY | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          281,
+          "war Ragnar vs Isabella | war Yahuis vs Isabella | transfer Barcelona Isabella to Ragnar | transfer Madrid Isabella to Yahuis | transfer C..."
+        ],
+        [
+          282,
+          "built BARRACKS Darius I"
+        ],
+        [
+          283,
+          "unit MECHANIZED_INFANTRY | built THEATRE Darius I"
+        ],
+        [
+          284,
+          "unit SAM_INFANTRY | built BARRACKS Darius I"
+        ],
+        [
+          285,
+          "war Ragnar vs Augustus Caesar | unit ARTILLERY"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | unit ARTILLERY x2"
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Willem van Oranj | peace Augustus Caesar with Ragnar | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          288,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          289,
+          "unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          290,
+          "unit ARTILLERY"
+        ],
+        [
+          291,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | war Yahuis vs Willem van Oranj | war Isabella vs Willem van Oranj | transfer The Hague Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar | built AIRPORT Darius I x2"
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          296,
+          "battle Alexander beat Darius I x2 | battle Darius I beat Alexander x9 | unit ARTILLERY | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I | battle Alexander beat Darius I x6 | battle Darius I beat Alexander x5 | unit ARTILLERY"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | submission subject 8 master 4 s..."
+        ],
+        [
+          299,
+          "trade with Alexander we gave open borders+Fusion got open borders+Stealth | trade with Zara Yaqob we gave defensive pact got defensive pa..."
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar | trade with Zara Yaqob we gave Fusion got Genetics | tech GENETICS | built RECYCLING_CENTER Darius I"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "built THEATRE Darius I | built CORPORATION_4 Yahuis"
+        ],
+        [
+          304,
+          "trade with Zara Yaqob we gave defensive pact got defensive pact | unit ARTILLERY | built LEVEE Darius I"
+        ],
+        [
+          305,
+          "built COLOSSEUM Darius I"
+        ],
+        [
+          306,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          307,
+          "founded Susa Darius I | founded Xian Yahuis | built PENTAGON Zara Yaqob | built PERSIAN_APOTHECARY Darius I"
+        ],
+        [
+          308,
+          "built DRYDOCK Darius I"
+        ],
+        [
+          309,
+          "unit MODERN_ARMOR | built HERMITAGE Darius I"
+        ],
+        [
+          310,
+          "independence subject 8 master 4 surrender | unit MODERN_ARMOR"
+        ],
+        [
+          311,
+          "trade with Alexander we gave defensive pact got defensive pact | unit JET_FIGHTER"
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ],
+        [
+          313,
+          "transfer Susa Darius I to Yahuis | battle Augustus Caesar beat Darius I x2 | battle Darius I beat Augustus Caesar x3 | battle Darius I be..."
+        ],
+        [
+          314,
+          "peace Darius I with Yahuis | peace Augustus Caesar with Darius I | peace Ragnar with Darius I | peace Isabella with Darius I | peace Will..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "245782": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "426007": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          13,
+          -1
+        ]
+      },
+      "286747": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "466963": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "262168": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "360469": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "516112": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "270361": {
+        "target": null
+      },
+      "524304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "196626": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          4,
+          -1
+        ]
+      },
+      "335904": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "434198": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "557087": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "147468": {
+        "target": [
+          6,
+          14
+        ]
+      },
+      "253975": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "319519": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "229397": {
+        "target": [
+          6,
+          14
+        ]
+      },
+      "409617": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "311326": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "172047": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "294940": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "483345": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "499735": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "458770": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "344093": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "376862": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "532494": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "393241": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "565281": {
+        "target": null
+      },
+      "81929": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "204819": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "114699": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "507925": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "368657": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "385044": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          4,
+          -1
+        ]
+      },
+      "237586": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "327712": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "401435": {
+        "target": null
+      },
+      "163854": {
+        "target": [
+          6,
+          14
+        ]
+      },
+      "491542": {
+        "target": null
+      },
+      "475160": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "131083": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "540705": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "450562": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "139275": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "352268": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "303133": {
+        "target": [
+          6,
+          14
+        ]
+      },
+      "221205": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "417812": {
+        "target": null
+      },
+      "442397": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "213012": {
+        "target": null
+      },
+      "180240": {
+        "target": [
+          6,
+          14
+        ]
+      },
+      "106496": {
+        "target": null
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "278554": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "122881": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "155661": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "188433": {
+        "target": [
+          6,
+          14
+        ]
+      }
+    },
+    "city_claims": {
+      "4:8192": [
+        [
+          0,
+          81
+        ],
+        [
+          0,
+          88
+        ]
+      ],
+      "4:16385": [
+        [
+          0,
+          80
+        ],
+        [
+          1,
+          19
+        ]
+      ],
+      "4:32770": [
+        [
+          1,
+          27
+        ],
+        [
+          1,
+          51
+        ]
+      ]
+    }
+  },
+  "5": {
+    "offers": {
+      "open": {},
+      "next": 2
+    },
+    "proposals": {
+      "open": {},
+      "closed": {
+        "1": "answered yes on turn 267",
+        "2": "answered yes on turn 268"
+      },
+      "next": 3
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 278
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        14,
+        18,
+        24
+      ],
+      "own_anarchy_until": 266,
+      "own_lock_until": 271
+    },
+    "campaign-history": {
+      "player": 5,
+      "civId": "CIVILIZATION_JAPAN",
+      "leaderId": "LEADER_TOKUGAWA",
+      "turn": 278,
+      "start": 228,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Beijing an unknown civil"
+        ],
+        [
+          265,
+          "met Yahuis | met Willem van Oranj | founded Kyoto Tokugawa | founded Madrid an unknown civil | founded Aksum an unknown civil | founded P..."
+        ],
+        [
+          266,
+          "met Augustus Caesar | founded Athens an unknown civil | founded Sparta an unknown civil | founded Corinth an unknown civil | founded Shan..."
+        ],
+        [
+          267,
+          "met Isabella | trade with Willem van Oranj we gave open borders got open borders | met Ragnar | founded Barcelona an unknown civil | foun..."
+        ],
+        [
+          268,
+          "trade with Ragnar we gave open borders got open borders | trade with Augustus Caesar we gave open borders got open borders | founded Hait..."
+        ],
+        [
+          269,
+          "trade with Isabella we gave open borders got open borders"
+        ],
+        [
+          270,
+          "founded Pasargadae an unknown civil"
+        ],
+        [
+          271,
+          "met Darius I | built JAPANESE_SHALE_PLANT Tokugawa"
+        ],
+        [
+          272,
+          "trade with Darius I we gave open borders got open borders | founded The Hague Willem van Oranj | founded Seville Isabella | built BARRACK..."
+        ],
+        [
+          274,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          275,
+          "founded Lalibela an unknown civil | unit BOMBER"
+        ],
+        [
+          277,
+          "unit BOMBER"
+        ]
+      ]
+    },
+    "claims": {
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "90122": {
+        "target": null
+      },
+      "57350": {
+        "target": [
+          23,
+          19
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "106507": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "114700": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          19,
+          15
+        ]
+      },
+      "81929": {
+        "target": null
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "target": null
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          2,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          7,
+          -1
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          5,
+          -1
+        ]
+      },
+      "122893": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          26,
+          12
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "5:8192": [
+        [
+          0,
+          78
+        ],
+        [
+          0,
+          78
+        ]
+      ]
+    }
+  },
+  "6": {
+    "offers": {
+      "open": {},
+      "next": 5
+    },
+    "proposals": {
+      "open": {
+        "6": {
+          "comment": "event",
+          "wants": [],
+          "from": 6,
+          "text": "A volcano has erupted near Seville, spewing deadly ash clouds, lava flows, and mud- and debris-filled snow melts.",
+          "turn": 308,
+          "data": 303124,
+          "options": [],
+          "gives": []
+        }
+      },
+      "closed": {
+        "1": "answered yes on turn 268",
+        "3": "answered no on turn 273",
+        "2": "answered yes on turn 269",
+        "5": "answered yes on turn 304"
+      },
+      "next": 7
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        4,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 301,
+      "own_lock_until": 306,
+      "budget": [
+        50,
+        0,
+        20,
+        30
+      ]
+    },
+    "campaign-history": {
+      "player": 6,
+      "civId": "CIVILIZATION_SPAIN",
+      "leaderId": "LEADER_ISABELLA",
+      "turn": 313,
+      "start": 263,
+      "earlier": {},
+      "recent": [
+        [
+          264,
+          "founded Beijing an unknown civil"
+        ],
+        [
+          265,
+          "met Yahuis | founded Kyoto an unknown civil | founded Madrid Isabella | founded Aksum an unknown civil | founded Persepolis an unknown ci..."
+        ],
+        [
+          266,
+          "met Ragnar | met Augustus Caesar | met Willem van Oranj | founded Athens an unknown civil | founded Sparta an unknown civil | founded Cor..."
+        ],
+        [
+          267,
+          "met Tokugawa | founded Barcelona Isabella | founded Gondar an unknown civil | founded Guangzhou Yahuis | founded Uppsala Ragnar | founded..."
+        ],
+        [
+          268,
+          "trade with Augustus Caesar we gave open borders got open borders | trade with Willem van Oranj we gave open borders got open borders | fo..."
+        ],
+        [
+          269,
+          "trade with Tokugawa we gave open borders got open borders | unit WORKBOAT"
+        ],
+        [
+          270,
+          "founded Pasargadae an unknown civil | unit GALLEON | unit WORKER"
+        ],
+        [
+          271,
+          "met Darius I | built BARRACKS Isabella x2"
+        ],
+        [
+          272,
+          "founded The Hague Willem van Oranj | founded Seville Isabella | unit WORKBOAT"
+        ],
+        [
+          273,
+          "trade with Darius I we gave open borders got open borders | met Alexander"
+        ],
+        [
+          275,
+          "trade with Alexander we gave open borders got open borders | founded Lalibela an unknown civil | unit WORKBOAT"
+        ],
+        [
+          277,
+          "unit SETTLER"
+        ],
+        [
+          278,
+          "war Willem van Oranj vs Tokugawa | transfer Kyoto Tokugawa to Willem van Oranj | founded Nanjing Yahuis"
+        ],
+        [
+          279,
+          "founded Cordoba Isabella | unit MOBILE_ARTILLERY"
+        ],
+        [
+          280,
+          "war Augustus Caesar vs Willem van Oranj | unit MODERN_ARMOR | unit TRANSPORT"
+        ],
+        [
+          281,
+          "war Ragnar vs Isabella | war Yahuis vs Isabella | transfer Barcelona Isabella to Ragnar | transfer Madrid Isabella to Yahuis | transfer C..."
+        ],
+        [
+          282,
+          "trade with Yahuis we gave 90 gold got Genetics | trade with Yahuis we gave 10 gold got Oil | tech GENETICS"
+        ],
+        [
+          284,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          285,
+          "war Ragnar vs Augustus Caesar"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | met Zara Yaqob | trade with Augustus Caesar we gave Genetics got Stealth | tech STEALTH | unit..."
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Willem van Oranj | peace Augustus Caesar with Ragnar | trade with Yahuis we gave open borders got open borders"
+        ],
+        [
+          288,
+          "trade with Zara Yaqob we gave open borders got open borders"
+        ],
+        [
+          289,
+          "trade with Yahuis we gave map got map | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          290,
+          "built BARRACKS Isabella"
+        ],
+        [
+          292,
+          "tech FUSION | unit MODERN_ARMOR"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | war Yahuis vs Willem van Oranj | war Isabella vs Willem van Oranj | transfer The Hague Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar"
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          296,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          299,
+          "unit JET_FIGHTER"
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "trade with Ragnar we gave open borders got open borders | built CORPORATION_4 Yahuis"
+        ],
+        [
+          304,
+          "trade with Augustus Caesar we gave open borders got open borders | unit MODERN_ARMOR"
+        ],
+        [
+          306,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          307,
+          "trade with Yahuis we gave map got map | founded Susa Darius I | founded Xian Yahuis | unit TRANSPORT | built PENTAGON Zara Yaqob"
+        ],
+        [
+          308,
+          "unit MOBILE_SAM"
+        ],
+        [
+          310,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          311,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "122891": {
+        "target": null
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "319511": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "114689": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "106497": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "204811": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "262160": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "221189": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "245774": {
+        "target": [
+          4,
+          19
+        ]
+      },
+      "213005": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "303125": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "335886": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "229377": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          27,
+          6
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "270353": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "278546": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          7,
+          -1
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "180237": {
+        "target": null
+      },
+      "196611": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "253967": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "327704": {
+        "target": [
+          4,
+          19
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "286739": {
+        "target": [
+          1,
+          20
+        ]
+      },
+      "172033": {
+        "target": null
+      },
+      "147458": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "131084": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "344084": {
+        "target": [
+          3,
+          5
+        ]
+      },
+      "139265": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "311318": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "163853": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "155661": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          4,
+          -1
+        ]
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "188418": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "294932": {
+        "target": [
+          4,
+          19
+        ]
+      },
+      "237568": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "6:32771": [
+        [
+          0,
+          89
+        ]
+      ],
+      "6:8192": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          110
+        ],
+        [
+          1,
+          139
+        ],
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          111
+        ],
+        [
+          0,
+          110
+        ]
+      ],
+      "6:24578": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          0,
+          53
+        ]
+      ],
+      "6:16385": [
+        [
+          0,
+          80
+        ]
+      ]
+    }
+  },
+  "7": {
+    "offers": {
+      "open": {},
+      "next": 3
+    },
+    "proposals": {
+      "open": {
+        "16": {
+          "comment": "agent_offer",
+          "wants": [
+            [
+              "open_borders",
+              -1
+            ]
+          ],
+          "from": 3,
+          "turn": 315,
+          "data": 0,
+          "gives": [
+            [
+              "open_borders",
+              -1
+            ]
+          ]
+        }
+      },
+      "closed": {
+        "11": "answered no on turn 296",
+        "13": "answered yes on turn 304",
+        "12": "answered no on turn 296",
+        "1": "nobody answered it by the end of turn 267",
+        "3": "answered yes on turn 269",
+        "2": "answered yes on turn 268",
+        "5": "answered no on turn 277",
+        "4": "answered yes on turn 271",
+        "7": "answered yes on turn 287",
+        "6": "answered no on turn 283",
+        "9": "answered no on turn 290",
+        "8": "answered yes on turn 289"
+      },
+      "next": 17
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        13,
+        18,
+        24
+      ],
+      "own_anarchy_until": 277,
+      "own_lock_until": 282,
+      "budget": [
+        70,
+        0,
+        30,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 7,
+      "civId": "CIVILIZATION_NETHERLANDS",
+      "leaderId": "LEADER_WILLEM_VAN_ORANJE",
+      "turn": 315,
+      "start": 265,
+      "earlier": {
+        "founded": {
+          "count": 1,
+          "latest": "264 Beijing an unknown civil"
+        }
+      },
+      "recent": [
+        [
+          265,
+          "met Tokugawa | met Augustus Caesar | founded Kyoto an unknown civil | founded Madrid an unknown civil | founded Aksum an unknown civil | ..."
+        ],
+        [
+          266,
+          "met Yahuis | met Isabella | founded Athens an unknown civil | founded Sparta an unknown civil | founded Corinth an unknown civil | founde..."
+        ],
+        [
+          267,
+          "trade with Tokugawa we gave open borders got open borders | trade with Augustus Caesar we gave open borders got open borders | founded Ba..."
+        ],
+        [
+          268,
+          "met Ragnar | trade with Isabella we gave open borders got open borders | founded Haithabu Ragnar | founded Utrecht Willem van Oranj"
+        ],
+        [
+          269,
+          "met Darius I | trade with Ragnar we gave open borders got open borders | unit WORKBOAT | built BARRACKS Willem van Oranj"
+        ],
+        [
+          270,
+          "founded Pasargadae Darius I | unit WORKBOAT"
+        ],
+        [
+          271,
+          "trade with Darius I we gave open borders got open borders | unit MECHANIZED_INFANTRY | unit WORKBOAT"
+        ],
+        [
+          272,
+          "founded The Hague Willem van Oranj | founded Seville Isabella"
+        ],
+        [
+          273,
+          "met Alexander | unit MODERN_ARMOR"
+        ],
+        [
+          275,
+          "trade with Alexander we gave open borders got open borders | founded Lalibela an unknown civil | unit MODERN_ARMOR | unit MOBILE_ARTILLERY"
+        ],
+        [
+          277,
+          "unit JET_FIGHTER"
+        ],
+        [
+          278,
+          "war Willem van Oranj vs Tokugawa | transfer Kyoto Tokugawa to Willem van Oranj | founded Nanjing Yahuis | battle Tokugawa beat Willem van..."
+        ],
+        [
+          279,
+          "founded Cordoba Isabella"
+        ],
+        [
+          280,
+          "war Augustus Caesar vs Willem van Oranj | deal ended | unit MODERN_ARMOR"
+        ],
+        [
+          281,
+          "war Ragnar vs Isabella | war Yahuis vs Isabella | transfer Barcelona Isabella to Ragnar | transfer Madrid Isabella to Yahuis | transfer C..."
+        ],
+        [
+          282,
+          "unit MECHANIZED_INFANTRY | built MILITARY_ACADEMY Willem van Oranj"
+        ],
+        [
+          283,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          284,
+          "unit MODERN_ARMOR"
+        ],
+        [
+          285,
+          "war Ragnar vs Augustus Caesar | unit MODERN_ARMOR"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | tech FUSION | battle Augustus Caesar beat Willem van Oranj x2 | battle Willem van Oranj beat A..."
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Willem van Oranj | peace Augustus Caesar with Ragnar | submission subject 1 master 7 surrender | met Zara Yaqo..."
+        ],
+        [
+          288,
+          "unit GUNSHIP | unit MOBILE_ARTILLERY"
+        ],
+        [
+          289,
+          "trade with Augustus Caesar we gave Fusion+open borders got Genetics+open borders | tech GENETICS | unit MODERN_ARMOR | unit MECHANIZED_IN..."
+        ],
+        [
+          290,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          292,
+          "trade with Zara Yaqob we gave open borders got open borders | unit MODERN_ARMOR"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | revolt subject 1 master 7 surrender | war Yahuis vs Willem van Oranj | war Isabella vs Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar | deal ended | battle Willem van Oranj beat Yahuis | battle ..."
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          296,
+          "unit MODERN_ARMOR | unit JET_FIGHTER"
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I | built COLOSSEUM Willem van Oranj | built BARRACKS Willem van Oranj"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | trade with Augustus Caesar we g..."
+        ],
+        [
+          299,
+          "unit MOBILE_ARTILLERY | unit MOBILE_SAM"
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar | built CONFUCIAN_TEMPLE Willem van Oranj"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "unit MODERN_ARMOR | built CORPORATION_4 Yahuis"
+        ],
+        [
+          304,
+          "trade with Augustus Caesar we gave open borders got open borders | tech STEALTH | built THEATRE Willem van Oranj"
+        ],
+        [
+          305,
+          "unit TRANSPORT | unit MODERN_ARMOR | built AIRPORT Willem van Oranj"
+        ],
+        [
+          306,
+          "built GRANARY Willem van Oranj"
+        ],
+        [
+          307,
+          "founded Susa Darius I | founded Xian Yahuis | built PENTAGON Zara Yaqob | built HOSPITAL Willem van Oranj | built DRYDOCK Willem van Oranj"
+        ],
+        [
+          308,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          309,
+          "unit STEALTH_BOMBER"
+        ],
+        [
+          310,
+          "unit STEALTH_BOMBER | unit TRANSPORT"
+        ],
+        [
+          311,
+          "unit STEALTH_BOMBER x2 | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ],
+        [
+          313,
+          "transfer Susa Darius I to Yahuis | unit PARATROOPER | unit MISSILE_CRUISER"
+        ],
+        [
+          314,
+          "peace Darius I with Yahuis | peace Augustus Caesar with Darius I | peace Ragnar with Darius I | peace Isabella with Darius I | peace Will..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "213004": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "360456": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "516134": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          30,
+          9
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "376858": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          12,
+          -1
+        ]
+      },
+      "319511": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "172045": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "147467": {
+        "target": null
+      },
+      "532520": {
+        "target": null
+      },
+      "221200": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          26,
+          142,
+          -1
+        ]
+      },
+      "524327": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "114689": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "491555": {
+        "target": null
+      },
+      "262162": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "327704": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "409611": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "401434": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "393229": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "245776": {
+        "target": [
+          19,
+          15
+        ]
+      },
+      "303125": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "417807": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "548896": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "352258": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "270355": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "286732": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "450590": {
+        "target": null
+      },
+      "278544": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "98304": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "237579": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "426011": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "229391": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          31,
+          -1,
+          -1
+        ]
+      },
+      "434204": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "131083": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "253969": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "196610": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "57350": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "466976": {
+        "target": [
+          15,
+          19
+        ]
+      },
+      "180238": {
+        "target": null
+      },
+      "81929": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "163853": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "385048": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "507941": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "65543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          6,
+          -1
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "204815": {
+        "target": [
+          21,
+          17
+        ]
+      },
+      "565290": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "344090": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "540706": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "311318": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "368644": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "139266": {
+        "target": [
+          24,
+          18
+        ]
+      },
+      "122881": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "155660": {
+        "target": [
+          23,
+          17
+        ]
+      },
+      "475169": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          9,
+          16
+        ]
+      },
+      "335897": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          10,
+          -1,
+          -1
+        ]
+      },
+      "442397": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "458783": {
+        "target": [
+          15,
+          18
+        ]
+      },
+      "106497": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          15,
+          -1
+        ]
+      },
+      "73736": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "294932": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "483362": {
+        "target": [
+          15,
+          19
+        ]
+      },
+      "188431": {
+        "target": [
+          23,
+          17
+        ]
+      },
+      "499748": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          17,
+          8
+        ]
+      }
+    },
+    "city_claims": {
+      "7:24578": [
+        [
+          0,
+          56
+        ]
+      ],
+      "7:32771": [
+        [
+          0,
+          4
+        ]
+      ],
+      "7:40961": [
+        [
+          1,
+          51
+        ]
+      ],
+      "7:8192": [
+        [
+          0,
+          53
+        ]
+      ],
+      "7:16385": [
+        [
+          0,
+          56
+        ]
+      ]
+    }
+  },
+  "8": {
+    "offers": {
+      "open": {},
+      "next": 5
+    },
+    "proposals": {
+      "open": {
+        "13": {
+          "comment": "agent_offer",
+          "wants": [
+            [
+              "open_borders",
+              -1
+            ]
+          ],
+          "from": 3,
+          "turn": 315,
+          "data": 0,
+          "gives": [
+            [
+              "open_borders",
+              -1
+            ]
+          ]
+        }
+      },
+      "closed": {
+        "12": "answered no on turn 312",
+        "1": "answered no on turn 267",
+        "3": "nobody answered it by the end of turn 274",
+        "2": "answered yes on turn 267",
+        "5": "answered yes on turn 275",
+        "4": "answered yes on turn 274",
+        "7": "answered no on turn 289",
+        "6": "answered yes on turn 275",
+        "8": "answered yes on turn 299"
+      },
+      "next": 14
+    },
+    "gate": {
+      "on": true,
+      "ships_heard": [],
+      "attention": [],
+      "ready_turn": 315
+    },
+    "choices": {
+      "religion": -1,
+      "civics": [
+        2,
+        7,
+        12,
+        18,
+        24
+      ],
+      "own_anarchy_until": 274,
+      "own_lock_until": 279,
+      "budget": [
+        30,
+        20,
+        50,
+        0
+      ]
+    },
+    "campaign-history": {
+      "player": 8,
+      "civId": "CIVILIZATION_GREECE",
+      "leaderId": "LEADER_ALEXANDER",
+      "turn": 315,
+      "start": 265,
+      "earlier": {
+        "founded": {
+          "count": 1,
+          "latest": "264 Beijing an unknown civil"
+        }
+      },
+      "recent": [
+        [
+          265,
+          "founded Kyoto an unknown civil | founded Madrid an unknown civil | founded Aksum an unknown civil | founded Persepolis Darius I | founded..."
+        ],
+        [
+          266,
+          "met Zara Yaqob | founded Athens Alexander | founded Sparta Alexander | founded Corinth Alexander | founded Shanghai an unknown civil"
+        ],
+        [
+          267,
+          "trade with Zara Yaqob we gave open borders got open borders | founded Barcelona an unknown civil | founded Gondar Zara Yaqob | founded Gu..."
+        ],
+        [
+          268,
+          "founded Haithabu an unknown civil | founded Utrecht an unknown civil | unit MECHANIZED_INFANTRY | built HYDRO_PLANT Alexander"
+        ],
+        [
+          270,
+          "founded Pasargadae Darius I | unit MECHANIZED_INFANTRY | unit MOBILE_ARTILLERY"
+        ],
+        [
+          271,
+          "unit BOMBER | unit WORKBOAT"
+        ],
+        [
+          272,
+          "met Ragnar | met Augustus Caesar | founded The Hague an unknown civil | founded Seville an unknown civil | unit TANK"
+        ],
+        [
+          273,
+          "met Willem van Oranj | met Isabella | unit BOMBER"
+        ],
+        [
+          274,
+          "trade with Ragnar we gave open borders got open borders | trade with Augustus Caesar we gave open borders got open borders"
+        ],
+        [
+          275,
+          "trade with Willem van Oranj we gave open borders got open borders | trade with Isabella we gave open borders got open borders | founded L..."
+        ],
+        [
+          276,
+          "met Yahuis | unit MOBILE_ARTILLERY | built BARRACKS Alexander"
+        ],
+        [
+          277,
+          "unit GUNSHIP"
+        ],
+        [
+          278,
+          "transfer Kyoto an unknown civil to Willem van Oranj | founded Nanjing Yahuis | unit TANK"
+        ],
+        [
+          279,
+          "trade with Ragnar we gave defensive pact got defensive pact | founded Cordoba Isabella | unit MOBILE_ARTILLERY | built HYDRO_PLANT Alexander"
+        ],
+        [
+          280,
+          "war Augustus Caesar vs Willem van Oranj | unit MECHANIZED_INFANTRY x2"
+        ],
+        [
+          281,
+          "war Ragnar vs Isabella | war Yahuis vs Isabella | transfer Barcelona Isabella to Ragnar | transfer Madrid Isabella to Yahuis | transfer C..."
+        ],
+        [
+          282,
+          "unit GUNSHIP | unit MOBILE_ARTILLERY"
+        ],
+        [
+          283,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          284,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          285,
+          "war Ragnar vs Augustus Caesar | unit SPY | unit MECHANIZED_INFANTRY | unit MOBILE_ARTILLERY"
+        ],
+        [
+          286,
+          "transfer Cumae Augustus Caesar to Ragnar | unit TANK"
+        ],
+        [
+          287,
+          "peace Augustus Caesar with Willem van Oranj | peace Augustus Caesar with Ragnar | trade with Yahuis we gave open borders got open borders..."
+        ],
+        [
+          288,
+          "unit MECHANIZED_INFANTRY"
+        ],
+        [
+          289,
+          "tech STEALTH | unit BOMBER | unit TANK | unit MOBILE_ARTILLERY"
+        ],
+        [
+          290,
+          "unit GUNSHIP"
+        ],
+        [
+          291,
+          "trade with Ragnar we gave defensive pact got defensive pact | unit MOBILE_ARTILLERY | unit TRANSPORT"
+        ],
+        [
+          292,
+          "unit BOMBER | unit MOBILE_ARTILLERY"
+        ],
+        [
+          293,
+          "war Augustus Caesar vs Willem van Oranj | war Yahuis vs Willem van Oranj | war Isabella vs Willem van Oranj | transfer The Hague Willem v..."
+        ],
+        [
+          294,
+          "war Ragnar vs Willem van Oranj | transfer Utrecht Willem van Oranj to Ragnar | deal ended | unit TANK"
+        ],
+        [
+          295,
+          "war Zara Yaqob vs Alexander | war Darius I vs Alexander | transfer Utrecht Ragnar to Willem van Oranj | peace Willem van Oranj with Yahui..."
+        ],
+        [
+          296,
+          "battle Alexander beat Darius I x2 | battle Darius I beat Alexander x9 | battle Zara Yaqob beat Alexander x5 | battle Alexander beat Zara ..."
+        ],
+        [
+          297,
+          "transfer Athens Alexander to Darius I | battle Alexander beat Darius I x6 | battle Darius I beat Alexander x5"
+        ],
+        [
+          298,
+          "transfer Athens Darius I to Alexander | peace Alexander with Darius I | peace Alexander with Zara Yaqob | submission subject 8 master 4 s..."
+        ],
+        [
+          299,
+          "trade with Darius I we gave open borders+Stealth got open borders+Fusion | tech FUSION | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          300,
+          "war Augustus Caesar vs Ragnar | tech GENETICS"
+        ],
+        [
+          301,
+          "transfer Cumae Ragnar to Augustus Caesar | war Zara Yaqob vs Ragnar | transfer Uppsala Ragnar to Zara Yaqob | war Darius I vs Ragnar | wa..."
+        ],
+        [
+          302,
+          "peace Ragnar with Augustus Caesar | transfer Uppsala Zara Yaqob to Ragnar | peace Yahuis with Zara Yaqob | peace Ragnar with Zara Yaqob |..."
+        ],
+        [
+          303,
+          "built CORPORATION_4 Yahuis"
+        ],
+        [
+          304,
+          "trade with Zara Yaqob we gave open borders got open borders | unit FIGHTER | unit GUNSHIP"
+        ],
+        [
+          305,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          306,
+          "unit BOMBER | built BARRACKS Alexander"
+        ],
+        [
+          307,
+          "founded Susa Darius I | founded Xian Yahuis | built PENTAGON Zara Yaqob | built BARRACKS Alexander"
+        ],
+        [
+          308,
+          "unit MOBILE_SAM"
+        ],
+        [
+          309,
+          "unit MOBILE_ARTILLERY"
+        ],
+        [
+          310,
+          "independence subject 8 master 4 surrender | unit FIGHTER | unit GUNSHIP | unit MECHANIZED_INFANTRY"
+        ],
+        [
+          311,
+          "trade with Darius I we gave defensive pact got defensive pact | trade with Zara Yaqob we gave defensive pact got defensive pact | built B..."
+        ],
+        [
+          312,
+          "war Yahuis vs Darius I | war Zara Yaqob vs Yahuis | war Zara Yaqob vs Augustus Caesar | war Zara Yaqob vs Ragnar | war Zara Yaqob vs Isab..."
+        ],
+        [
+          313,
+          "transfer Susa Darius I to Yahuis | battle Augustus Caesar beat Alexander x3 | battle Yahuis beat Alexander | unit GUNSHIP | built GRANARY..."
+        ],
+        [
+          314,
+          "peace Darius I with Yahuis | peace Augustus Caesar with Darius I | peace Ragnar with Darius I | peace Isabella with Darius I | peace Will..."
+        ]
+      ]
+    },
+    "claims": {
+      "90122": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "245783": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "114688": {
+        "target": null
+      },
+      "253976": {
+        "target": [
+          5,
+          10
+        ]
+      },
+      "516116": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "466962": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "131084": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          33,
+          3,
+          -1
+        ]
+      },
+      "270361": {
+        "target": null
+      },
+      "262167": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "507923": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "557072": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "24578": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "532480": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "483337": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "196625": {
+        "target": null
+      },
+      "237590": {
+        "target": null
+      },
+      "147469": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          10,
+          18
+        ]
+      },
+      "8192": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "573464": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "335905": {
+        "target": null
+      },
+      "139276": {
+        "target": null
+      },
+      "286747": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "229397": {
+        "target": null
+      },
+      "540716": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "376870": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "352291": {
+        "target": [
+          4,
+          11
+        ]
+      },
+      "311326": {
+        "target": null
+      },
+      "172047": {
+        "target": [
+          5,
+          10
+        ]
+      },
+      "294940": {
+        "target": [
+          5,
+          10
+        ]
+      },
+      "40964": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "180240": {
+        "target": null
+      },
+      "16385": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          22,
+          -1,
+          -1
+        ]
+      },
+      "327712": {
+        "targeted": true,
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          13,
+          12,
+          13
+        ]
+      },
+      "499715": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "450592": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "204818": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "49157": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "598026": {
+        "target": null
+      },
+      "589826": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "426027": {
+        "target": null
+      },
+      "360484": {
+        "target": [
+          5,
+          10
+        ]
+      },
+      "57350": {
+        "target": null
+      },
+      "32771": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "106497": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "81929": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "401448": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "409641": {
+        "target": null
+      },
+      "417834": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      },
+      "385062": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          9,
+          -1,
+          -1
+        ]
+      },
+      "524288": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          11,
+          -1
+        ]
+      },
+      "98306": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "65543": {
+        "target": null
+      },
+      "393255": {
+        "target": [
+          5,
+          10
+        ]
+      },
+      "491543": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "565283": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "163854": {
+        "target": null
+      },
+      "581647": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "475149": {
+        "target": [
+          8,
+          16
+        ]
+      },
+      "155662": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          32,
+          -1,
+          -1
+        ]
+      },
+      "188433": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          25,
+          13,
+          -1
+        ]
+      },
+      "303133": {
+        "target": null
+      },
+      "319519": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "221204": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "213011": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "548886": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          7,
+          -1,
+          -1
+        ]
+      },
+      "458786": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          5,
+          -1,
+          -1
+        ]
+      },
+      "73736": {
+        "target": null
+      },
+      "344098": {
+        "target": [
+          5,
+          15
+        ]
+      },
+      "278554": {
+        "started": true,
+        "busy": false,
+        "target": null,
+        "mission": null
+      },
+      "122891": {
+        "target": [
+          7,
+          15
+        ]
+      },
+      "368677": {
+        "started": true,
+        "busy": true,
+        "target": null,
+        "mission": [
+          4,
+          -1,
+          -1
+        ]
+      }
+    },
+    "city_claims": {
+      "8:16385": [
+        [
+          0,
+          88
+        ]
+      ],
+      "8:8192": [
+        [
+          0,
+          56
+        ]
+      ],
+      "8:32768": [
+        [
+          0,
+          88
+        ]
+      ],
+      "8:24578": [
+        [
+          0,
+          56
+        ]
+      ]
+    }
+  }
+}

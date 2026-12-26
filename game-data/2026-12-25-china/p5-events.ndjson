@@ -1,0 +1,161 @@
+{"note":"CIVAI controls this civilization's turn and its diplomacy.","turn":264,"kind":"engine_control","time":"21:49:53","year":1984}
+{"reasons":["turn"],"turn":264,"kind":"claude_wake","time":"21:49:53","year":1984}
+{"kind":"city_founded","name":"Beijing","time":"21:50:09","y":14,"turn":264,"year":1984,"owner":"an unknown civilization","x":27}
+{"reasons":["turn"],"turn":265,"kind":"claude_wake","time":"21:52:49","year":1985}
+{"turn":265,"kind":"my_turn_begins","time":"21:52:49","year":1985}
+{"gate":true,"kind":"player_turn_begins","year":1986,"time":"21:52:49","turn":266}
+{"turn":265,"kind":"first_contact","time":"21:53:15","with":["Yahuis (China)"],"year":1985}
+{"kind":"city_founded","name":"Kyoto","time":"21:53:15","y":18,"turn":265,"year":1985,"owner":"Tokugawa (Japan)","x":24}
+{"turn":265,"kind":"first_contact","time":"21:53:15","with":["Willem van Oranje (Netherlands)"],"year":1985}
+{"kind":"city_founded","name":"Madrid","time":"21:53:16","y":9,"turn":265,"year":1985,"owner":"an unknown civilization","x":25}
+{"turn":265,"kind":"claude_ready","time":"21:53:22","by":"claude","year":1985}
+{"kind":"city_founded","name":"Aksum","time":"21:53:23","y":7,"turn":265,"year":1985,"owner":"an unknown civilization","x":6}
+{"kind":"city_founded","name":"Persepolis","time":"21:53:25","y":15,"turn":265,"year":1985,"owner":"an unknown civilization","x":8}
+{"kind":"city_founded","name":"Amsterdam","time":"21:53:26","y":18,"turn":265,"year":1985,"owner":"Willem van Oranje (Netherlands)","x":21}
+{"kind":"message_from_leader","from":"Willem van Oranje (Netherlands)","text":"Our capitals are close. I propose peaceful borders while we establish our economies. We intend to expand west and toward the southern coast, leaving the eastern approaches to Kyoto clear.","time":"21:53:36","private":true,"turn":265,"year":1985}
+{"kind":"city_founded","name":"Rome","time":"21:53:38","y":15,"turn":265,"year":1985,"owner":"an unknown civilization","x":19}
+{"kind":"city_founded","name":"Nidaros","time":"21:53:57","y":10,"turn":265,"year":1985,"owner":"an unknown civilization","x":19}
+{"reasons":["turn"],"turn":266,"kind":"claude_wake","time":"21:54:03","year":1986}
+{"turn":266,"kind":"my_turn_begins","time":"21:54:03","year":1986}
+{"gate":true,"kind":"player_turn_begins","year":1987,"time":"21:54:03","turn":267}
+{"kind":"city_founded","name":"Athens","time":"21:54:03","y":15,"turn":266,"year":1986,"owner":"an unknown civilization","x":5}
+{"kind":"city_founded","name":"Sparta","time":"21:54:03","y":12,"turn":266,"year":1986,"owner":"an unknown civilization","x":7}
+{"kind":"proposal","text":"Willem van Oranje (Netherlands) offers a deal: you get open borders; they get open borders","time":"21:54:13","turn":266,"year":1986,"answer":"civ answer 1 yes|no (open until the end of next turn)","id":1}
+{"turn":266,"kind":"first_contact","time":"21:54:15","with":["Augustus Caesar (Rome)"],"year":1986}
+{"their_number":1,"kind":"deal_offered","give":["open borders"],"turn":266,"get":["open borders"],"to":"Willem van Oranje (Netherlands)","time":"21:54:16","year":1986}
+{"turn":266,"kind":"claude_ready","time":"21:54:16","by":"claude","year":1986}
+{"kind":"unit_arrived","time":"21:54:16","turn":266,"year":1986,"y":18,"x":27,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"city_founded","name":"Corinth","time":"21:54:20","y":12,"turn":266,"year":1986,"owner":"an unknown civilization","x":4}
+{"kind":"city_founded","name":"Shanghai","time":"21:54:35","y":17,"turn":266,"year":1986,"owner":"Yahuis (China)","x":28}
+{"reasons":["turn"],"turn":267,"kind":"claude_wake","time":"21:54:49","year":1987}
+{"gate":true,"kind":"player_turn_begins","year":1988,"time":"21:54:50","turn":268}
+{"turn":267,"kind":"my_turn_begins","time":"21:54:50","year":1987}
+{"kind":"city_founded","name":"Barcelona","time":"21:54:59","y":10,"turn":267,"year":1987,"owner":"an unknown civilization","x":22}
+{"turn":267,"kind":"first_contact","time":"21:54:59","with":["Isabella (Spain)"],"year":1987}
+{"kind":"deal_done","their_proposal":1,"turn":267,"time":"21:55:02","year":1987,"got":["open borders"],"with":"Willem van Oranje (Netherlands)","gave":["open borders"]}
+{"what":"Willem van Oranje (Netherlands) offers a deal: you get open borders; they get open borders","time":"21:55:02","kind":"proposal_answered","id":1,"turn":267,"result":["deal made"],"year":1987,"answer":"yes","why":null}
+{"their_number":3,"kind":"deal_offered","give":["open borders"],"turn":267,"get":["open borders"],"to":"Augustus Caesar (Rome)","time":"21:55:02","year":1987}
+{"kind":"deal_offered","give":["open borders"],"turn":267,"get":["open borders"],"to":"Yahuis (China)","time":"21:55:02","year":1987,"id":1}
+{"turn":267,"kind":"first_contact","time":"21:55:02","with":["Ragnar (Vikings)"],"year":1987}
+{"turn":267,"kind":"claude_ready","time":"21:55:03","by":"claude","year":1987}
+{"kind":"deal_declined","year":1987,"by":"Yahuis (China)","turn":267,"time":"21:55:05","id":1}
+{"kind":"city_founded","name":"Gondar","time":"21:55:08","y":8,"turn":267,"year":1987,"owner":"an unknown civilization","x":9}
+{"kind":"city_founded","name":"Guangzhou","time":"21:55:09","y":11,"turn":267,"year":1987,"owner":"Yahuis (China)","x":28}
+{"kind":"city_founded","name":"Uppsala","time":"21:55:12","y":10,"turn":267,"year":1987,"owner":"Ragnar (Vikings)","x":15}
+{"kind":"proposal","text":"Ragnar (Vikings) offers a deal: you get open borders; they get open borders","time":"21:55:12","turn":267,"year":1987,"answer":"civ answer 2 yes|no (open until the end of next turn)","id":2}
+{"kind":"city_founded","name":"Antium","time":"21:55:25","y":15,"turn":267,"year":1987,"owner":"Augustus Caesar (Rome)","x":22}
+{"kind":"city_founded","name":"Cumae","time":"21:55:25","y":15,"turn":267,"year":1987,"owner":"Augustus Caesar (Rome)","x":16}
+{"kind":"message_from_leader","from":"Willem van Oranje (Netherlands)","text":"Open borders agreed. Our southern settlement is at (22,15), and your settlers are welcome to pass through our territory to reach available land farther south.","time":"21:55:37","private":true,"turn":267,"year":1987}
+{"kind":"message_from_leader","from":"Willem van Oranje (Netherlands)","text":"Correction: Rome secured the southern river site before our settlers arrived. We are looking for alternate settlement opportunities and appreciate our open borders agreement.","time":"21:55:47","private":true,"turn":267,"year":1987}
+{"reasons":["turn"],"turn":268,"kind":"claude_wake","time":"21:55:47","year":1988}
+{"by":"Willem van Oranje (Netherlands)","time":"21:55:47","kind":"deal_declined","id":1,"turn":268,"year":1988,"got":["open borders"],"with":"Willem van Oranje (Netherlands)","why":"no answer in time","gave":["open borders"]}
+{"turn":268,"kind":"my_turn_begins","time":"21:55:47","year":1988}
+{"city":"Kyoto","kind":"borders_expanded","year":1988,"time":"21:55:47","turn":268}
+{"city":"Kyoto","kind":"unit_built","time":"21:55:47","turn":268,"year":1988,"id":98304,"unit":"UNIT_WORKER"}
+{"city":"Kyoto","kind":"city_queue_done","time":"21:55:47","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":268,"year":1988}
+{"gate":true,"kind":"player_turn_begins","year":1989,"time":"21:55:47","turn":269}
+{"kind":"improvement_built","time":"21:55:47","improvement":"Pasture","turn":268,"year":1988,"y":18,"x":25}
+{"kind":"deal_done","their_proposal":2,"turn":268,"time":"21:55:55","year":1988,"got":["open borders"],"with":"Ragnar (Vikings)","gave":["open borders"]}
+{"what":"Ragnar (Vikings) offers a deal: you get open borders; they get open borders","time":"21:55:55","kind":"proposal_answered","id":2,"turn":268,"result":["deal made"],"year":1988,"answer":"yes","why":null}
+{"their_number":2,"kind":"deal_offered","give":["open borders"],"turn":268,"get":["open borders"],"to":"Isabella (Spain)","time":"21:55:56","year":1988}
+{"kind":"city_founded","name":"Haithabu","time":"21:55:59","y":6,"turn":268,"year":1988,"owner":"Ragnar (Vikings)","x":19}
+{"turn":268,"kind":"claude_ready","time":"21:56:03","by":"claude","year":1988}
+{"by":"Augustus Caesar (Rome)","time":"21:56:09","kind":"deal_done","id":3,"turn":268,"year":1988,"got":["open borders"],"with":"Augustus Caesar (Rome)","why":null,"gave":["open borders"]}
+{"kind":"city_founded","name":"Utrecht","time":"21:56:25","y":19,"turn":268,"year":1988,"owner":"Willem van Oranje (Netherlands)","x":18}
+{"reasons":["turn"],"turn":269,"kind":"claude_wake","time":"21:56:27","year":1989}
+{"turn":269,"kind":"my_turn_begins","time":"21:56:27","year":1989}
+{"gate":true,"kind":"player_turn_begins","year":1990,"time":"21:56:27","turn":270}
+{"turn":269,"kind":"claude_ready","time":"21:56:37","by":"claude","year":1989}
+{"kind":"unit_arrived","time":"21:56:37","turn":269,"year":1989,"y":13,"x":23,"id":81929,"unit":"UNIT_EXPLORER"}
+{"by":"Isabella (Spain)","time":"21:56:55","kind":"deal_done","id":2,"turn":269,"year":1989,"got":["open borders"],"with":"Isabella (Spain)","why":null,"gave":["open borders"]}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Yes, I am interested in a coordinated campaign against Rome. I can prepare an amphibious attack from the south while you advance overland. Please share Roman city locations, garrisons and your expected readiness date. Let's agree on timing before declaring war.","time":"21:57:04","private":true,"turn":269,"year":1989}
+{"reasons":["turn"],"turn":270,"kind":"claude_wake","time":"21:57:08","year":1990}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_HINDUISM","time":"21:57:08","by":"Ragnar (Vikings)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_BUDDHISM","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_CONFUCIANISM","time":"21:57:08","by":"Tokugawa (Japan)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_TAOISM","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_JUDAISM","time":"21:57:08","by":"Augustus Caesar (Rome)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_CHRISTIANITY","time":"21:57:08","by":"Isabella (Spain)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_ISLAM","time":"21:57:08","by":"an unknown civilization"}
+{"turn":270,"kind":"my_turn_begins","time":"21:57:08","year":1990}
+{"gate":true,"kind":"player_turn_begins","year":1991,"time":"21:57:08","turn":271}
+{"kind":"improvement_built","time":"21:57:08","improvement":"Well","turn":270,"year":1990,"y":19,"x":25}
+{"kind":"improvement_built","time":"21:57:08","improvement":"Camp","turn":270,"year":1990,"y":17,"x":26}
+{"turn":270,"kind":"claude_ready","time":"21:57:19","by":"claude","year":1990}
+{"kind":"unit_arrived","time":"21:57:19","turn":270,"year":1990,"y":15,"x":19,"id":49157,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"city_founded","name":"Pasargadae","time":"21:57:21","y":19,"turn":270,"year":1990,"owner":"an unknown civilization","x":15}
+{"reasons":["turn"],"turn":271,"kind":"claude_wake","time":"21:57:34","year":1991}
+{"turn":271,"kind":"my_turn_begins","time":"21:57:34","year":1991}
+{"building":"BUILDING_JAPANESE_SHALE_PLANT","city":"Kyoto","kind":"building_built","time":"21:57:34","turn":271,"year":1991,"owner":"Tokugawa (Japan)"}
+{"city":"Kyoto","kind":"city_queue_done","time":"21:57:34","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":271,"year":1991}
+{"gate":true,"kind":"player_turn_begins","year":1992,"time":"21:57:34","turn":272}
+{"kind":"improvement_built","time":"21:57:34","improvement":"Watermill","turn":271,"year":1991,"y":17,"x":23}
+{"turn":271,"kind":"first_contact","time":"21:57:34","with":["Darius I (Persia)"],"year":1991}
+{"their_number":4,"kind":"deal_offered","give":["open borders"],"turn":271,"get":["open borders"],"to":"Darius I (Persia)","time":"21:57:43","year":1991}
+{"turn":271,"kind":"claude_ready","time":"21:57:44","by":"claude","year":1991}
+{"kind":"unit_arrived","time":"21:57:44","turn":271,"year":1991,"y":20,"x":26,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"21:57:44","turn":271,"year":1991,"y":17,"x":23,"id":49157,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Agreed on the proposed targets. I will prepare for Cumae and aim for turns 280–283, subject to our final confirmation. Please report any aircraft, ships or reinforcements you see around Rome and Cumae.","time":"21:57:51","private":true,"turn":271,"year":1991}
+{"reasons":["turn"],"turn":272,"kind":"claude_wake","time":"21:58:39","year":1992}
+{"turn":272,"kind":"my_turn_begins","time":"21:58:39","year":1992}
+{"building":"BUILDING_BARRACKS","city":"Kyoto","kind":"building_built","time":"21:58:39","turn":272,"year":1992,"owner":"Tokugawa (Japan)"}
+{"gate":true,"kind":"player_turn_begins","year":1993,"time":"21:58:39","turn":273}
+{"kind":"city_founded","name":"The Hague","time":"21:58:47","y":20,"turn":272,"year":1992,"owner":"Willem van Oranje (Netherlands)","x":27}
+{"kind":"city_founded","name":"Seville","time":"21:58:48","y":3,"turn":272,"year":1992,"owner":"Isabella (Spain)","x":31}
+{"their_number":5,"kind":"deal_offered","give":["open borders"],"turn":272,"get":["open borders"],"to":"Darius I (Persia)","time":"21:58:49","year":1992}
+{"by":"Darius I (Persia)","time":"21:58:51","kind":"deal_done","id":4,"turn":272,"year":1992,"got":["open borders"],"with":"Darius I (Persia)","why":null,"gave":["open borders"]}
+{"turn":272,"kind":"claude_ready","time":"21:58:54","by":"claude","year":1992}
+{"reasons":["turn"],"turn":273,"kind":"claude_wake","time":"21:59:18","year":1993}
+{"gate":true,"kind":"player_turn_begins","year":1994,"time":"21:59:18","turn":274}
+{"turn":273,"kind":"my_turn_begins","time":"21:59:18","year":1993}
+{"kind":"improvement_built","time":"21:59:18","improvement":"Farm","turn":273,"year":1993,"y":17,"x":23}
+{"kind":"improvement_built","time":"21:59:19","improvement":"Mine","turn":273,"year":1993,"y":20,"x":24}
+{"kind":"improvement_built","time":"21:59:19","improvement":"Camp","turn":273,"year":1993,"y":18,"x":26}
+{"turn":273,"kind":"claude_ready","time":"21:59:34","by":"claude","year":1993}
+{"kind":"unit_arrived","time":"21:59:34","turn":273,"year":1993,"y":15,"x":21,"id":81929,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":274,"kind":"claude_wake","time":"22:00:09","year":1994}
+{"turn":274,"kind":"my_turn_begins","time":"22:00:09","year":1994}
+{"city":"Kyoto","kind":"borders_expanded","year":1994,"time":"22:00:09","turn":274}
+{"city":"Kyoto","kind":"unit_built","time":"22:00:09","turn":274,"year":1994,"id":106507,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"gate":true,"kind":"player_turn_begins","year":1995,"time":"22:00:09","turn":275}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"My first Tank and Mobile Artillery are due shortly, with a Transport expected by turn 280. I am aiming for a landing near Cumae on turn 281–282. Please keep scouting for Roman ships and reinforcements. Let's confirm timing before either of us declares.","time":"22:00:15","private":true,"turn":274,"year":1994}
+{"turn":274,"kind":"claude_ready","time":"22:00:23","by":"claude","year":1994}
+{"kind":"unit_arrived","time":"22:00:23","turn":274,"year":1994,"y":15,"x":16,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:00:23","turn":274,"year":1994,"y":15,"x":19,"id":81929,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":275,"kind":"claude_wake","time":"22:00:46","year":1995}
+{"gate":true,"kind":"player_turn_begins","year":1996,"time":"22:00:46","turn":276}
+{"turn":275,"kind":"my_turn_begins","time":"22:00:46","year":1995}
+{"city":"Kyoto","kind":"unit_built","time":"22:00:46","turn":275,"year":1995,"id":114700,"unit":"UNIT_BOMBER"}
+{"kind":"improvement_built","time":"22:00:46","improvement":"Mine","turn":275,"year":1995,"y":17,"x":24}
+{"kind":"city_founded","name":"Lalibela","time":"22:00:55","y":4,"turn":275,"year":1995,"owner":"an unknown civilization","x":7}
+{"turn":275,"kind":"claude_ready","time":"22:00:59","by":"claude","year":1995}
+{"reasons":["turn"],"turn":276,"kind":"claude_wake","time":"22:01:39","year":1996}
+{"gate":true,"kind":"player_turn_begins","year":1997,"time":"22:01:39","turn":277}
+{"turn":276,"kind":"my_turn_begins","time":"22:01:39","year":1996}
+{"kind":"improvement_built","time":"22:01:39","improvement":"Farm","turn":276,"year":1996,"y":18,"x":23}
+{"their_number":5,"kind":"deal_offered","give":["defensive pact"],"turn":276,"get":["defensive pact"],"to":"Willem van Oranje (Netherlands)","time":"22:01:48","year":1996}
+{"turn":276,"kind":"claude_ready","time":"22:01:52","by":"claude","year":1996}
+{"reasons":["turn"],"turn":277,"kind":"claude_wake","time":"22:02:02","year":1997}
+{"gate":true,"kind":"player_turn_begins","year":1998,"time":"22:02:02","turn":278}
+{"turn":277,"kind":"my_turn_begins","time":"22:02:02","year":1997}
+{"city":"Kyoto","kind":"unit_built","time":"22:02:02","turn":277,"year":1997,"id":122893,"unit":"UNIT_BOMBER"}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Two Tanks and one Mobile Artillery are ready, with Transport and first Bomber due next turn. A second Mobile Artillery follows on turn 279. I propose turn 281 for our coordinated declaration and landing. Can you hold the eastern front and bomb Antium while I take Cumae?","time":"22:02:09","private":true,"turn":277,"year":1997}
+{"turn":277,"kind":"claude_ready","time":"22:02:15","by":"claude","year":1997}
+{"by":"Willem van Oranje (Netherlands)","time":"22:02:48","kind":"deal_declined","id":5,"turn":277,"year":1997,"got":["defensive pact"],"with":"Willem van Oranje (Netherlands)","why":null,"gave":["defensive pact"]}
+{"reasons":["turn"],"turn":278,"kind":"claude_wake","time":"22:02:56","year":1998}
+{"gate":true,"kind":"player_turn_begins","year":1999,"time":"22:02:57","turn":279}
+{"turn":278,"kind":"my_turn_begins","time":"22:02:57","year":1998}
+{"kind":"improvement_built","time":"22:02:57","improvement":"Mine","turn":278,"year":1998,"y":16,"x":25}
+{"kind":"city_founded","name":"Nanjing","time":"22:03:04","y":14,"turn":278,"year":1998,"owner":"Yahuis (China)","x":31}
+{"kind":"message_from_leader","from":"Ragnar (Vikings)","text":"Understood. Please report whether you secure support before turn 281. I will scout the Roman positions from the air and prepare additional bombers. Let's avoid an isolated attack on Antium.","time":"22:03:04","private":true,"turn":278,"year":1998}
+{"turn":278,"kind":"claude_ready","time":"22:03:13","by":"claude","year":1998}
+{"kind":"unit_arrived","time":"22:03:13","turn":278,"year":1998,"y":15,"x":17,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:03:13","turn":278,"year":1998,"y":15,"x":20,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:03:13","turn":278,"year":1998,"y":9,"x":24,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"war_declared","time":"22:03:18","against":"Tokugawa","turn":278,"year":1998,"team":"Willem van Oranje"}
+{"kind":"combat","winner":"Tokugawa (Japan)","year":1998,"loser":"Willem van Oranje (Netherlands)","turn":278,"time":"22:03:18","x":22,"y":18,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Tokugawa (Japan)","year":1998,"loser":"Willem van Oranje (Netherlands)","turn":278,"time":"22:03:18","x":22,"y":18,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Tokugawa (Japan)","year":1998,"loser":"Willem van Oranje (Netherlands)","turn":278,"time":"22:03:18","x":23,"y":18,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MODERN_ARMOR"}
+{"kind":"combat","winner":"Willem van Oranje (Netherlands)","year":1998,"loser":"Tokugawa (Japan)","turn":278,"time":"22:03:18","x":24,"y":18,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"improvement_built","time":"22:03:18","improvement":"City Ruins","turn":278,"year":1998,"y":18,"x":24}
+{"kind":"city_changed_hands","from":"Tokugawa (Japan)","name":"Kyoto","turn":278,"conquest":1,"time":"22:03:18","to":"Willem van Oranje (Netherlands)","year":1998,"y":18,"x":24}

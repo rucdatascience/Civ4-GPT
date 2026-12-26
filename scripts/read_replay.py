@@ -296,7 +296,7 @@ def parse(path, save_path=None):
 
 
 def check_archive(directory):
-    """Match the historical projections to native replay and save bytes."""
+    """Match archive projections to native replay and save bytes."""
     import json
     directory = Path(directory)
     meta = json.loads((directory / 'manifest.json').read_bytes())
@@ -306,7 +306,7 @@ def check_archive(directory):
     if path.parent != (directory / 'checkpoints').resolve() or path.suffix != '.CivBeyondSwordSave':
         raise ValueError('Unexpected checkpoint path')
     result = parse(directory / 'official.CivBeyondSwordReplay', path)
-    if result['victory'] != meta['victory']:
+    if result['victory'] != meta.get('native_victory', meta['victory']):
         raise ValueError('Victory mismatch')
     for key, file in [('messages', 'replay.ndjson'), ('scores', 'scores.ndjson')]:
         rows = [json.loads(line) for line in (directory / file).read_bytes().splitlines()]
@@ -324,5 +324,5 @@ def check_archive(directory):
 if __name__ == '__main__':
     import argparse
     cli = argparse.ArgumentParser(description='Cross-check archived BtS events and score histories.')
-    cli.add_argument('directory', type=Path, help='Historical match directory')
+    cli.add_argument('directory', type=Path, help='Match directory with a native replay and score histories')
     check_archive(cli.parse_args().directory)

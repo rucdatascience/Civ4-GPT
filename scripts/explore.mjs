@@ -53,7 +53,8 @@ export function nearestSave(checkpoints, turn) {
 
 // Embedded into each standalone report. Untrusted records only become text nodes.
 function view(game, territory, nearestSave) {
-  const m = game.manifest, { width, height, first_turn: first, last_turn: last, victory } = m;
+  const m = game.manifest, { width, height, first_turn: first, last_turn: last } = m;
+  const victory = m.native_victory ?? m.victory;
   const byId = id => document.getElementById(id);
   const el = (tag, text, cls) => {
     const item = document.createElement(tag);

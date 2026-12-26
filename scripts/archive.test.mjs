@@ -76,6 +76,18 @@ test('human credits and public contributor can differ and never transfer to AI s
   await change();
   await assert.rejects(verify(out,true),/GitHub username/);
 });
+test('tile city markers pass review while real contact patterns are still rejected',async t=>{
+  const {match,out}=await sample(t);
+  const gpt=join(match,'research/gpt.jsonl');
+  const row=JSON.parse(await readFile(gpt,'utf8'));
+  const map='  18 g.@7P.u7g.:.P.@7p.x.pf*.Pf:0';
+  await appendFile(gpt,'\n'+JSON.stringify({...row,seq:2,kind:'tool_result',result:{map:[map]}}));
+  await exportMatch(match,out);
+  await verify(out);
+  await appendFile(gpt,'\n'+JSON.stringify({...row,seq:3,kind:'model_request',prompt:map+' a.b+game@example.invalid'}));
+  await assert.rejects(exportMatch(match,out+'-private'),/Possible credential/);
+});
+
 test('obvious account data prevents a draft passing review',async t=>{
   const {match,out}=await sample(t);
   await appendFile(join(match,'research/gpt.jsonl'),'\n'+JSON.stringify({account_id:'private-test-id'}));

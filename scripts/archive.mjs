@@ -9,7 +9,8 @@ import {inspectAutosave} from '../windows-setup/checkpoints.mjs';
 
 const savePattern=/^checkpoints\/[a-z0-9_-]+\.CivBeyondSwordSave$/i;
 const names=/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:json|ndjson|md|CivBeyondSwordReplay|CivBeyondSwordWBSave|CivBeyondSwordSave)$/;
-const risky=/(?:\bsk-[a-z\d_-]{16,}|gh[pousr]_[a-z\d_]{16,}|github_pat_|\bBearer\s+[a-z\d_.-]{8,}|(?:api[_-]?key|access[_-]?token|refresh[_-]?token|authorization|account_id|password|encrypted_content)["'\\\s]*[:=]|[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|\/(?:home|Users)\/[a-z\d_-]+\/|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|\b7656119\d{10}\b)/i;
+// On a tile grid, ".@" is the feature and city marker. A dot cannot end an unquoted email local part.
+const risky=/(?:\bsk-[a-z\d_-]{16,}|gh[pousr]_[a-z\d_]{16,}|github_pat_|\bBearer\s+[a-z\d_.-]{8,}|(?:api[_-]?key|access[_-]?token|refresh[_-]?token|authorization|account_id|password|encrypted_content)["'\\\s]*[:=]|[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|\/(?:home|Users)\/[a-z\d_-]+\/|[a-z0-9._%+-]+(?<!\.)@[a-z0-9.-]+\.[a-z]{2,}|\b7656119\d{10}\b)/i;
 function inspect(text, label) {
   if (risky.test(text)) throw Error('Possible credential, personal path or contact in '+label+'. Review locally.');
 }

@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-25-china",
+  "source": "live",
+  "title": "China · The second front that never opened",
+  "submitted_by_github": "rucdatascience",
+  "first_turn": 264,
+  "last_turn": 315,
+  "width": 36,
+  "height": 22,
+  "players": [
+    {
+      "player": 0,
+      "actor": "human",
+      "team": 0,
+      "leader": "Yahuis",
+      "civ": "China",
+      "player_handle": "Yahuis",
+      "github_login": "rucdatascience",
+      "civ_xml": "CIVILIZATION_CHINA",
+      "leader_xml": "LEADER_CHINESE_LEADER",
+      "replay_index": 0,
+      "color_id": 66,
+      "name": "Yahuis"
+    },
+    {
+      "player": 1,
+      "actor": "gpt",
+      "team": 1,
+      "leader": "Augustus Caesar",
+      "civ": "Rome",
+      "civ_xml": "CIVILIZATION_ROME",
+      "leader_xml": "LEADER_AUGUSTUS",
+      "replay_index": 1,
+      "color_id": 68,
+      "name": "Augustus Caesar"
+    },
+    {
+      "player": 2,
+      "actor": "gpt",
+      "team": 2,
+      "leader": "Zara Yaqob",
+      "civ": "Ethiopia",
+      "civ_xml": "CIVILIZATION_ETHIOPIA",
+      "leader_xml": "LEADER_ZARA_YAQOB",
+      "replay_index": 2,
+      "color_id": 107,
+      "name": "Zara Yaqob"
+    },
+    {
+      "player": 3,
+      "actor": "gpt",
+      "team": 3,
+      "leader": "Ragnar",
+      "civ": "Vikings",
+      "civ_xml": "CIVILIZATION_VIKING",
+      "leader_xml": "LEADER_RAGNAR",
+      "replay_index": 3,
+      "color_id": 98,
+      "name": "Ragnar"
+    },
+    {
+      "player": 4,
+      "actor": "gpt",
+      "team": 4,
+      "leader": "Darius I",
+      "civ": "Persia",
+      "civ_xml": "CIVILIZATION_PERSIA",
+      "leader_xml": "LEADER_DARIUS",
+      "replay_index": 4,
+      "color_id": 57,
+      "name": "Darius I"
+    },
+    {
+      "player": 5,
+      "actor": "gpt",
+      "team": 5,
+      "leader": "Tokugawa",
+      "civ": "Japan",
+      "civ_xml": "CIVILIZATION_JAPAN",
+      "leader_xml": "LEADER_TOKUGAWA",
+      "replay_index": 5,
+      "color_id": 86,
+      "name": "Tokugawa"
+    },
+    {
+      "player": 6,
+      "actor": "gpt",
+      "team": 6,
+      "leader": "Isabella",
+      "civ": "Spain",
+      "civ_xml": "CIVILIZATION_SPAIN",
+      "leader_xml": "LEADER_ISABELLA",
+      "replay_index": 6,
+      "color_id": 82,
+      "name": "Isabella"
+    },
+    {
+      "player": 7,
+      "actor": "gpt",
+      "team": 7,
+      "leader": "Willem van Oranje",
+      "civ": "Netherlands",
+      "civ_xml": "CIVILIZATION_NETHERLANDS",
+      "leader_xml": "LEADER_WILLEM_VAN_ORANJE",
+      "replay_index": 7,
+      "color_id": 118,
+      "name": "Willem van Oranje"
+    },
+    {
+      "player": 8,
+      "actor": "gpt",
+      "team": 8,
+      "leader": "Alexander",
+      "civ": "Greece",
+      "civ_xml": "CIVILIZATION_GREECE",
+      "leader_xml": "LEADER_ALEXANDER",
+      "replay_index": 8,
+      "color_id": 94,
+      "name": "Alexander"
+    },
+    {
+      "player": 18,
+      "actor": "barbarian",
+      "team": 18,
+      "leader": "Barbarian",
+      "civ": "Barbarians",
+      "civ_xml": "CIVILIZATION_BARBARIAN",
+      "leader_xml": "LEADER_BARBARIAN",
+      "replay_index": 9,
+      "color_id": 51,
+      "name": "Barbarian"
+    }
+  ],
+  "branch_count": 1,
+  "totals": {
+    "engine": 15710,
+    "gpt": 25308,
+    "usage": 883,
+    "p1-events": 867,
+    "p1-chat": 80,
+    "p2-events": 855,
+    "p2-chat": 93,
+    "p3-events": 887,
+    "p3-chat": 108,
+    "p4-events": 797,
+    "p4-chat": 118,
+    "p5-events": 161,
+    "p5-chat": 23,
+    "p6-events": 652,
+    "p6-chat": 50,
+    "p7-events": 814,
+    "p7-chat": 50,
+    "p8-events": 842,
+    "p8-chat": 57,
+    "checkpoints": 53
+  },
+  "victory": {
+    "turn": 315,
+    "world_revision": "00c392fc-7f6e-47a8-9180-5a8470cb3b49",
+    "seq": 15372,
+    "team": 0,
+    "event": "victory",
+    "victory": 2
+  },
+  "prompt_evidence": "recorded",
+  "sharing": "The human player requested a public release with their game name and GitHub credit. Includes reviewed in-game dialogue, game prompts, visible responses, save files and replay. Excludes account credentials, private profiles, machine paths and diagnostics.",
+  "started_local": "2026-12-25T21:47:11+08:00",
+  "closed_local": "2026-12-25T23:48:44+08:00",
+  "native_victory": {
+    "turn": 315,
+    "player": 0,
+    "message_seq": 1258,
+    "type": "VICTORY_CONQUEST"
+  },
+  "harness_version": {
+    "project_commit": "f6aca3cec31849e3ec95461ce62ce2d99a1fb76e",
+    "build": "Local Windows variant with model and Fast settings pinned",
+    "bridge_version": 179,
+    "model": "gpt-6.3-astra",
+    "service_tier": "priority",
+    "run_id": "4f4e7d3a-1faa-4589-9aa0-46c26f49f45e"
+  },
+  "capture": {
+    "world_revision": "00c392fc-7f6e-47a8-9180-5a8470cb3b49",
+    "snapshots": 56,
+    "complete_map_scans": 52,
+    "checkpoint_turns": 52,
+    "worldbuilder_turns": [
+      264
+    ],
+    "controller_counts": {
+      "harness": 1,
+      "world": 53,
+      "session_reset": 2,
+      "job_start": 453,
+      "tool_request": 7437,
+      "tool_result": 7437,
+      "turn_budget": 372,
+      "model_request": 889,
+      "model_response": 883,
+      "order_result": 6945,
+      "turn_outcome": 372,
+      "job_end": 453,
+      "model_error": 6,
+      "session_recovery": 5
+    },
+    "usage": {
+      "inputTokens": 22452797,
+      "cachedInputTokens": 18190235,
+      "outputTokens": 414314,
+      "reasoningOutputTokens": 179974,
+      "totalTokens": 22867111
+    }
+  },
+  "projections": {
+    "replay": 1259,
+    "scores": 520,
+    "chat": 579,
+    "observations": 5875,
+    "diplomacy_jobs": 81,
+    "delivered_live_replies": 77
+  },
+  "coverage": "One recorded world and controller run. Every turn has a native save and completed map pass. Captured engine callbacks and controller inputs, visible outputs, tool results and failures. No raw click stream, hidden reasoning, exact frame replay or evidence of delivery for failed messages. Engine time_ms is coarse. Sequence numbers and turn labels take priority.",
+  "usage_turn_range": [
+    265,
+    315
+  ]
+}

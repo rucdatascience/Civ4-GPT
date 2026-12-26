@@ -1,0 +1,1259 @@
+{"seq":1,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":2,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":3,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":4,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":5,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":6,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":7,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":8,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":9,"turn":264,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":10,"turn":264,"kind":"city_founded","type_id":1,"player":0,"x":27,"y":14,"text":"Beijing is founded.","color":37,"controller":"human","source":"replay"}
+{"seq":11,"turn":264,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis adopts <color=102,229,255,255>Universal Suffrage</color>!","color":2,"controller":"human","source":"replay"}
+{"seq":12,"turn":264,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis adopts <color=102,229,255,255>Free Speech</color>!","color":2,"controller":"human","source":"replay"}
+{"seq":13,"turn":264,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis adopts <color=102,229,255,255>Emancipation</color>!","color":2,"controller":"human","source":"replay"}
+{"seq":14,"turn":264,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis adopts <color=102,229,255,255>Environmentalism</color>!","color":2,"controller":"human","source":"replay"}
+{"seq":15,"turn":264,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"human","source":"replay"}
+{"seq":16,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":17,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":18,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":25,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":19,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":25,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":20,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":25,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":21,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":22,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":23,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":24,"turn":265,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":25,"turn":265,"kind":"city_founded","type_id":1,"player":5,"x":24,"y":18,"text":"Kyoto is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":26,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":25,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":27,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":25,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":28,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":26,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":29,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":26,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":30,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":26,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":31,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":25,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":32,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":33,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":34,"turn":265,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":35,"turn":265,"kind":"city_founded","type_id":1,"player":6,"x":25,"y":9,"text":"Madrid is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":36,"turn":265,"kind":"major_event","type_id":0,"player":5,"x":-1,"y":-1,"text":"Tokugawa adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":37,"turn":265,"kind":"major_event","type_id":0,"player":5,"x":-1,"y":-1,"text":"Tokugawa adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":38,"turn":265,"kind":"major_event","type_id":0,"player":5,"x":-1,"y":-1,"text":"Tokugawa adopts <color=102,229,255,255>Emancipation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":39,"turn":265,"kind":"major_event","type_id":0,"player":5,"x":-1,"y":-1,"text":"Tokugawa adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":40,"turn":265,"kind":"major_event","type_id":0,"player":5,"x":-1,"y":-1,"text":"Tokugawa adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":41,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":42,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":43,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":44,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":45,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":46,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":47,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":48,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":49,"turn":265,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":50,"turn":265,"kind":"city_founded","type_id":1,"player":2,"x":6,"y":7,"text":"Aksum is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":51,"turn":265,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":52,"turn":265,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":53,"turn":265,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella adopts <color=102,229,255,255>Caste System</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":54,"turn":265,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":55,"turn":265,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":56,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":57,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":58,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":59,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":60,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":61,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":62,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":63,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":64,"turn":265,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":65,"turn":265,"kind":"city_founded","type_id":1,"player":4,"x":8,"y":15,"text":"Persepolis is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":66,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":67,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":68,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":69,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":70,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":71,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":72,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":73,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":74,"turn":265,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":75,"turn":265,"kind":"city_founded","type_id":1,"player":7,"x":21,"y":18,"text":"Amsterdam is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":76,"turn":265,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":77,"turn":265,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":78,"turn":265,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob adopts <color=102,229,255,255>Serfdom</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":79,"turn":265,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":80,"turn":265,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":81,"turn":265,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>Universal Suffrage</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":82,"turn":265,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":83,"turn":265,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>Serfdom</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":84,"turn":265,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":85,"turn":265,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":86,"turn":265,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":87,"turn":265,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":88,"turn":265,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje adopts <color=102,229,255,255>Serfdom</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":89,"turn":265,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":90,"turn":265,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":91,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":19,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":92,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":19,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":93,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":20,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":94,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":20,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":95,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":20,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":96,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":19,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":97,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":18,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":98,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":18,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":99,"turn":265,"kind":"plot_owner_change","type_id":2,"player":1,"x":18,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":100,"turn":265,"kind":"city_founded","type_id":1,"player":1,"x":19,"y":15,"text":"Rome is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":101,"turn":265,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":102,"turn":265,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":103,"turn":265,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar adopts <color=102,229,255,255>Caste System</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":104,"turn":265,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":105,"turn":265,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":106,"turn":265,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander adopts <color=102,229,255,255>Universal Suffrage</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":107,"turn":265,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":108,"turn":265,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander adopts <color=102,229,255,255>Serfdom</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":109,"turn":265,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":110,"turn":265,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":111,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":112,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":113,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":114,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":115,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":116,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":117,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":118,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":119,"turn":265,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":120,"turn":265,"kind":"city_founded","type_id":1,"player":3,"x":19,"y":10,"text":"Nidaros is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":121,"turn":265,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar adopts <color=102,229,255,255>Universal Suffrage</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":122,"turn":265,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar adopts <color=102,229,255,255>Bureaucracy</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":123,"turn":265,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar adopts <color=102,229,255,255>Caste System</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":124,"turn":265,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar adopts <color=102,229,255,255>State Property</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":125,"turn":265,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar adopts <color=102,229,255,255>Free Religion</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":126,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":127,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":128,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":129,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":130,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":131,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":132,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":133,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":134,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":135,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":136,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":137,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":138,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":139,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":140,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":141,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":142,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":143,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":144,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":145,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":146,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":147,"turn":266,"kind":"city_founded","type_id":1,"player":8,"x":5,"y":15,"text":"Athens is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":148,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":7,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":149,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":7,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":150,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":8,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":151,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":8,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":152,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":8,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":153,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":7,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":154,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":155,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":156,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":157,"turn":266,"kind":"city_founded","type_id":1,"player":8,"x":7,"y":12,"text":"Sparta is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":158,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":159,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":160,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":161,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":162,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":163,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":164,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":165,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":166,"turn":266,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":167,"turn":266,"kind":"city_founded","type_id":1,"player":8,"x":4,"y":12,"text":"Corinth is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":168,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":169,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":170,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":171,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":172,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":173,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":174,"turn":266,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":175,"turn":266,"kind":"city_founded","type_id":1,"player":0,"x":28,"y":17,"text":"Shanghai is founded.","color":37,"controller":"human","source":"replay"}
+{"seq":176,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":23,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":177,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":23,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":178,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":23,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":179,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":180,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":181,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":25,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":182,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":25,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":183,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":26,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":184,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":26,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":185,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":27,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":186,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":27,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":187,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":27,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":188,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":4,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":189,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":4,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":190,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":4,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":191,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":192,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":193,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":194,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":195,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":196,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":197,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":198,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":199,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":200,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":19,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":201,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":19,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":202,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":19,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":203,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":204,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":205,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":206,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":207,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":208,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":22,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":209,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":22,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":210,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":23,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":211,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":22,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":212,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":213,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":214,"turn":267,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":215,"turn":267,"kind":"city_founded","type_id":1,"player":6,"x":22,"y":10,"text":"Barcelona is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":216,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":217,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":218,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":219,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":220,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":221,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":222,"turn":267,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":223,"turn":267,"kind":"city_founded","type_id":1,"player":2,"x":9,"y":8,"text":"Gondar is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":224,"turn":267,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":225,"turn":267,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":226,"turn":267,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":227,"turn":267,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":228,"turn":267,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":229,"turn":267,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":230,"turn":267,"kind":"city_founded","type_id":1,"player":0,"x":28,"y":11,"text":"Guangzhou is founded.","color":37,"controller":"human","source":"replay"}
+{"seq":231,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":232,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":233,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":234,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":235,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":236,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":237,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":238,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":239,"turn":267,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":240,"turn":267,"kind":"city_founded","type_id":1,"player":3,"x":15,"y":10,"text":"Uppsala is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":241,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":242,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":23,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":243,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":23,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":244,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":23,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":245,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":246,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":21,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":247,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":21,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":248,"turn":267,"kind":"city_founded","type_id":1,"player":1,"x":22,"y":15,"text":"Antium is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":249,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":250,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":251,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":252,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":253,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":254,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":255,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":256,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":257,"turn":267,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":258,"turn":267,"kind":"city_founded","type_id":1,"player":1,"x":16,"y":15,"text":"Cumae is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":259,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":260,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":261,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":262,"turn":267,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":263,"turn":268,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":264,"turn":268,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":265,"turn":268,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":266,"turn":268,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":267,"turn":268,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":268,"turn":268,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":269,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":270,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":271,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":272,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":273,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":274,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":275,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":276,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":277,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":278,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":279,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":280,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":281,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":25,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":282,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":25,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":283,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":26,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":284,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":26,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":285,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":26,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":286,"turn":268,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":287,"turn":268,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":288,"turn":268,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":289,"turn":268,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":290,"turn":268,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":291,"turn":268,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":292,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":293,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":294,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":295,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":296,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":10,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":297,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":10,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":298,"turn":268,"kind":"plot_owner_change","type_id":2,"player":4,"x":10,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":299,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":18,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":300,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":18,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":301,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":19,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":302,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":20,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":303,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":20,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":304,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":305,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":21,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":306,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":307,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":23,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":308,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":24,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":309,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":24,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":310,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":311,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":312,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":313,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":314,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":315,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":316,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":317,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":318,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":319,"turn":268,"kind":"city_founded","type_id":1,"player":3,"x":19,"y":6,"text":"Haithabu is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":320,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":321,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":322,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":19,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":323,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":324,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":325,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":326,"turn":268,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":327,"turn":268,"kind":"city_founded","type_id":1,"player":7,"x":18,"y":19,"text":"Utrecht is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":328,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":329,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":330,"turn":268,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":331,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":21,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":332,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":333,"turn":268,"kind":"plot_owner_change","type_id":2,"player":1,"x":24,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":334,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":335,"turn":268,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":336,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":337,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":338,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":339,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":340,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":341,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":11,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":342,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":11,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":343,"turn":269,"kind":"plot_owner_change","type_id":2,"player":2,"x":11,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":344,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":345,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":7,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":346,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":9,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":347,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":9,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":348,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":349,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":350,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":351,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":352,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":353,"turn":269,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":354,"turn":269,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":355,"turn":269,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":356,"turn":269,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":357,"turn":269,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":358,"turn":269,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":359,"turn":269,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":360,"turn":269,"kind":"major_event","type_id":0,"player":3,"x":19,"y":6,"text":"Hinduism has been founded in Haithabu!","color":36,"controller":"gpt","source":"replay"}
+{"seq":361,"turn":269,"kind":"major_event","type_id":0,"player":4,"x":8,"y":15,"text":"Buddhism has been founded in Persepolis!","color":36,"controller":"gpt","source":"replay"}
+{"seq":362,"turn":269,"kind":"major_event","type_id":0,"player":5,"x":24,"y":18,"text":"Confucianism has been founded in Kyoto!","color":36,"controller":"gpt","source":"replay"}
+{"seq":363,"turn":269,"kind":"major_event","type_id":0,"player":2,"x":9,"y":8,"text":"Taoism has been founded in Gondar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":364,"turn":269,"kind":"major_event","type_id":0,"player":1,"x":16,"y":15,"text":"Judaism has been founded in Cumae!","color":36,"controller":"gpt","source":"replay"}
+{"seq":365,"turn":269,"kind":"major_event","type_id":0,"player":6,"x":22,"y":10,"text":"Christianity has been founded in Barcelona!","color":36,"controller":"gpt","source":"replay"}
+{"seq":366,"turn":269,"kind":"major_event","type_id":0,"player":8,"x":4,"y":12,"text":"Islam has been founded in Corinth!","color":36,"controller":"gpt","source":"replay"}
+{"seq":367,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":16,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":368,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":16,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":369,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":16,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":370,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":371,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":372,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":373,"turn":270,"kind":"plot_owner_change","type_id":2,"player":7,"x":19,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":374,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":375,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":376,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":377,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":378,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":379,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":380,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":381,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":382,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":383,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":384,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":385,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":386,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":387,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":388,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":389,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":390,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":391,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":392,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":393,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":394,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":395,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":396,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":397,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":398,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":399,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":400,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":401,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":402,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":22,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":403,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":22,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":404,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":23,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":405,"turn":270,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":406,"turn":270,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":407,"turn":270,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":408,"turn":270,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":409,"turn":270,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":410,"turn":270,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":411,"turn":270,"kind":"city_founded","type_id":1,"player":4,"x":15,"y":19,"text":"Pasargadae is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":412,"turn":270,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":413,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":414,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":415,"turn":270,"kind":"plot_owner_change","type_id":2,"player":6,"x":21,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":416,"turn":270,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":417,"turn":270,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":418,"turn":272,"kind":"major_event","type_id":0,"player":1,"x":19,"y":15,"text":"Isambard Kingdom Brunel (Great Engineer) has been born in Rome (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":419,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":420,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":421,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":422,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":423,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":424,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":425,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":426,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":427,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":428,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":429,"turn":272,"kind":"plot_owner_change","type_id":2,"player":7,"x":27,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":430,"turn":272,"kind":"plot_owner_change","type_id":2,"player":7,"x":27,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":431,"turn":272,"kind":"plot_owner_change","type_id":2,"player":7,"x":28,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":432,"turn":272,"kind":"plot_owner_change","type_id":2,"player":7,"x":28,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":433,"turn":272,"kind":"plot_owner_change","type_id":2,"player":7,"x":26,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":434,"turn":272,"kind":"plot_owner_change","type_id":2,"player":7,"x":26,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":435,"turn":272,"kind":"city_founded","type_id":1,"player":7,"x":27,"y":20,"text":"The Hague is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":436,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":31,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":437,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":31,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":438,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":439,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":440,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":441,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":31,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":442,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":30,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":443,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":30,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":444,"turn":272,"kind":"plot_owner_change","type_id":2,"player":6,"x":30,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":445,"turn":272,"kind":"city_founded","type_id":1,"player":6,"x":31,"y":3,"text":"Seville is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":446,"turn":272,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I signs defensive pact with Zara Yaqob","color":36,"controller":"gpt","source":"replay"}
+{"seq":447,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":448,"turn":272,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":449,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":450,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":451,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":452,"turn":272,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":453,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":454,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":455,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":456,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":30,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":457,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":30,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":458,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":31,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":459,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":31,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":460,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":461,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":462,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":33,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":463,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":33,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":464,"turn":273,"kind":"plot_owner_change","type_id":2,"player":6,"x":33,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":465,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":13,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":466,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":13,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":467,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":13,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":468,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":469,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":470,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":16,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":471,"turn":273,"kind":"major_event","type_id":0,"player":8,"x":7,"y":12,"text":"Eystein the Wise (Great Spy) has been born in Sparta (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":472,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":16,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":473,"turn":273,"kind":"plot_owner_change","type_id":2,"player":4,"x":16,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":474,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":475,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":476,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":477,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":10,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":478,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":11,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":479,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":11,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":480,"turn":274,"kind":"plot_owner_change","type_id":2,"player":5,"x":23,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":481,"turn":274,"kind":"plot_owner_change","type_id":2,"player":5,"x":24,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":482,"turn":274,"kind":"plot_owner_change","type_id":2,"player":5,"x":25,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":483,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":484,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":485,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":486,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":11,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":487,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":11,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":488,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":12,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":489,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":12,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":490,"turn":274,"kind":"plot_owner_change","type_id":2,"player":2,"x":12,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":491,"turn":274,"kind":"plot_owner_change","type_id":2,"player":7,"x":29,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":492,"turn":274,"kind":"plot_owner_change","type_id":2,"player":7,"x":29,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":493,"turn":274,"kind":"major_event","type_id":0,"player":6,"x":25,"y":9,"text":"Zhang Heng (Great Engineer) has been born in Madrid (Isabella)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":494,"turn":274,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":495,"turn":274,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":496,"turn":274,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":497,"turn":274,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":498,"turn":274,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":499,"turn":274,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":500,"turn":274,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander's Golden Age begins","color":36,"controller":"gpt","source":"replay"}
+{"seq":501,"turn":274,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":502,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":503,"turn":274,"kind":"plot_owner_change","type_id":2,"player":4,"x":16,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":504,"turn":275,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":505,"turn":275,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":506,"turn":275,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":507,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":3,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":508,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":4,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":509,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":4,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":510,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":511,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":512,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":513,"turn":275,"kind":"major_event","type_id":0,"player":2,"x":9,"y":8,"text":"Nolan Buonarroti (Great Spy) has been born in Gondar (Zara Yaqob)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":514,"turn":275,"kind":"major_event","type_id":0,"player":1,"x":16,"y":15,"text":"Li Po (Great Artist) has been born in Cumae (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":515,"turn":275,"kind":"major_event","type_id":0,"player":3,"x":19,"y":10,"text":"James Watt (Great Engineer) has been born in Nidaros (Ragnar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":516,"turn":275,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar's Golden Age begins","color":36,"controller":"gpt","source":"replay"}
+{"seq":517,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":518,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":519,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":520,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":521,"turn":275,"kind":"city_founded","type_id":1,"player":2,"x":7,"y":4,"text":"Lalibela is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":522,"turn":275,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob's Golden Age begins","color":36,"controller":"gpt","source":"replay"}
+{"seq":523,"turn":275,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar's Golden Age begins","color":36,"controller":"gpt","source":"replay"}
+{"seq":524,"turn":275,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":525,"turn":275,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":526,"turn":275,"kind":"plot_owner_change","type_id":2,"player":7,"x":27,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":527,"turn":275,"kind":"plot_owner_change","type_id":2,"player":7,"x":28,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":528,"turn":276,"kind":"plot_owner_change","type_id":2,"player":8,"x":1,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":529,"turn":276,"kind":"plot_owner_change","type_id":2,"player":8,"x":1,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":530,"turn":276,"kind":"plot_owner_change","type_id":2,"player":8,"x":1,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":531,"turn":276,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":532,"turn":276,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":533,"turn":276,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":534,"turn":276,"kind":"major_event","type_id":0,"player":7,"x":27,"y":20,"text":"Joe Matise (Great Spy) has been born in The Hague (Willem van Oranje)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":535,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":536,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":537,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":538,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":539,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":540,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":19,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":541,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":20,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":542,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":543,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":544,"turn":276,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":545,"turn":276,"kind":"plot_owner_change","type_id":2,"player":6,"x":23,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":546,"turn":276,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":547,"turn":276,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje's Golden Age begins","color":36,"controller":"gpt","source":"replay"}
+{"seq":548,"turn":276,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":549,"turn":276,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":550,"turn":277,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":551,"turn":277,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":552,"turn":277,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":553,"turn":277,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":554,"turn":277,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":555,"turn":277,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":556,"turn":277,"kind":"major_event","type_id":0,"player":8,"x":7,"y":12,"text":"Leone Alberti (Great Spy) has been born in Sparta (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":557,"turn":277,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje adopts <color=102,229,255,255>Caste System</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":558,"turn":278,"kind":"plot_owner_change","type_id":2,"player":6,"x":24,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":559,"turn":278,"kind":"plot_owner_change","type_id":2,"player":6,"x":25,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":560,"turn":278,"kind":"plot_owner_change","type_id":2,"player":6,"x":26,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":561,"turn":278,"kind":"plot_owner_change","type_id":2,"player":6,"x":27,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":562,"turn":278,"kind":"major_event","type_id":0,"player":3,"x":15,"y":10,"text":"Benjamin Franklin (Great Engineer) has been born in Uppsala (Ragnar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":563,"turn":278,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":564,"turn":278,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":565,"turn":278,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":566,"turn":278,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":567,"turn":278,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":568,"turn":278,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":569,"turn":278,"kind":"city_founded","type_id":1,"player":0,"x":31,"y":14,"text":"Nanjing is founded.","color":37,"controller":"human","source":"replay"}
+{"seq":570,"turn":278,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje declares war on Tokugawa!","color":38,"controller":"gpt","source":"replay"}
+{"seq":571,"turn":278,"kind":"major_event","type_id":0,"player":7,"x":24,"y":18,"text":"Kyoto (Tokugawa) was captured by the Dutch Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":572,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":573,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":18,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":574,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":575,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":576,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":577,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":16,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":578,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":579,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":24,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":580,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":581,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":582,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":16,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":583,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":584,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":18,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":585,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":586,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":587,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":588,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":589,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":18,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":590,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":26,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":591,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":24,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":592,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":593,"turn":278,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":594,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":595,"turn":278,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":18,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":596,"turn":278,"kind":"major_event","type_id":0,"player":5,"x":-1,"y":-1,"text":"The Japanese Civilization has been destroyed!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":597,"turn":278,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":598,"turn":279,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":599,"turn":279,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":600,"turn":279,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":601,"turn":279,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":602,"turn":279,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":603,"turn":279,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":604,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":605,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":606,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":607,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":608,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":609,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":610,"turn":279,"kind":"plot_owner_change","type_id":2,"player":6,"x":28,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":611,"turn":279,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":612,"turn":279,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":613,"turn":279,"kind":"plot_owner_change","type_id":2,"player":6,"x":28,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":614,"turn":279,"kind":"plot_owner_change","type_id":2,"player":6,"x":27,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":615,"turn":279,"kind":"city_founded","type_id":1,"player":6,"x":28,"y":7,"text":"Cordoba is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":616,"turn":279,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander signs defensive pact with Ragnar","color":36,"controller":"gpt","source":"replay"}
+{"seq":617,"turn":279,"kind":"plot_owner_change","type_id":2,"player":1,"x":24,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":618,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":619,"turn":279,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":620,"turn":279,"kind":"plot_owner_change","type_id":2,"player":7,"x":24,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":621,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":622,"turn":279,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":623,"turn":279,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":624,"turn":280,"kind":"major_event","type_id":0,"player":2,"x":6,"y":7,"text":"Nain Singh (Great Engineer) has been born in Aksum (Zara Yaqob)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":625,"turn":280,"kind":"major_event","type_id":0,"player":1,"x":16,"y":15,"text":"Viktor Griph (Great Spy) has been born in Cumae (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":626,"turn":280,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":627,"turn":280,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":628,"turn":280,"kind":"plot_owner_change","type_id":2,"player":0,"x":33,"y":13,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":629,"turn":280,"kind":"plot_owner_change","type_id":2,"player":0,"x":33,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":630,"turn":280,"kind":"plot_owner_change","type_id":2,"player":0,"x":33,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":631,"turn":280,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar declares war on Willem van Oranje!","color":38,"controller":"gpt","source":"replay"}
+{"seq":632,"turn":280,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>Representation</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":633,"turn":280,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I adopts <color=102,229,255,255>Caste System</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":634,"turn":281,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar declares war on Isabella!","color":38,"controller":"gpt","source":"replay"}
+{"seq":635,"turn":281,"kind":"major_event","type_id":0,"player":7,"x":21,"y":18,"text":"Charles Martel (Great General) has been born in Amsterdam (Willem van Oranje)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":636,"turn":281,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Isabella!","color":38,"controller":"human","source":"replay"}
+{"seq":637,"turn":281,"kind":"major_event","type_id":0,"player":3,"x":22,"y":10,"text":"Barcelona (Isabella) was captured by the Viking Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":638,"turn":281,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":639,"turn":281,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":640,"turn":281,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":641,"turn":281,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":642,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":21,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":643,"turn":281,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":644,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":22,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":645,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":646,"turn":281,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":647,"turn":281,"kind":"major_event","type_id":0,"player":0,"x":25,"y":9,"text":"Madrid (Isabella) was captured by the Chinese Empire!!!","color":38,"controller":"human","source":"replay"}
+{"seq":648,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":22,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":649,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":22,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":650,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":651,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":652,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":653,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":654,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":23,"y":11,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":655,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":656,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":657,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":658,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":659,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":660,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":11,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":661,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":662,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":663,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":664,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":665,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":666,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":667,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":668,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":669,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":670,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":671,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":672,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":673,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":674,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":675,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":676,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":677,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":678,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":679,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":680,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":681,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":24,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":682,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":25,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":683,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":684,"turn":281,"kind":"major_event","type_id":0,"player":0,"x":28,"y":7,"text":"Cordoba (Isabella) was captured by the Chinese Empire!!!","color":38,"controller":"human","source":"replay"}
+{"seq":685,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":27,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":686,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":27,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":687,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":688,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":28,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":689,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":29,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":690,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":29,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":691,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":28,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":692,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":693,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":694,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":695,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":696,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":697,"turn":281,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":698,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":27,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":699,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":27,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":700,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":28,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":701,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":29,"y":6,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":702,"turn":281,"kind":"plot_owner_change","type_id":2,"player":-1,"x":29,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":703,"turn":281,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis has made peace with Isabella!","color":36,"controller":"human","source":"replay"}
+{"seq":704,"turn":281,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Ragnar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":705,"turn":281,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has capitulated and is now a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":706,"turn":281,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":707,"turn":282,"kind":"major_event","type_id":0,"player":7,"x":18,"y":19,"text":"John Barlow (Great Spy) has been born in Utrecht (Willem van Oranje)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":708,"turn":282,"kind":"plot_owner_change","type_id":2,"player":4,"x":12,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":709,"turn":282,"kind":"plot_owner_change","type_id":2,"player":4,"x":12,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":710,"turn":282,"kind":"plot_owner_change","type_id":2,"player":4,"x":12,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":711,"turn":282,"kind":"plot_owner_change","type_id":2,"player":4,"x":13,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":712,"turn":282,"kind":"plot_owner_change","type_id":2,"player":4,"x":13,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":713,"turn":282,"kind":"major_event","type_id":0,"player":4,"x":15,"y":19,"text":"Joseph Marie Jacquard (Great Engineer) has been born in Pasargadae (Darius I)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":714,"turn":282,"kind":"major_event","type_id":0,"player":8,"x":7,"y":12,"text":"John Roebling (Great Engineer) has been born in Sparta (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":715,"turn":282,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":716,"turn":282,"kind":"plot_owner_change","type_id":2,"player":1,"x":21,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":717,"turn":282,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":718,"turn":282,"kind":"plot_owner_change","type_id":2,"player":1,"x":23,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":719,"turn":283,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":720,"turn":284,"kind":"plot_owner_change","type_id":2,"player":7,"x":24,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":721,"turn":284,"kind":"major_event","type_id":0,"player":2,"x":7,"y":4,"text":"John Dalton (Great Scientist) has been born in Lalibela (Zara Yaqob)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":722,"turn":284,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":723,"turn":285,"kind":"plot_owner_change","type_id":2,"player":7,"x":24,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":724,"turn":285,"kind":"plot_owner_change","type_id":2,"player":7,"x":30,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":725,"turn":285,"kind":"plot_owner_change","type_id":2,"player":7,"x":30,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":726,"turn":285,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":727,"turn":285,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":728,"turn":285,"kind":"plot_owner_change","type_id":2,"player":0,"x":33,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":729,"turn":285,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":730,"turn":285,"kind":"plot_owner_change","type_id":2,"player":4,"x":8,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":731,"turn":285,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":732,"turn":285,"kind":"plot_owner_change","type_id":2,"player":4,"x":10,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":733,"turn":285,"kind":"plot_owner_change","type_id":2,"player":4,"x":11,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":734,"turn":285,"kind":"plot_owner_change","type_id":2,"player":4,"x":11,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":735,"turn":285,"kind":"major_event","type_id":0,"player":1,"x":19,"y":15,"text":"William T. G. Morton (Great Engineer) has been born in Rome (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":736,"turn":285,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar declares war on Augustus Caesar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":737,"turn":285,"kind":"plot_owner_change","type_id":2,"player":2,"x":4,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":738,"turn":285,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":739,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":740,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":741,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":742,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":743,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":744,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":11,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":745,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":12,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":746,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":747,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":748,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":749,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":750,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":751,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":752,"turn":286,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":753,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":28,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":754,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":28,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":755,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":28,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":756,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":757,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":29,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":758,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":30,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":759,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":31,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":760,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":761,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":33,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":762,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":33,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":763,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":34,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":764,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":34,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":765,"turn":286,"kind":"plot_owner_change","type_id":2,"player":6,"x":34,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":766,"turn":286,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":767,"turn":286,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":768,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":769,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":770,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":771,"turn":286,"kind":"major_event","type_id":0,"player":3,"x":16,"y":15,"text":"Cumae (Augustus Caesar) was captured by the Viking Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":772,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":773,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":13,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":774,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":14,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":775,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":776,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":13,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":777,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":14,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":778,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":779,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":16,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":780,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":781,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":782,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":13,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":783,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":14,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":784,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":785,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":16,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":786,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":787,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":788,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":16,"y":13,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":789,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":16,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":790,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":791,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":792,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":793,"turn":286,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":794,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":14,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":795,"turn":286,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":796,"turn":286,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":797,"turn":286,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":798,"turn":286,"kind":"plot_owner_change","type_id":2,"player":7,"x":29,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":799,"turn":287,"kind":"plot_owner_change","type_id":2,"player":3,"x":21,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":800,"turn":287,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":801,"turn":287,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":802,"turn":287,"kind":"plot_owner_change","type_id":2,"player":3,"x":24,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":803,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":804,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":805,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":806,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":5,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":807,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":5,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":808,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":809,"turn":287,"kind":"major_event","type_id":0,"player":1,"x":20,"y":15,"text":"A tragic mining accident near the Roman city of Antium has claimed the lives of hundreds of their miners.","color":36,"controller":"gpt","source":"replay"}
+{"seq":810,"turn":287,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has made peace with Willem van Oranje!","color":36,"controller":"gpt","source":"replay"}
+{"seq":811,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":20,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":812,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":21,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":813,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":22,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":814,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":23,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":815,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":24,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":816,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":817,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":818,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":819,"turn":287,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has made peace with Ragnar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":820,"turn":287,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has capitulated and is now a vassal state of Willem van Oranje","color":36,"controller":"gpt","source":"replay"}
+{"seq":821,"turn":287,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis signs defensive pact with Ragnar","color":36,"controller":"human","source":"replay"}
+{"seq":822,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":5,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":823,"turn":287,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":824,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":825,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":826,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":827,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":15,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":828,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":16,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":829,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":830,"turn":287,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":831,"turn":287,"kind":"plot_owner_change","type_id":2,"player":7,"x":25,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":832,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":5,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":833,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":6,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":834,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":7,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":835,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":8,"y":1,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":836,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":9,"y":2,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":837,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":838,"turn":288,"kind":"plot_owner_change","type_id":2,"player":2,"x":10,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":839,"turn":288,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":840,"turn":290,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":841,"turn":290,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":842,"turn":291,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":15,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":843,"turn":291,"kind":"major_event","type_id":0,"player":8,"x":7,"y":12,"text":"Ferdinand de Lesseps (Great Engineer) has been born in Sparta (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":844,"turn":291,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander signs defensive pact with Ragnar","color":36,"controller":"gpt","source":"replay"}
+{"seq":845,"turn":291,"kind":"major_event","type_id":0,"player":7,"x":18,"y":19,"text":"Vermin got in to the granary in Utrecht. All the food stored there was ruined.","color":36,"controller":"gpt","source":"replay"}
+{"seq":846,"turn":291,"kind":"major_event","type_id":0,"player":4,"x":7,"y":15,"text":"Persian scientists have developed better ways of processing coal fuel.","color":36,"controller":"gpt","source":"replay"}
+{"seq":847,"turn":291,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":848,"turn":291,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":14,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":849,"turn":291,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":850,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":851,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":852,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":853,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":854,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":855,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":856,"turn":292,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":857,"turn":292,"kind":"major_event","type_id":0,"player":0,"x":-2147483647,"y":-2147483647,"text":"Motivated by freedom and quality of life in the Chinese Empire, the power company workers restore electricity outages rapidly, making the citizens there even happier.","color":36,"controller":"human","source":"replay"}
+{"seq":858,"turn":292,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":859,"turn":293,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":860,"turn":293,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":861,"turn":293,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":862,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":863,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":5,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":864,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":865,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":20,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":866,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":21,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":867,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":868,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":23,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":869,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":24,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":870,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":871,"turn":293,"kind":"plot_owner_change","type_id":2,"player":1,"x":18,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":872,"turn":293,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has broken free from Willem van Oranje and is once again a free state.","color":36,"controller":"gpt","source":"replay"}
+{"seq":873,"turn":293,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar declares war on Willem van Oranje!","color":38,"controller":"gpt","source":"replay"}
+{"seq":874,"turn":293,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Willem van Oranje!","color":38,"controller":"human","source":"replay"}
+{"seq":875,"turn":293,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella declares war on Willem van Oranje!","color":38,"controller":"gpt","source":"replay"}
+{"seq":876,"turn":293,"kind":"major_event","type_id":0,"player":0,"x":27,"y":14,"text":"El Cid (Great General) has been born in Beijing (Yahuis)!","color":33,"controller":"human","source":"replay"}
+{"seq":877,"turn":293,"kind":"major_event","type_id":0,"player":0,"x":27,"y":20,"text":"The Hague (Willem van Oranje) was captured by the Chinese Empire!!!","color":38,"controller":"human","source":"replay"}
+{"seq":878,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":879,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":880,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":28,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":881,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":882,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":29,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":883,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":30,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":884,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":30,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":885,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":886,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":27,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":887,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":888,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":889,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":890,"turn":293,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":891,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":26,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":892,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":27,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":893,"turn":293,"kind":"plot_owner_change","type_id":2,"player":-1,"x":28,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":894,"turn":294,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":895,"turn":294,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":896,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":897,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":28,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":898,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":29,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":899,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":900,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":901,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":31,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":902,"turn":294,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":903,"turn":294,"kind":"major_event","type_id":0,"player":4,"x":15,"y":19,"text":"Dante Alighieri (Great Artist) has been born in Pasargadae (Darius I)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":904,"turn":294,"kind":"major_event","type_id":0,"player":2,"x":7,"y":9,"text":"Ethiopian chemists have developed an advanced refinement process for motor oil.","color":36,"controller":"gpt","source":"replay"}
+{"seq":905,"turn":294,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I's Golden Age begins","color":36,"controller":"gpt","source":"replay"}
+{"seq":906,"turn":294,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar declares war on Willem van Oranje!","color":38,"controller":"gpt","source":"replay"}
+{"seq":907,"turn":294,"kind":"major_event","type_id":0,"player":3,"x":18,"y":19,"text":"Utrecht (Willem van Oranje) was captured by the Viking Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":908,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":17,"y":18,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":909,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":17,"y":19,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":910,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":17,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":911,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":17,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":912,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":18,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":913,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":18,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":914,"turn":294,"kind":"plot_owner_change","type_id":2,"player":-1,"x":19,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":915,"turn":294,"kind":"plot_owner_change","type_id":2,"player":3,"x":18,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":916,"turn":294,"kind":"plot_owner_change","type_id":2,"player":4,"x":9,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":917,"turn":295,"kind":"major_event","type_id":0,"player":3,"x":15,"y":10,"text":"Belle Boyd (Great Spy) has been born in Uppsala (Ragnar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":918,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":33,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":919,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":920,"turn":295,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Alexander!","color":38,"controller":"gpt","source":"replay"}
+{"seq":921,"turn":295,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I declares war on Alexander!","color":38,"controller":"gpt","source":"replay"}
+{"seq":922,"turn":295,"kind":"major_event","type_id":0,"player":7,"x":21,"y":18,"text":"Horatio Nelson (Great General) has been born in Amsterdam (Willem van Oranje)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":923,"turn":295,"kind":"major_event","type_id":0,"player":6,"x":31,"y":3,"text":"A heartrending ballad written by an artist in Seville is inspiring cultural pride amongst the Spanish people.","color":36,"controller":"gpt","source":"replay"}
+{"seq":924,"turn":295,"kind":"plot_owner_change","type_id":2,"player":6,"x":32,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":925,"turn":295,"kind":"plot_owner_change","type_id":2,"player":6,"x":33,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":926,"turn":295,"kind":"plot_owner_change","type_id":2,"player":6,"x":34,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":927,"turn":295,"kind":"plot_owner_change","type_id":2,"player":6,"x":34,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":928,"turn":295,"kind":"plot_owner_change","type_id":2,"player":6,"x":35,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":929,"turn":295,"kind":"plot_owner_change","type_id":2,"player":6,"x":35,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":930,"turn":295,"kind":"major_event","type_id":0,"player":8,"x":4,"y":12,"text":"Timur (Great General) has been born in Corinth (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":931,"turn":295,"kind":"major_event","type_id":0,"player":7,"x":18,"y":19,"text":"Utrecht (Ragnar) was captured by the Dutch Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":932,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":933,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":19,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":934,"turn":295,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Yahuis!","color":36,"controller":"gpt","source":"replay"}
+{"seq":935,"turn":295,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Willem van Oranje!","color":36,"controller":"gpt","source":"replay"}
+{"seq":936,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":937,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":938,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":27,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":939,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":940,"turn":295,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":941,"turn":295,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Augustus Caesar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":942,"turn":295,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Ragnar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":943,"turn":295,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has capitulated and is now a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":944,"turn":295,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":945,"turn":295,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":946,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":947,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":948,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":949,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":950,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":17,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":951,"turn":295,"kind":"plot_owner_change","type_id":2,"player":7,"x":18,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":952,"turn":296,"kind":"plot_owner_change","type_id":2,"player":2,"x":11,"y":5,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":953,"turn":296,"kind":"plot_owner_change","type_id":2,"player":2,"x":12,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":954,"turn":296,"kind":"plot_owner_change","type_id":2,"player":0,"x":26,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":955,"turn":296,"kind":"major_event","type_id":0,"player":4,"x":8,"y":15,"text":"Isoroku Yamamoto (Great General) has been born in Persepolis (Darius I)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":956,"turn":296,"kind":"major_event","type_id":0,"player":8,"x":4,"y":12,"text":"William the Conqueror (Great General) has been born in Corinth (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":957,"turn":296,"kind":"major_event","type_id":0,"player":2,"x":6,"y":7,"text":"Subutai (Great General) has been born in Aksum (Zara Yaqob)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":958,"turn":296,"kind":"plot_owner_change","type_id":2,"player":0,"x":23,"y":7,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":959,"turn":297,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":960,"turn":297,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":961,"turn":297,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":962,"turn":297,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":963,"turn":297,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":964,"turn":297,"kind":"plot_owner_change","type_id":2,"player":1,"x":17,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":965,"turn":297,"kind":"major_event","type_id":0,"player":4,"x":5,"y":15,"text":"Athens (Alexander) was captured by the Persian Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":966,"turn":297,"kind":"plot_owner_change","type_id":2,"player":-1,"x":2,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":967,"turn":297,"kind":"plot_owner_change","type_id":2,"player":-1,"x":2,"y":16,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":968,"turn":297,"kind":"plot_owner_change","type_id":2,"player":-1,"x":3,"y":16,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":969,"turn":297,"kind":"plot_owner_change","type_id":2,"player":-1,"x":3,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":970,"turn":297,"kind":"plot_owner_change","type_id":2,"player":4,"x":4,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":971,"turn":297,"kind":"plot_owner_change","type_id":2,"player":-1,"x":4,"y":17,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":972,"turn":297,"kind":"plot_owner_change","type_id":2,"player":-1,"x":4,"y":18,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":973,"turn":297,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":974,"turn":297,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":975,"turn":297,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":976,"turn":298,"kind":"major_event","type_id":0,"player":0,"x":25,"y":9,"text":"Speaker the Lionhearted (Great Spy) has been born in Madrid (Yahuis)!","color":33,"controller":"human","source":"replay"}
+{"seq":977,"turn":298,"kind":"major_event","type_id":0,"player":2,"x":6,"y":7,"text":"Bi Sheng (Great Engineer) has been born in Aksum (Zara Yaqob)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":978,"turn":298,"kind":"major_event","type_id":0,"player":1,"x":19,"y":15,"text":"Nichola Tesla (Great Engineer) has been born in Rome (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":979,"turn":298,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis's Golden Age begins","color":36,"controller":"human","source":"replay"}
+{"seq":980,"turn":298,"kind":"major_event","type_id":0,"player":8,"x":5,"y":15,"text":"Athens (Darius I) was captured by the Greek Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":981,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":982,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":983,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":984,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":985,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":986,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":987,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":988,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":989,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":990,"turn":298,"kind":"plot_owner_change","type_id":2,"player":8,"x":5,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":991,"turn":298,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":992,"turn":298,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":993,"turn":298,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":994,"turn":298,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has capitulated and is now a vassal state of Darius I","color":36,"controller":"gpt","source":"replay"}
+{"seq":995,"turn":298,"kind":"plot_owner_change","type_id":2,"player":1,"x":22,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":996,"turn":298,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":997,"turn":299,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":998,"turn":299,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":999,"turn":299,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob signs defensive pact with Darius I","color":36,"controller":"gpt","source":"replay"}
+{"seq":1000,"turn":299,"kind":"major_event","type_id":0,"player":4,"x":10,"y":17,"text":"Persian people are now harvesting sea turtles on an annual basis.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1001,"turn":300,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar declares war on Ragnar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1002,"turn":300,"kind":"major_event","type_id":0,"player":1,"x":19,"y":15,"text":"Belisarius (Great General) has been born in Rome (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1003,"turn":300,"kind":"plot_owner_change","type_id":2,"player":0,"x":23,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1004,"turn":301,"kind":"major_event","type_id":0,"player":1,"x":16,"y":15,"text":"Cumae (Ragnar) was captured by the Roman Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1005,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":14,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1006,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1007,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":14,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1008,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1009,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":16,"y":15,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1010,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":16,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1011,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1012,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1013,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1014,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1015,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1016,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1017,"turn":301,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1018,"turn":301,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Ragnar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1019,"turn":301,"kind":"major_event","type_id":0,"player":2,"x":15,"y":10,"text":"Uppsala (Ragnar) was captured by the Ethiopian Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1020,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1021,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1022,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1023,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":11,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1024,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":13,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1025,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1026,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1027,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1028,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1029,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":11,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1030,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1031,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":7,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1032,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1033,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1034,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":11,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1035,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":12,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1036,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":16,"y":8,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1037,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1038,"turn":301,"kind":"plot_owner_change","type_id":2,"player":2,"x":15,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1039,"turn":301,"kind":"plot_owner_change","type_id":2,"player":2,"x":15,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1040,"turn":301,"kind":"plot_owner_change","type_id":2,"player":2,"x":14,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1041,"turn":301,"kind":"plot_owner_change","type_id":2,"player":2,"x":14,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1042,"turn":301,"kind":"plot_owner_change","type_id":2,"player":2,"x":14,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1043,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1044,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1045,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":14,"y":11,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1046,"turn":301,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":9,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1047,"turn":301,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella adopts <color=102,229,255,255>Universal Suffrage</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":1048,"turn":301,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I declares war on Ragnar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1049,"turn":301,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Ragnar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1050,"turn":301,"kind":"major_event","type_id":0,"player":8,"x":3,"y":14,"text":"A tragic mining accident near the Greek city of Corinth has claimed the lives of hundreds of their miners.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1051,"turn":301,"kind":"plot_owner_change","type_id":2,"player":0,"x":23,"y":9,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1052,"turn":301,"kind":"plot_owner_change","type_id":2,"player":0,"x":23,"y":10,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1053,"turn":301,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Augustus Caesar!","color":38,"controller":"human","source":"replay"}
+{"seq":1054,"turn":301,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella declares war on Augustus Caesar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1055,"turn":301,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje declares war on Augustus Caesar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1056,"turn":301,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Zara Yaqob!","color":38,"controller":"human","source":"replay"}
+{"seq":1057,"turn":301,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella declares war on Zara Yaqob!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1058,"turn":301,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje declares war on Zara Yaqob!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1059,"turn":301,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Darius I!","color":38,"controller":"human","source":"replay"}
+{"seq":1060,"turn":301,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella declares war on Darius I!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1061,"turn":301,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella declares war on Alexander!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1062,"turn":301,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Alexander!","color":38,"controller":"human","source":"replay"}
+{"seq":1063,"turn":301,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje declares war on Alexander!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1064,"turn":301,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje declares war on Darius I!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1065,"turn":301,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has agreed to become a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":1066,"turn":301,"kind":"plot_owner_change","type_id":2,"player":8,"x":9,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1067,"turn":302,"kind":"major_event","type_id":0,"player":4,"x":15,"y":19,"text":"Daniel Cole (Great Spy) has been born in Pasargadae (Darius I)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1068,"turn":302,"kind":"plot_owner_change","type_id":2,"player":8,"x":1,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1069,"turn":302,"kind":"plot_owner_change","type_id":2,"player":8,"x":1,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1070,"turn":302,"kind":"plot_owner_change","type_id":2,"player":8,"x":2,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1071,"turn":302,"kind":"major_event","type_id":0,"player":0,"x":27,"y":14,"text":"A pilot from Beijing has inspired pride amongst the Chinese people by becoming the first to fly solo over the North Pole.","color":36,"controller":"human","source":"replay"}
+{"seq":1072,"turn":302,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has made peace with Augustus Caesar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1073,"turn":302,"kind":"major_event","type_id":0,"player":3,"x":19,"y":10,"text":"Jeanne d'Arc (Great General) has been born in Nidaros (Ragnar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1074,"turn":302,"kind":"major_event","type_id":0,"player":3,"x":15,"y":10,"text":"Uppsala (Zara Yaqob) was captured by the Viking Empire!!!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1075,"turn":302,"kind":"plot_owner_change","type_id":2,"player":-1,"x":15,"y":10,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1076,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1077,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1078,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1079,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1080,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1081,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1082,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1083,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":10,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1084,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":13,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1085,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1086,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1087,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":7,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1088,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1089,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":8,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1090,"turn":302,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis has made peace with Zara Yaqob!","color":36,"controller":"human","source":"replay"}
+{"seq":1091,"turn":302,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1092,"turn":302,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1093,"turn":302,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1094,"turn":302,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis has made peace with Darius I!","color":36,"controller":"human","source":"replay"}
+{"seq":1095,"turn":302,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1096,"turn":302,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Ragnar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1097,"turn":302,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1098,"turn":302,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Isabella!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1099,"turn":302,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1100,"turn":302,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Willem van Oranje!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1101,"turn":302,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Yahuis!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1102,"turn":302,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis has made peace with Augustus Caesar!","color":36,"controller":"human","source":"replay"}
+{"seq":1103,"turn":302,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Augustus Caesar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1104,"turn":302,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Augustus Caesar!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1105,"turn":302,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has capitulated and is now a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":1106,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":11,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1107,"turn":302,"kind":"plot_owner_change","type_id":2,"player":1,"x":13,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1108,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":14,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1109,"turn":302,"kind":"plot_owner_change","type_id":2,"player":3,"x":15,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1110,"turn":302,"kind":"plot_owner_change","type_id":2,"player":1,"x":14,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1111,"turn":303,"kind":"plot_owner_change","type_id":2,"player":3,"x":16,"y":4,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1112,"turn":303,"kind":"plot_owner_change","type_id":2,"player":3,"x":17,"y":3,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1113,"turn":303,"kind":"plot_owner_change","type_id":2,"player":3,"x":23,"y":6,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1114,"turn":303,"kind":"major_event","type_id":0,"player":2,"x":7,"y":4,"text":"Norbert Rillieux (Great Engineer) has been born in Lalibela (Zara Yaqob)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1115,"turn":303,"kind":"major_event","type_id":0,"player":0,"x":28,"y":11,"text":"Louis Daguerre (Great Engineer) has been born in Guangzhou (Yahuis)!","color":33,"controller":"human","source":"replay"}
+{"seq":1116,"turn":303,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":5,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1117,"turn":303,"kind":"plot_owner_change","type_id":2,"player":0,"x":25,"y":5,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1118,"turn":303,"kind":"major_event","type_id":0,"player":0,"x":28,"y":11,"text":"Creative Constructions has been incorporated in Guangzhou!","color":36,"controller":"human","source":"replay"}
+{"seq":1119,"turn":303,"kind":"major_event","type_id":0,"player":0,"x":28,"y":11,"text":"Yahuis completes Creative Constructions","color":34,"controller":"human","source":"replay"}
+{"seq":1120,"turn":303,"kind":"plot_owner_change","type_id":2,"player":0,"x":23,"y":6,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1121,"turn":304,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob signs defensive pact with Darius I","color":36,"controller":"gpt","source":"replay"}
+{"seq":1122,"turn":305,"kind":"plot_owner_change","type_id":2,"player":0,"x":30,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1123,"turn":306,"kind":"plot_owner_change","type_id":2,"player":0,"x":32,"y":8,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1124,"turn":306,"kind":"major_event","type_id":0,"player":8,"x":7,"y":12,"text":"Archimedes (Great Engineer) has been born in Sparta (Alexander)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1125,"turn":307,"kind":"major_event","type_id":0,"player":2,"x":6,"y":7,"text":"Zara Yaqob completes The Pentagon","color":34,"controller":"gpt","source":"replay"}
+{"seq":1126,"turn":307,"kind":"major_event","type_id":0,"player":0,"x":25,"y":9,"text":"Atlas Titanus (Great Spy) has been born in Madrid (Yahuis)!","color":33,"controller":"human","source":"replay"}
+{"seq":1127,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":4,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1128,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":4,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1129,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1130,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1131,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":4,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1132,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":3,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1133,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":3,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1134,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":3,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1135,"turn":307,"kind":"city_founded","type_id":1,"player":4,"x":4,"y":19,"text":"Susa is founded.","color":37,"controller":"gpt","source":"replay"}
+{"seq":1136,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":1,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1137,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":1,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1138,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":2,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1139,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":2,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1140,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":2,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1141,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":1,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1142,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":0,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1143,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":0,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1144,"turn":307,"kind":"plot_owner_change","type_id":2,"player":0,"x":0,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1145,"turn":307,"kind":"city_founded","type_id":1,"player":0,"x":1,"y":20,"text":"Xian is founded.","color":37,"controller":"human","source":"replay"}
+{"seq":1146,"turn":307,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":9,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1147,"turn":307,"kind":"plot_owner_change","type_id":2,"player":1,"x":15,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1148,"turn":307,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1149,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":2,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1150,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":3,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1151,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":4,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1152,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":5,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1153,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":19,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1154,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1155,"turn":308,"kind":"plot_owner_change","type_id":2,"player":0,"x":35,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1156,"turn":308,"kind":"plot_owner_change","type_id":2,"player":0,"x":35,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1157,"turn":308,"kind":"plot_owner_change","type_id":2,"player":0,"x":35,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1158,"turn":308,"kind":"plot_owner_change","type_id":2,"player":0,"x":0,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1159,"turn":308,"kind":"plot_owner_change","type_id":2,"player":0,"x":1,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1160,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":3,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1161,"turn":308,"kind":"plot_owner_change","type_id":2,"player":4,"x":4,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1162,"turn":309,"kind":"major_event","type_id":0,"player":3,"x":19,"y":10,"text":"Henry Bessemer (Great Engineer) has been born in Nidaros (Ragnar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1163,"turn":309,"kind":"major_event","type_id":0,"player":8,"x":-2147483647,"y":-2147483647,"text":"Greek authorities are rumored to have captured a fugitive fleeing from Ethiopian justice. No confirmation is available.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1164,"turn":309,"kind":"major_event","type_id":0,"player":4,"x":6,"y":15,"text":"Bandits are wreaking havoc in Persian farmlands.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1165,"turn":310,"kind":"plot_owner_change","type_id":2,"player":8,"x":7,"y":13,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1166,"turn":310,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":14,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1167,"turn":310,"kind":"plot_owner_change","type_id":2,"player":8,"x":3,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1168,"turn":310,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":17,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1169,"turn":310,"kind":"plot_owner_change","type_id":2,"player":8,"x":4,"y":18,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1170,"turn":310,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has broken free from Darius I and is once again a free state.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1171,"turn":311,"kind":"major_event","type_id":0,"player":4,"x":8,"y":15,"text":"Nikolaus August Otto (Great Engineer) has been born in Persepolis (Darius I)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1172,"turn":311,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander signs defensive pact with Darius I","color":36,"controller":"gpt","source":"replay"}
+{"seq":1173,"turn":311,"kind":"major_event","type_id":0,"player":7,"x":20,"y":19,"text":"Dutch merchants are now selling domesticated prairie dogs as exotic pets.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1174,"turn":311,"kind":"major_event","type_id":0,"player":8,"x":7,"y":12,"text":"Vermin got in to the granary in Sparta. All the food stored there was ruined.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1175,"turn":311,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander signs defensive pact with Zara Yaqob","color":36,"controller":"gpt","source":"replay"}
+{"seq":1176,"turn":311,"kind":"plot_owner_change","type_id":2,"player":8,"x":6,"y":15,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1177,"turn":311,"kind":"plot_owner_change","type_id":2,"player":0,"x":24,"y":16,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1178,"turn":311,"kind":"plot_owner_change","type_id":2,"player":0,"x":2,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1179,"turn":311,"kind":"plot_owner_change","type_id":2,"player":4,"x":17,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1180,"turn":311,"kind":"plot_owner_change","type_id":2,"player":0,"x":3,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1181,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":34,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1182,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":34,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1183,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":34,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1184,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":35,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1185,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":0,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1186,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":1,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1187,"turn":312,"kind":"plot_owner_change","type_id":2,"player":0,"x":2,"y":17,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1188,"turn":312,"kind":"plot_owner_change","type_id":2,"player":4,"x":6,"y":21,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1189,"turn":312,"kind":"plot_owner_change","type_id":2,"player":4,"x":7,"y":20,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1190,"turn":312,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis declares war on Darius I!","color":38,"controller":"human","source":"replay"}
+{"seq":1191,"turn":312,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Yahuis!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1192,"turn":312,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Augustus Caesar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1193,"turn":312,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Ragnar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1194,"turn":312,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Isabella!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1195,"turn":312,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob declares war on Willem van Oranje!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1196,"turn":312,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Yahuis!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1197,"turn":312,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Augustus Caesar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1198,"turn":312,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Ragnar!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1199,"turn":312,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Isabella!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1200,"turn":312,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Willem van Oranje!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1201,"turn":312,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar declares war on Darius I!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1202,"turn":312,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar declares war on Darius I!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1203,"turn":312,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella declares war on Darius I!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1204,"turn":312,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje declares war on Darius I!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1205,"turn":312,"kind":"plot_owner_change","type_id":2,"player":3,"x":22,"y":12,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1206,"turn":312,"kind":"plot_owner_change","type_id":2,"player":4,"x":14,"y":16,"text":"","color":2,"controller":"gpt","source":"replay"}
+{"seq":1207,"turn":313,"kind":"major_event","type_id":0,"player":3,"x":21,"y":8,"text":"The Viking Empire has become the world's leading producer of tin.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1208,"turn":313,"kind":"major_event","type_id":0,"player":4,"x":8,"y":15,"text":"Bernard Montgomery (Great General) has been born in Persepolis (Darius I)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1209,"turn":313,"kind":"major_event","type_id":0,"player":2,"x":7,"y":4,"text":"The Library in the Ethiopian city of Lalibela has received an influx of precious writings thanks to the generosity of a wealthy family.","color":36,"controller":"gpt","source":"replay"}
+{"seq":1210,"turn":313,"kind":"major_event","type_id":0,"player":1,"x":19,"y":15,"text":"Michiel de Ruyter (Great General) has been born in Rome (Augustus Caesar)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1211,"turn":313,"kind":"major_event","type_id":0,"player":0,"x":4,"y":19,"text":"Susa (Darius I) was captured by the Chinese Empire!!!","color":38,"controller":"human","source":"replay"}
+{"seq":1212,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":3,"y":18,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1213,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":3,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1214,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":3,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1215,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":4,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1216,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":4,"y":21,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1217,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":5,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1218,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":5,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1219,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":6,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1220,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":6,"y":21,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1221,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":7,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1222,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":4,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1223,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":5,"y":19,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1224,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":5,"y":20,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1225,"turn":313,"kind":"plot_owner_change","type_id":2,"player":0,"x":5,"y":19,"text":"","color":2,"controller":"human","source":"replay"}
+{"seq":1226,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":5,"y":19,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1227,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":5,"y":20,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1228,"turn":313,"kind":"plot_owner_change","type_id":2,"player":-1,"x":6,"y":19,"text":"","color":2,"controller":"engine","source":"replay"}
+{"seq":1229,"turn":314,"kind":"major_event","type_id":0,"player":0,"x":25,"y":9,"text":"Yahuis completes Broadway","color":34,"controller":"human","source":"replay"}
+{"seq":1230,"turn":314,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I has made peace with Yahuis!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1231,"turn":314,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1232,"turn":314,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1233,"turn":314,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1234,"turn":314,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Darius I!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1235,"turn":314,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I declares war on Zara Yaqob!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1236,"turn":314,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I declares war on Alexander!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1237,"turn":314,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I has capitulated and is now a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":1238,"turn":314,"kind":"major_event","type_id":0,"player":0,"x":-2147483647,"y":-2147483647,"text":"The Chinese Empire has announced the first annual Earth Day, crusading for the cause of Environmentalism.","color":36,"controller":"human","source":"replay"}
+{"seq":1239,"turn":314,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar adopts <color=102,229,255,255>Environmentalism</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":1240,"turn":314,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar adopts <color=102,229,255,255>Environmentalism</color>!","color":2,"controller":"gpt","source":"replay"}
+{"seq":1241,"turn":314,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Yahuis!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1242,"turn":314,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has made peace with Alexander!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1243,"turn":314,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has made peace with Alexander!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1244,"turn":314,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I has made peace with Alexander!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1245,"turn":314,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Alexander!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1246,"turn":314,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Alexander!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1247,"turn":314,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander declares war on Zara Yaqob!","color":38,"controller":"gpt","source":"replay"}
+{"seq":1248,"turn":314,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has capitulated and is now a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":1249,"turn":314,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis has made peace with Zara Yaqob!","color":36,"controller":"human","source":"replay"}
+{"seq":1250,"turn":314,"kind":"major_event","type_id":0,"player":1,"x":-1,"y":-1,"text":"Augustus Caesar has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1251,"turn":314,"kind":"major_event","type_id":0,"player":3,"x":-1,"y":-1,"text":"Ragnar has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1252,"turn":314,"kind":"major_event","type_id":0,"player":4,"x":-1,"y":-1,"text":"Darius I has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1253,"turn":314,"kind":"major_event","type_id":0,"player":6,"x":-1,"y":-1,"text":"Isabella has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1254,"turn":314,"kind":"major_event","type_id":0,"player":7,"x":-1,"y":-1,"text":"Willem van Oranje has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1255,"turn":314,"kind":"major_event","type_id":0,"player":8,"x":-1,"y":-1,"text":"Alexander has made peace with Zara Yaqob!","color":36,"controller":"gpt","source":"replay"}
+{"seq":1256,"turn":314,"kind":"major_event","type_id":0,"player":2,"x":-1,"y":-1,"text":"Zara Yaqob has capitulated and is now a vassal state of Yahuis","color":36,"controller":"gpt","source":"replay"}
+{"seq":1257,"turn":315,"kind":"major_event","type_id":0,"player":7,"x":18,"y":19,"text":"Charles Augustin de Coulomb (Great Engineer) has been born in Utrecht (Willem van Oranje)!","color":33,"controller":"gpt","source":"replay"}
+{"seq":1258,"turn":315,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Yahuis has won a Conquest Victory!!!","color":36,"controller":"human","source":"replay"}
+{"seq":1259,"turn":315,"kind":"major_event","type_id":0,"player":0,"x":-1,"y":-1,"text":"Time spent: 1 hours, 48 minutes","color":2,"controller":"human","source":"replay"}

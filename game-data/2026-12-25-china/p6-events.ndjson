@@ -1,0 +1,652 @@
+{"note":"CIVAI controls this civilization's turn and its diplomacy.","turn":264,"kind":"engine_control","time":"21:49:53","year":1984}
+{"reasons":["turn"],"turn":264,"kind":"claude_wake","time":"21:49:53","year":1984}
+{"kind":"city_founded","name":"Beijing","time":"21:50:09","y":14,"turn":264,"year":1984,"owner":"an unknown civilization","x":27}
+{"reasons":["turn"],"turn":265,"kind":"claude_wake","time":"21:52:49","year":1985}
+{"turn":265,"kind":"my_turn_begins","time":"21:52:49","year":1985}
+{"gate":true,"kind":"player_turn_begins","year":1986,"time":"21:52:49","turn":266}
+{"kind":"city_founded","name":"Kyoto","time":"21:53:15","y":18,"turn":265,"year":1985,"owner":"an unknown civilization","x":24}
+{"turn":265,"kind":"first_contact","time":"21:53:16","with":["Yahuis (China)"],"year":1985}
+{"kind":"city_founded","name":"Madrid","time":"21:53:16","y":9,"turn":265,"year":1985,"owner":"Isabella (Spain)","x":25}
+{"kind":"city_founded","name":"Aksum","time":"21:53:23","y":7,"turn":265,"year":1985,"owner":"an unknown civilization","x":6}
+{"turn":265,"kind":"claude_ready","time":"21:53:24","by":"claude","year":1985}
+{"kind":"city_founded","name":"Persepolis","time":"21:53:25","y":15,"turn":265,"year":1985,"owner":"an unknown civilization","x":8}
+{"kind":"city_founded","name":"Amsterdam","time":"21:53:26","y":18,"turn":265,"year":1985,"owner":"an unknown civilization","x":21}
+{"kind":"city_founded","name":"Rome","time":"21:53:38","y":15,"turn":265,"year":1985,"owner":"an unknown civilization","x":19}
+{"kind":"city_founded","name":"Nidaros","time":"21:53:57","y":10,"turn":265,"year":1985,"owner":"an unknown civilization","x":19}
+{"reasons":["turn"],"turn":266,"kind":"claude_wake","time":"21:54:03","year":1986}
+{"gate":true,"kind":"player_turn_begins","year":1987,"time":"21:54:03","turn":267}
+{"turn":266,"kind":"my_turn_begins","time":"21:54:03","year":1986}
+{"kind":"improvement_built","time":"21:54:03","improvement":"Pasture","turn":266,"year":1986,"y":9,"x":24}
+{"kind":"improvement_built","time":"21:54:03","improvement":"Farm","turn":266,"year":1986,"y":10,"x":25}
+{"kind":"city_founded","name":"Athens","time":"21:54:03","y":15,"turn":266,"year":1986,"owner":"an unknown civilization","x":5}
+{"kind":"city_founded","name":"Sparta","time":"21:54:03","y":12,"turn":266,"year":1986,"owner":"an unknown civilization","x":7}
+{"turn":266,"kind":"first_contact","time":"21:54:10","with":["Ragnar (Vikings)"],"year":1986}
+{"turn":266,"kind":"first_contact","time":"21:54:10","with":["Augustus Caesar (Rome)"],"year":1986}
+{"turn":266,"kind":"claude_ready","time":"21:54:10","by":"claude","year":1986}
+{"turn":266,"kind":"first_contact","time":"21:54:13","with":["Willem van Oranje (Netherlands)"],"year":1986}
+{"kind":"city_founded","name":"Corinth","time":"21:54:20","y":12,"turn":266,"year":1986,"owner":"an unknown civilization","x":4}
+{"kind":"city_founded","name":"Shanghai","time":"21:54:35","y":17,"turn":266,"year":1986,"owner":"Yahuis (China)","x":28}
+{"reasons":["turn"],"turn":267,"kind":"claude_wake","time":"21:54:49","year":1987}
+{"turn":267,"kind":"my_turn_begins","time":"21:54:49","year":1987}
+{"city":"Madrid","kind":"borders_expanded","year":1987,"time":"21:54:49","turn":267}
+{"city":"Madrid","kind":"unit_built","time":"21:54:49","turn":267,"year":1987,"id":98304,"unit":"UNIT_WORKER"}
+{"gate":true,"kind":"player_turn_begins","year":1988,"time":"21:54:50","turn":268}
+{"kind":"city_founded","name":"Barcelona","time":"21:54:59","y":10,"turn":267,"year":1987,"owner":"Isabella (Spain)","x":22}
+{"turn":267,"kind":"first_contact","time":"21:54:59","with":["Tokugawa (Japan)"],"year":1987}
+{"their_number":2,"kind":"deal_offered","give":["open borders"],"turn":267,"get":["open borders"],"to":"Augustus Caesar (Rome)","time":"21:55:00","year":1987}
+{"their_number":2,"kind":"deal_offered","give":["open borders"],"turn":267,"get":["open borders"],"to":"Willem van Oranje (Netherlands)","time":"21:55:00","year":1987}
+{"turn":267,"kind":"claude_ready","time":"21:55:03","by":"claude","year":1987}
+{"kind":"city_founded","name":"Gondar","time":"21:55:08","y":8,"turn":267,"year":1987,"owner":"an unknown civilization","x":9}
+{"kind":"city_founded","name":"Guangzhou","time":"21:55:09","y":11,"turn":267,"year":1987,"owner":"Yahuis (China)","x":28}
+{"kind":"city_founded","name":"Uppsala","time":"21:55:12","y":10,"turn":267,"year":1987,"owner":"Ragnar (Vikings)","x":15}
+{"kind":"city_founded","name":"Antium","time":"21:55:25","y":15,"turn":267,"year":1987,"owner":"Augustus Caesar (Rome)","x":22}
+{"kind":"city_founded","name":"Cumae","time":"21:55:25","y":15,"turn":267,"year":1987,"owner":"Augustus Caesar (Rome)","x":16}
+{"kind":"proposal","text":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"21:55:26","turn":267,"year":1987,"answer":"civ answer 1 yes|no (open until the end of next turn)","id":1}
+{"reasons":["turn"],"turn":268,"kind":"claude_wake","time":"21:55:47","year":1988}
+{"turn":268,"kind":"my_turn_begins","time":"21:55:47","year":1988}
+{"city":"Madrid","kind":"unit_built","time":"21:55:47","turn":268,"year":1988,"id":106497,"unit":"UNIT_WORKBOAT"}
+{"gate":true,"kind":"player_turn_begins","year":1989,"time":"21:55:47","turn":269}
+{"kind":"improvement_built","time":"21:55:48","improvement":"Farm","turn":268,"year":1988,"y":10,"x":26}
+{"kind":"improvement_built","time":"21:55:48","improvement":"Mine","turn":268,"year":1988,"y":8,"x":25}
+{"kind":"proposal","text":"Tokugawa (Japan) offers a deal: you get open borders; they get open borders","time":"21:55:56","turn":268,"year":1988,"answer":"civ answer 2 yes|no (open until the end of next turn)","id":2}
+{"kind":"city_founded","name":"Haithabu","time":"21:55:59","y":6,"turn":268,"year":1988,"owner":"Ragnar (Vikings)","x":19}
+{"kind":"deal_done","their_proposal":1,"turn":268,"time":"21:56:08","year":1988,"got":["open borders"],"with":"Augustus Caesar (Rome)","gave":["open borders"]}
+{"what":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"21:56:08","kind":"proposal_answered","id":1,"turn":268,"result":["deal made"],"year":1988,"answer":"yes","why":null}
+{"kind":"improvement_built","time":"21:56:08","improvement":"Fishing Boats","turn":268,"year":1988,"y":8,"x":26}
+{"turn":268,"kind":"claude_ready","time":"21:56:13","by":"claude","year":1988}
+{"by":"Augustus Caesar (Rome)","time":"21:56:14","kind":"deal_declined","id":2,"turn":268,"year":1988,"got":["open borders"],"with":"Augustus Caesar (Rome)","why":null,"gave":["open borders"]}
+{"kind":"city_founded","name":"Utrecht","time":"21:56:25","y":19,"turn":268,"year":1988,"owner":"Willem van Oranje (Netherlands)","x":18}
+{"by":"Willem van Oranje (Netherlands)","time":"21:56:26","kind":"deal_done","id":2,"turn":268,"year":1988,"got":["open borders"],"with":"Willem van Oranje (Netherlands)","why":null,"gave":["open borders"]}
+{"reasons":["turn"],"turn":269,"kind":"claude_wake","time":"21:56:27","year":1989}
+{"gate":true,"kind":"player_turn_begins","year":1990,"time":"21:56:27","turn":270}
+{"turn":269,"kind":"my_turn_begins","time":"21:56:27","year":1989}
+{"city":"Madrid","kind":"unit_built","time":"21:56:27","turn":269,"year":1989,"id":114689,"unit":"UNIT_WORKBOAT"}
+{"kind":"deal_done","their_proposal":2,"turn":269,"time":"21:56:55","year":1989,"got":["open borders"],"with":"Tokugawa (Japan)","gave":["open borders"]}
+{"what":"Tokugawa (Japan) offers a deal: you get open borders; they get open borders","time":"21:56:55","kind":"proposal_answered","id":2,"turn":269,"result":["deal made"],"year":1989,"answer":"yes","why":null}
+{"kind":"deal_offered","give":["open borders"],"turn":269,"get":["open borders"],"to":"Yahuis (China)","time":"21:56:55","year":1989,"id":1}
+{"turn":269,"kind":"claude_ready","time":"21:56:55","by":"claude","year":1989}
+{"kind":"unit_arrived","time":"21:56:55","turn":269,"year":1989,"y":15,"x":20,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:56:55","turn":269,"year":1989,"y":12,"x":24,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:56:55","turn":269,"year":1989,"y":9,"x":25,"id":40964,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"21:56:55","turn":269,"year":1989,"y":9,"x":25,"id":24578,"unit":"UNIT_SETTLER"}
+{"kind":"deal_declined","year":1989,"by":"Yahuis (China)","turn":269,"time":"21:56:58","id":1}
+{"reasons":["turn"],"turn":270,"kind":"claude_wake","time":"21:57:08","year":1990}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_HINDUISM","time":"21:57:08","by":"Ragnar (Vikings)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_BUDDHISM","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_CONFUCIANISM","time":"21:57:08","by":"Tokugawa (Japan)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_TAOISM","time":"21:57:08","by":"an unknown civilization"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_JUDAISM","time":"21:57:08","by":"Augustus Caesar (Rome)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_CHRISTIANITY","time":"21:57:08","by":"Isabella (Spain)"}
+{"kind":"religion_founded","turn":269,"year":1989,"religion":"RELIGION_ISLAM","time":"21:57:08","by":"an unknown civilization"}
+{"turn":270,"kind":"my_turn_begins","time":"21:57:08","year":1990}
+{"city":"Madrid","kind":"unit_built","time":"21:57:08","turn":270,"year":1990,"id":122891,"unit":"UNIT_GALLEON"}
+{"city":"Barcelona","kind":"borders_expanded","year":1990,"time":"21:57:08","turn":270}
+{"city":"Barcelona","kind":"unit_built","time":"21:57:08","turn":270,"year":1990,"id":131084,"unit":"UNIT_WORKER"}
+{"gate":true,"kind":"player_turn_begins","year":1991,"time":"21:57:08","turn":271}
+{"kind":"improvement_built","time":"21:57:08","improvement":"Mine","turn":270,"year":1990,"y":11,"x":23}
+{"kind":"improvement_built","time":"21:57:19","improvement":"Fishing Boats","turn":270,"year":1990,"y":8,"x":23}
+{"kind":"city_founded","name":"Pasargadae","time":"21:57:21","y":19,"turn":270,"year":1990,"owner":"an unknown civilization","x":15}
+{"turn":270,"kind":"claude_ready","time":"21:57:26","by":"claude","year":1990}
+{"kind":"unit_arrived","time":"21:57:26","turn":270,"year":1990,"y":5,"x":29,"id":122891,"unit":"UNIT_GALLEON"}
+{"reasons":["turn"],"turn":271,"kind":"claude_wake","time":"21:57:34","year":1991}
+{"gate":true,"kind":"player_turn_begins","year":1992,"time":"21:57:34","turn":272}
+{"turn":271,"kind":"my_turn_begins","time":"21:57:34","year":1991}
+{"building":"BUILDING_BARRACKS","city":"Madrid","kind":"building_built","time":"21:57:34","turn":271,"year":1991,"owner":"Isabella (Spain)"}
+{"building":"BUILDING_BARRACKS","city":"Barcelona","kind":"building_built","time":"21:57:34","turn":271,"year":1991,"owner":"Isabella (Spain)"}
+{"kind":"improvement_built","time":"21:57:34","improvement":"Farm","turn":271,"year":1991,"y":11,"x":22}
+{"kind":"improvement_built","time":"21:57:34","improvement":"Windmill","turn":271,"year":1991,"y":10,"x":23}
+{"turn":271,"kind":"first_contact","time":"21:57:44","with":["Darius I (Persia)"],"year":1991}
+{"turn":271,"kind":"claude_ready","time":"21:57:51","by":"claude","year":1991}
+{"kind":"unit_arrived","time":"21:57:51","turn":271,"year":1991,"y":16,"x":16,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:57:51","turn":271,"year":1991,"y":5,"x":30,"id":122891,"unit":"UNIT_GALLEON"}
+{"reasons":["turn"],"turn":272,"kind":"claude_wake","time":"21:58:39","year":1992}
+{"turn":272,"kind":"my_turn_begins","time":"21:58:39","year":1992}
+{"city":"Barcelona","kind":"unit_built","time":"21:58:39","turn":272,"year":1992,"id":139265,"unit":"UNIT_WORKBOAT"}
+{"gate":true,"kind":"player_turn_begins","year":1993,"time":"21:58:39","turn":273}
+{"kind":"city_founded","name":"The Hague","time":"21:58:47","y":20,"turn":272,"year":1992,"owner":"Willem van Oranje (Netherlands)","x":27}
+{"kind":"city_founded","name":"Seville","time":"21:58:48","y":3,"turn":272,"year":1992,"owner":"Isabella (Spain)","x":31}
+{"their_number":5,"kind":"deal_offered","give":["open borders"],"turn":272,"get":["open borders"],"to":"Darius I (Persia)","time":"21:58:49","year":1992}
+{"kind":"proposal","text":"Darius I (Persia) offers a deal: you get open borders; they get open borders","time":"21:58:51","turn":272,"year":1992,"answer":"civ answer 3 yes|no (open until the end of next turn)","id":3}
+{"turn":272,"kind":"claude_ready","time":"21:58:52","by":"claude","year":1992}
+{"kind":"unit_arrived","time":"21:58:52","turn":272,"year":1992,"y":11,"x":21,"id":131084,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"21:58:52","turn":272,"year":1992,"y":15,"x":16,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:58:52","turn":272,"year":1992,"y":17,"x":23,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"21:58:52","turn":272,"year":1992,"y":3,"x":31,"id":40964,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"reasons":["turn"],"turn":273,"kind":"claude_wake","time":"21:59:18","year":1993}
+{"turn":273,"kind":"my_turn_begins","time":"21:59:18","year":1993}
+{"city":"Seville","kind":"borders_expanded","year":1993,"time":"21:59:18","turn":273}
+{"city":"Seville","kind":"city_queue_done","time":"21:59:18","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":273,"year":1993}
+{"gate":true,"kind":"player_turn_begins","year":1994,"time":"21:59:18","turn":274}
+{"kind":"improvement_built","time":"21:59:19","improvement":"Mine","turn":273,"year":1993,"y":10,"x":23}
+{"kind":"improvement_built","time":"21:59:19","improvement":"Plantation","turn":273,"year":1993,"y":7,"x":25}
+{"by":"Darius I (Persia)","time":"21:59:37","kind":"deal_done","id":5,"turn":273,"year":1993,"got":["open borders"],"with":"Darius I (Persia)","why":null,"gave":["open borders"]}
+{"turn":273,"kind":"first_contact","time":"21:59:57","with":["Alexander (Greece)"],"year":1993}
+{"what":"Darius I (Persia) offers a deal: you get open borders; they get open borders","time":"22:00:09","kind":"proposal_answered","id":3,"turn":273,"result":[],"year":1993,"answer":"no","why":null}
+{"turn":273,"kind":"claude_ready","time":"22:00:09","by":"claude","year":1993}
+{"kind":"unit_arrived","time":"22:00:09","turn":273,"year":1993,"y":14,"x":16,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:00:09","turn":273,"year":1993,"y":19,"x":25,"id":90122,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":274,"kind":"claude_wake","time":"22:00:09","year":1994}
+{"turn":274,"kind":"my_turn_begins","time":"22:00:09","year":1994}
+{"city":"Madrid","kind":"great_person","time":"22:00:09","turn":274,"year":1994,"id":147458,"unit":"UNIT_ENGINEER"}
+{"kind":"unit_waiting","time":"22:00:09","note":"waits for your orders (civ actions 147458); civ release 147458 hands it to the built-in AI","turn":274,"year":1994,"y":9,"x":25,"id":147458,"unit":"UNIT_ENGINEER"}
+{"gate":true,"kind":"player_turn_begins","year":1995,"time":"22:00:09","turn":275}
+{"kind":"improvement_built","time":"22:00:09","improvement":"Plantation","turn":274,"year":1994,"y":12,"x":22}
+{"kind":"improvement_built","time":"22:00:09","improvement":"Mine","turn":274,"year":1994,"y":4,"x":32}
+{"their_number":6,"kind":"deal_offered","give":["open borders"],"turn":274,"get":["open borders"],"to":"Alexander (Greece)","time":"22:00:16","year":1994}
+{"turn":274,"kind":"claude_ready","time":"22:00:22","by":"claude","year":1994}
+{"kind":"unit_arrived","time":"22:00:22","turn":274,"year":1994,"y":13,"x":15,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:00:22","turn":274,"year":1994,"y":20,"x":26,"id":90122,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":275,"kind":"claude_wake","time":"22:00:46","year":1995}
+{"turn":275,"kind":"my_turn_begins","time":"22:00:46","year":1995}
+{"city":"Seville","kind":"unit_built","time":"22:00:46","turn":275,"year":1995,"id":155661,"unit":"UNIT_WORKBOAT"}
+{"city":"Seville","kind":"city_queue_done","time":"22:00:46","note":"The production queue is empty. Choose the next build or explicitly delegate production.","turn":275,"year":1995}
+{"gate":true,"kind":"player_turn_begins","year":1996,"time":"22:00:46","turn":276}
+{"kind":"city_founded","name":"Lalibela","time":"22:00:55","y":4,"turn":275,"year":1995,"owner":"an unknown civilization","x":7}
+{"turn":275,"kind":"claude_ready","time":"22:00:55","by":"claude","year":1995}
+{"kind":"unit_arrived","time":"22:00:55","turn":275,"year":1995,"y":1,"x":32,"id":155661,"unit":"UNIT_WORKBOAT"}
+{"kind":"unit_arrived","time":"22:00:55","turn":275,"year":1995,"y":8,"x":24,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:00:55","turn":275,"year":1995,"y":13,"x":16,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:00:55","turn":275,"year":1995,"y":20,"x":27,"id":90122,"unit":"UNIT_EXPLORER"}
+{"by":"Alexander (Greece)","time":"22:01:32","kind":"deal_done","id":6,"turn":275,"year":1995,"got":["open borders"],"with":"Alexander (Greece)","why":null,"gave":["open borders"]}
+{"reasons":["turn"],"turn":276,"kind":"claude_wake","time":"22:01:39","year":1996}
+{"gate":true,"kind":"player_turn_begins","year":1997,"time":"22:01:39","turn":277}
+{"turn":276,"kind":"my_turn_begins","time":"22:01:39","year":1996}
+{"city":"Barcelona","kind":"borders_expanded","year":1996,"time":"22:01:39","turn":276}
+{"kind":"improvement_built","time":"22:01:39","improvement":"Well","turn":276,"year":1996,"y":11,"x":21}
+{"kind":"improvement_built","time":"22:01:39","improvement":"Watermill","turn":276,"year":1996,"y":11,"x":22}
+{"kind":"improvement_built","time":"22:01:47","improvement":"Fishing Boats","turn":276,"year":1996,"y":3,"x":33}
+{"kind":"improvement_built","time":"22:01:47","improvement":"Whaling Boats","turn":276,"year":1996,"y":1,"x":32}
+{"turn":276,"kind":"claude_ready","time":"22:01:48","by":"claude","year":1996}
+{"kind":"unit_arrived","time":"22:01:48","turn":276,"year":1996,"y":11,"x":21,"id":98304,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:01:48","turn":276,"year":1996,"y":4,"x":30,"id":65543,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:01:48","turn":276,"year":1996,"y":20,"x":26,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:01:48","turn":276,"year":1996,"y":9,"x":25,"id":122891,"unit":"UNIT_GALLEON"}
+{"reasons":["turn"],"turn":277,"kind":"claude_wake","time":"22:02:02","year":1997}
+{"turn":277,"kind":"my_turn_begins","time":"22:02:02","year":1997}
+{"city":"Madrid","kind":"unit_built","time":"22:02:02","turn":277,"year":1997,"id":163853,"unit":"UNIT_SETTLER"}
+{"kind":"unit_waiting","time":"22:02:02","note":"waits for your orders (civ actions 163853); civ release 163853 hands it to the built-in AI","turn":277,"year":1997,"y":9,"x":25,"id":163853,"unit":"UNIT_SETTLER"}
+{"gate":true,"kind":"player_turn_begins","year":1998,"time":"22:02:02","turn":278}
+{"kind":"improvement_built","time":"22:02:02","improvement":"Workshop","turn":277,"year":1997,"y":8,"x":24}
+{"turn":277,"kind":"claude_ready","time":"22:02:15","by":"claude","year":1997}
+{"kind":"unit_arrived","time":"22:02:15","turn":277,"year":1997,"y":7,"x":27,"id":122891,"unit":"UNIT_GALLEON"}
+{"kind":"unit_arrived","time":"22:02:15","turn":277,"year":1997,"y":16,"x":18,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:02:15","turn":277,"year":1997,"y":19,"x":25,"id":90122,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":278,"kind":"claude_wake","time":"22:02:57","year":1998}
+{"turn":278,"kind":"my_turn_begins","time":"22:02:57","year":1998}
+{"city":"Madrid","kind":"borders_expanded","year":1998,"time":"22:02:57","turn":278}
+{"gate":true,"kind":"player_turn_begins","year":1999,"time":"22:02:57","turn":279}
+{"kind":"improvement_built","time":"22:02:57","improvement":"Mine","turn":278,"year":1998,"y":4,"x":30}
+{"kind":"city_founded","name":"Nanjing","time":"22:03:04","y":14,"turn":278,"year":1998,"owner":"Yahuis (China)","x":31}
+{"turn":278,"kind":"claude_ready","time":"22:03:08","by":"claude","year":1998}
+{"kind":"unit_arrived","time":"22:03:08","turn":278,"year":1998,"y":13,"x":19,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:03:08","turn":278,"year":1998,"y":18,"x":24,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"war_declared","time":"22:03:18","against":"Tokugawa","turn":278,"year":1998,"team":"Willem van Oranje"}
+{"kind":"city_changed_hands","from":"Tokugawa (Japan)","name":"Kyoto","turn":278,"conquest":1,"time":"22:03:18","to":"Willem van Oranje (Netherlands)","year":1998,"y":18,"x":24}
+{"reasons":["turn"],"turn":279,"kind":"claude_wake","time":"22:03:41","year":1999}
+{"gate":true,"kind":"player_turn_begins","year":2000,"time":"22:03:41","turn":280}
+{"turn":279,"kind":"my_turn_begins","time":"22:03:41","year":1999}
+{"city":"Barcelona","kind":"unit_built","time":"22:03:41","turn":279,"year":1999,"id":172033,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"improvement_built","time":"22:03:42","improvement":"Mine","turn":279,"year":1999,"y":9,"x":23}
+{"kind":"improvement_built","time":"22:03:42","improvement":"Farm","turn":279,"year":1999,"y":8,"x":24}
+{"kind":"city_founded","name":"Cordoba","time":"22:03:54","y":7,"turn":279,"year":1999,"owner":"Isabella (Spain)","x":28}
+{"turn":279,"kind":"claude_ready","time":"22:04:00","by":"claude","year":1999}
+{"kind":"unit_arrived","time":"22:04:00","turn":279,"year":1999,"y":19,"x":22,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:04:00","turn":279,"year":1999,"y":11,"x":21,"id":172033,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"unit_arrived","time":"22:04:00","turn":279,"year":1999,"y":10,"x":22,"id":122891,"unit":"UNIT_GALLEON"}
+{"reasons":["turn"],"turn":280,"kind":"claude_wake","time":"22:04:27","year":2000}
+{"gate":true,"kind":"player_turn_begins","year":2001,"time":"22:04:27","turn":281}
+{"turn":280,"kind":"my_turn_begins","time":"22:04:27","year":2000}
+{"city":"Madrid","kind":"unit_built","time":"22:04:27","turn":280,"year":2000,"id":180237,"unit":"UNIT_MODERN_ARMOR"}
+{"city":"Seville","kind":"unit_built","time":"22:04:27","turn":280,"year":2000,"id":188418,"unit":"UNIT_TRANSPORT"}
+{"kind":"war_declared","time":"22:04:38","against":"Willem van Oranje","turn":280,"year":2000,"team":"Augustus Caesar"}
+{"turn":280,"kind":"claude_ready","time":"22:04:41","by":"claude","year":2000}
+{"kind":"unit_arrived","time":"22:04:41","turn":280,"year":2000,"y":3,"x":30,"id":65543,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:04:41","turn":280,"year":2000,"y":13,"x":16,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:04:41","turn":280,"year":2000,"y":19,"x":20,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:04:41","turn":280,"year":2000,"y":10,"x":22,"id":172033,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"unit_arrived","time":"22:04:41","turn":280,"year":2000,"y":10,"x":22,"id":180237,"unit":"UNIT_MODERN_ARMOR"}
+{"reasons":["turn"],"turn":281,"kind":"claude_wake","time":"22:11:04","year":2001}
+{"turn":281,"kind":"my_turn_begins","time":"22:11:04","year":2001}
+{"gate":true,"kind":"player_turn_begins","year":2002,"time":"22:11:04","turn":282}
+{"kind":"improvement_built","time":"22:11:04","improvement":"Windmill","turn":281,"year":2001,"y":9,"x":23}
+{"kind":"improvement_built","time":"22:11:04","improvement":"Workshop","turn":281,"year":2001,"y":8,"x":24}
+{"kind":"war_declared","time":"22:11:21","against":"Isabella","turn":281,"year":2001,"team":"Ragnar"}
+{"kind":"message_from_leader","from":"Willem van Oranje (Netherlands)","text":"Augustus has committed his main army to an invasion of Amsterdam. Will you attack Rome from the south now while I destroy his field army?","time":"22:11:23","private":true,"turn":281,"year":2001}
+{"kind":"combat","winner":"Isabella (Spain)","year":2001,"loser":"Ragnar (Vikings)","turn":281,"time":"22:11:27","x":21,"y":11,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"war_declared","time":"22:11:30","against":"Isabella","turn":281,"year":2001,"team":"Yahuis"}
+{"kind":"combat","winner":"Yahuis (China)","year":2001,"loser":"Isabella (Spain)","turn":281,"time":"22:11:32","x":26,"y":9,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_WORKER"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2001,"loser":"Ragnar (Vikings)","turn":281,"time":"22:11:33","x":21,"y":11,"winner_unit":"UNIT_MECHANIZED_INFANTRY","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Ragnar (Vikings)","year":2001,"loser":"Isabella (Spain)","turn":281,"time":"22:11:33","x":22,"y":10,"winner_unit":"UNIT_TANK","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Ragnar (Vikings)","year":2001,"loser":"Isabella (Spain)","turn":281,"time":"22:11:33","x":22,"y":10,"winner_unit":"UNIT_TANK","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Ragnar (Vikings)","year":2001,"loser":"Isabella (Spain)","turn":281,"time":"22:11:33","x":22,"y":10,"winner_unit":"UNIT_TANK","loser_unit":"UNIT_MODERN_ARMOR"}
+{"kind":"improvement_built","time":"22:11:33","improvement":"City Ruins","turn":281,"year":2001,"y":10,"x":22}
+{"kind":"city_changed_hands","from":"Isabella (Spain)","name":"Barcelona","turn":281,"conquest":1,"time":"22:11:33","to":"Ragnar (Vikings)","year":2001,"y":10,"x":22}
+{"their_number":8,"kind":"deal_offered","give":["peace","100 gold"],"turn":281,"get":["peace"],"to":"Ragnar (Vikings)","time":"22:11:40","year":2001}
+{"kind":"deal_offered","give":["surrender"],"turn":281,"get":[],"to":"Yahuis (China)","time":"22:11:48","year":2001,"id":2}
+{"turn":281,"kind":"claude_ready","time":"22:11:49","by":"claude","year":2001}
+{"kind":"unit_arrived","time":"22:11:49","turn":281,"year":2001,"y":19,"x":18,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:11:49","turn":281,"year":2001,"y":13,"x":15,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"deal_declined","year":2001,"by":"Yahuis (China)","turn":281,"time":"22:12:17","id":2}
+{"kind":"combat","winner":"Yahuis (China)","year":2001,"loser":"Isabella (Spain)","turn":281,"time":"22:13:49","x":25,"y":9,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"improvement_built","time":"22:13:49","improvement":"City Ruins","turn":281,"year":2001,"y":9,"x":25}
+{"kind":"city_changed_hands","from":"Isabella (Spain)","name":"Madrid","turn":281,"conquest":1,"time":"22:13:49","to":"Yahuis (China)","year":2001,"y":9,"x":25}
+{"kind":"live_reply","turn":281,"decision":"counter","time":"22:14:31","to":0,"year":2001,"id":7}
+{"kind":"improvement_built","time":"22:14:38","improvement":"City Ruins","turn":281,"year":2001,"y":7,"x":28}
+{"kind":"city_changed_hands","from":"Isabella (Spain)","name":"Cordoba","turn":281,"conquest":1,"time":"22:14:38","to":"Yahuis (China)","year":2001,"y":7,"x":28}
+{"kind":"live_reply","turn":281,"decision":"counter","time":"22:15:08","to":0,"year":2001,"id":8}
+{"kind":"peace_made","time":"22:15:26","against":"Isabella","turn":281,"year":2001,"team":"Yahuis"}
+{"kind":"peace_made","time":"22:15:26","against":"Ragnar","turn":281,"year":2001,"team":"Isabella"}
+{"kind":"submission","time":"22:15:26","treaty":"surrender","turn":281,"master":0,"year":2001,"subject":6}
+{"kind":"deal_done","time":"22:15:26","turn":281,"live":8,"year":2001,"got":[],"with":"Yahuis (China)","gave":["surrender"]}
+{"reasons":["turn"],"turn":282,"kind":"claude_wake","time":"22:15:51","year":2002}
+{"gate":true,"kind":"player_turn_begins","year":2003,"time":"22:15:51","turn":283}
+{"turn":282,"kind":"my_turn_begins","time":"22:15:51","year":2002}
+{"kind":"improvement_built","time":"22:15:51","improvement":"Workshop","turn":282,"year":2002,"y":3,"x":30}
+{"kind":"deal_offered","give":["90 gold"],"turn":282,"get":["Genetics"],"to":"Yahuis (China)","time":"22:16:10","year":2002,"id":3}
+{"by":"Ragnar (Vikings)","time":"22:16:12","kind":"deal_declined","id":8,"turn":282,"year":2002,"got":["peace"],"with":"Ragnar (Vikings)","why":null,"gave":["peace","100 gold"]}
+{"turn":282,"kind":"claude_ready","time":"22:16:13","by":"claude","year":2002}
+{"kind":"unit_arrived","time":"22:16:13","turn":282,"year":2002,"y":7,"x":25,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:16:13","turn":282,"year":2002,"y":7,"x":25,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:16:13","turn":282,"year":2002,"y":7,"x":25,"id":131084,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:16:13","turn":282,"year":2002,"y":18,"x":18,"id":90122,"unit":"UNIT_EXPLORER"}
+{"turn":282,"kind":"tech_learned","time":"22:16:15","tech":"TECH_GENETICS","year":2002}
+{"kind":"deal_done","time":"22:16:15","turn":282,"year":2002,"got":["Genetics"],"with":"Yahuis (China)","id":3,"gave":["90 gold"]}
+{"kind":"live_reply","turn":282,"decision":"counter","time":"22:17:00","to":0,"year":2002,"id":9}
+{"kind":"deal_done","time":"22:17:10","turn":282,"live":9,"year":2002,"got":["Oil"],"with":"Yahuis (China)","gave":["10 gold"]}
+{"reasons":["turn"],"turn":283,"kind":"claude_wake","time":"22:17:12","year":2003}
+{"turn":283,"kind":"my_turn_begins","time":"22:17:12","year":2003}
+{"gate":true,"kind":"player_turn_begins","year":2004,"time":"22:17:13","turn":284}
+{"turn":283,"kind":"claude_ready","time":"22:17:43","by":"claude","year":2003}
+{"kind":"unit_arrived","time":"22:17:43","turn":283,"year":2003,"y":15,"x":22,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:17:43","turn":283,"year":2003,"y":18,"x":21,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:17:43","turn":283,"year":2003,"y":6,"x":25,"id":188418,"unit":"UNIT_TRANSPORT"}
+{"reasons":["turn"],"turn":284,"kind":"claude_wake","time":"22:17:57","year":2004}
+{"gate":true,"kind":"player_turn_begins","year":2005,"time":"22:17:57","turn":285}
+{"turn":284,"kind":"my_turn_begins","time":"22:17:57","year":2004}
+{"city":"Seville","kind":"unit_built","time":"22:17:57","turn":284,"year":2004,"id":196611,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"turn":284,"kind":"claude_ready","time":"22:18:30","by":"claude","year":2004}
+{"kind":"unit_arrived","time":"22:18:30","turn":284,"year":2004,"y":16,"x":22,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:18:30","turn":284,"year":2004,"y":19,"x":18,"id":90122,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":285,"kind":"claude_wake","time":"22:18:39","year":2005}
+{"gate":true,"kind":"player_turn_begins","year":2006,"time":"22:18:39","turn":286}
+{"turn":285,"kind":"my_turn_begins","time":"22:18:39","year":2005}
+{"kind":"improvement_built","time":"22:18:39","improvement":"Farm","turn":285,"year":2005,"y":3,"x":32}
+{"kind":"war_declared","time":"22:19:11","against":"Augustus Caesar","turn":285,"year":2005,"team":"Ragnar"}
+{"their_number":5,"kind":"deal_offered","give":["Genetics"],"turn":285,"get":["Stealth"],"to":"Augustus Caesar (Rome)","time":"22:19:17","year":2005}
+{"turn":285,"kind":"claude_ready","time":"22:19:20","by":"claude","year":2005}
+{"kind":"unit_done","time":"22:19:21","turn":285,"year":2005,"y":7,"x":25,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:19:21","turn":285,"year":2005,"y":7,"x":25,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:19:21","turn":285,"year":2005,"y":18,"x":18,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:19:21","turn":285,"year":2005,"y":18,"x":24,"id":81929,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":286,"kind":"claude_wake","time":"22:20:30","year":2006}
+{"gate":true,"kind":"player_turn_begins","year":2007,"time":"22:20:30","turn":287}
+{"turn":286,"kind":"my_turn_begins","time":"22:20:30","year":2006}
+{"city":"Seville","kind":"borders_expanded","year":2006,"time":"22:20:30","turn":286}
+{"city":"Seville","kind":"unit_built","time":"22:20:30","turn":286,"year":2006,"id":204811,"unit":"UNIT_DESTROYER"}
+{"turn":286,"kind":"first_contact","time":"22:20:53","with":["Zara Yaqob (Ethiopia)"],"year":2006}
+{"kind":"city_changed_hands","from":"Augustus Caesar (Rome)","name":"Cumae","turn":286,"conquest":1,"time":"22:20:54","to":"Ragnar (Vikings)","year":2006,"y":15,"x":16}
+{"turn":286,"kind":"claude_ready","time":"22:21:05","by":"claude","year":2006}
+{"kind":"unit_arrived","time":"22:21:05","turn":286,"year":2006,"y":19,"x":25,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:21:05","turn":286,"year":2006,"y":16,"x":20,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:21:05","turn":286,"year":2006,"y":3,"x":22,"id":188418,"unit":"UNIT_TRANSPORT"}
+{"turn":286,"kind":"tech_learned","time":"22:21:09","tech":"TECH_STEALTH","year":2006}
+{"by":"Augustus Caesar (Rome)","time":"22:21:09","kind":"deal_done","id":5,"turn":286,"year":2006,"got":["Stealth"],"with":"Augustus Caesar (Rome)","why":null,"gave":["Genetics"]}
+{"reasons":["turn"],"turn":287,"kind":"claude_wake","time":"22:21:58","year":2007}
+{"turn":287,"kind":"my_turn_begins","time":"22:21:58","year":2007}
+{"gate":true,"kind":"player_turn_begins","year":2008,"time":"22:21:58","turn":288}
+{"kind":"peace_made","time":"22:22:18","against":"Willem van Oranje","turn":287,"year":2007,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"22:22:18","against":"Ragnar","turn":287,"year":2007,"team":"Augustus Caesar"}
+{"their_number":4,"kind":"deal_offered","give":["open borders"],"turn":287,"get":["open borders"],"to":"Zara Yaqob (Ethiopia)","time":"22:22:33","year":2007}
+{"kind":"deal_offered","give":["open borders"],"turn":287,"get":["open borders"],"to":"Yahuis (China)","time":"22:22:41","year":2007,"id":4}
+{"kind":"deal_done","time":"22:22:43","turn":287,"year":2007,"got":["open borders"],"with":"Yahuis (China)","id":4,"gave":["open borders"]}
+{"turn":287,"kind":"claude_ready","time":"22:22:44","by":"claude","year":2007}
+{"kind":"unit_arrived","time":"22:22:44","turn":287,"year":2007,"y":2,"x":17,"id":188418,"unit":"UNIT_TRANSPORT"}
+{"reasons":["turn"],"turn":288,"kind":"claude_wake","time":"22:23:57","year":2008}
+{"turn":288,"kind":"my_turn_begins","time":"22:23:58","year":2008}
+{"gate":true,"kind":"player_turn_begins","year":2009,"time":"22:23:58","turn":289}
+{"by":"Zara Yaqob (Ethiopia)","time":"22:24:19","kind":"deal_done","id":4,"turn":288,"year":2008,"got":["open borders"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":["open borders"]}
+{"turn":288,"kind":"claude_ready","time":"22:24:40","by":"claude","year":2008}
+{"kind":"unit_arrived","time":"22:24:40","turn":288,"year":2008,"y":9,"x":25,"id":57350,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:24:40","turn":288,"year":2008,"y":9,"x":25,"id":73736,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:24:40","turn":288,"year":2008,"y":9,"x":25,"id":131084,"unit":"UNIT_WORKER"}
+{"kind":"unit_arrived","time":"22:24:40","turn":288,"year":2008,"y":16,"x":18,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:24:40","turn":288,"year":2008,"y":18,"x":27,"id":81929,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":289,"kind":"claude_wake","time":"22:24:40","year":2009}
+{"turn":289,"kind":"my_turn_begins","time":"22:24:40","year":2009}
+{"city":"Seville","kind":"unit_built","time":"22:24:40","turn":289,"year":2009,"id":213005,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"gate":true,"kind":"player_turn_begins","year":2010,"time":"22:24:40","turn":290}
+{"kind":"improvement_built","time":"22:24:40","improvement":"Lumbermill","turn":289,"year":2009,"y":4,"x":33}
+{"turn":289,"kind":"claude_ready","time":"22:25:07","by":"claude","year":2009}
+{"kind":"unit_arrived","time":"22:25:07","turn":289,"year":2009,"y":20,"x":25,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:25:07","turn":289,"year":2009,"y":15,"x":19,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"live_reply","turn":289,"decision":"counter","time":"22:25:46","to":0,"year":2009,"id":12}
+{"kind":"deal_done","time":"22:25:48","turn":289,"live":12,"year":2009,"got":["map"],"with":"Yahuis (China)","gave":["map"]}
+{"reasons":["turn"],"turn":290,"kind":"claude_wake","time":"22:26:37","year":2010}
+{"turn":290,"kind":"my_turn_begins","time":"22:26:37","year":2010}
+{"building":"BUILDING_BARRACKS","city":"Seville","kind":"building_built","time":"22:26:37","turn":290,"year":2010,"owner":"Isabella (Spain)"}
+{"gate":true,"kind":"player_turn_begins","year":2011,"time":"22:26:37","turn":291}
+{"their_number":5,"kind":"deal_offered","give":["Genetics"],"turn":290,"get":["war on Ragnar (Vikings)"],"to":"Zara Yaqob (Ethiopia)","time":"22:27:21","year":2010}
+{"turn":290,"kind":"claude_ready","time":"22:27:25","by":"claude","year":2010}
+{"kind":"unit_arrived","time":"22:27:25","turn":290,"year":2010,"y":18,"x":21,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:27:25","turn":290,"year":2010,"y":12,"x":22,"id":90122,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":291,"kind":"claude_wake","time":"22:38:49","year":2011}
+{"gate":true,"kind":"player_turn_begins","year":2012,"time":"22:38:49","turn":292}
+{"turn":291,"kind":"my_turn_begins","time":"22:38:49","year":2011}
+{"by":"Zara Yaqob (Ethiopia)","time":"22:39:26","kind":"deal_declined","id":5,"turn":291,"year":2011,"got":["war on Ragnar (Vikings)"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":["Genetics"]}
+{"turn":291,"kind":"claude_ready","time":"22:39:32","by":"claude","year":2011}
+{"kind":"unit_arrived","time":"22:39:33","turn":291,"year":2011,"y":19,"x":18,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:39:33","turn":291,"year":2011,"y":7,"x":23,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"unit_arrived","time":"22:39:33","turn":291,"year":2011,"y":3,"x":31,"id":188418,"unit":"UNIT_TRANSPORT"}
+{"reasons":["turn"],"turn":292,"kind":"claude_wake","time":"22:39:51","year":2012}
+{"turn":292,"kind":"my_turn_begins","time":"22:39:52","year":2012}
+{"turn":292,"kind":"tech_learned","time":"22:39:52","tech":"TECH_FUSION","year":2012}
+{"city":"Seville","kind":"unit_built","time":"22:39:52","turn":292,"year":2012,"id":221189,"unit":"UNIT_MODERN_ARMOR"}
+{"gate":true,"kind":"player_turn_begins","year":2013,"time":"22:39:52","turn":293}
+{"turn":292,"kind":"claude_ready","time":"22:40:44","by":"claude","year":2012}
+{"kind":"unit_arrived","time":"22:40:44","turn":292,"year":2012,"y":6,"x":25,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"live_reply","turn":292,"decision":"reply","time":"22:41:13","to":0,"year":2012,"id":28}
+{"kind":"live_reply","turn":292,"decision":"reply","time":"22:41:46","to":0,"year":2012,"id":29}
+{"kind":"live_reply","turn":292,"decision":"reply","time":"22:42:47","to":0,"year":2012,"id":30}
+{"kind":"live_reply","turn":292,"decision":"reply","time":"22:43:16","to":0,"year":2012,"id":31}
+{"reasons":["turn"],"turn":293,"kind":"claude_wake","time":"22:43:49","year":2013}
+{"turn":293,"kind":"my_turn_begins","time":"22:43:49","year":2013}
+{"city":"Seville","kind":"unit_built","time":"22:43:49","turn":293,"year":2013,"id":229377,"unit":"UNIT_STEALTH_BOMBER"}
+{"gate":true,"kind":"player_turn_begins","year":2014,"time":"22:43:49","turn":294}
+{"kind":"improvement_built","time":"22:43:49","improvement":"Workshop","turn":293,"year":2013,"y":3,"x":32}
+{"kind":"war_declared","time":"22:44:08","against":"Willem van Oranje","turn":293,"year":2013,"team":"Augustus Caesar"}
+{"kind":"improvement_built","time":"22:44:32","improvement":"Workshop","turn":293,"year":2013,"y":5,"x":32}
+{"turn":293,"kind":"claude_ready","time":"22:44:40","by":"claude","year":2013}
+{"kind":"unit_arrived","time":"22:44:40","turn":293,"year":2013,"y":7,"x":24,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"war_declared","time":"22:45:09","against":"Willem van Oranje","turn":293,"year":2013,"team":"Yahuis"}
+{"kind":"war_declared","time":"22:45:09","against":"Willem van Oranje","turn":293,"year":2013,"team":"Isabella"}
+{"turn":293,"kind":"deal_ended","time":"22:45:10","changes":["deal #163847 with Willem van Oranje (Netherlands) ended (we gave open borders; they gave open borders)"],"year":2013}
+{"kind":"city_changed_hands","from":"Willem van Oranje (Netherlands)","name":"The Hague","turn":293,"conquest":1,"time":"22:46:18","to":"Yahuis (China)","year":2013,"y":20,"x":27}
+{"reasons":["turn"],"turn":294,"kind":"claude_wake","time":"22:47:42","year":2014}
+{"turn":294,"kind":"my_turn_begins","time":"22:47:42","year":2014}
+{"gate":true,"kind":"player_turn_begins","year":2015,"time":"22:47:43","turn":295}
+{"kind":"war_declared","time":"22:48:20","against":"Willem van Oranje","turn":294,"year":2014,"team":"Ragnar"}
+{"turn":294,"kind":"claude_ready","time":"22:48:21","by":"claude","year":2014}
+{"kind":"city_changed_hands","from":"Willem van Oranje (Netherlands)","name":"Utrecht","turn":294,"conquest":1,"time":"22:48:33","to":"Ragnar (Vikings)","year":2014,"y":19,"x":18}
+{"reasons":["turn"],"turn":295,"kind":"claude_wake","time":"22:50:07","year":2015}
+{"turn":295,"kind":"my_turn_begins","time":"22:50:07","year":2015}
+{"city":"Seville","kind":"unit_built","time":"22:50:07","turn":295,"year":2015,"id":237568,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"proposal","text":"event: A songwriter from Seville has composed a heartrending ballad, which is growing in popularity amongst the people there.; options: 62: We are glad to see that the local culture is thriving.; +100  culture in Seville | 63: Fund the writing of a play that revolves around this ballad, to be performed at the local Theatre.; Subtract 37 gold from your treasury; +450  culture in Seville | 64: See that the artist is given a recording contract.; +250  culture in all cities; Subtract 10 gold from your treasury","time":"22:50:07","turn":295,"year":2015,"answer":"civ answer 4 <option number> (no answer by the end of next turn: the first option)","id":4}
+{"gate":true,"kind":"player_turn_begins","year":2016,"time":"22:50:07","turn":296}
+{"kind":"war_declared","time":"22:50:17","against":"Alexander","turn":295,"year":2015,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"22:50:19","against":"Alexander","turn":295,"year":2015,"team":"Darius I"}
+{"city":"Seville","kind":"borders_expanded","year":2015,"time":"22:50:31","turn":295}
+{"what":"event: A songwriter from Seville has composed a heartrending ballad, which is growing in popularity amongst the people there.; options: 62: We are glad to see that the local culture is thriving.; +100  culture in Seville | 63: Fund the writing of a play that revolves around this ballad, to be performed at the local Theatre.; Subtract 37 gold from your treasury; +450  culture in Seville | 64: See that the artist is given a recording contract.; +250  culture in all cities; Subtract 10 gold from your treasury","time":"22:50:31","kind":"proposal_answered","turn":295,"result":["chose: Fund the writing of a play that revolves around this ballad, to be performed at the local Theatre."],"year":2015,"answer":"63","id":4}
+{"kind":"city_changed_hands","from":"Ragnar (Vikings)","name":"Utrecht","turn":295,"conquest":1,"time":"22:50:39","to":"Willem van Oranje (Netherlands)","year":2015,"y":19,"x":18}
+{"kind":"peace_made","time":"22:50:45","against":"Yahuis","turn":295,"year":2015,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"22:50:45","against":"Willem van Oranje","turn":295,"year":2015,"team":"Isabella"}
+{"kind":"peace_made","time":"22:50:45","against":"Augustus Caesar","turn":295,"year":2015,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"22:50:45","against":"Ragnar","turn":295,"year":2015,"team":"Willem van Oranje"}
+{"kind":"unexplained_change","turn":295,"time":"22:50:46","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Willem van Oranje (Netherlands)"],"year":2015,"with":"Willem van Oranje (Netherlands)"}
+{"turn":295,"kind":"claude_ready","time":"22:50:48","by":"claude","year":2015}
+{"kind":"unit_arrived","time":"22:50:48","turn":295,"year":2015,"y":16,"x":21,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"22:50:48","turn":295,"year":2015,"y":7,"x":28,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"live_reply","turn":295,"decision":"reply","time":"22:53:19","to":0,"year":2015,"id":37}
+{"reasons":["turn"],"turn":296,"kind":"claude_wake","time":"22:57:06","year":2016}
+{"turn":296,"kind":"my_turn_begins","time":"22:57:06","year":2016}
+{"city":"Seville","kind":"unit_built","time":"22:57:06","turn":296,"year":2016,"id":245774,"unit":"UNIT_STEALTH_BOMBER"}
+{"gate":true,"kind":"player_turn_begins","year":2017,"time":"22:57:06","turn":297}
+{"turn":296,"kind":"claude_ready","time":"22:57:45","by":"claude","year":2016}
+{"kind":"unit_arrived","time":"22:57:45","turn":296,"year":2016,"y":10,"x":24,"id":237568,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"unit_arrived","time":"22:57:45","turn":296,"year":2016,"y":10,"x":24,"id":221189,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"22:57:45","turn":296,"year":2016,"y":10,"x":24,"id":196611,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"22:57:45","turn":296,"year":2016,"y":10,"x":24,"id":213005,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"live_reply","turn":296,"decision":"reply","time":"22:58:18","to":0,"year":2016,"id":43}
+{"reasons":["turn"],"turn":297,"kind":"claude_wake","time":"22:58:26","year":2017}
+{"gate":true,"kind":"player_turn_begins","year":2018,"time":"22:58:26","turn":298}
+{"turn":297,"kind":"my_turn_begins","time":"22:58:26","year":2017}
+{"their_number":12,"kind":"deal_offered","give":["Fusion"],"turn":297,"get":["war on Ragnar (Vikings)"],"to":"Zara Yaqob (Ethiopia)","time":"22:58:50","year":2017}
+{"turn":297,"kind":"claude_ready","time":"22:58:50","by":"claude","year":2017}
+{"kind":"city_changed_hands","from":"Alexander (Greece)","name":"Athens","turn":297,"conquest":1,"time":"22:58:55","to":"Darius I (Persia)","year":2017,"y":15,"x":5}
+{"reasons":["turn"],"turn":298,"kind":"claude_wake","time":"22:59:19","year":2018}
+{"turn":298,"kind":"my_turn_begins","time":"22:59:19","year":2018}
+{"city":"Seville","kind":"unit_built","time":"22:59:19","turn":298,"year":2018,"id":253967,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"gate":true,"kind":"player_turn_begins","year":2019,"time":"22:59:19","turn":299}
+{"kind":"city_changed_hands","from":"Darius I (Persia)","name":"Athens","turn":298,"conquest":1,"time":"22:59:37","to":"Alexander (Greece)","year":2018,"y":15,"x":5}
+{"kind":"peace_made","time":"22:59:40","against":"Darius I","turn":298,"year":2018,"team":"Alexander"}
+{"kind":"peace_made","time":"22:59:40","against":"Zara Yaqob","turn":298,"year":2018,"team":"Alexander"}
+{"by":"Zara Yaqob (Ethiopia)","time":"22:59:47","kind":"deal_declined","id":12,"turn":298,"year":2018,"got":["war on Ragnar (Vikings)"],"with":"Zara Yaqob (Ethiopia)","why":null,"gave":["Fusion"]}
+{"turn":298,"kind":"claude_ready","time":"22:59:53","by":"claude","year":2018}
+{"reasons":["turn"],"turn":299,"kind":"claude_wake","time":"23:03:04","year":2019}
+{"turn":299,"kind":"my_turn_begins","time":"23:03:04","year":2019}
+{"city":"Seville","kind":"unit_built","time":"23:03:04","turn":299,"year":2019,"id":262160,"unit":"UNIT_JET_FIGHTER"}
+{"gate":true,"kind":"player_turn_begins","year":2020,"time":"23:03:04","turn":300}
+{"turn":299,"kind":"claude_ready","time":"23:03:32","by":"claude","year":2019}
+{"kind":"live_reply","turn":299,"decision":"reply","time":"23:04:28","to":0,"year":2019,"id":48}
+{"kind":"live_reply","turn":299,"decision":"reply","time":"23:05:07","to":0,"year":2019,"id":49}
+{"kind":"live_reply","turn":299,"decision":"reply","time":"23:05:40","to":0,"year":2019,"id":50}
+{"reasons":["turn"],"turn":300,"kind":"claude_wake","time":"23:07:20","year":2020}
+{"gate":true,"kind":"player_turn_begins","year":2021,"time":"23:07:20","turn":301}
+{"turn":300,"kind":"my_turn_begins","time":"23:07:20","year":2020}
+{"kind":"war_declared","time":"23:07:46","against":"Ragnar","turn":300,"year":2020,"team":"Augustus Caesar"}
+{"their_number":20,"kind":"deal_offered","give":["185 gold"],"turn":300,"get":["war on Ragnar (Vikings)"],"to":"Darius I (Persia)","time":"23:08:07","year":2020}
+{"turn":300,"kind":"claude_ready","time":"23:08:07","by":"claude","year":2020}
+{"reasons":["turn"],"turn":301,"kind":"claude_wake","time":"23:08:42","year":2021}
+{"turn":301,"kind":"my_turn_begins","time":"23:08:42","year":2021}
+{"city":"Seville","kind":"unit_built","time":"23:08:42","turn":301,"year":2021,"id":270353,"unit":"UNIT_MODERN_ARMOR"}
+{"gate":true,"kind":"player_turn_begins","year":2022,"time":"23:08:42","turn":302}
+{"kind":"city_changed_hands","from":"Ragnar (Vikings)","name":"Cumae","turn":301,"conquest":1,"time":"23:09:08","to":"Augustus Caesar (Rome)","year":2021,"y":15,"x":16}
+{"kind":"war_declared","time":"23:09:12","against":"Ragnar","turn":301,"year":2021,"team":"Zara Yaqob"}
+{"kind":"city_changed_hands","from":"Ragnar (Vikings)","name":"Uppsala","turn":301,"conquest":1,"time":"23:09:17","to":"Zara Yaqob (Ethiopia)","year":2021,"y":10,"x":15}
+{"turn":301,"kind":"claude_ready","time":"23:09:18","by":"claude","year":2021}
+{"kind":"unit_arrived","time":"23:09:18","turn":301,"year":2021,"y":3,"x":22,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"war_declared","time":"23:09:47","against":"Ragnar","turn":301,"year":2021,"team":"Darius I"}
+{"kind":"war_declared","time":"23:09:47","against":"Ragnar","turn":301,"year":2021,"team":"Alexander"}
+{"by":"Darius I (Persia)","time":"23:09:47","kind":"deal_done","id":20,"turn":301,"year":2021,"got":["war on Ragnar (Vikings)"],"with":"Darius I (Persia)","why":null,"gave":["185 gold"]}
+{"kind":"war_declared","time":"23:10:41","against":"Augustus Caesar","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Augustus Caesar","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Augustus Caesar","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:10:41","against":"Zara Yaqob","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Zara Yaqob","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Zara Yaqob","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:10:41","against":"Darius I","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Darius I","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Alexander","turn":301,"year":2021,"team":"Isabella"}
+{"kind":"war_declared","time":"23:10:41","against":"Alexander","turn":301,"year":2021,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:10:41","against":"Alexander","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:10:41","against":"Darius I","turn":301,"year":2021,"team":"Willem van Oranje"}
+{"turn":301,"kind":"deal_ended","time":"23:10:41","changes":["deal #114693 with Augustus Caesar (Rome) ended (we gave open borders; they gave open borders)","deal #409617 with Darius I (Persia) ended (we gave open borders; they gave open borders)","deal #532502 with Alexander (Greece) ended (we gave open borders; they gave open borders)","deal #745496 with Zara Yaqob (Ethiopia) ended (we gave open borders; they gave open borders)"],"year":2021}
+{"kind":"live_reply","turn":301,"decision":"reply","time":"23:14:07","to":0,"year":2021,"id":59}
+{"reasons":["turn"],"turn":302,"kind":"claude_wake","time":"23:14:56","year":2022}
+{"gate":true,"kind":"player_turn_begins","year":2023,"time":"23:14:56","turn":303}
+{"turn":302,"kind":"my_turn_begins","time":"23:14:56","year":2022}
+{"city":"Seville","kind":"unit_built","time":"23:14:56","turn":302,"year":2022,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"peace_made","time":"23:15:16","against":"Augustus Caesar","turn":302,"year":2022,"team":"Ragnar"}
+{"kind":"city_changed_hands","from":"Zara Yaqob (Ethiopia)","name":"Uppsala","turn":302,"conquest":1,"time":"23:15:25","to":"Ragnar (Vikings)","year":2022,"y":10,"x":15}
+{"their_number":21,"kind":"deal_offered","give":["open borders"],"turn":302,"get":["open borders"],"to":"Ragnar (Vikings)","time":"23:15:28","year":2022}
+{"turn":302,"kind":"claude_ready","time":"23:15:39","by":"claude","year":2022}
+{"kind":"unit_arrived","time":"23:15:39","turn":302,"year":2022,"y":3,"x":33,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:15:39","turn":302,"year":2022,"y":6,"x":25,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Isabella"}
+{"kind":"peace_made","time":"23:16:53","against":"Zara Yaqob","turn":302,"year":2022,"team":"Willem van Oranje"}
+{"kind":"unexplained_change","turn":302,"time":"23:16:54","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Zara Yaqob (Ethiopia)"],"year":2022,"with":"Zara Yaqob (Ethiopia)"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:18:06","against":"Ragnar","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Isabella"}
+{"kind":"peace_made","time":"23:18:06","against":"Isabella","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"peace_made","time":"23:18:06","against":"Darius I","turn":302,"year":2022,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"23:18:06","against":"Willem van Oranje","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"peace_made","time":"23:18:06","against":"Yahuis","turn":302,"year":2022,"team":"Alexander"}
+{"kind":"unexplained_change","turn":302,"time":"23:18:07","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Alexander (Greece)"],"year":2022,"with":"Alexander (Greece)"}
+{"kind":"unexplained_change","turn":302,"time":"23:18:07","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Darius I (Persia)"],"year":2022,"with":"Darius I (Persia)"}
+{"kind":"peace_made","time":"23:19:29","against":"Augustus Caesar","turn":302,"year":2022,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:19:29","against":"Augustus Caesar","turn":302,"year":2022,"team":"Isabella"}
+{"kind":"peace_made","time":"23:19:29","against":"Augustus Caesar","turn":302,"year":2022,"team":"Willem van Oranje"}
+{"kind":"unexplained_change","turn":302,"time":"23:19:30","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Augustus Caesar (Rome)"],"year":2022,"with":"Augustus Caesar (Rome)"}
+{"kind":"live_reply","turn":302,"decision":"reply","time":"23:22:12","to":0,"year":2022,"id":69}
+{"reasons":["turn"],"turn":303,"kind":"claude_wake","time":"23:22:37","year":2023}
+{"turn":303,"kind":"my_turn_begins","time":"23:22:37","year":2023}
+{"gate":true,"kind":"player_turn_begins","year":2024,"time":"23:22:37","turn":304}
+{"by":"Ragnar (Vikings)","time":"23:22:53","kind":"deal_done","id":21,"turn":303,"year":2023,"got":["open borders"],"with":"Ragnar (Vikings)","why":null,"gave":["open borders"]}
+{"kind":"proposal","text":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"23:23:01","turn":303,"year":2023,"answer":"civ answer 5 yes|no (open until the end of next turn)","id":5}
+{"building":"BUILDING_CORPORATION_4","city":"Guangzhou","kind":"building_built","time":"23:23:04","turn":303,"year":2023,"owner":"Yahuis (China)"}
+{"turn":303,"kind":"claude_ready","time":"23:23:19","by":"claude","year":2023}
+{"kind":"unit_arrived","time":"23:23:19","turn":303,"year":2023,"y":11,"x":28,"id":270353,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:23:19","turn":303,"year":2023,"y":11,"x":28,"id":253967,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"reasons":["turn"],"turn":304,"kind":"claude_wake","time":"23:23:40","year":2024}
+{"turn":304,"kind":"my_turn_begins","time":"23:23:40","year":2024}
+{"city":"Seville","kind":"unit_built","time":"23:23:40","turn":304,"year":2024,"id":286739,"unit":"UNIT_MODERN_ARMOR"}
+{"gate":true,"kind":"player_turn_begins","year":2025,"time":"23:23:40","turn":305}
+{"kind":"deal_done","their_proposal":5,"turn":304,"time":"23:23:51","year":2024,"got":["open borders"],"with":"Augustus Caesar (Rome)","gave":["open borders"]}
+{"what":"Augustus Caesar (Rome) offers a deal: you get open borders; they get open borders","time":"23:23:51","kind":"proposal_answered","id":5,"turn":304,"result":["deal made"],"year":2024,"answer":"yes","why":null}
+{"turn":304,"kind":"claude_ready","time":"23:24:04","by":"claude","year":2024}
+{"kind":"unit_done","time":"23:24:04","turn":304,"year":2024,"y":3,"x":31,"id":262160,"unit":"UNIT_JET_FIGHTER"}
+{"kind":"unit_arrived","time":"23:24:04","turn":304,"year":2024,"y":11,"x":22,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:24:04","turn":304,"year":2024,"y":16,"x":27,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:24:04","turn":304,"year":2024,"y":12,"x":0,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:24:04","turn":304,"year":2024,"y":11,"x":29,"id":204811,"unit":"UNIT_DESTROYER"}
+{"reasons":["turn"],"turn":305,"kind":"claude_wake","time":"23:24:56","year":2025}
+{"turn":305,"kind":"my_turn_begins","time":"23:24:56","year":2025}
+{"gate":true,"kind":"player_turn_begins","year":2026,"time":"23:24:56","turn":306}
+{"turn":305,"kind":"claude_ready","time":"23:25:18","by":"claude","year":2025}
+{"kind":"unit_arrived","time":"23:25:18","turn":305,"year":2025,"y":12,"x":22,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:25:18","turn":305,"year":2025,"y":17,"x":28,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:25:18","turn":305,"year":2025,"y":10,"x":1,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:25:18","turn":305,"year":2025,"y":14,"x":31,"id":204811,"unit":"UNIT_DESTROYER"}
+{"reasons":["turn"],"turn":306,"kind":"claude_wake","time":"23:26:13","year":2026}
+{"turn":306,"kind":"my_turn_begins","time":"23:26:13","year":2026}
+{"city":"Seville","kind":"unit_built","time":"23:26:13","turn":306,"year":2026,"id":294932,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"gate":true,"kind":"player_turn_begins","year":2027,"time":"23:26:13","turn":307}
+{"turn":306,"kind":"claude_ready","time":"23:26:35","by":"claude","year":2026}
+{"kind":"unit_arrived","time":"23:26:35","turn":306,"year":2026,"y":13,"x":21,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:26:35","turn":306,"year":2026,"y":18,"x":28,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:26:35","turn":306,"year":2026,"y":8,"x":2,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:26:35","turn":306,"year":2026,"y":11,"x":35,"id":204811,"unit":"UNIT_DESTROYER"}
+{"reasons":["turn"],"turn":307,"kind":"claude_wake","time":"23:27:04","year":2027}
+{"building":"BUILDING_PENTAGON","city":"Aksum","kind":"building_built","time":"23:27:04","turn":307,"year":2027,"owner":"Zara Yaqob (Ethiopia)"}
+{"gate":true,"kind":"player_turn_begins","year":2028,"time":"23:27:04","turn":308}
+{"turn":307,"kind":"my_turn_begins","time":"23:27:04","year":2027}
+{"city":"Seville","kind":"unit_built","time":"23:27:04","turn":307,"year":2027,"id":303125,"unit":"UNIT_TRANSPORT"}
+{"kind":"city_founded","name":"Susa","time":"23:27:04","y":19,"turn":307,"year":2027,"owner":"Darius I (Persia)","x":4}
+{"kind":"city_founded","name":"Xian","time":"23:27:23","y":20,"turn":307,"year":2027,"owner":"Yahuis (China)","x":1}
+{"their_number":23,"kind":"deal_offered","give":["Fusion"],"turn":307,"get":["400 gold"],"to":"Ragnar (Vikings)","time":"23:27:34","year":2027}
+{"turn":307,"kind":"claude_ready","time":"23:27:34","by":"claude","year":2027}
+{"kind":"unit_arrived","time":"23:27:34","turn":307,"year":2027,"y":14,"x":31,"id":188418,"unit":"UNIT_TRANSPORT"}
+{"kind":"unit_arrived","time":"23:27:34","turn":307,"year":2027,"y":14,"x":21,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:27:34","turn":307,"year":2027,"y":17,"x":27,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:27:34","turn":307,"year":2027,"y":7,"x":32,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:27:34","turn":307,"year":2027,"y":14,"x":31,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"live_reply","turn":307,"decision":"reply","time":"23:30:46","to":0,"year":2027,"id":73}
+{"kind":"live_reply","turn":307,"decision":"counter","time":"23:31:07","to":0,"year":2027,"id":74}
+{"kind":"deal_done","time":"23:31:09","turn":307,"live":74,"year":2027,"got":["map"],"with":"Yahuis (China)","gave":["map"]}
+{"reasons":["turn"],"turn":308,"kind":"claude_wake","time":"23:31:42","year":2028}
+{"gate":true,"kind":"player_turn_begins","year":2029,"time":"23:31:42","turn":309}
+{"turn":308,"kind":"my_turn_begins","time":"23:31:42","year":2028}
+{"city":"Seville","kind":"unit_built","time":"23:31:42","turn":308,"year":2028,"id":311318,"unit":"UNIT_MOBILE_SAM"}
+{"kind":"proposal","text":"event: A volcano has erupted near Seville, spewing deadly ash clouds, lava flows, and mud- and debris-filled snow melts.; options: ","time":"23:31:42","turn":308,"year":2028,"answer":"civ answer 6 <option number> (no answer by the end of next turn: the first option)","id":6}
+{"turn":308,"kind":"claude_ready","time":"23:32:05","by":"claude","year":2028}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":15,"x":20,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":16,"x":26,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":14,"x":31,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":19,"x":2,"id":237568,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":20,"x":1,"id":204811,"unit":"UNIT_DESTROYER"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":19,"x":2,"id":270353,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":19,"x":2,"id":286739,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:32:05","turn":308,"year":2028,"y":19,"x":2,"id":253967,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"by":"Ragnar (Vikings)","time":"23:32:42","kind":"deal_declined","id":23,"turn":308,"year":2028,"got":["400 gold"],"with":"Ragnar (Vikings)","why":null,"gave":["Fusion"]}
+{"reasons":["turn"],"turn":309,"kind":"claude_wake","time":"23:32:54","year":2029}
+{"gate":true,"kind":"player_turn_begins","year":2030,"time":"23:32:54","turn":310}
+{"turn":309,"kind":"my_turn_begins","time":"23:32:54","year":2029}
+{"turn":309,"kind":"claude_ready","time":"23:33:21","by":"claude","year":2029}
+{"kind":"unit_arrived","time":"23:33:21","turn":309,"year":2029,"y":16,"x":19,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:33:21","turn":309,"year":2029,"y":19,"x":0,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"reasons":["turn"],"turn":310,"kind":"claude_wake","time":"23:33:47","year":2030}
+{"gate":true,"kind":"player_turn_begins","year":2031,"time":"23:33:47","turn":311}
+{"turn":310,"kind":"my_turn_begins","time":"23:33:47","year":2030}
+{"city":"Seville","kind":"unit_built","time":"23:33:47","turn":310,"year":2030,"id":319511,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"turn":310,"kind":"claude_ready","time":"23:34:34","by":"claude","year":2030}
+{"kind":"unit_arrived","time":"23:34:34","turn":310,"year":2030,"y":16,"x":18,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:34:34","turn":310,"year":2030,"y":17,"x":28,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:34:34","turn":310,"year":2030,"y":19,"x":2,"id":294932,"unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"unit_arrived","time":"23:34:34","turn":310,"year":2030,"y":19,"x":2,"id":221189,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"live_reply","turn":310,"decision":"reply","time":"23:36:50","to":0,"year":2030,"id":78}
+{"reasons":["turn"],"turn":311,"kind":"claude_wake","time":"23:37:03","year":2031}
+{"gate":true,"kind":"player_turn_begins","year":2032,"time":"23:37:03","turn":312}
+{"turn":311,"kind":"my_turn_begins","time":"23:37:03","year":2031}
+{"city":"Seville","kind":"unit_built","time":"23:37:03","turn":311,"year":2031,"id":327704,"unit":"UNIT_STEALTH_BOMBER"}
+{"turn":311,"kind":"claude_ready","time":"23:37:39","by":"claude","year":2031}
+{"kind":"unit_arrived","time":"23:37:39","turn":311,"year":2031,"y":14,"x":31,"id":90122,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:37:39","turn":311,"year":2031,"y":16,"x":17,"id":81929,"unit":"UNIT_EXPLORER"}
+{"reasons":["turn"],"turn":312,"kind":"claude_wake","time":"23:38:24","year":2032}
+{"gate":true,"kind":"player_turn_begins","year":2033,"time":"23:38:24","turn":313}
+{"turn":312,"kind":"my_turn_begins","time":"23:38:24","year":2032}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Yahuis"}
+{"kind":"war_declared","time":"23:38:56","against":"Yahuis","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Augustus Caesar","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Ragnar","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Isabella","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Willem van Oranje","turn":312,"year":2032,"team":"Zara Yaqob"}
+{"kind":"war_declared","time":"23:38:56","against":"Yahuis","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Augustus Caesar","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Ragnar","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Isabella","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Willem van Oranje","turn":312,"year":2032,"team":"Alexander"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Augustus Caesar"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Ragnar"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Isabella"}
+{"kind":"war_declared","time":"23:38:56","against":"Darius I","turn":312,"year":2032,"team":"Willem van Oranje"}
+{"turn":312,"kind":"claude_ready","time":"23:39:02","by":"claude","year":2032}
+{"kind":"unit_arrived","time":"23:39:02","turn":312,"year":2032,"y":14,"x":31,"id":327704,"unit":"UNIT_STEALTH_BOMBER"}
+{"kind":"unit_arrived","time":"23:39:02","turn":312,"year":2032,"y":16,"x":16,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:39:02","turn":312,"year":2032,"y":3,"x":33,"id":278546,"unit":"UNIT_MISSILE_CRUISER"}
+{"kind":"unit_arrived","time":"23:39:02","turn":312,"year":2032,"y":3,"x":33,"id":204811,"unit":"UNIT_DESTROYER"}
+{"reasons":["turn"],"turn":313,"kind":"claude_wake","time":"23:40:13","year":2033}
+{"gate":true,"kind":"player_turn_begins","year":2034,"time":"23:40:14","turn":314}
+{"turn":313,"kind":"my_turn_begins","time":"23:40:14","year":2033}
+{"city":"Seville","kind":"unit_built","time":"23:40:14","turn":313,"year":2033,"id":335886,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"combat","winner":"Darius I (Persia)","year":2033,"loser":"Isabella (Spain)","turn":313,"time":"23:40:39","x":3,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_ARTILLERY"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:39","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:40","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MOBILE_SAM"}
+{"kind":"combat","winner":"Isabella (Spain)","year":2033,"loser":"Darius I (Persia)","turn":313,"time":"23:40:40","x":4,"y":19,"winner_unit":"UNIT_MODERN_ARMOR","loser_unit":"UNIT_MODERN_ARMOR"}
+{"turn":313,"kind":"claude_ready","time":"23:40:40","by":"claude","year":2033}
+{"kind":"unit_arrived","time":"23:40:40","turn":313,"year":2033,"y":16,"x":17,"id":81929,"unit":"UNIT_EXPLORER"}
+{"kind":"unit_arrived","time":"23:40:40","turn":313,"year":2033,"y":19,"x":3,"id":253967,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:40:40","turn":313,"year":2033,"y":19,"x":3,"id":196611,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:40:40","turn":313,"year":2033,"y":19,"x":3,"id":213005,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"city_changed_hands","from":"Darius I (Persia)","name":"Susa","turn":313,"conquest":1,"time":"23:41:40","to":"Yahuis (China)","year":2033,"y":19,"x":4}
+{"reasons":["turn"],"turn":314,"kind":"claude_wake","time":"23:43:00","year":2034}
+{"gate":true,"kind":"player_turn_begins","year":2035,"time":"23:43:00","turn":315}
+{"building":"BUILDING_BROADWAY","city":"Madrid","kind":"building_built","time":"23:43:00","turn":314,"year":2034,"owner":"Yahuis (China)"}
+{"turn":314,"kind":"my_turn_begins","time":"23:43:00","year":2034}
+{"kind":"peace_made","time":"23:43:11","against":"Yahuis","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Isabella"}
+{"kind":"peace_made","time":"23:43:11","against":"Darius I","turn":314,"year":2034,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:43:11","against":"Zara Yaqob","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"war_declared","time":"23:43:11","against":"Alexander","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"unexplained_change","turn":314,"time":"23:43:12","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Darius I (Persia)"],"year":2034,"with":"Darius I (Persia)"}
+{"kind":"peace_made","time":"23:43:42","against":"Yahuis","turn":314,"year":2034,"team":"Alexander"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Isabella"}
+{"kind":"peace_made","time":"23:43:42","against":"Alexander","turn":314,"year":2034,"team":"Willem van Oranje"}
+{"kind":"war_declared","time":"23:43:42","against":"Zara Yaqob","turn":314,"year":2034,"team":"Alexander"}
+{"turn":314,"kind":"claude_ready","time":"23:43:44","by":"claude","year":2034}
+{"kind":"unit_arrived","time":"23:43:44","turn":314,"year":2034,"y":19,"x":4,"id":221189,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:43:44","turn":314,"year":2034,"y":19,"x":4,"id":286739,"unit":"UNIT_MODERN_ARMOR"}
+{"kind":"unit_arrived","time":"23:43:44","turn":314,"year":2034,"y":19,"x":4,"id":253967,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:43:44","turn":314,"year":2034,"y":19,"x":4,"id":196611,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unit_arrived","time":"23:43:44","turn":314,"year":2034,"y":19,"x":4,"id":213005,"unit":"UNIT_MECHANIZED_INFANTRY"}
+{"kind":"unexplained_change","turn":314,"time":"23:43:44","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Alexander (Greece)"],"year":2034,"with":"Alexander (Greece)"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Yahuis"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Augustus Caesar"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Ragnar"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Darius I"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Isabella"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Willem van Oranje"}
+{"kind":"peace_made","time":"23:45:47","against":"Zara Yaqob","turn":314,"year":2034,"team":"Alexander"}
+{"kind":"unexplained_change","turn":314,"time":"23:45:49","we_got":[],"window":"human","we_gave":[],"permanent":["peace with Zara Yaqob (Ethiopia)"],"year":2034,"with":"Zara Yaqob (Ethiopia)"}
+{"reasons":["turn"],"turn":315,"kind":"claude_wake","time":"23:46:24","year":2035}
+{"turn":315,"kind":"my_turn_begins","time":"23:46:24","year":2035}
+{"city":"Seville","kind":"unit_built","time":"23:46:24","turn":315,"year":2035,"id":344084,"unit":"UNIT_MISSILE_CRUISER"}
+{"gate":true,"kind":"player_turn_begins","year":2036,"time":"23:46:24","turn":316}
+{"turn":315,"kind":"claude_ready","time":"23:47:04","by":"claude","year":2035}
