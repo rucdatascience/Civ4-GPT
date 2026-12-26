@@ -199,7 +199,7 @@ function view(game, territory, nearestSave) {
   const tabs = [
     ['Chronicle', game.replay.filter(r => r.kind !== 'plot_owner_change'), 'Global replay events in file order.'],
     ['Diplomacy', game.observations.filter(r =>
-      /deal|trade|peace|war_declared|proposal|submission|vassal|revolt|independence|first_contact|live_reply/.test(r.kind)),
+      /deal|trade|tribute|peace|war_declared|proposal|submission|vassal|revolt|independence|first_contact|live_reply/.test(r.kind)),
       'Reports seen by GPT seats. Several leaders may observe the same agreement.'],
     ['Conflict', game.observations.filter(r => /combat|war_declared|peace|city_changed|city_razed|revolt/.test(r.kind)),
       'Seat reports may overlap. Battles outside all recorded perspectives can be missing.'],

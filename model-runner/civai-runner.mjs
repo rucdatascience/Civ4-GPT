@@ -9,7 +9,7 @@ import { negotiate, pendingDiplomacy, negotiationSchema, decodeNegotiation } fro
 import { createCampaignHistory } from './campaign-memory.mjs';
 import { createUsageLog } from './usage-log.mjs';
 import { createResearchLog } from './research-log.mjs';
-import { priorityInstructions, turnPriorities } from './turn-priority.mjs';
+import { priorityInstructions, tributePriority, turnPriorities } from './turn-priority.mjs';
 import { createTurnPacer, inspection, turnBudget, turnOrder } from './turn-pacing.mjs';
 import { actionRisk, reviewQuestions } from './stakes.mjs';
 
@@ -138,7 +138,7 @@ export function turnEffort(state) {
   const brief = state.briefing ?? {};
   const events = brief.events ?? [];
   const politics = state.campaign?.sovereignty;
-  if (politics?.subject || politics?.crisis || politics?.releases?.some(r => r.requested)) return 'ultra';
+  if (politics?.tribute_ultimatum || politics?.subject || politics?.crisis || politics?.releases?.some(r => r.requested)) return 'ultra';
   const era = state.players?.find(({ id }) => id === state.me)?.era;
   const lateChoice = ['ERA_RENAISSANCE', 'ERA_INDUSTRIAL', 'ERA_MODERN', 'ERA_FUTURE'].includes(era)
     && brief.research?.can_research?.length >= 3;
@@ -196,7 +196,7 @@ function consequential(name,args) {
   // A move without an attack flag can still occupy an evacuated enemy city.
   if (name === 'move') return true;
   if (name === 'do') return /MOVE_TO|ATTACK|BOMB|NUKE|PILLAGE|STRIKE|PARADROP/i.test(args.action);
-  return ['offer','answer','cancel','release_vassal','revolt','raze'].includes(name);
+  return ['offer','answer','cancel','release_vassal','revolt','raze','demand_tribute','answer_tribute'].includes(name);
 }
 
 export function gameIdentity(state) {
@@ -249,8 +249,9 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
   const route = routes?.get(seat.player);
   routes?.delete(seat.player);
   const moved = new Set();
-  let seceded = false;
+  let seceded = false, answeredTribute = false;
   const released = new Set();
+  const demanded = new Set();
   try {
     let state;
     try {
@@ -261,8 +262,10 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
     }
     if (state.me !== seat.player || state.turn !== turn) throw new Error('Unexpected civilization or turn returned by the game.');
     if (worldRevision !== undefined && state.world_revision !== worldRevision) throw new Error('Stale world revision.');
-    let effort = process.env.CIVAI_REASONING_EFFORT || turnEffort(state);
     const politics = state.campaign?.sovereignty;
+    let ultimatum = politics?.tribute_ultimatum;
+    let eliminationReviewToken;
+    let effort = ultimatum ? 'ultra' : process.env.CIVAI_REASONING_EFFORT || turnEffort(state);
     if (route && effort === 'low' && !politics?.subject && !politics?.crisis &&
         !actionableProposals(state.briefing ?? {},turn).length) {
       const result = await followTrails(route, state, execute);
@@ -295,7 +298,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
       rounds++;
       const reviewing = reviewNext;
       reviewNext = false;
-      const nextEffort = reviewing ? 'ultra' : round === 0 ? effort : 'low';
+      const nextEffort = reviewing || ultimatum ? 'ultra' : round === 0 ? effort : 'low';
       const sentAt = Date.now();
       const until = Math.min(totalDeadline, sentAt + (round === 0 ? budget.opening : budget.followUp));
       let response;
@@ -310,7 +313,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
         if (!reviewing && !retried && !attemptedOrder && !moved.size && round + 1 < roundLimit &&
             totalDeadline - Date.now() >= 12_000 && !error.unsettled) {
           retried = true;
-          log(`GPT slot ${seat.player}, turn ${turn}: retrying once with low effort before any orders.`);
+          log(`GPT slot ${seat.player}, turn ${turn}: retrying once with ${ultimatum ? 'ultra' : 'low'} effort before any orders.`);
           continue;
         }
         limited=true;
@@ -330,7 +333,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
       const canReview = watching && !reviewed && round + 1 < maxRounds && totalDeadline - Date.now() >= 5_000;
       // Ask once for a concrete move if an officially finished game or a passive
       // response would leave a city or research idle. The model chooses all orders.
-      if (round === 0 && calls.length === 1 && calls[0].name === 'ready' && roundLimit > 1 &&
+      if (!ultimatum && round === 0 && calls.length === 1 && calls[0].name === 'ready' && roundLimit > 1 &&
           (state.briefing?.cities?.length || state.briefing?.research?.can_research?.length)) {
         trace?.disposition(calls[0],'deferred');
         input.push({type:'function_call_output',call_id:calls[0].call_id,output:JSON.stringify({
@@ -344,6 +347,10 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             output = {deferred:'Held with the proposed commitment. No action taken.'};
           } else if (pending) {
             output = {deferred:'Not executed. Reconsider the remaining orders after the diplomatic update.'};
+          } else if (ultimatum && call.name !== 'answer_tribute' && !inspection(call.name,args)) {
+            // Inspection is safe. No ordinary order, including a generic revolt,
+            // can substitute for the subject's decision on this exact demand.
+            output = {deferred:'Resolve the pending demand with answer_tribute first. This order was not applied.'};
           } else if (call.name === 'ready') {
             requestedReady = !needsCorrection || round + 1 >= roundLimit;
             output = requestedReady ? { ready: true } : { deferred: 'Correct only the rejected orders, then ready.' };
@@ -387,23 +394,48 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             delete args.trail;
             if (call.name === 'release_vassal') {
               const options = state.campaign?.sovereignty?.releases;
-              if (worldRevision === undefined || released.has(args.deal) ||
+              if (worldRevision === undefined || released.has(args.deal) || demanded.has(args.subject) ||
                   !options?.some(r => r.deal === args.deal && r.subject === args.subject)) {
                 throw new Error('No matching current deal and subject for peaceful release.');
               }
             }
+            if (call.name === 'demand_tribute') {
+              const treaty = state.campaign?.sovereignty?.releases?.find(r => r.deal === args.deal && r.subject === args.subject);
+              if (worldRevision === undefined || released.has(args.deal) || demanded.has(args.subject) ||
+                  treaty?.kind !== 'surrender' || treaty.demand_pending ||
+                  !treaty.demand_items?.some(item=>item.kind === args.kind && item.id === args.id))
+                throw new Error('No matching demand item for this capitulation. Check deal, subject, kind and id together.');
+            }
+            if (call.name === 'answer_tribute') {
+              const subject = state.campaign?.sovereignty?.subject;
+              if (worldRevision === undefined || seceded || answeredTribute || !ultimatum || ultimatum.subject !== seat.player || ultimatum.token !== args.token ||
+                  subject?.kind !== 'surrender' || subject.deal !== ultimatum.deal || subject.other !== ultimatum.master ||
+                  !subject.armed_revolt)
+                throw new Error('No matching current tribute ultimatum for this subject.');
+              const terminal = args.choice === 'comply' && ultimatum.item?.kind === 'city' && ultimatum.item.last_city === true;
+              if (terminal !== (args.confirm_elimination === true))
+                throw new Error('Only giving up your last city requires confirm_elimination=true. This eliminates your civilization.');
+              // A review of revolt cannot turn into accidental extinction.
+              // The same token and explicit consent must appear in both calls.
+              if (terminal && reviewing && eliminationReviewToken !== args.token)
+                throw new Error('Last-city surrender was not explicitly proposed for this review. No transfer occurred.');
+            }
             if (call.name === 'revolt') {
               const subject = state.campaign?.sovereignty?.subject;
-              if (seceded || !subject?.armed_revolt || subject.deal !== args.deal || subject.other !== args.master ||
+              if (seceded || answeredTribute || !subject?.armed_revolt || subject.deal !== args.deal || subject.other !== args.master ||
                   worldRevision === undefined) throw new Error('No matching current subject treaty for armed revolt.');
             }
             const risk = actionRisk(call.name, args, state);
+            if (answeredTribute && call.name === 'cancel' && risk)
+              throw new Error('Reconsider secession on your next turn after answering tribute.');
             if (risk && !reviewing) {
               // Hold the order AND its dependent tail. Preserve prior confirmed
               // work. The same session must explicitly reissue what it still wants.
               held = true;
               reviewNext = !reviewUsed && round + 1 < maxRounds && totalDeadline - Date.now() >= 5000;
               reviewUsed = true;
+              if (call.name === 'answer_tribute' && args.confirm_elimination === true && reviewNext)
+                eliminationReviewToken = args.token;
               if (reviewNext) roundLimit = Math.min(maxRounds, Math.max(roundLimit, round+2));
               output = {deferred:'Not executed. Review '+risk+'. '+reviewQuestions+
                 ' Reconsider all held orders. Reissue only those you still want, or choose a safer alternative. Never repeat confirmed orders.'};
@@ -427,6 +459,12 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             if (call.name === 'say' && output?.shown === false) throw Error('Undelivered: no known recipient reads this chat.');
             if (writes) confirmedOrders++;
             if (call.name === 'release_vassal') released.add(args.deal);
+            if (call.name === 'demand_tribute') demanded.add(args.subject);
+            if (call.name === 'answer_tribute') {
+              ultimatum = undefined;
+              answeredTribute = true;
+              if (args.choice === 'revolt') seceded = true;
+            }
             if (call.name === 'revolt' || (call.name === 'cancel' && output?.independent)) seceded = true;
             successfulCalls += 1;
             if (['move','do'].includes(call.name)) candidates.delete(args.id);
@@ -445,11 +483,19 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
           if (/stale world revision|stale turn|active GPT seat|not taken control|mailbox|must be loaded/i.test(error.message)) throw error;
           rejected++;
           if (call.name === 'say') needsCorrection = true;
-          if (['research', 'build', 'do', 'move', 'answer', 'offer', 'release_vassal', 'revolt', 'cancel'].includes(call.name)) needsCorrection = true;
+          if (['research', 'build', 'do', 'move', 'answer', 'offer', 'release_vassal', 'revolt', 'cancel', 'demand_tribute', 'answer_tribute'].includes(call.name)) needsCorrection = true;
           output = { error: error.message };
         }
         trace?.disposition(call,output?.error ? 'rejected' : output?.deferred ? 'deferred' :
           call.name === 'ready' ? 'end_requested' : 'acknowledged');
+        if (call.name === 'answer_tribute' && output?.eliminated === true) {
+          // This seat has ceased to exist. Neither queued orders, inbox
+          // polling nor a final ready can be sent under its old identity.
+          for (const stale of calls.slice(calls.indexOf(call)+1)) trace?.disposition(stale,'deferred');
+          trace?.outcome?.(confirmedOrders,false,retried);
+          log(`GPT slot ${seat.player}, turn ${turn}: last city ceded. This civilization has been eliminated.`);
+          return;
+        }
         input.push({ type: 'function_call_output', call_id: call.call_id, output: compact(output) });
       }
       if (held && !reviewNext) {
@@ -470,6 +516,29 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
         }
       }
       if (delta?.events?.length) state = mergeInboxProposals(state,delta.events);
+      // A demand can arrive while the subject is planning. A chat message or
+      // event alone is never authority to transfer goods or declare war.
+      let newDemand = false;
+      if (delta?.events?.some(e=>e.subject === seat.player && ['tribute_demand','tribute_void'].includes(e.kind)) &&
+          round + 1 < maxRounds && totalDeadline - Date.now() >= 5_000) {
+        const fresh = await execute('brief');
+        if (fresh.me !== seat.player || fresh.turn !== turn || fresh.world_revision !== worldRevision)
+          throw new Error('Stale world revision or stale turn during tribute review.');
+        const next = fresh.campaign?.sovereignty?.tribute_ultimatum;
+        newDemand = !!next && next.token !== ultimatum?.token;
+        ultimatum = next;
+        state = {...state,campaign:fresh.campaign};
+        const last = input.at(-1);
+        last.output = compact({tribute_ultimatum:next ?? null,priority:next ? tributePriority(next) : undefined,
+          previous_result:JSON.parse(last.output)});
+        if (newDemand) {
+          // A review of a different order cannot authorize this ultimatum.
+          reviewUsed = reviewNext = false;
+          eliminationReviewToken = undefined;
+          candidates.clear();
+          roundLimit = Math.min(maxRounds,Math.max(roundLimit,round+3));
+        }
+      }
       if (pending) {
         if (!canReview || totalDeadline - Date.now() < 5_000) {
           log('Late diplomacy: unconfirmed orders held until next turn.');
@@ -479,7 +548,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
         reviewed = true;
         // If new mail invalidated a reviewed commitment, keep the revised
         // decision at the same effort within the existing one-mail retry.
-        if (reviewing) {
+        if (reviewing && !newDemand) {
           reviewNext = true;
           const last = input.at(-1);
           last.output = compact({review:reviewQuestions,previous_result:JSON.parse(last.output)});
@@ -488,6 +557,10 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
         cursor = pending.revision;
         roundLimit = Math.min(maxRounds,roundLimit+1);
       }
+    }
+    if (ultimatum && !limited) {
+      log(`GPT slot ${seat.player}, turn ${turn}: no tribute decision confirmed. The game retains the pending demand.`);
+      requestedReady = true;
     }
     if (!requestedReady && Date.now()>=totalDeadline) limited=true;
     if (!limited && !requestedReady && successfulCalls === 0) throw new Error('GPT did not send a valid game action.');

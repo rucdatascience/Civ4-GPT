@@ -21,6 +21,12 @@ const terms = items=>Array.isArray(items) ? items.slice(0,2).map(v=>label(v,17))
 // internal instructions, hidden map or unconfirmed proposals are replayed.
 function fact(e) {
   switch(e.kind) {
+    case 'tribute_demand':
+    case 'tribute_complied':
+    case 'tribute_revolt':
+    case 'tribute_void':
+      if (!validTurn(e.subject) || !validTurn(e.master)) return null;
+      return [0,e.kind,'subject '+e.subject+' master '+e.master+' '+label(e.item?.kind)+' '+label(e.item?.name)];
     case 'submission':
     case 'independence':
     case 'revolt':

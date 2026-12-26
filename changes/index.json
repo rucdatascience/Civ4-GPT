@@ -32,7 +32,7 @@
   "CIVAI/Assets/Python/ClaudeBridge.py": {
     "delta": "ClaudeBridge.py.changes",
     "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
-    "to": "f517523111d300172ff8bf711d317a60b35f75523ebac3e88f2d8c3ed4222c9c",
+    "to": "611e58497d41651dc69b5e04ce53b67f939b1987aecacadb986667350a7a7a4c",
     "finalLF": true
   },
   "CIVAI/Assets/Python/ClaudeEventManager.py": {
@@ -50,7 +50,7 @@
   "sdk/CyGameInterface.cpp": {
     "delta": "CyGameInterface.cpp.changes",
     "from": "8a7ec75c991143657b86ae42b789d1f8cb3bac2c18d44e01c3e1c9ca00aff253",
-    "to": "0c383effb224a800ee486d3a7e92fe7c3cc931f86cb4bef8e57fbe79890d73a1",
+    "to": "ac6ae84de7593ecda10ce4d9253d1fa297e792e106bd8e2639d6661c177950ec",
     "finalLF": true
   }
 }

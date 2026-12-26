@@ -54,6 +54,8 @@ def verify(B, journal, home):
 		{"kind":"event", "turn":95, "data":{"event":"techAcquired","tech":"discarded"}},
 		{"kind":"branch", "turn":95, "data":{"reason":"load"}},
 		{"kind":"event", "turn":96, "actor":"native_ai", "player":3, "data":{"event":"cityBuilt","city":{"owner":3}}},
+		{"kind":"tribute_complied", "turn":97, "actor":"gpt", "player":2,
+			"data":{"master":1,"subject":2,"item":{"kind":"city","name":"Tribute Port"}}},
 		{"kind":"snapshot", "turn":99, "data":{"bulk":"x" * 120000}},
 		{"kind":"deal", "turn":99, "actor":"engine", "data":{"first":0,"second":2,"second_gives":["peace"]}},
 		{"kind":"event", "turn":99, "time_ms":1700000000000L, "data":{"event":"combatResult","winner":{"owner":2}}}])
@@ -84,6 +86,7 @@ def verify(B, journal, home):
 	for term in ("discarded", "future", "confidential", "<test>", "sk-abc", "snapshot"):
 		assert term not in allText, term
 	for category, term in [("war","combat result"),("diplomacy","Open borders?"),("diplomacy","Counteroffer"),
+			("diplomacy","tribute complied"),("empire","Tribute Port"),
 			("empire","city built"),("orders","unit move"),("orders","receipt #10")]:
 		filtered = text(read(category))
 		assert term in filtered and "discarded" not in filtered and "future" not in filtered

@@ -11,8 +11,9 @@ GROUPS = {
 		vassalState submission revolt independence release_request release_requested independence_requested
 		diplomacy proposal proposal_answered gift_received playerGoldTrade unexplained_change
 		message_from_player message_from_leader say undelivered offer answer cancel
-		war release_vassal proposals native_deal chat inbox relations tradeable offers votes""".split()),
-	"war": set("""changeWar war_declared peace_made revolt combat combat_animal combatResult
+		war release_vassal demand_tribute answer_tribute tribute_demand tribute_complied tribute_revolt tribute_void
+		proposals native_deal chat inbox relations tradeable offers votes""".split()),
+	"war": set("""changeWar war_declared peace_made revolt tribute_revolt combat combat_animal combatResult
 		unitKilled unitPillage unitPromoted city_changed_hands cityAcquired cityRazed city_razed
 		nukeExplosion espionage_against_us setPlayerAlive victory war raze odds espionage""".split()),
 	"empire": set("""cityBuilt city_founded cityAcquired cityAcquiredAndKept cityGrowth cityRazed
@@ -22,7 +23,7 @@ GROUPS = {
 		endGoldenAge improvementBuilt improvementDestroyed improvement_built routeBuilt
 		cultureExpansion borders_expanded plotFeatureRemoved goodyReceived goody_hut victory
 		spaceship_launched treasury_empty budget_suspended playerChangeStateReligion
-		playerGoldTrade build research budget city hurry work civics spaceship""".split()),
+		playerGoldTrade tribute_complied build research budget city hurry work civics spaceship""".split()),
 	"orders": set("""unitMove selectionGroupPushMission unitBuildImprovement unitGifted
 		unitPromoted unitSpreadReligionAttempt unit_done unit_arrived unit_disbanded unit_waiting
 		ai_change_undone job_interrupted order_failed civai_notice techSelected cityBuildingUnit
@@ -160,6 +161,10 @@ def _read(B, path, source, now, category):
 			if not match:
 				continue
 			kind = match.group(1)
+			# The nested tribute item may precede the root kind in the
+			# Python 2.4 serializer. Classify the record, not the item.
+			if kind in ("city","resource","tech","gold"):
+				kind = B.fromJson(raw).get("kind", kind)
 			if kind in SKIP or (controller and kind not in CONTROLLER):
 				continue
 			tag = kind

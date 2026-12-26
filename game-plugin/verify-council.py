@@ -35,6 +35,8 @@ class Map:
 		return 7
 	def setButtonGFC(self, name, label, art, x, y, width, height, *args):
 		assert 55 <= x and x + width < 279 and y + height < 50
+		if name=="CivaiTreaties":
+			self.treatyLabel = label
 	def show(self, key):
 		shown.add(key)
 	def hide(self, key):
@@ -47,12 +49,12 @@ class Map:
 		return self.handleInput(Stub(getNotifyCode=lambda:1, getFunctionName=lambda:key))
 
 dialogs, actions, logs, shown = [], [], [], set()
-scene = Stub(city=False, alive=True, active=True)
+scene = Stub(city=False, alive=True, active=True, chat=False, focused=False, demand=None, blocked=None)
 hud = Map()
 game = Stub(getActivePlayer=lambda:0, getGameTurn=lambda:40, isGameMultiPlayer=lambda:False)
 player = Stub(isHuman=lambda:True,isAlive=lambda:scene.alive,isTurnActive=lambda:scene.active,
 	getCivilizationShortDescription=lambda n:u"Rome")
-ui = Stub(isCityScreenUp=lambda:scene.city, getShowInterface=lambda:1, isFocused=lambda:False,
+ui = Stub(isCityScreenUp=lambda:scene.city, getShowInterface=lambda:1, isFocused=lambda:scene.focused,
 	addImmediateMessage=lambda s,art:logs.append(s))
 info = dict(role="master", other=1, revision="test", turn=40, deal=61443, reason=u"Locked",
 	can_leave=False, can_release=True, armed_revolt=True)
@@ -71,13 +73,190 @@ B = Stub(gc=Stub(getGame=lambda:game,getPlayer=lambda i:player,getMAX_CIV_PLAYER
 	InputTypes=typesStub, InterfaceVisibility=typesStub, WidgetTypes=typesStub, ButtonStyles=typesStub)
 em = Stub(Events={},EventKeyDown=6,bShift=True,bCtrl=True,bAlt=False)
 util = Stub(SilentEvents=[])
+items = {"city":[dict(kind="city", id=i, name=u"Port %d" % i, pop=5, x=9, y=i) for i in range(7)],
+	"resource":[dict(kind="resource", id=11, name=u"Iron", copies=2)],
+	"tech":[dict(kind="tech", id=12, name=u"Railroad")],
+	"gold":[dict(kind="gold", id=100, name=u"Gold", amount=100)]}
+def demand(b,h,t,item):
+	assert h==0 and t is info and item in items[item["kind"]]
+	actions.append(("demand",item))
+def answer(b,h,d,choice,*extra):
+	assert h==0 and d is scene.demand
+	if choice=="comply" and d["item"].get("last_city"):
+		assert extra==(True,)
+	else:
+		assert not extra
+	actions.append((choice,d["item"]))
+	scene.demand=None
+	return {"war":choice=="revolt"}
+ult = Stub(items=lambda b,h,t,k:items[k], pending=lambda b,h:scene.demand, block=lambda b,h,t:scene.blocked,
+	demand=demand, answer=answer)
+
+
+def tributeTests():
+	actions[:]=[]
+	info.update(role="master", kind="vassal")
+	hud.click("CivaiTreaties")
+	button = u"Demand tribute from Augustus (Rome)"
+	assert button not in dialogs[-1].labels and u"Release Augustus (Rome)" in dialogs[-1].labels
+	info["kind"]="surrender"
+	scene.blocked=u"Peace prevents war."
+	hud.click("CivaiTreaties")
+	dialogs[-1].click(button)
+	assert scene.blocked in dialogs[-1].body and dialogs[-1].labels==[u"Back",u"Close"]
+	scene.blocked=None
+	dialogs[-1].click("Back")
+	dialogs[-1].click(button)
+	techs=items["tech"]
+	items["tech"]=[]
+	dialogs[-1].click("Technology")
+	assert "Nothing eligible" in dialogs[-1].body and dialogs[-1].labels==[u"Back",u"Close"]
+	items["tech"]=techs
+	dialogs[-1].click("Back")
+	dialogs[-1].click("City")
+	assert u"Port 0  (pop. 5, 9,0)" in dialogs[-1].labels
+	dialogs[-1].click("More...")
+	city=u"Port 6  (pop. 5, 9,6)"
+	dialogs[-1].click(city)
+	assert city in dialogs[-1].body and u"WAR" in dialogs[-1].body
+	dialogs[-1].click("Back")
+	assert city in dialogs[-1].labels
+	dialogs[-1].click(city)
+	dialogs[-1].click("Close")
+	assert not actions
+	cases = (("city","City",city,"Cede city","city changes hands"),
+		("resource","Resource","Iron  (2 available)","Supply resource","duration"),
+		("gold","Gold","100 gold","Pay gold","single payment"),
+		("tech","Technology","Railroad","Share technology","permanently"))
+	for kind, title, item, buttonLabel, effect in cases:
+		hud.click("CivaiTreaties")
+		dialogs[-1].click(button)
+		dialogs[-1].click(title)
+		if kind=="city":
+			dialogs[-1].click("More...")
+		dialogs[-1].click(item)
+		assert not actions and effect in dialogs[-1].body
+		confirm=dialogs[-1]
+		if kind=="city":
+			confirm.click("Send ultimatum", sender=1)
+			assert not actions and "expired" in logs[-1]
+			hud.click("CivaiTreaties")
+			dialogs[-1].click(button)
+			dialogs[-1].click(title)
+			dialogs[-1].click("More...")
+			dialogs[-1].click(item)
+			confirm=dialogs[-1]
+		confirm.click("Send ultimatum")
+		confirm.click("Send ultimatum")
+		assert actions==[("demand",items[kind][-1])]
+		actions[:]=[]
+	# Dismissing a popup or leaving a draft open is not an answer.
+	info["role"]="subject"
+	for kind, title, item, buttonLabel, effect in cases:
+		part=items[kind][-1]
+		scene.demand=dict(token=kind,turn=39,subject=0,master=1,deal=info["deal"],item=part)
+		before=len(dialogs)
+		scene.active=False
+		hud.updateScreen()
+		scene.active=True
+		scene.chat=True
+		hud.updateScreen()
+		scene.chat=False
+		scene.focused=True
+		hud.updateScreen()
+		scene.focused=False
+		assert len(dialogs)==before
+		hud.updateScreen()
+		assert len(dialogs)==before+1 and "Vassals !" in hud.treatyLabel
+		assert effect in dialogs[-1].body and item in dialogs[-1].body
+		dialogs[-1].click("Close")
+		hud.updateScreen()
+		assert len(dialogs)==before+1 and scene.demand and not actions
+		hud.click("CivaiTreaties")
+		dialogs[-1].click("Rise up and declare war")
+		assert "WAR" in dialogs[-1].body and not actions
+		dialogs[-1].click("Back")
+		dialogs[-1].click(buttonLabel)
+		assert not actions
+		confirm=dialogs[-1]
+		confirm.click("Confirm tribute")
+		confirm.click("Confirm tribute")
+		assert actions==[("comply",part)]
+		actions[:]=[]
+		hud.updateScreen()
+		assert "!" not in hud.treatyLabel
+	# Reject an old confirmation even if the master and treaty match.
+	scene.demand=dict(token="old",turn=40,subject=0,master=1,deal=info["deal"],item=items["city"][0])
+	hud.updateScreen()
+	dialogs[-1].click("Rise up and declare war")
+	scene.demand=dict(scene.demand, token="new")
+	dialogs[-1].click("Confirm revolt and war")
+	assert not actions and "expired" in logs[-1]
+	hud.updateScreen()
+	dialogs[-1].click("Rise up and declare war")
+	dialogs[-1].click("Confirm revolt and war")
+	assert actions==[("revolt",items["city"][0])]
+
+
+def lastCityTests():
+	actions[:]=[]
+	info["role"]="master"
+	last=dict(items["city"][0], last_city=True)
+	items["city"]=[last]
+	hud.click("CivaiTreaties")
+	dialogs[-1].click("Demand tribute from Augustus (Rome)")
+	dialogs[-1].click("City")
+	assert "permanently eliminates" in dialogs[-1].body
+	assert "LAST CITY" in dialogs[-1].labels[0]
+	dialogs[-1].click(dialogs[-1].labels[0])
+	assert "LAST CITY" in dialogs[-1].body and "permanently eliminates" in dialogs[-1].body
+	assert not actions and "Send ultimatum" not in dialogs[-1].labels
+	dialogs[-1].click("Send LAST CITY ultimatum")
+	assert actions==[("demand",last)]
+	actions[:]=[]
+	info["role"]="subject"
+	# A stale ordinary city confirmation may not transfer the last city,
+	# even when the token is unchanged and the item was mutated in place.
+	scene.demand=dict(token="last",turn=40,subject=0,master=1,deal=info["deal"],item=dict(last,last_city=False))
+	hud.updateScreen()
+	dialogs[-1].click("Cede city")
+	scene.demand["item"]["last_city"]=True
+	dialogs[-1].click("Confirm tribute")
+	assert not actions and "expired" in logs[-1]
+	hud.updateScreen()
+	assert "LAST CITY" in dialogs[-1].body and "ends your game" in dialogs[-1].body
+	assert "remain a vassal" not in dialogs[-1].body
+	dialogs[-1].click("Give up my LAST CITY")
+	assert "permanently eliminates" in dialogs[-1].body and "Confirm tribute" not in dialogs[-1].labels
+	confirm=dialogs[-1]
+	confirm.click("Close")
+	confirm.click("Surrender and end my game")
+	assert scene.demand and not actions
+	hud.click("CivaiTreaties")
+	dialogs[-1].click("Give up my LAST CITY")
+	dialogs[-1].click("Back")
+	dialogs[-1].click("Rise up and declare war")
+	dialogs[-1].click("Confirm revolt and war")
+	assert actions==[("revolt",last)]
+	actions[:]=[]
+	scene.demand=dict(token="final",turn=40,subject=0,master=1,deal=info["deal"],item=last)
+	hud.updateScreen()
+	dialogs[-1].click("Give up my LAST CITY")
+	assert not actions
+	confirm=dialogs[-1]
+	confirm.click("Surrender and end my game")
+	confirm.click("Surrender and end my game")
+	assert actions==[("comply",last)]
+
+
 C = types.ModuleType("TestCouncil")
-execfile(os.path.join(os.environ["CIVAI_VERIFY_PLUGIN"], "CivaiCouncil.py"), C.__dict__)
 replace = {"Popup":Stub(PyPopup=Menu), "ClaudeBridge":B,"CvScreenEnums":Stub(MAIN_INTERFACE=1),
-	"CvScreensInterface":Stub(mainInterface=hud), "CivaiChat":Stub(active=lambda:False,showHistory=lambda:actions.append("history"))}
+	"CivaiUltimatum":ult, "CvScreensInterface":Stub(mainInterface=hud),
+	"CivaiChat":Stub(active=lambda:scene.chat,showHistory=lambda:actions.append("history"))}
 originals = dict([(k,sys.modules.get(k)) for k in replace])
 try:
 	sys.modules.update(replace)
+	execfile(os.path.join(os.environ["CIVAI_VERIFY_PLUGIN"], "CivaiCouncil.py"), C.__dict__)
 	C.install(em,util)
 	C.install(em,util)
 	assert util.SilentEvents == [5925]
@@ -122,10 +301,12 @@ try:
 	assert "WAR" in dialogs[-1].body and actions[-1]=="request"
 	dialogs[-1].click("Confirm revolt and war")
 	assert actions[-1]==("test",40,61443,1,"revolt")
+	tributeTests()
+	lastCityTests()
 	scene.alive=False
 	hud.updateScreen()
 	assert not shown
-	print "Verified map controls, treaty confirmation, stale menus, request, offer and revolt."
+	print "Verified map controls, treaties, stale menus, city/resource/gold/tech demands, final-city consent and revolt."
 finally:
 	for k,v in originals.items():
 		if v is None:

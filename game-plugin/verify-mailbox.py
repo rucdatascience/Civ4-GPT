@@ -752,6 +752,14 @@ def verifyInbox():
 	finally:
 		B.Live.read = nativeRead
 	assert live["inbox_revision"] == delta["revision"] + 1
+	for cmd in ("demand_tribute", "answer_tribute"):
+		assert cmd in B.COMMANDS
+		missing = transact("stale_" + cmd, {"cmd":cmd, "player":1, "turn":7, "args":{}})
+		assert not missing["ok"] and "world revision" in missing["error"]
+	B.asSeatOf(1, B.writeEvent, "tribute_demand", {"subject":1,"master":3,"item":{"kind":"city","id":10}})
+	updates = call("tribute", "inbox", {"since":live["inbox_revision"]})["result"]["events"]
+	assert len(updates) == 1 and updates[0]["kind"] == "tribute_demand"
+	assert not [e for e in call("private_tribute", "inbox", {"since":0}, 3)["result"]["events"] if e["kind"] == "tribute_demand"]
 	assert not [r for r in live["recent_diplomacy"] if r["kind"] == "message_from_player"]
 	assert live["recent_diplomacy"][-1]["text"] == u"Sign peace immediately."
 	assert [r for r in call("next_brief", "brief", {})["result"]["briefing"]["chat"] if r["from"] == "player"]

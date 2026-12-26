@@ -38,6 +38,8 @@ const actions = {
   deals: ['Read ongoing deals.'],
   cancel: ['Cancel a deal. For peaceful independence use the exact subject.deal number as text when can_leave is true.', { what: text }],
   release_vassal: ['As master, grant peaceful independence now, even under capitulation. Copy deal and subject from the same sovereignty.releases entry.', { deal: number, subject: number }],
+  demand_tribute: ['As master, issue an ultimatum using one sovereignty.releases entry and one of its demand_items. The subject chooses compliance or war.', { deal: number, subject: number, kind: { type:'string', enum:['city','resource','gold','tech'] }, id: number }],
+  answer_tribute: ['Answer your current sovereignty.tribute_ultimatum by token. Comply transfers the item, revolt means independence and war. Only set confirm_elimination=true to surrender your last city and end your civilization. Otherwise use null.', { token:text, choice:{ type:'string', enum:['comply','revolt'] }, confirm_elimination:optional(flag) }],
   revolt: ['As a subject, break your vassal treaty and declare WAR on your master. Use subject.deal and master slot subject.other only when armed_revolt is true. No peaceful-release requirement.', { deal: number, master: number }],
   war: ['Declare war against a known leader. Set check=true to preview only.', { ...leader, check: optional(flag) }],
   raze: ['Raze one of our recently captured cities, if allowed.', town],
@@ -58,6 +60,7 @@ export const gameTools = Object.entries(actions).map(([name, [description, prope
 
 function matches(value, schema) {
   if (schema.anyOf) return schema.anyOf.some((option) => matches(value, option));
+  if (schema.enum && !schema.enum.includes(value)) return false;
   switch (schema.type) {
     case 'null': return value === null;
     case 'integer': return Number.isSafeInteger(value) && value >= 0 && value <= 2_147_483_647;
@@ -81,6 +84,8 @@ export function parseGameCall(name, input) {
   }
   const result = Object.fromEntries(Object.entries(args).filter(([, value]) => value !== null));
   if (name === 'build' && result.item === undefined) result.item = '';
+  if (name === 'answer_tribute' && !/^[A-Za-z0-9]+$/.test(result.token)) throw new Error('Use the exact current ultimatum token.');
+  if (name === 'answer_tribute' && result.confirm_elimination === false) delete result.confirm_elimination;
   if (name === 'chat' && result.count !== undefined && (result.count < 1 || result.count > 40)) throw new Error('Use a chat count from 1 to 40.');
   if (name === 'area' && result.r !== undefined && (result.r < 1 || result.r > 12)) throw new Error('Use a map radius from 1 to 12.');
   if (name === 'espionage' && (Boolean(result.leader) !== (result.weight !== undefined))) throw new Error('Provide both the leader and weight or neither.');

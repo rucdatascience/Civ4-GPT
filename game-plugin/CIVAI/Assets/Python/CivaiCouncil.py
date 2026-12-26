@@ -1,14 +1,21 @@
 """CIVAI map controls and human treaty decisions, for BtS Python 2.4."""
 import sys
+import CivaiUltimatum as Ult
 
 EVENT = 5925
 BUTTONS = (("CivaiTalk", u"Chat", 56), ("CivaiHistoryMap", u"History", 72),
 	("CivaiTreaties", u"Vassals", 76))
 PAGE = 5
+TRIBUTE = (
+	("city", u"City", u"Cede city", u"If accepted, the city changes hands immediately."),
+	("resource", u"Resource", u"Supply resource", u"If accepted, the master receives one copy for the normal duration of a resource trade."),
+	("gold", u"Gold", u"Pay gold", u"If accepted, the master receives a single payment."),
+	("tech", u"Technology", u"Share technology", u"If accepted, the master's team learns the technology permanently."))
 # Store no CyDeal or CyPlayer pointers between frames. A dismissed or replaced
 # popup has no effect even when a later deal reuses the same native slot.
 _pending = None
 _serial = 0
+_alerted = None
 
 
 def localHuman(B):
@@ -29,8 +36,13 @@ def notice(B, text):
 		B.Notices.note(B, B.gc.getGame().getActivePlayer(), text, u"Council")
 
 
+def plain(text):
+	# Player and city names can be edited. Never render them as button markup.
+	return (u"%s" % text).replace(u"<", u"(").replace(u">", u")").replace(u"\n", u" ").replace(u"\r", u" ")
+
+
 def name(B, seat):
-	return u"%s (%s)" % (B.realName(seat), B.gc.getPlayer(seat).getCivilizationShortDescription(0))
+	return plain(u"%s (%s)" % (B.realName(seat), B.gc.getPlayer(seat).getCivilizationShortDescription(0)))
 
 
 def menu(B, human, title, body, options):
@@ -48,9 +60,24 @@ def menu(B, human, title, body, options):
 	popup.launch(False)
 
 
+def pages(choices, page, action, args=()):
+	if page < 0 or page * PAGE >= len(choices):
+		page = 0
+	items = choices[page*PAGE:(page+1)*PAGE]
+	if page:
+		items.append((u"Previous", (action, args+(page-1,))))
+	if (page + 1) * PAGE < len(choices):
+		items.append((u"More...", (action, args+(page+1,))))
+	return items
+
+
 def treaties(B, human, page=0):
 	if not B.gc.getPlayer(human).isTurnActive():
 		notice(B, u"Open Vassals on your turn.")
+		return
+	demand = Ult.pending(B, human)
+	if demand:
+		ultimatum(B, human, demand)
 		return
 	rows = B.Politics.humanOptions(B, human)
 	choices = []
@@ -58,6 +85,8 @@ def treaties(B, human, page=0):
 	for info in rows:
 		other = info["other"]
 		if info["role"] == "master":
+			if info.get("kind") == "surrender" and B.isAgent(other):
+				choices.append((u"Demand tribute from " + name(B, other), ("tribute", info)))
 			label = u"Release " + name(B, other)
 			action = "release"
 		else:
@@ -75,14 +104,128 @@ def treaties(B, human, page=0):
 		text = u"Choose a treaty to review. No changes are made until you confirm."
 	else:
 		text = u"No active vassal treaties or legal offers. Meet an independent GPT leader with vassal trading enabled."
-	if page * PAGE >= len(choices):
-		page = 0
-	items = choices[page*PAGE:(page+1)*PAGE]
-	if page:
-		items.append((u"Previous", ("page", page-1)))
-	if (page + 1) * PAGE < len(choices):
-		items.append((u"More...", ("page", page+1)))
-	menu(B, human, u"Vassal treaties", text, items)
+	menu(B, human, u"Vassal treaties", text, pages(choices, page, "page"))
+
+
+def tributeMenu(B, human, info):
+	blocked = Ult.block(B, human, info)
+	options = []
+	body = u"Your vassal is %s.\n\n" % name(B, info["other"])
+	if blocked:
+		body += plain(blocked)
+	else:
+		body += u"Choose one demand. Your vassal can comply or rise up and declare war. Review the terms before sending."
+		for kind, title, label, effect in TRIBUTE:
+			options.append((title, ("tributePage", (info, kind, 0))))
+	options.append((u"Back", ("page", (0,))))
+	menu(B, human, u"Demand tribute", body, options)
+
+
+def terms(kind):
+	for key, title, label, effect in TRIBUTE:
+		if key == kind:
+			return title, label, effect
+	raise ValueError("Unknown tribute type. Open Vassals again.")
+
+
+def lastCity(item):
+	return item["kind"] == "city" and bool(item.get("last_city"))
+
+
+def describe(item):
+	kind = item["kind"]
+	if kind == "gold":
+		return u"%d gold" % item["amount"]
+	title = plain(item["name"])
+	if kind == "city":
+		if lastCity(item):
+			title = u"LAST CITY  " + title
+		return u"%s  (pop. %d, %d,%d)" % (title, item["pop"], item["x"], item["y"])
+	if kind == "resource":
+		return u"%s  (%d available)" % (title, item["copies"])
+	return title
+
+
+def tributeItems(B, human, info, kind, page):
+	title, label, effect = terms(kind)
+	items = Ult.items(B, human, info, kind)
+	choices = [(describe(item), ("reviewDemand", (info, dict(item), page))) for item in items]
+	body = u"Demand from %s.\n\n%s" % (name(B, info["other"]), effect)
+	if [item for item in items if lastCity(item)]:
+		body += u"\n\nTaking the LAST CITY permanently eliminates this vassal."
+	if not choices:
+		body += u"\n\nNothing eligible in this category. Choose another category."
+	options = pages(choices, page, "tributePage", (info, kind))
+	options.append((u"Back", ("tribute", info)))
+	menu(B, human, u"Demand tribute / " + title, body, options)
+
+
+def reviewDemand(B, human, info, item, page):
+	title, label, effect = terms(item["kind"])
+	button = u"Send ultimatum"
+	if lastCity(item):
+		effect = u"This is their LAST CITY. Compliance permanently eliminates their civilization."
+		button = u"Send LAST CITY ultimatum"
+	body = u"Demand %s from %s?\n\n%s\n\nYour vassal can comply or break the treaty and declare WAR. Nothing changes hands until they comply." % (
+		describe(item), name(B, info["other"]), effect)
+	menu(B, human, u"Review ultimatum", body, [
+		(u"Back", ("tributePage", (info, item["kind"], page))),
+		(button, ("sendDemand", (info, item)))])
+
+
+def demandKey(B, human, demand):
+	# Snapshot the consequence displayed, even if a live item later changes
+	# in place. A routine cession must never become consent to elimination.
+	return (B.g_worldRevision, human, demand["token"], lastCity(demand["item"]))
+
+
+def ultimatum(B, human, demand, choice=None):
+	global _alerted
+	title, label, effect = terms(demand["item"]["kind"])
+	key = demandKey(B, human, demand)
+	final = lastCity(demand["item"])
+	if final:
+		effect = u"This is your LAST CITY. Giving it up permanently eliminates your civilization and ends your game."
+		label = u"Give up my LAST CITY"
+	body = u"Your master %s demands %s.\n\n%s" % (
+		name(B, demand["master"]), describe(demand["item"]), effect)
+	if choice is None:
+		if final:
+			body += u"\n\nRise up to keep the city and declare WAR on your master."
+		else:
+			body += u"\n\nComply and remain a vassal, or refuse and declare WAR."
+		body += u" Close to decide later from Vassals."
+		options = [(label, ("reviewReply", (key, "comply"))),
+			(u"Rise up and declare war", ("reviewReply", (key, "revolt")))]
+	else:
+		if choice == "comply" and final:
+			body += u"\n\nSurrender your last city and end your game now?"
+			button = u"Surrender and end my game"
+		elif choice == "comply":
+			body += u"\n\nComply now and remain a vassal?"
+			button = u"Confirm tribute"
+		else:
+			body += u"\n\nRefuse, break the treaty and declare WAR? Other members of your master's bloc may join the war."
+			button = u"Confirm revolt and war"
+		options = [(u"Back", ("reviewReply", (key, None))), (button, ("answerDemand", (key, choice)))]
+	menu(B, human, u"Ultimatum / " + title, body, options)
+	_alerted = key
+
+
+def alert(B, human, ui):
+	if not B.gc.getPlayer(human).isTurnActive():
+		return False
+	demand = Ult.pending(B, human)
+	if not demand:
+		return False
+	# Keep the HUD reminder after dismissal, without interrupting another
+	# popup, draft, or trade. Reopen the exact request from Vassals.
+	if demandKey(B, human, demand) != _alerted:
+		chat = sys.modules.get("CivaiChat")
+		busy = _pending and _pending[1:4] == (human, B.g_worldRevision, B.gc.getGame().getGameTurn())
+		if not busy and not ui.isFocused() and not (chat and chat.active()):
+			ultimatum(B, human, demand)
+	return True
 
 
 def subjectMenu(B, human, info):
@@ -97,7 +240,7 @@ def subjectMenu(B, human, info):
 		options.append((u"Revolt and declare war", ("revolt", info)))
 	elif info.get("revolt_block"):
 		text += u"\n\nRevolt: %s" % info["revolt_block"]
-	options.append((u"Back", ("page", 0)))
+	options.append((u"Back", ("page", (0,))))
 	menu(B, human, u"Independence", text, options)
 
 
@@ -120,7 +263,7 @@ def confirm(B, human, action, info):
 		label = u"Confirm revolt and war"
 	else:
 		raise ValueError("Unknown treaty action.")
-	menu(B, human, u"Review treaty", body, [(u"Back", ("page", 0)), (label, ("confirm", (action, info)))])
+	menu(B, human, u"Review treaty", body, [(u"Back", ("page", (0,))), (label, ("confirm", (action, info)))])
 
 
 def execute(B, human, action, info):
@@ -168,7 +311,26 @@ def apply(playerID, userData, popupReturn):
 			raise ValueError("The treaty window expired. Open Vassals again on your turn.")
 		action, data = options[index][1]
 		if action == "page":
-			treaties(B, human, data)
+			treaties(B, human, data[0])
+		elif action == "tribute":
+			tributeMenu(B, human, data)
+		elif action == "tributePage":
+			tributeItems(B, human, *data)
+		elif action == "reviewDemand":
+			reviewDemand(B, human, *data)
+		elif action == "sendDemand":
+			Ult.demand(B, human, *data)
+		elif action in ("reviewReply", "answerDemand"):
+			key, choice = data
+			current = Ult.pending(B, human)
+			if not current or demandKey(B, human, current) != key:
+				raise ValueError("This ultimatum expired. Reopen Vassals.")
+			if action == "reviewReply":
+				ultimatum(B, human, current, choice)
+			elif choice == "comply" and lastCity(current["item"]):
+				Ult.answer(B, human, current, choice, True)
+			else:
+				Ult.answer(B, human, current, choice)
 		elif action == "subject":
 			subjectMenu(B, human, data)
 		elif action == "request":
@@ -217,15 +379,26 @@ def paint(B, main):
 	import CvScreenEnums
 	screen = B.CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE)
 	ui = B.CyInterface()
-	visible = (localHuman(B) is not None and ui.getShowInterface() == B.InterfaceVisibility.INTERFACE_SHOW
+	human = localHuman(B)
+	visible = (human is not None and ui.getShowInterface() == B.InterfaceVisibility.INTERFACE_SHOW
 		and not ui.isCityScreenUp() and not B.CyEngine().isGlobeviewUp())
-	state = (visible, B.g_worldRevision, screen.getXResolution(), screen.getYResolution())
+	try:
+		waiting = visible and alert(B, human, ui)
+	except Exception, err:
+		# A stale request during a reload must not hide the map controls.
+		waiting = False
+		if getattr(main, "_civaiAlertError", None) != B.g_worldRevision:
+			B.log("tribute alert: %s" % err)
+			main._civaiAlertError = B.g_worldRevision
+	state = (visible, waiting, B.g_worldRevision, screen.getXResolution(), screen.getYResolution())
 	if state == getattr(main, "_civaiHud", None):
 		return
 	# Beside the turn log, below the treasury and above the commerce controls.
 	x = 58
 	for key, label, width in BUTTONS:
 		if visible:
+			if waiting and key == "CivaiTreaties":
+				label = u"Vassals !"
 			screen.setButtonGFC(key, u"<font=2>%s</font>" % label, "", x, 25, width, 23,
 				B.WidgetTypes.WIDGET_GENERAL, -1, -1, B.ButtonStyles.BUTTON_STYLE_STANDARD)
 			screen.show(key)

@@ -400,6 +400,9 @@ def record(B, mode, *args):
 			a, b, first, second = args
 			_emit(B, "deal", {"first": a, "second": b, "first_gives": first,
 				"second_gives": second}, None, True)
+		elif mode == "tribute":
+			kind, data, actor = args
+			_emit(B, kind, data, actor, True)
 		elif mode == "secession":
 			action, subject, master, treaty = args[:4]
 			actor = subject

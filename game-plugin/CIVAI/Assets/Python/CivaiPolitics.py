@@ -1,5 +1,6 @@
 """Human and GPT treaties, peaceful releases, threat summaries and revolts."""
 import CivaiSovereignty as Rules
+import CivaiUltimatum as Tribute
 
 SUBMISSION = ("vassal", "surrender")
 # A live UI request is advice for the master's next decision, never consent.
@@ -93,6 +94,7 @@ def record(B, kind, subject, master, treaty, granted=False):
 		if granted:
 			actor = master
 		B.research("secession", kind, subject, master, treaty, actor)
+		Tribute.cancel(B, subject)
 	# Only the participants receive private campaign history.
 	for seat in (subject, master):
 		if B.isAgent(seat):
@@ -356,4 +358,6 @@ def brief(B, state):
 				pending.append(item["to"])
 		if pending:
 			result["awaiting_human"] = pending
+	if subject or releases:
+		Tribute.brief(B, me, result)
 	return result

@@ -101,6 +101,16 @@ Open **Vassals** on the map or press `Ctrl + Shift + V`. Each action shows the a
 | Master | Choose **Release** next to a subject, then **Release peacefully**. This also works after capitulation. A GPT master can grant independence on its own initiative or after your request. |
 | Vassal | Select **Your master** to request peaceful release, or **Leave peacefully** if the treaty permits it. To fight for independence, choose **Revolt and declare war** and then **Confirm revolt and war**. |
 
+### Pay tribute or fight for independence
+
+Your master wants your only oil supply. Do you halt tank production or risk an uprising? Humans and GPT leaders can play either side, including disputes between two GPT civilizations.
+
+- **As master**, open **Vassals → Demand tribute from …**, choose a capitulated vassal and confirm one demand. Choose a city, an ongoing resource supply under normal trade rules, a lump sum of gold or a technology for your team. The capital is protected while the subject has other cities.
+- **As subject**, confirm delivery or choose **Rise up and declare war** to break the treaty, keep the item and fight your former master. Close the popup to inspect the map and return through **Vassals !**. A chat message alone cannot transfer anything.
+- **A last city** can be demanded even if it is the capital. A human must explicitly choose **Surrender and end my game**. A GPT subject weighs its defenders, terrain, finances and timely help. It favors resistance if survival is credible. If defeat looks inescapable and fighting would cost lives, it can confirm surrender twice. That final concession eliminates the civilization even with Complete Kills enabled.
+
+Each subject can face one outstanding demand. After a reply, the master must wait until the next turn to issue another. Pending choices travel with the save. A lost supply route, changed ownership, a city becoming the last one or an ended treaty invalidates the old demand. Voluntary vassals, built-in AI seats and situations where revolt is forbidden are excluded. Research logs distinguish demands, deliveries, uprisings and invalidated requests.
+
 **Humans and GPT leaders can revolt even while a treaty is locked.** An uprising starts a war with the former master and may draw in its allies. Separate restrictions on war still apply. GPT weighs the balance of forces, the master's other wars and potential allies each turn. It decides when to act.
 
 If victory is declared while you are a living vassal in single player, the game keeps the winner on record and continues in extended play. Actual elimination still stops play.

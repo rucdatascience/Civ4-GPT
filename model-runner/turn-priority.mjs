@@ -10,9 +10,17 @@ export const priorityInstructions = [
 const list = value => Array.isArray(value) ? value : [];
 const hasOptions = value => list(value).length > 0;
 
+const lastCity = item=>item?.kind==='city' && item.last_city===true;
+
+export function tributePriority(demand) {
+  const start = 'First resolve campaign.sovereignty.tribute_ultimatum using answer_tribute and its exact token. ';
+  if (lastCity(demand.item)) return start +
+    'This is your LAST CITY. Compliance permanently eliminates your civilization. Strongly prefer revolt and war if there is any credible path to survival. Assess nearby defenders, terrain, reserves, production, finances and whether allies can actually arrive in time. If survival is realistically hopeless and resistance would needlessly cost civilian lives, you may choose comply with confirm_elimination=true in both the initial order and its review. Decide independently.';
+  return start + 'Choose comply to transfer the item and retain protection, or revolt for independence and immediate war. Weigh the cost to your recovery against military odds, retaliation and reliable allies. Only this formal order settles the demand.';
+}
+
 export function turnPriorities(state) {
-  const brief = state?.briefing;
-  if (!brief) return '';
+  const brief = state?.briefing ?? {};
   const missing = new Set(list(brief.unavailable));
   const units = missing.has('units') ? [] : list(brief.units).filter(u =>
     Number.isSafeInteger(u?.id) && u.id >= 0 && (hasOptions(u.actions) || hasOptions(u.moves)));
@@ -20,8 +28,15 @@ export function turnPriorities(state) {
     city?.name && [city.units, city.buildings, city.projects, city.processes].some(hasOptions));
   const research = missing.has('research') ? null : brief.research;
   const hints = [];
-  if (state.campaign?.sovereignty?.crisis || state.campaign?.sovereignty?.subject)
+  const politics = state?.campaign?.sovereignty;
+  if (politics?.tribute_ultimatum) hints.push(tributePriority(politics.tribute_ultimatum));
+  else if (politics?.crisis || politics?.subject)
     hints.push('Review sovereignty and immediate threats before committing forces.');
+  const options = list(politics?.releases).filter(r=>hasOptions(r.demand_items) && !r.demand_pending);
+  if (options.length)
+    hints.push('Consider demand_tribute only when the gain justifies risking a revolt and weakening your subject. Copy kind and id from one demand_items row. Gold is a lump sum, resources a supply deal. Wait for their decision.');
+  if (options.some(r=>r.demand_items.some(lastCity)))
+    hints.push('Demanding a last_city eliminates that subject if they comply. Expect desperate resistance. Weigh the value of an intact ally, alternative tribute and the human cost of war before risking it.');
   if (units.some(u => list(u.actions).includes('FOUND')))
     hints.push('If founding here, do FOUND before build with name="@new".');
   if (cities.length)

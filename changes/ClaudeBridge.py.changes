@@ -1,6 +1,6 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 12 @@
+@@ 10 0 13 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
@@ -8,13 +8,14 @@ import CivaiCouncil as Council
 import CivaiChat as Chat
 import CivaiNotices as Notices
 import CivaiPolitics as Politics
+import CivaiUltimatum as Tribute
 import CivaiSovereignty as Sovereignty
 try:
 	import CivaiResearch as Research
 except Exception:
 	Research = None
 @@ 18 3 41 @@
-BRIDGE_VERSION = 181
+BRIDGE_VERSION = 182
 
 def newWorldRevision():
 	token = hexlify(os.urandom(16))
@@ -148,7 +149,7 @@ def humanEliminated():
 		"world_revision": g_worldRevision,
 @@ 874 15 1 @@
 	target = findPlayer(args.get("name"), gc.getMAX_PLAYERS())
-@@ 957 0 39 @@
+@@ 957 0 40 @@
 # Only include events that the game has already delivered to this seat.
 # Time in BtS advances in coarse steps. Two messages during one decision can
 # have identical timestamps and must each advance the cursor.
@@ -157,7 +158,8 @@ g_dispatchSeat = [None]
 
 def rememberDiplomacy(kind, event):
 	if kind not in ("message_from_leader", "message_from_player", "proposal",
-			"war_declared", "peace_made", "submission", "independence", "revolt", "deal_done", "deal_declined"):
+			"war_declared", "peace_made", "submission", "independence", "revolt", "deal_done", "deal_declined",
+			"tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void"):
 		return
 	seat = getClaudePlayer()
 	if seat < 0 or seat == g_dispatchSeat[0]:
@@ -800,6 +802,12 @@ def startSeatWhenAvailable():
 	clearInheritedOrders(gc.getPlayer(i))
 	seatTurnStart(gc.getGame().getGameTurn())
 	g_startedSeats.add(i)
+@@ 5518 1 2 @@
+	"unit_waiting", "city_queue_done", "deal_ended", "budget_suspended",
+	"tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void")
+@@ 5594 0 2 @@
+		if Tribute.awaitingHuman(sys.modules["ClaudeBridge"]):
+			return 1
 @@ 5649 6 5 @@
 def cmdChat(args):
 	count = args.get("count", 20)
@@ -1013,9 +1021,9 @@ def briefChat(turn):
 def briefEvents(turn):
 	kinds = ("first_contact", "war_declared", "peace_made", "combat", "city_changed_hands",
 		"city_razed", "deal_done", "deal_declined", "spaceship_launched", "order_failed",
-		"submission", "revolt", "independence")
+		"submission", "revolt", "independence", "tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void")
 	fields = ("kind", "turn", "with", "team", "against", "winner", "loser", "winner_unit",
-		"loser_unit", "name", "from", "to", "x", "y", "by", "arrives_in_turns", "order", "subject", "master", "treaty")
+		"loser_unit", "name", "from", "to", "x", "y", "by", "arrives_in_turns", "order", "subject", "master", "treaty", "item", "detail")
 	rows = []
 	for event in readSeatTail(EVENTS_FILE, 30):
 		if event.get("turn", turn) >= turn - 1 and event.get("kind") in kinds:
@@ -1070,8 +1078,10 @@ def cmdBrief(args):
 @@ 5704 0 1 @@
 	"chat": cmdChat,
 @@ 5705 1 0 @@
-@@ 5725 0 2 @@
+@@ 5725 0 4 @@
 	"revolt": cmdRevolt,
+	"demand_tribute": lambda args: Tribute.issueOrder(sys.modules["ClaudeBridge"], args),
+	"answer_tribute": lambda args: Tribute.answerOrder(sys.modules["ClaudeBridge"], args),
 	"release_vassal": cmdReleaseVassal,
 @@ 5736 0 1 @@
 	"brief": cmdBrief,
@@ -1127,7 +1137,7 @@ def validateArguments(cmd, args):
 			raise ValueError("unrecognized request field")
 		if "world_revision" in req and req["world_revision"] != g_worldRevision:
 			raise ValueError("stale world revision")
-		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal") and ("world_revision" not in req or "turn" not in req):
+		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal", "demand_tribute", "answer_tribute") and ("world_revision" not in req or "turn" not in req):
 			raise ValueError("diplomacy requires world revision and turn")
 		args = req.get("args", {})
 		if not isinstance(args, dict):

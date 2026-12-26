@@ -6,7 +6,7 @@
 #endif
 #include <commctrl.h>
 #pragma comment(lib, "comctl32.lib")
-@@ 10 0 207 @@
+@@ 10 0 244 @@
 
 // Return a snapshot of the local player's turn log. Replay events are global
 // and may disclose events hidden by fog of war. No player ID is accepted.
@@ -214,7 +214,45 @@ static python::tuple civaiPasteText(CyGame& self)
 	}
 	return python::make_tuple(std::string(status), value);
 }
-@@ 240 0 5 @@
+
+// Only the final, explicitly confirmed surrender uses this entry point.
+// The city changes hands peacefully. Retire the old seat only after checking
+// the new owner and the old owner's remaining city count, even with Complete
+// Kills enabled. Never expose a generic setAlive switch to the turn runner.
+static bool civaiCedeLastCity(CyGame& self, int subject, int master, int id, int x, int y, int acquired)
+{
+	CvGame* game = self.getGame();
+	if (!game || !game->isFinalInitialized() || game->isGameMultiPlayer() ||
+		subject < 0 || subject >= MAX_CIV_PLAYERS || master < 0 || master >= MAX_CIV_PLAYERS ||
+		subject == master || id < 0 || game->getMaxCityElimination() != 0)
+		return false;
+	CvPlayer& src = GET_PLAYER((PlayerTypes)subject);
+	CvPlayer& dst = GET_PLAYER((PlayerTypes)master);
+	if (!src.isAlive() || !dst.isAlive() || src.isMinorCiv() || dst.isMinorCiv() ||
+		!src.isTurnActive() || src.getNumCities() != 1 || !dst.canReceiveTradeCity() ||
+		!src.isHumanOrClaude() || !dst.isHumanOrClaude() ||
+		(src.isHuman() && game->getActivePlayer() != subject) ||
+		(dst.isHuman() && game->getActivePlayer() != master))
+		return false;
+	CvTeam& team = GET_TEAM(src.getTeam());
+	if (!team.isVassal(dst.getTeam()) || !team.isCapitulated() || team.isAtWar(dst.getTeam()))
+		return false;
+	CvCity* city = src.getCity(id);
+	if (!city || city->getID() != id || city->getOwnerINLINE() != subject ||
+		city->getX_INLINE() != x || city->getY_INLINE() != y ||
+		city->getGameTurnAcquired() != acquired || !city->isRevealed(dst.getTeam(), false))
+		return false;
+	CvPlot* plot = city->plot();
+	dst.acquireCity(city, false, true, true);
+	// city was destroyed by acquireCity; the map plot remains valid.
+	if (!plot->getPlotCity() || plot->getPlotCity()->getOwnerINLINE() != master || src.getNumCities() != 0)
+		return false;
+	if (src.isAlive())
+		src.setAlive(false);
+	return !src.isAlive();
+}
+@@ 240 0 6 @@
+		.def("civaiCedeLastCity", &civaiCedeLastCity, "bool (subject, master, id, x, y, acquired) - Confirm final surrender")
 		.def("civaiTurnLog", &civaiTurnLog, "list () - Current single-player human's turn log")
 		.def("civaiEndEditor", &civaiEndEditor, "void () - Stop watching this chat window")
 		.def("civaiChatPointer", &civaiChatPointer, "tuple () - Chat pointer in game client coordinates")

@@ -161,6 +161,12 @@ def verify():
 	assert events["victory"]["data"]["victory"] == 1
 	assert rows("deal")[0]["data"]["first_gives"] == [["vassal", -1]]
 	assert rows("revolt")[0]["player"] == 1
+	traceItem = {"master":0,"subject":1,"deal":8192,"item":{"kind":"city","id":123,"last_city":True}}
+	B.research("tribute", "tribute_demand", traceItem, 0)
+	B.research("tribute", "tribute_revolt", traceItem, 1)
+	assert rows("tribute_demand")[0]["actor"] == "human"
+	assert rows("tribute_revolt")[0]["player"] == 1
+	assert rows("tribute_revolt")[0]["data"]["item"]["last_city"]
 
 	turn[0] += 1
 	owners[2] = 0

@@ -53,6 +53,10 @@ export function actionRisk(name, args = {}, state = {}) {
   switch (name) {
     case 'war': return args.check ? '' : 'a declaration of war';
     case 'revolt': return 'an armed revolt';
+    case 'demand_tribute': return 'an ultimatum that could trigger an armed uprising';
+    case 'answer_tribute': return args.confirm_elimination === true
+      ? 'permanent elimination by surrendering your last city. Recheck every credible way to survive and the civilian cost of resistance'
+      : 'surrendering tribute versus fighting for independence';
     case 'release_vassal': return 'granting independence';
     case 'raze': return 'razing a city';
     case 'do': return /^(?:MISSION_)?(?:NUKE|NUCLEAR_STRIKE)$/i.test(args.action) ? 'a nuclear strike' : '';

@@ -5,7 +5,8 @@ export function turnBudget(state, effort) {
   const units = Math.max(state.my_units?.length ?? 0, brief.units?.length ?? 0);
   const cities = Math.max(state.my_empire?.cities?.length ?? 0, brief.cities?.length ?? 0);
   const load = units + 2 * cities;
-  const crisis = state.campaign?.sovereignty?.crisis || state.campaign?.sovereignty?.subject;
+  const politics = state.campaign?.sovereignty;
+  const crisis = politics?.crisis || politics?.subject || politics?.tribute_ultimatum;
   if (load >= 48 || (load >= 28 && effort === 'ultra') || crisis)
     return { total:120_000, opening:60_000, followUp:45_000 };
   if (load >= 20 || (load >= 10 && effort !== 'low'))
