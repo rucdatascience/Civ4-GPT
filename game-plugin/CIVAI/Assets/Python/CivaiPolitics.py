@@ -108,15 +108,19 @@ def record(B, kind, subject, master, treaty, granted=False):
 				B.log("sovereignty history failed: %s" % err)
 
 
+def _delegated(B, seat):
+	return hasattr(B, "Pilot") and B.Pilot.acting(B, seat)
+
+
 def leave(B, deal, master=None):
 	"""Only an explicit revolt order waives the peaceful release tests."""
 	me = B.getClaudePlayer()
 	gc = B.gc
-	if not B.engineControl() or me < 0 or not gc.getPlayer(me).isTurnActive() or gc.getPlayer(me).isHuman():
+	if not B.engineControl() or me < 0 or not gc.getPlayer(me).isTurnActive() or (gc.getPlayer(me).isHuman() and not _delegated(B, me)):
 		raise ValueError("Only the active GPT subject may secede.")
 	d, info = Rules.findDeal(B, me, deal)
 	other = info["other"]
-	if info["role"] != "subject" or gc.getTeam(gc.getPlayer(me).getTeam()).isHuman():
+	if info["role"] != "subject" or (gc.getTeam(gc.getPlayer(me).getTeam()).isHuman() and not _delegated(B, me)):
 		raise ValueError("Only a GPT subject team may end this agreement.")
 	if master is None:
 		Rules.leave(B, me, deal)
@@ -162,7 +166,7 @@ def release(B, deal, subject):
 	if not 0 <= master < gc.getMAX_CIV_PLAYERS() or not B.engineControl():
 		raise ValueError("Only the acting GPT master may grant independence.")
 	p = gc.getPlayer(master)
-	if p.isHuman() or gc.getTeam(p.getTeam()).isHuman() or not p.isTurnActive():
+	if not p.isTurnActive() or ((p.isHuman() or gc.getTeam(p.getTeam()).isHuman()) and not _delegated(B, master)):
 		raise ValueError("Only the active GPT master team may grant independence.")
 	if type(subject) not in (int, long) or type(deal) not in (int, long):
 		raise ValueError("Release requires an exact treaty number and subject slot.")
@@ -324,7 +328,7 @@ def brief(B, state):
 		kind = "vassal"
 		if war:
 			kind = "surrender"
-		canGive = canSubmit(B, me, other, kind)
+		canGive = not p.isHuman() and canSubmit(B, me, other, kind)
 		canAsk = canSubmit(B, other, me, kind)
 		if canGive or canAsk:
 			entry = {"player": str(other)}

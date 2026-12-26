@@ -1,0 +1,50 @@
+@@ 826 0 46 @@
+// Keep the event log and map available while GPT handles routine decisions.
+// The menu, manual diplomacy, confirmation dialogs and final result still work.
+static bool civaiHandledPopup(CvPopupInfo& info)
+{
+	const PlayerTypes active = GC.getGameINLINE().getActivePlayer();
+	if (active == NO_PLAYER || !GET_PLAYER(active).isDelegated() ||
+		GC.getGameINLINE().getGameState() == GAMESTATE_OVER)
+		return false;
+
+	switch (info.getButtonPopupType())
+	{
+	case BUTTONPOPUP_CHOOSEPRODUCTION:
+	case BUTTONPOPUP_CHANGECIVIC:
+	case BUTTONPOPUP_CHANGERELIGION:
+		return true;
+	case BUTTONPOPUP_CHOOSETECH:
+		// A bonus that was queued before delegation still belongs to this slot.
+		if (info.getData1() > 0)
+			GET_PLAYER(active).chooseTech(info.getData1());
+		return true;
+	case BUTTONPOPUP_PYTHON_SCREEN:
+	{
+		const wchar_t* name = info.getText().c_str();
+		return !wcscmp(name, L"showTechSplash") || !wcscmp(name, L"showWonderMovie") ||
+			!wcscmp(name, L"showEraMovie");
+	}
+	case BUTTONPOPUP_PYTHON:
+	{
+		const char* callback = info.getOnClickedPythonCallback().c_str();
+		if (strcmp(callback, "cityWarningOnClickedCallback") &&
+			strcmp(callback, "colonyOnClickedCallback") &&
+			strcmp(callback, "featAccomplishedOnClickedCallback") &&
+			strcmp(callback, "liberateOnClickedCallback"))
+			return false;
+		break;
+	}
+	case BUTTONPOPUP_TEXT:
+		break;
+	default:
+		return false;
+	}
+	if (!info.getText().empty())
+		gDLL->getInterfaceIFace()->addMessage(active, false, GC.getEVENT_MESSAGE_TIME(), info.getText());
+	return true;
+}
+
+@@ 829 0 2 @@
+	if (civaiHandledPopup(info))
+		return false;

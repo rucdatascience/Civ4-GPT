@@ -195,21 +195,23 @@ async function withMatchLock(match, operation) {
   }
 }
 
-async function synchronize(match, model) {
+async function synchronize(match, model, allowPilot = false) {
   const choices = await readPicks(match, true);
   const seats = buildSeats(choices, model);
-  await writeAtomic(match.seats, `${JSON.stringify({ seats }, null, 2)}\n`);
+  const pilot = !seats.length && allowPilot ? {provider:'openai',model} : undefined;
+  await writeAtomic(match.seats, `${JSON.stringify({ seats, pilot }, null, 2)}\n`);
   return seats;
 }
 
-async function start(match, runner, requestedModel, signal) {
+async function start(match, runner, requestedModel, signal, {allowPilot = false} = {}) {
   const executable = await realpath(requireAbsolute(runner, '--runner'));
   if (!(await lstat(executable)).isFile() || !executable.endsWith('.mjs')) {
     throw new Error('The controller must be a Node .mjs file.');
   }
-  const seats = await synchronize(match, requestedModel);
-  if (seats.length === 0) throw new Error('No GPT opponents were selected.');
-  console.log(`Starting ${seats.length} GPT seats: ${seats.map((seat) => seat.player).join(', ')}`);
+  const seats = await synchronize(match, requestedModel, allowPilot);
+  if (!seats.length && !allowPilot) throw new Error('No GPT opponents were selected.');
+  if (seats.length) console.log(`Starting ${seats.length} GPT seats: ${seats.map((seat) => seat.player).join(', ')}`);
+  else console.log('All opponents use game AI. GPT Pilot will wait for an in-game handoff.');
   await new Promise((accept, reject) => {
     const proxyOption = process.allowedNodeEnvironmentFlags.has('--use-env-proxy') ? ['--use-env-proxy'] : [];
     const child = spawn(process.execPath, [

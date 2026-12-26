@@ -1,0 +1,4 @@
+@@ 72 0 3 @@
+	// CIVAI: a delegated player keeps the human slot, visibility and messages.
+	// Both controller flags are transient and reset on load.
+	bool isDelegated() const { return isHuman() && isClaude(); }

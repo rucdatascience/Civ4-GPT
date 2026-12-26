@@ -531,6 +531,137 @@ def verifyClipboard(B):
 	chat.reset()
 
 
+def verifyPilot(B):
+	class Pilot:
+		ORDER_LIMIT = 1500
+		driving, rev, text, reject = False, 0, u"Protect our coast.", False
+		def enabled(self, b):
+			return self.driving
+		def owns(self, b, seat):
+			return self.driving and seat == 0
+		def include(self, b, others):
+			if self.driving:
+				return others + [0]
+			return others
+		def workDir(self, b, seat, path):
+			return path
+		def toggle(self, b, h):
+			assert b is B and h == 0
+			self.driving = not self.driving
+			self.rev += 1
+		def revision(self, b):
+			return self.rev
+		def orders(self, b):
+			return self.text
+		def direct(self, b, h, text):
+			assert b is B and h == 0 and self.driving
+			if self.reject:
+				raise ValueError("Test rejected.")
+			self.text, self.rev = text, self.rev + 1
+			sent.append(text)
+
+	chat, g = B.Chat, B.gc.getGame()
+	pilot, sent = Pilot(), []
+	before, saved = len(B.events), getattr(B, "Pilot", None)
+	native, turn, screen = chat.native, g.getGameTurn, B.CyGInterfaceScreen
+	fallback, notices, notice, log = [], [], B.Live.notice, B.log
+	chat.reset()
+	B.Live.reset()
+	try:
+		B.Pilot = pilot
+		chat.native = lambda *args:fallback.append(args)
+		chat.showOrders(0)
+		assert not chat.active()
+		pilot.toggle(B, 0)
+		B.chatBegin()
+		chat._window.edit(u"Public draft")
+		chat._window.close()
+		chat.showOrders(0)
+		ui = chat._window
+		assert ui.text == pilot.text and ui.scope == "pilot"
+		assert "CivaiPick" not in ui.screen.labels and "CivaiSend" not in ui.screen.labels
+		assert "CivaiApplyOrders" in ui.screen.labels and "CivaiReclaim" in ui.screen.labels
+		ui.handleInput(Input("CivaiNewLine"))
+		ui.handleInput(Input(Flags.KB_2, shift=True))
+		g.clipboard = u"Rome keep the peace.\r\n\u5148\u53d1\u5c55\u79d1\u6280"
+		ui.handleInput(Input("CivaiPaste"))
+		text = pilot.text + u"\n@" + g.clipboard.replace(u"\r\n",u"\n")
+		assert ui.text == text and u"Draft" in ui.screen.labels["CivaiStatus"]
+		for key in ("CivaiNative", "CivaiSend", "CivaiHistory", "CivaiType", "CivaiPick", "CivaiAll"):
+			ui.handleInput(Input(key))
+		assert chat.active() and ui.scope == "pilot" and not sent and not fallback and not B.Live.pending
+		ui.handleInput(Input(Flags.KB_ESCAPE))
+		assert not chat.active()
+		B.chatBegin()
+		assert chat._window.text == u"Public draft"
+		chat._window.handleInput(Input("CivaiApplyOrders"))
+		chat._window.close()
+		chat.showOrders(0)
+		ui = chat._window
+		assert ui.text == text and not sent
+		pilot.reject = True
+		ui.handleInput(Input("CivaiApplyOrders"))
+		assert chat.active() and "Test rejected" in ui.screen.labels["CivaiHint"] and not sent
+		pilot.reject = False
+		g.getGameTurn = lambda:302
+		ui.handleInput(Input("CivaiApplyOrders"))
+		ui.handleInput(Input("CivaiApplyOrders"))
+		assert not chat.active() and sent == [text] and pilot.driving
+		chat.showOrders(0)
+		ui = chat._window
+		assert ui.text == text and u"Current" in ui.screen.labels["CivaiStatus"]
+		ui.handleInput(Input("CivaiClearOrders"))
+		assert not ui.text and pilot.text == text
+		ui.edit(u"x"*1500)
+		ui.edit(u"!")
+		assert len(ui.text) == 1500
+		ui.handleInput(Input("CivaiRevertOrders"))
+		assert ui.text == text
+		ui.handleInput(Input("CivaiClearOrders"))
+		ui.handleInput(Input("CivaiApplyOrders"))
+		assert sent == [text, u""] and not chat.active()
+		chat.showOrders(0)
+		ui = chat._window
+		ui.edit(u"Outdated draft")
+		pilot.toggle(B, 0)
+		pilot.toggle(B, 0)
+		ui.handleInput(Input("CivaiApplyOrders"))
+		assert not chat.active() and sent == [text, u""]
+		chat.showOrders(0)
+		assert chat._window.text == u""
+		chat._window.handleInput(Input("CivaiReclaim"))
+		assert not chat.active() and not pilot.driving
+		pilot.toggle(B, 0)
+		chat.showOrders(0)
+		pilot.toggle(B, 0)
+		chat._window.update(0.01)
+		assert not chat.active()
+		# A screen error must not launch the public chat fallback.
+		pilot.toggle(B, 0)
+		B.CyGInterfaceScreen = lambda *args:None
+		B.Live.notice = B.log = notices.append
+		chat.showOrders(0)
+		assert notices and not chat.active() and not fallback
+		assert not B.Live.pending and len(B.events) == before
+		# Label the human's delegated messages separately in History.
+		old = B.actAs(0)
+		try:
+			B.writeChat("claude",u"Hold the pass.",u"Augustus (Rome)",[0])
+			B.writeChat("claude",u"Visible announcement",u"all",[0])
+			B.writeChat("claude",u"Unseen",u"Ragnar (Russia)",[])
+			B.writeChat("player",u"Public draft",u"all",[0])
+		finally:
+			B.actAs(old)
+		rows = [r[5] for r in chat.messages(B,0) if r[4].startswith(u"GPT Pilot to ")]
+		assert sorted(rows) == [u"Hold the pass.",u"Visible announcement"]
+		assert u"Hold the pass." in [r[5] for r in chat.messages(B,0,1)]
+		assert u"Hold the pass." not in [r[5] for r in chat.messages(B,0,2)]
+	finally:
+		B.Pilot, chat.native, g.getGameTurn, B.CyGInterfaceScreen = saved, native, turn, screen
+		B.Live.notice, B.log = notice, log
+		chat.reset()
+
+
 parent = os.path.realpath(tempfile.gettempdir())
 home = os.path.realpath(tempfile.mkdtemp(prefix="civai-chat-", dir=parent))
 saved = dict([(key, sys.modules.get(key)) for key in ("ClaudeBridge", "CvPythonExtensions", "CvScreensInterface")])
@@ -562,7 +693,8 @@ try:
 	verifyPicker(B)
 	verifyHistory(B)
 	verifyClipboard(B)
-	print "Python 2.4 verified editor, mouse selection, clipboard, private recipients, drafts, notices, history and delivery."
+	verifyPilot(B)
+	print "Python 2.4 verified editor, mouse selection, clipboard, private recipients, drafts, history, pilot orders and delivery."
 finally:
 	for key, value in saved.items():
 		if value is None:

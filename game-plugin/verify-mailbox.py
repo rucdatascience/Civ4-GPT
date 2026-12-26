@@ -349,6 +349,141 @@ def verify():
 		assert len(wakes) == 1
 
 
+def verifyPilot():
+	# Exercise the real mailbox, including role switches while a decision
+	# is in flight. The DLL is represented by a human with a busy animation.
+	P = B.Pilot
+	game, human = B.gc.getGame(), B.gc.getPlayer(0)
+	world = B.g_worldRevision
+	times, turns, blocked, ends, popups, lines = [15.0], [7], [True], [], [], []
+	def handoff(on):
+		human.setClaude(on)
+		human.setClaudeReady(not on)
+		return True
+	def finish():
+		assert human.isHuman() and human.isClaude() and human.isClaudeReady()
+		if blocked[0]:
+			return False
+		ends.append(turns[0])
+		return True
+	def send(label, revision, cmd="brief", args=None):
+		return transact("pilot_" + label, {"player":0, "turn":turns[0], "cmd":cmd,
+			"world_revision":revision, "args":args or {}})
+	def choices():
+		B.saveProposals({"next":2,"open":{"1":{"comment":"free_tech","data":0}}})
+	def reject(fn, *args):
+		try:
+			fn(*args)
+		except ValueError:
+			return
+		raise AssertionError("should have rejected command")
+	names = ("collectPlayers","collectMyEmpire","collectMyUnits","collectForeignSeen","camClock","CyInterface")
+	old = [(name,getattr(B,name,None)) for name in names]
+	ui = types.ModuleType("interface")
+	ui.addImmediateMessage = lambda line, sound: lines.append(line)
+	B.CyInterface = lambda: ui
+	for key in names[:4]:
+		setattr(B,key,lambda i: [])
+	B.camClock = lambda: times[0]
+	game.civaiSetDelegated = handoff
+	game.civaiIsDelegated = human.isClaude
+	game.civaiFinishDelegatedTurn = finish
+	game.getGameTurn = lambda: turns[0]
+	human.getCurrentEra = lambda: 2
+	human.chooseTech = lambda count,text,front: popups.append(count)
+	group, city = Group(0, 140, -1, 1), City(0, 150, [[0,1]])
+	human.units, human.cities = [group.unit], [city]
+	human.getCurrentResearch = lambda: 1
+	city.isDisorder = lambda: False
+	try:
+		reject(P.toggle, B, 1)
+		game.isGameMultiPlayer = lambda: True
+		reject(P.toggle, B, 0)
+		del game.isGameMultiPlayer
+		assert not P.enabled(B)
+		P.toggle(B,0)
+		a = P.revision(B)
+		assert a and a != world and human.isHuman() and P.owns(B,0)
+		assert B.agentPlayers() == [1,3] and B.controlledPlayers() == [1,3,0]
+		B.forEachSeat(B.startSeatWhenAvailable)
+		assert city.getOrderQueueLength() == 1 and group.queued == 1
+		first = transact("pilot_ping",{})["result"]
+		assert first["world_revision"] == world and 0 in first["pending_players"]
+		assert first["seats"][-1]["control_revision"] == a and first["seats"][-1]["delegated"]
+		assert not send("wrong_world",world,"ready")["ok"]
+		assert not transact("pilot_unscoped", {"cmd":"ready","player":0})["ok"]
+		assert not transact("pilot_noturn", {"cmd":"ready","player":0,"world_revision":a})["ok"]
+		assert not transact("pilot_peer", {"cmd":"pilot_return","player":1,"world_revision":world,"turn":7})["ok"]
+		assert not send("gate",a,"hold")["ok"] and not send("live",a,"live_read")["ok"]
+		assert send("initial",a)["result"]["campaign"]["commander"]["orders"] == u""
+		assert not B.asSeatOf(0,P.acting,B,0)
+		reject(P.direct,B,1,u"wrong seat")
+		reject(P.direct,B,0,u"A" * 1501)
+		text = u"@Rome \u5b88\u4f4f\u897f\u7ebf\nNo new wars."
+		P.direct(B,0,text)
+		b = P.revision(B)
+		assert b != a and B.g_worldRevision == world and not send("late",a,"ready")["ok"]
+		state = send("new",b)["result"]
+		assert state["world_revision"] == b and state["campaign"]["commander"]["orders"] == text
+		assert send("status",b,"status")["result"]["campaign"]["commander"]["orders"] == text
+		assert not send("chat",b,"chat")["result"]
+		other = transact("pilot_private",{"cmd":"brief","player":1,"world_revision":world})["result"]
+		assert "commander" not in other.get("campaign",{}) and text not in repr(first)
+		assert not [s for s in lines if text in s]
+		B.asSeatOf(0,B.saveClaims,{140:{"target":[5,6]}})
+		assert B.asSeatOf(0,B.loadClaims)[140]["target"] == [5,6]
+		assert send("ready",b,"ready")["ok"] and human.isClaudeReady()
+		P.tick(B)
+		assert not ends
+		assert not send("after_ready",b,"ready")["ok"]
+		blocked[0] = False
+		P.tick(B)
+		P.tick(B)
+		assert ends == [7]
+		turns[0] = 8
+		B.asSeatOf(0,B.seatTurnStart,8)
+		assert not human.isClaudeReady() and P.orders(B) == text
+		assert send("ready_again",b,"ready")["ok"]
+		P.tick(B)
+		assert ends == [7,8]
+		B.asSeatOf(0,choices)
+		P.toggle(B,0)
+		assert not P.enabled(B) and popups == [1] and not human.isClaude() and human.isHuman()
+		assert not send("late_after_reclaim",b,"ready")["ok"]
+		assert B.controlledPlayers() == [1,3] and P.orders(B) == u""
+		P.toggle(B,0)
+		c = P.revision(B)
+		assert c != b and not send("past_session",b,"ready")["ok"]
+		assert not B.asSeatOf(0,B.loadClaims) and not B.asSeatOf(0,B.loadProposals)["open"]
+		assert send("failed",c,"pilot_return")["ok"] and not P.enabled(B)
+		P.toggle(B,0)
+		times[0] += P.STALL_SECONDS + 1
+		P.tick(B)
+		assert not P.enabled(B) and not human.isClaude() and ends == [7,8]
+		P.toggle(B,0)
+		P.direct(B,0,text)
+		P.direct(B,0,u"")
+		assert P.orders(B) == u""
+		last = P.revision(B)
+		B.resetSeatLifecycle("load")
+		assert not P.enabled(B) and world != B.g_worldRevision and not send("reload",last,"ready")["ok"]
+		P.toggle(B,0)
+		human.isAlive = lambda: False
+		P.tick(B)
+		assert not P.enabled(B)
+		del human.isAlive
+		print "Python 2.4 verified private orders, two pilot turns, reclaim, watchdog, last replies and reload."
+	finally:
+		P.reset(B)
+		human.units, human.cities = [], []
+		del game.getGameTurn
+		for name,func in old:
+			if func is not None:
+				setattr(B,name,func)
+			elif hasattr(B,name):
+				delattr(B,name)
+
+
 def verifyElimination():
 	human = B.gc.getPlayer(0)
 	normal = transact("extended_alive", {})["result"]
@@ -794,6 +929,7 @@ try:
 	os.makedirs(B.IN_DIR)
 	os.makedirs(B.REPLY_DIR)
 	verify()
+	verifyPilot()
 	verifyElimination()
 	verifyWorldRevision()
 	verifyOwnership()

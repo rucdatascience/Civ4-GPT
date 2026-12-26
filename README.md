@@ -89,6 +89,20 @@ You can change the recipient with **@ Leader** without rewriting the message. To
 
 **Before declaring war, revolting, ceding a city or surrendering**, GPT is asked who profits from a bluff, whether it can survive a broken promise and what verifiable cost the other side could pay first. A known demand gets those checks in the same negotiation. A major order first proposed during a turn is held for a focused review. If time runs out, the order stays unexecuted. Routine turns incur no extra model call for this review.
 
+## Give GPT the turn and keep the map
+
+Your fleet is at sea when a rival marches on your capital. You want to watch the landing, but someone still needs to run the cities. Click **GPT Pilot** beside **History** on the main map. Open **Orders**, enter a plan and click **Apply**.
+
+> Keep the fleet offshore. Reinforce the capital by rail. Offer peace if they withdraw, and keep our only source of oil.
+
+GPT handles research, production, units, diplomacy and ending turns. You keep your civilization's view, fog of war, messages and combat animations. Pan and inspect the map with your own mouse. The pilot uses game commands and never moves your pointer. Routine popups such as city naming and discovery screens become map notices.
+
+- **Orders** stays private to your pilot. Edit the plan as the situation changes. **Clear → Apply** restores its discretion. **Chat** still addresses other civilizations. The model can misinterpret a plan, so take control before making a move yourself.
+- **Take Back** stops new pilot actions immediately, including late replies. Completed moves, queued missions and a turn already ended still count. If another side is moving, play resumes at your next legal opportunity.
+- **Reloading starts under manual control.** A failed model turn or two minutes without progress on a delegated turn can return control. You decide whether to accept your own capitulation or surrender your final city.
+
+Keep the launcher running. The pilot can wait on standby even with all opponents set to **Civilization IV AI**. During handoff, count your civilization as one more GPT seat when estimating usage. Applied orders go to the model and may be recorded in local research traces. Review those files before sharing a game.
+
 ## Will yesterday’s vassal still be your ally tomorrow?
 
 You’ve pushed a rival back to its last two cities. It offers to capitulate in exchange for peace. A dozen turns later, your army is overseas and your vassal is massing tanks on the border. Will it seize the moment or keep rebuilding under your protection?
@@ -251,7 +265,7 @@ node .\docs\measure-briefing.mjs
 
 **A small trial might use hundreds of thousands of tokens an hour. A war with several GPT leaders could use millions.** The scenarios below are hypothetical. They illustrate how your pace and the amount of information in each decision affect total usage across all GPT opponents.
 
-**Tokens per hour ≈ GPT opponents × turns per hour × requests per opponent per turn × tokens per request**
+**Tokens per hour ≈ active GPT seats × turns per hour × requests per seat per turn × tokens per request**
 
 | Example | GPT rivals | Turns/hour | Requests per rival per turn | Input + output per request | Total/hour |
 | --- | ---: | ---: | ---: | ---: | ---: |

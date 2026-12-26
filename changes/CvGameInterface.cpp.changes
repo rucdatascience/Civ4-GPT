@@ -1,0 +1,12 @@
+@@ 353 0 3 @@
+	// Leave the camera and mouse selection with the observer.
+	if (getActivePlayer() == NO_PLAYER || GET_PLAYER(getActivePlayer()).isDelegated())
+		return;
+@@ 387 0 3 @@
+	// An idle empire must still wait for the model's explicit ready signal.
+	if (getActivePlayer() == NO_PLAYER || GET_PLAYER(getActivePlayer()).isDelegated())
+		return;
+@@ 1224 0 3 @@
+	if ((eControl == CONTROL_ENDTURN || eControl == CONTROL_ENDTURN_ALT || eControl == CONTROL_FORCEENDTURN) &&
+		getActivePlayer() != NO_PLAYER && GET_PLAYER(getActivePlayer()).isDelegated())
+		return false;

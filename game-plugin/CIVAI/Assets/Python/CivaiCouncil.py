@@ -4,7 +4,8 @@ import CivaiUltimatum as Ult
 
 EVENT = 5925
 BUTTONS = (("CivaiTalk", u"Chat", 56), ("CivaiHistoryMap", u"History", 72),
-	("CivaiTreaties", u"Vassals", 76))
+	("CivaiTreaties", u"Vassals", 76), ("CivaiPilot", u"GPT Pilot", 94),
+	("CivaiTakeBack", u"Take Back", 94), ("CivaiPilotOrders", u"Orders", 72))
 PAGE = 5
 TRIBUTE = (
 	("city", u"City", u"Cede city", u"If accepted, the city changes hands immediately."),
@@ -359,6 +360,16 @@ def openButton(B, button):
 			CivaiChat.showHistory()
 		elif button == "CivaiTalk":
 			B.chatBegin()
+		elif button in ("CivaiPilot", "CivaiTakeBack"):
+			# Two names for one location. A delayed Take Back click must
+			# never reactivate a pilot who has already returned control.
+			if B.Pilot.enabled(B) == (button == "CivaiTakeBack"):
+				B.Pilot.toggle(B, h)
+		elif button == "CivaiPilotOrders" and B.Pilot.enabled(B):
+			import CivaiChat
+			CivaiChat.showOrders(h)
+	except ValueError, err:
+		notice(B, plain(err))
 	except Exception, err:
 		B.log("map controls: %s" % err)
 		notice(B, u"This GPT control is unavailable. Please try again on the main map.")
@@ -382,29 +393,41 @@ def paint(B, main):
 	human = localHuman(B)
 	visible = (human is not None and ui.getShowInterface() == B.InterfaceVisibility.INTERFACE_SHOW
 		and not ui.isCityScreenUp() and not B.CyEngine().isGlobeviewUp())
+	pilot = visible and B.Pilot.enabled(B)
 	try:
-		waiting = visible and alert(B, human, ui)
+		waiting = visible and not pilot and alert(B, human, ui)
 	except Exception, err:
 		# A stale request during a reload must not hide the map controls.
 		waiting = False
 		if getattr(main, "_civaiAlertError", None) != B.g_worldRevision:
 			B.log("tribute alert: %s" % err)
 			main._civaiAlertError = B.g_worldRevision
-	state = (visible, waiting, B.g_worldRevision, screen.getXResolution(), screen.getYResolution())
+	res = screen.getXResolution()
+	state = (visible, waiting, pilot, B.g_worldRevision, res, screen.getYResolution())
 	if state == getattr(main, "_civaiHud", None):
 		return
-	# Beside the turn log, below the treasury and above the commerce controls.
-	x = 58
+	# Research choices start at the left edge of the centered 450px bar.
+	# Keep both pilot buttons clear of it and of the commerce sliders on
+	# smaller displays. The switch stays in place across both states.
+	x, y = 58, 25
+	stack = False
 	for key, label, width in BUTTONS:
-		if visible:
-			if waiting and key == "CivaiTreaties":
-				label = u"Vassals !"
-			screen.setButtonGFC(key, u"<font=2>%s</font>" % label, "", x, 25, width, 23,
-				B.WidgetTypes.WIDGET_GENERAL, -1, -1, B.ButtonStyles.BUTTON_STYLE_STANDARD)
-			screen.show(key)
-		else:
+		if not visible or (key == "CivaiPilot" and pilot) or (key in ("CivaiTakeBack", "CivaiPilotOrders") and not pilot):
 			screen.hide(key)
-		x += width + 2
+			continue
+		if key in ("CivaiPilot", "CivaiTakeBack") and x + width + 2 + 72 > res//2 - 228:
+			x, y, stack = 176, 50, True
+		if waiting and key == "CivaiTreaties":
+			label = u"Vassals !"
+		if stack:
+			width = 94
+		screen.setButtonGFC(key, u"<font=2>%s</font>" % label, "", x, y, width, 23,
+			B.WidgetTypes.WIDGET_GENERAL, -1, -1, B.ButtonStyles.BUTTON_STYLE_STANDARD)
+		screen.show(key)
+		if stack:
+			y += 25
+		else:
+			x += width + 2
 	main._civaiHud = state
 
 

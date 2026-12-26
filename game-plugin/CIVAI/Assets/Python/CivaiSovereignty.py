@@ -106,7 +106,8 @@ def findDeal(B, me, deal_id):
 def leave(B, me, deal_id):
 	"""End one eligible subject-side deal using BtS team-trade cleanup."""
 	gc = B.gc
-	if not 0 <= me < gc.getMAX_CIV_PLAYERS() or me != B.getClaudePlayer() or not B.engineControl() or gc.getPlayer(me).isHuman():
+	if not 0 <= me < gc.getMAX_CIV_PLAYERS() or me != B.getClaudePlayer() or not B.engineControl() or (
+			gc.getPlayer(me).isHuman() and not (hasattr(B,"Pilot") and B.Pilot.acting(B,me))):
 		raise ValueError("Only the acting GPT player can request independence.")
 	d, info = findDeal(B, me, deal_id)
 	if not info["can_leave"]:

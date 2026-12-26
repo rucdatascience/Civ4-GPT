@@ -1,0 +1,5 @@
+@@ 135 1 4 @@
+	// CvGame calls this only after the controller releases the turn.
+	// Let ordinary human groups run the same Python order hook as GPT
+	// opponents, without changing the human pathfinding or attack rules.
+	if (getOwnerINLINE() == NO_PLAYER || (!AI_isControlled() && !GET_PLAYER(getOwnerINLINE()).isDelegated()))

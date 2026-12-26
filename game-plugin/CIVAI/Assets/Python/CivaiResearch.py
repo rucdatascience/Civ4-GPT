@@ -73,6 +73,13 @@ def _emit(B, kind, data, player=None, urgent=False):
 		"actor": _actor(B, player), "data": data}
 	if S.get("order"):
 		row["mailbox_id"] = S["order"]
+	# Keep the roster anchored to the owner. Attribute an order only when
+	# the human seat itself was the delegated mailbox caller.
+	if player is not None and hasattr(B, "Pilot") and B.Pilot.owns(B, player):
+		row["delegated"] = True
+		row["control_revision"] = B.Pilot.revision(B)
+		if S.get("order") and B.g_dispatchSeat[0] == player and kind != "pilot":
+			row["actor"] = "gpt"
 	S["lines"].append(B.toJson(row) + "\n")
 	if urgent or len(S["lines"]) >= 16:
 		_flush(B)
@@ -400,6 +407,9 @@ def record(B, mode, *args):
 			a, b, first, second = args
 			_emit(B, "deal", {"first": a, "second": b, "first_gives": first,
 				"second_gives": second}, None, True)
+		elif mode == "pilot":
+			human, action, revision, reason = args
+			_emit(B, "pilot", {"action":action, "control_revision":revision, "reason":reason}, human, True)
 		elif mode == "tribute":
 			kind, data, actor = args
 			_emit(B, kind, data, actor, True)

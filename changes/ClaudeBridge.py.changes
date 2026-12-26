@@ -1,10 +1,11 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 13 @@
+@@ 10 0 14 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
 import CivaiCouncil as Council
+import CivaiDelegation as Pilot
 import CivaiChat as Chat
 import CivaiNotices as Notices
 import CivaiPolitics as Politics
@@ -15,7 +16,7 @@ try:
 except Exception:
 	Research = None
 @@ 18 3 41 @@
-BRIDGE_VERSION = 182
+BRIDGE_VERSION = 183
 
 def newWorldRevision():
 	token = hexlify(os.urandom(16))
@@ -69,19 +70,30 @@ def controllablePlayer(i):
 @@ 152 0 2 @@
 	if not v or not gameReady() or gc.getGame().isNetworkMultiPlayer():
 		return []
-@@ 153 5 4 @@
+@@ 153 5 8 @@
 		players = modelPlayers()
 	else:
 		players = [int(x.strip()) for x in v.split(",") if x.strip().isdigit()]
 	return sorted(set(i for i in players if controllablePlayer(i)))
+
+def controlledPlayers():
+	# Keep the HUD opponent list separate from the transient controller.
+	return Pilot.include(sys.modules["ClaudeBridge"], agentPlayers())
 @@ 162 1 1 @@
 	return os.path.join(OUT_DIR, "p%d" % p)
 @@ 168 1 1 @@
 			g_seatBase[name] = os.path.basename(globals()[name])
-@@ 175 1 1 @@
-		globals()[name] = os.path.join(d, base)
+@@ 174 0 1 @@
+	work = Pilot.workDir(sys.modules["ClaudeBridge"], p, d)
+@@ 175 1 4 @@
+		target = work
+		if name in ("CHAT_FILE", "EVENTS_FILE"):
+			target = d
+		globals()[name] = os.path.join(target, base)
+@@ 180 1 1 @@
+	for p in controlledPlayers():
 @@ 189 1 1 @@
-	return engineReady() and i in agentPlayers()
+	return engineReady() and i in controlledPlayers()
 @@ 192 2 0 @@
 @@ 196 12 0 @@
 @@ 258 0 1 @@
@@ -129,8 +141,8 @@ def humanEliminated():
 			d["diplomacy"] = []
 			return d
 		d["diplomacy"] = Live.requests(sys.modules["ClaudeBridge"])
-@@ 543 0 10 @@
-		for i in agentPlayers():
+@@ 543 0 11 @@
+		for i in controlledPlayers():
 			p = gc.getPlayer(i)
 			controlled = d["engine_ready"] and p.isClaude()
 			ready = controlled and p.isClaudeReady()
@@ -138,6 +150,7 @@ def humanEliminated():
 				"civ_id": infoType(gc.getCivilizationInfo, p.getCivilizationType()),
 				"leader_id": infoType(gc.getLeaderHeadInfo, p.getLeaderType()),
 				"controlled": bool(controlled), "active": i in active, "ready": bool(ready)})
+			Pilot.describe(sys.modules["ClaudeBridge"], i, d["seats"][-1])
 			if controlled and i in active and not ready:
 				d["pending_players"].append(i)
 @@ 548 0 1 @@
@@ -145,8 +158,12 @@ def humanEliminated():
 @@ 566 1 2 @@
 			"claimed": not unitDelegated(g, claims.get(u.getID()))
 				and (controlled or claims.has_key(u.getID())),
+@@ 577 1 1 @@
+	return Pilot.briefing(sys.modules["ClaudeBridge"], {
 @@ 580 0 1 @@
 		"world_revision": g_worldRevision,
+@@ 585 1 1 @@
+	})
 @@ 874 15 1 @@
 	target = findPlayer(args.get("name"), gc.getMAX_PLAYERS())
 @@ 957 0 40 @@
@@ -190,13 +207,16 @@ def cmdLiveRead(args):
 		view["recent_diplomacy"] = recent[-6:]
 	return view
 
-@@ 971 0 1 @@
+@@ 971 0 2 @@
 	rememberDiplomacy(kind, d)
-@@ 973 14 21 @@
+	Pilot.report(sys.modules["ClaudeBridge"], getClaudePlayer(), kind, d)
+@@ 973 14 23 @@
 	return Chat.addressee(sys.modules["ClaudeBridge"], gc.getGame().getActivePlayer(), word)
 
 def receiveHumanChat(sender, text, via):
 	i = getClaudePlayer()
+	if i == sender:
+		return
 	private = text.startswith(u"@")
 	if private:
 		parts = text[1:].split(None, 1)
@@ -244,13 +264,17 @@ def research(mode, *args):
 			Research.record(sys.modules["ClaudeBridge"], mode, *args)
 		except Exception:
 			pass
-@@ 1526 0 5 @@
+@@ 1526 0 3 @@
 	if not engineReady():
 		return
 	research("event", tag, args)
+@@ 1527 3 5 @@
+		Pilot.inform(sys.modules["ClaudeBridge"], tag, args)
+	except Exception:
+		log("pilot event notice unavailable: %s" % tag)
 	if tag in ("EndGameTurn", "OnPreSave", "GameEnd", "victory"):
 		Notices.capture(sys.modules["ClaudeBridge"])
-@@ 1527 13 1 @@
+@@ 1531 9 1 @@
 		forEachSeat(recordEvent, tag, args)
 @@ 1577 0 37 @@
 def unitDelegated(group, claim):
@@ -329,6 +353,10 @@ def holdIdleGroup(owner, uid, gid):
 		return holdIdleGroup(owner, uid, gid)
 @@ 1671 2 1 @@
 	return holdIdleGroup(owner, uid, gid)
+@@ 1714 1 1 @@
+	if B.seatsConfigured() and owner in B.controlledPlayers() and B.g_acting[0] != owner:
+@@ 1723 1 1 @@
+	for i in sys.modules["ClaudeBridge"].controlledPlayers():
 @@ 1735 0 1 @@
 	alone(u, {})
 @@ 1736 1 3 @@
@@ -370,12 +398,17 @@ def writeChat(who, text, to=None, shownTo=None):
 @@ 1885 4 1 @@
 	"""Deliver public and private messages only to their eligible recipients."""
 @@ 1891 2 0 @@
+@@ 1895 1 1 @@
+	readers = [x for x in controlledPlayers() if met(x)]
 @@ 1899 0 2 @@
 		if r == frm:
 			continue
 @@ 1901 5 2 @@
 			writeChat(pname(frm), text, to is None and "all" or "you")
 			writeEvent("message_from_leader", {"from": pname(frm), "text": text, "private": to is not None})
+@@ 1913 0 2 @@
+	if Pilot.owns(sys.modules["ClaudeBridge"], frm):
+		head = u"[GPT Pilot] " + head
 @@ 1914 0 1 @@
 	shownTo = []
 @@ 1915 1 1 @@
@@ -586,8 +619,12 @@ def executeDeal(a, b, giveA, giveB, confirmedHuman=None):
 			Politics.record(B, "submission", v, m, kind)
 @@ 3815 0 1 @@
 	research("deal", a, b, giveA, giveB)
-@@ 3839 0 1 @@
+@@ 3839 0 3 @@
 	relation = Politics.validateSubmission(sys.modules["ClaudeBridge"], iMe, other, give, get)
+	if relation and relation[0] == iMe and Pilot.owns(sys.modules["ClaudeBridge"], iMe):
+		raise ValueError("Only the human can offer their own submission.")
+@@ 3876 1 1 @@
+	if agent and not (relation and relation[0] == other and gc.getPlayer(other).isHuman()):
 @@ 3902 0 4 @@
 	if relation:
 		for k, prior in o["open"].items():
@@ -601,6 +638,9 @@ def executeDeal(a, b, giveA, giveB, confirmedHuman=None):
 		line = u"%s asks YOU to become their vassal. Decide in the popup." % gc.getPlayer(iMe).getName()
 	elif relation:
 		line = u"%s offers to become your vassal. Decide in the popup." % gc.getPlayer(iMe).getName()
+@@ 3912 0 2 @@
+	if relation and relation[0] == other:
+		Pilot.submission(sys.modules["ClaudeBridge"], other)
 @@ 3916 1 4 @@
 def currentSubmission(v):
 	return v.get("revision") == g_worldRevision and 0 <= gc.getGame().getGameTurn() - v["turn"] <= 1
@@ -689,13 +729,20 @@ def selectionReady():
 		return "%s offers to become YOUR vassal. You receive %s, they receive %s." % (who, gives, wants)
 	if Politics.hasSubmission(v["wants"]):
 		return "%s asks YOU to become their vassal. You receive %s, they receive %s." % (who, gives, wants)
-@@ 4205 0 2 @@
+@@ 4205 0 4 @@
+			if v.get("pilot_revision") and v["pilot_revision"] != Pilot.revision(sys.modules["ClaudeBridge"]):
+				continue
 			if Politics.hasSubmission(gives + wants) and not currentSubmission(v):
 				continue
-@@ 4208 0 2 @@
+@@ 4208 0 4 @@
 	if Politics.hasSubmission(gives + wants):
 		v["revision"] = g_worldRevision
-@@ 4242 0 2 @@
+	if comment == "agent_offer" and Pilot.owns(sys.modules["ClaudeBridge"], frm):
+		v["pilot_revision"] = Pilot.revision(sys.modules["ClaudeBridge"])
+@@ 4242 0 5 @@
+	if yes and v.get("pilot_revision") and (not Pilot.owns(sys.modules["ClaudeBridge"], v["from"])
+			or v["pilot_revision"] != Pilot.revision(sys.modules["ClaudeBridge"])):
+		raise ValueError("That delegated offer has been withdrawn.")
 	if yes and Politics.hasSubmission(gives + wants) and not currentSubmission(v):
 		raise ValueError("This submission proposal expired.")
 @@ 4414 0 3 @@
@@ -759,12 +806,13 @@ def selectionReady():
 @@ 5363 2 0 @@
 @@ 5445 1 1 @@
 	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
-@@ 5449 9 42 @@
+@@ 5449 9 44 @@
 g_startedSeats = set()
 
 def resetSeatLifecycle(reason="load"):
 	# Each new map and loaded save starts with a fresh engine turn gate.
 	global g_worldRevision
+	Pilot.reset(sys.modules["ClaudeBridge"])
 	g_worldRevision = newWorldRevision()
 	g_diplomaticInbox.clear()
 	research("reset", reason)
@@ -799,15 +847,20 @@ def startSeatWhenAvailable():
 	if i in g_startedSeats:
 		return
 	ensureEngineControl()
-	clearInheritedOrders(gc.getPlayer(i))
+	if not Pilot.owns(sys.modules["ClaudeBridge"], i):
+		clearInheritedOrders(gc.getPlayer(i))
 	seatTurnStart(gc.getGame().getGameTurn())
 	g_startedSeats.add(i)
+@@ 5483 0 1 @@
+	Pilot.progress(sys.modules["ClaudeBridge"], iMe)
 @@ 5518 1 2 @@
 	"unit_waiting", "city_queue_done", "deal_ended", "budget_suspended",
 	"tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void")
 @@ 5594 0 2 @@
-		if Tribute.awaitingHuman(sys.modules["ClaudeBridge"]):
+		if Pilot.enabled(sys.modules["ClaudeBridge"]) or Tribute.awaitingHuman(sys.modules["ClaudeBridge"]):
 			return 1
+@@ 5615 1 1 @@
+		if not Pilot.owns(sys.modules["ClaudeBridge"], getClaudePlayer()) and not spectating():   # a filmed spectator's screen keeps its message panel for the leaders' words
 @@ 5649 6 5 @@
 def cmdChat(args):
 	count = args.get("count", 20)
@@ -1039,7 +1092,7 @@ def cmdBrief(args):
 	state = cmdStatus({})
 @@ 5690 6 30 @@
 		import CivaiCampaign
-		state["campaign"] = CivaiCampaign.brief(sys.modules["ClaudeBridge"], state)
+		state.setdefault("campaign", {}).update(CivaiCampaign.brief(sys.modules["ClaudeBridge"], state))
 	except Exception, err:
 		log("campaign summary unavailable: %s" % err)
 	try:
@@ -1067,8 +1120,9 @@ def cmdBrief(args):
 		log("brief location data failed: %s" % err)
 	state["briefing"] = briefing
 	state["inbox_revision"] = g_diplomaticInbox.get(state["me"], (0, []))[0]
-	return state
-@@ 5698 0 6 @@
+	return Pilot.briefing(sys.modules["ClaudeBridge"], state)
+@@ 5698 0 7 @@
+	"pilot_return": lambda args: Pilot.giveBack(sys.modules["ClaudeBridge"], args),
 	"chat_contacts": cmdChatContacts,
 	"undelivered": recordFailedSay,
 	"inbox": cmdInbox,
@@ -1130,25 +1184,24 @@ def validateArguments(cmd, args):
 @@ 5756 1 2 @@
 		if not isinstance(req, dict) or req.get("id") != rid:
 			raise ValueError("request id must match the mailbox filename")
-@@ 5758 15 31 @@
+@@ 5758 15 30 @@
 		if not isinstance(cmd, (str, unicode)) or not COMMANDS.has_key(cmd):
 			raise ValueError("unknown command")
 		if [key for key in req if key not in ("id", "cmd", "args", "player", "turn", "world_revision")]:
 			raise ValueError("unrecognized request field")
-		if "world_revision" in req and req["world_revision"] != g_worldRevision:
-			raise ValueError("stale world revision")
+		seat = req.get("player")
+		Pilot.check(sys.modules["ClaudeBridge"], seat, req)
 		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal", "demand_tribute", "answer_tribute") and ("world_revision" not in req or "turn" not in req):
 			raise ValueError("diplomacy requires world revision and turn")
 		args = req.get("args", {})
 		if not isinstance(args, dict):
 			raise ValueError("args must be a JSON object")
-		seat = req.get("player")
 		if cmd != "ping" or seat is not None:
 			if not gameReady() or not engineReady():
 				raise ValueError("the CIVAI game and engine must be loaded")
 			if humanEliminated():
 				raise ValueError("human eliminated; game over")
-			if type(seat) not in (int, long) or seat not in agentPlayers():
+			if type(seat) not in (int, long) or seat not in controlledPlayers():
 				raise ValueError("request must name an active GPT seat")
 			if not gc.getPlayer(seat).isClaude():
 				raise ValueError("CIVAI has not taken control of this seat")
@@ -1163,7 +1216,7 @@ def validateArguments(cmd, args):
 		cursor = args.pop("_inbox_revision", None)
 		validateArguments(cmd, args)
 @@ 5774 2 0 @@
-@@ 5777 1 11 @@
+@@ 5777 1 12 @@
 			if seat is not None:
 				research("order", rid)
 			# Compare and dispatch on the same game thread. A fresh message
@@ -1174,6 +1227,7 @@ def validateArguments(cmd, args):
 			else:
 				g_dispatchSeat[0] = seat
 				result = COMMANDS[cmd](args)
+				Pilot.progress(sys.modules["ClaudeBridge"], seat)
 			reply = {"id": rid, "ok": True, "result": result}
 @@ 5779 0 3 @@
 			g_dispatchSeat[0] = None
@@ -1188,7 +1242,7 @@ def validateArguments(cmd, args):
 		names = sorted(n for n in os.listdir(IN_DIR) if REQUEST_FILE.match(n))
 		if gameReady() and not humanEliminated():
 @@ 5823 0 12 @@
-			if engineReady() and agentPlayers():
+			if engineReady() and controlledPlayers():
 				try:
 					ensureSimultaneousTurns()
 					forEachSeat(startSeatWhenAvailable)
@@ -1204,3 +1258,5 @@ def validateArguments(cmd, args):
 				handleRequest(n)
 @@ 5826 28 1 @@
 				log("mailbox file %s failed:\n%s" % (n, "".join(traceback.format_exception(*sys.exc_info()))))
+@@ 5856 0 1 @@
+	Pilot.tick(sys.modules["ClaudeBridge"])

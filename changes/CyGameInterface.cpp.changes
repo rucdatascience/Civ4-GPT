@@ -1,3 +1,5 @@
+@@ 2 0 1 @@
+#include "CvDLLInterfaceIFaceBase.h"
 @@ 6 0 7 @@
 // Expose the per-window subclass API in the legacy build headers.
 #if !defined(_WIN32_WINNT) || _WIN32_WINNT < 0x0501
@@ -6,7 +8,77 @@
 #endif
 #include <commctrl.h>
 #pragma comment(lib, "comctl32.lib")
-@@ 10 0 244 @@
+@@ 10 0 314 @@
+
+// The local player remains human. No seat switch, automation counter,
+// saved flags, input synthesis or network turn messages are involved.
+static CvPlayer* civaiLocalHuman(CyGame& self)
+{
+	CvGame* game = self.getGame();
+	if (!game || !game->isFinalInitialized() || game->isGameMultiPlayer())
+		return NULL;
+	const PlayerTypes active = game->getActivePlayer();
+	if (active < 0 || active >= MAX_CIV_PLAYERS)
+		return NULL;
+	CvPlayer& human = GET_PLAYER(active);
+	return human.isHuman() && human.isAlive() ? &human : NULL;
+}
+
+static bool civaiIsDelegated(CyGame& self)
+{
+	CvPlayer* human = civaiLocalHuman(self);
+	return human && human->isDelegated();
+}
+
+static bool civaiSetDelegated(CyGame& self, bool enable)
+{
+	CvPlayer* human = civaiLocalHuman(self);
+	if (!human)
+		return !enable;
+	if (human->isDelegated() == enable)
+		return true;
+	CvGame* game = self.getGame();
+	if (enable && (game->getGameState() == GAMESTATE_OVER || game->getAIAutoPlay() ||
+		gDLL->GetAutorun() || gDLL->GetWorldBuilderMode() || human->getAdvancedStartPoints() >= 0 ||
+		(human->isTurnActive() && human->isEndTurn())))
+		return false;
+
+	human->setClaude(enable);
+	human->setClaudeReady(!enable);
+	gDLL->getInterfaceIFace()->setEndTurnMessage(false);
+	gDLL->getInterfaceIFace()->setEndTurnCounter(3);
+	if (!enable && human->isTurnActive() && !human->isEndTurn() && game->getGameState() != GAMESTATE_OVER)
+	{
+		// Restore the normal choices for anything still waiting this turn.
+		if (human->getCurrentResearch() == NO_TECH && human->isResearch())
+			human->chooseTech();
+		int it;
+		for (CvCity* city = human->firstCity(&it); city; city = human->nextCity(&it))
+		{
+			if (!city->isProduction() && !city->isProductionAutomated() && !city->isDisorder())
+				city->chooseProduction();
+		}
+	}
+	return true;
+}
+
+static bool civaiFinishDelegatedTurn(CyGame& self)
+{
+	CvPlayer* human = civaiLocalHuman(self);
+	if (!human || !human->isDelegated() || !human->isTurnActive() || !human->isClaudeReady())
+		return false;
+	if (human->isEndTurn())
+		return true;
+	CvGame* game = self.getGame();
+	if (game->getGameState() == GAMESTATE_OVER || game->isPaused() || gDLL->GetWorldBuilderMode() ||
+		gDLL->isDiplomacy() || human->isAutoMoves() || human->hasBusyUnit() || human->hasReadyUnit(false))
+		return false;
+	// Identical to CvNetTurnComplete::Execute in a local game. Set the flag
+	// synchronously, so a queued network message can never end the next turn.
+	// The normal auto-move pass still waits for animations and combat.
+	human->setEndTurn(true);
+	return true;
+}
 
 // Return a snapshot of the local player's turn log. Replay events are global
 // and may disclose events hidden by fog of war. No player ID is accepted.
@@ -251,8 +323,11 @@ static bool civaiCedeLastCity(CyGame& self, int subject, int master, int id, int
 		src.setAlive(false);
 	return !src.isAlive();
 }
-@@ 240 0 6 @@
+@@ 240 0 9 @@
 		.def("civaiCedeLastCity", &civaiCedeLastCity, "bool (subject, master, id, x, y, acquired) - Confirm final surrender")
+		.def("civaiSetDelegated", &civaiSetDelegated, "bool (bool) - Give or take back local control")
+		.def("civaiIsDelegated", &civaiIsDelegated, "bool () - GPT controls the current local human")
+		.def("civaiFinishDelegatedTurn", &civaiFinishDelegatedTurn, "bool () - Finish a ready local turn")
 		.def("civaiTurnLog", &civaiTurnLog, "list () - Current single-player human's turn log")
 		.def("civaiEndEditor", &civaiEndEditor, "void () - Stop watching this chat window")
 		.def("civaiChatPointer", &civaiChatPointer, "tuple () - Chat pointer in game client coordinates")

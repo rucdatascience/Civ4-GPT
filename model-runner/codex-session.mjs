@@ -198,13 +198,16 @@ export async function openGameTransport(child, cwd, cleanup = async () => {}) {
       if (active.get(threadId) === track) active.delete(threadId);
     }
   }
-  async function run(threadId, text, effort, timeoutMs, schema = actionSchema) {
+  async function run(threadId, text, effort, timeoutMs, schema = actionSchema, signal) {
+    signal?.throwIfAborted();
     if (active.has(threadId)) throw new Error('Turn already in progress.');
     const {promise,resolve,reject} = Promise.withResolvers();
     const track = {resolve,reject,early:[]};
     active.set(threadId,track);
     const expired = new Error('GPT game decision timed out.');
     const timer = setTimeout(() => reject(expired),timeoutMs);
+    const cancel = () => reject(signal.reason);
+    signal?.addEventListener('abort', cancel, {once:true});
     request('turn/start', { threadId, effort, outputSchema:schema,
       input:[{type:'text',text}] }).then((reply) => {
       track.id = reply?.turn?.id;
@@ -226,6 +229,7 @@ export async function openGameTransport(child, cwd, cleanup = async () => {}) {
       throw error;
     } finally {
       clearTimeout(timer);
+      signal?.removeEventListener('abort', cancel);
       if (!track.interrupted && active.get(threadId) === track) active.delete(threadId);
     }
   }
@@ -305,6 +309,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
   }
   async function getResponse(model, input, options = {}) {
     const {player, turn, reasoningEffort = 'low', civId, leaderId, worldRevision} = options;
+    options.signal?.throwIfAborted();
     if (!Number.isInteger(player) || player < 0 || player > 17 || (model !== undefined && !isGptModel(model)) ||
         !['low','medium','ultra'].includes(reasoningEffort)) throw new Error('Invalid game session settings.');
     if (busy.has(player)) throw new Error('Concurrent requests for the same civilization.');
@@ -352,6 +357,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
           log('Isolated session unavailable. Using restricted single requests for new seats.');
         }
       }
+      options.signal?.throwIfAborted();
       if (!s) return await fallback(model,input,options);
       let text = turnMessage(s,input);
       if (s.recovering) {
@@ -366,6 +372,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
         catch { log('History unavailable for slot '+player+'. Using current game state.'); }
         if (generation !== epoch) throw new Error('Stale game session.');
       }
+      options.signal?.throwIfAborted();
       const remaining=options.deadline ? options.deadline-Date.now() : timeoutMs;
       if (remaining<=0) throw new Error('GPT game decision timed out.');
       const effort = supportedEffort(reasoningEffort, s.modelInfo);
@@ -374,7 +381,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
       options.trace?.request({backend:'codex-session', text, effort, timeout_ms:budget, selected_model:s.selectedModel,
         service_tier:s.serviceTier, session:s.session, session_request:s.attempts, rotated,
         history_chars:text.length-messageLength, policy:s.count ? undefined : s.policy});
-      const reply = await s.host.run(s.id, text, effort, budget, options.diplomacy ? negotiationSchema : actionSchema);
+      const reply = await s.host.run(s.id, text, effort, budget, options.diplomacy ? negotiationSchema : actionSchema, options.signal);
       const u = reply.usage;
       options.trace?.usage(u);
       if (u) onUsage({player,turn,usage:u,diplomacy:!!options.diplomacy,rotated});
@@ -408,6 +415,7 @@ export function openCodexSessionProvider({ instructions, timeoutMs = 90_000, log
     }
   }
   getResponse.reset = reset;
+  getResponse.forgetSeat = player => discard(sessions.get(player));
   getResponse.close = reset;
   return getResponse;
 }

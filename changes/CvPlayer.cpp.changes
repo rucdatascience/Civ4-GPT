@@ -1,3 +1,37 @@
+@@ 1730 0 6 @@
+			else if (isDelegated())
+			{
+				// Keep the captured city; the same explicit raze command is
+				// available as for other GPT seats.
+				CvEventReporter::getInstance().cityAcquiredAndKept(getID(), pNewCity);
+			}
+@@ 1760 0 5 @@
+		else if (isDelegated())
+		{
+			// The bridge can also veto razing via canRazeCity.
+			CvEventReporter::getInstance().cityAcquiredAndKept(getID(), pNewCity);
+		}
+@@ 1763 1 1 @@
+		if (isHuman() && !isDelegated())
+@@ 2241 1 1 @@
+	if (bNewValue && !m_bClaude && !isHuman())
+@@ 2291 1 7 @@
+		const bool human = GC.getInitCore().getHuman(getID());
+		if (m_bClaude && m_bHuman != human)
+		{
+			setClaude(false);
+			setClaudeReady(true);
+		}
+		m_bHuman = human;
+@@ 3059 0 8 @@
+	if (isDelegated())
+	{
+		// Ordinary research is in the turn brief. Each bonus tech is a
+		// separate claudeFreeTech event, just like other GPT seats.
+		for (int i = 0; i < iDiscover; ++i)
+			AI_chooseFreeTech();
+		return;
+	}
 @@ 3941 1 6 @@
 		// CIVAI: this is an explicit offer from the living single-player seat.
 		// Preserve the trade tech, vassal, war and option checks below.
@@ -26,3 +60,16 @@
 			break;
 		}
 	}
+@@ 7117 1 1 @@
+		if (isHuman() && !isDelegated())
+@@ 9557 0 5 @@
+		if (!bNewValue && isDelegated())
+		{
+			setClaude(false);
+			setClaudeReady(true);
+		}
+@@ 9721 0 2 @@
+			if (isDelegated())
+				setClaudeReady(false);
+@@ 9778 1 1 @@
+			if (getID() == GC.getGameINLINE().getActivePlayer() && !isDelegated())

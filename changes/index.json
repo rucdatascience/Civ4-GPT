@@ -2,7 +2,7 @@
   "sdk/CvGame.cpp": {
     "delta": "CvGame.cpp.changes",
     "from": "05edcbf97382e693eebcede41a3dc000175d3b60f52301af5df6307304fc1f1c",
-    "to": "2e3efa493f78bf6c74c9c109c3c1b06b863969a11a78ca89f74eeb89e76657a7",
+    "to": "bdbc0d4519e4f7306050835a58cdebc9d11add6b5cdbf257b0fd7aac1544400d",
     "finalLF": true
   },
   "sdk/CvGameTextMgr.cpp": {
@@ -14,7 +14,7 @@
   "sdk/CvPlayer.cpp": {
     "delta": "CvPlayer.cpp.changes",
     "from": "92ac455523702ec08d919a74b64b49dc5786220f07155dd8ce254272a2bea276",
-    "to": "8387902106a607a138218f2cddcebb39a76f178aa42946a84ab3ec9acad298a8",
+    "to": "31f8442257509a3a4a61bfc780b42542ab117e9e8dff02a2f375e8e1e740a271",
     "finalLF": true
   },
   "sdk/CvPlayerAI.cpp": {
@@ -32,13 +32,13 @@
   "CIVAI/Assets/Python/ClaudeBridge.py": {
     "delta": "ClaudeBridge.py.changes",
     "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
-    "to": "611e58497d41651dc69b5e04ce53b67f939b1987aecacadb986667350a7a7a4c",
+    "to": "af824ef050e4872eb8af76d5cab041bbfc90fb03535dd51530ebb7699f287cc2",
     "finalLF": true
   },
   "CIVAI/Assets/Python/ClaudeEventManager.py": {
     "delta": "ClaudeEventManager.py.changes",
     "from": "7f58485fcf19b8d69afb10690f8d2f69b284792fa95a2b1b390ae8782c240d43",
-    "to": "4b3c9defd21430e06a179b05e6906478641c287f6daef2158944840dc065e12a",
+    "to": "9c8885edc58ca03dc186b72dc8402d927cffb3272437cc4ba0066e90df411df8",
     "finalLF": true
   },
   "CIVAI/Assets/XML/Text/CIVAI_GameText.xml": {
@@ -50,7 +50,61 @@
   "sdk/CyGameInterface.cpp": {
     "delta": "CyGameInterface.cpp.changes",
     "from": "8a7ec75c991143657b86ae42b789d1f8cb3bac2c18d44e01c3e1c9ca00aff253",
-    "to": "ac6ae84de7593ecda10ce4d9253d1fa297e792e106bd8e2639d6661c177950ec",
+    "to": "b7c29a5daa48f0a15975ca171eb0dc5921488db8943d387ae19880565bbe1ae0",
+    "finalLF": true
+  },
+  "sdk/CvPlayer.h": {
+    "delta": "CvPlayer.h.changes",
+    "from": "5a0d99c6995a9af708111505d338dc293e8ef8c0a3069ae5e9c55a6aacd62b27",
+    "to": "92a340aa28209ec06fda6f96c31462c99fb23901ed05f2db86c9b90d9f2bef80",
+    "finalLF": true
+  },
+  "sdk/CyPlayer.cpp": {
+    "delta": "CyPlayer.cpp.changes",
+    "from": "bc053f2780749b00acbabd90e858da8a4125b7329e534b8b3b31eb1da6c1fe12",
+    "to": "5bbdb16717c66c5f5ca537376efafb84b81f3796affe9fef52751961b0111d46",
+    "finalLF": true
+  },
+  "sdk/CvGameInterface.cpp": {
+    "delta": "CvGameInterface.cpp.changes",
+    "from": "7f398d03a4ff0eb8f3ed8cc2aa8bd4a8e4002dd48963e94d9222aa35fe6daa35",
+    "to": "c99995004a0e7423e84c764c81a696737ab4d63f21dad98e0a6a22d1e89e7fda",
+    "finalLF": true
+  },
+  "sdk/CvCity.cpp": {
+    "delta": "CvCity.cpp.changes",
+    "from": "ea3164d3949fa9e8505f8383157bad929d3fb7ff5fecd783f5423682a4036bba",
+    "to": "ef6f9db1bc162ed209a88e80ab009a04b888e796cee6bc7519516c8f6670214e",
+    "finalLF": true
+  },
+  "sdk/CvTeam.cpp": {
+    "delta": "CvTeam.cpp.changes",
+    "from": "9ca2b09281cf62be0ad7e817edf313ebb226820be0bef349548f3910301c58c6",
+    "to": "992d8686125919c31d9411e94826e3fbf72365ca7c4d5e70712b39f8e5cb9ea3",
+    "finalLF": true
+  },
+  "sdk/CvSelectionGroupAI.cpp": {
+    "delta": "CvSelectionGroupAI.cpp.changes",
+    "from": "c2575c4115fa7b064dbdcb2accf86013c9e436dd91ea1f8302dc152bc3965d35",
+    "to": "419a456806615aa67457f1c4f8d1b7a3acd76c17c2afc71d550f0cab497ac3dd",
+    "finalLF": true
+  },
+  "sdk/CvDLLButtonPopup.cpp": {
+    "delta": "CvDLLButtonPopup.cpp.changes",
+    "from": "e0e0fe6da0624b15db37b82901b4492afd40d2deb145a20071f112080efd8e63",
+    "to": "c35e5a9a52a1f7c208d179f4c3d14dae7df02fcbe3a5bfe1f0ab509878790ef5",
+    "finalLF": true
+  },
+  "sdk/CvUnit.cpp": {
+    "delta": "CvUnit.cpp.changes",
+    "from": "73e54eee699a344abd82aa344a45919b06c2cf391f66f33d05729314e25a92f1",
+    "to": "2eb7ed9e1740708fc2ba30e7c634dac6b7d40f36c0daa14301a917c7aab49501",
+    "finalLF": true
+  },
+  "sdk/CvSelectionGroup.cpp": {
+    "delta": "CvSelectionGroup.cpp.changes",
+    "from": "dff65b75e705a657a0342eb0487dada07ccda33fa7568e9c882a7187ddc925e8",
+    "to": "4a1b0a19965f8bd13e4cf2b5f02e02cde376303b0dea773aeb8f18d5b0f7d628",
     "finalLF": true
   }
 }

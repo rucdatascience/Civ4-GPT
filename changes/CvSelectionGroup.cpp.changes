@@ -1,0 +1,3 @@
+@@ 1671 1 2 @@
+								if (!GET_PLAYER(GC.getGameINLINE().getActivePlayer()).isDelegated() &&
+									plot()->isActiveVisible(false) && !isInvisible(GC.getGameINLINE().getActiveTeam()))

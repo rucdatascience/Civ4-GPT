@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gameEnvironment, matchPaths, withMatchLock } from './civai-windows.mjs';
+import { gameEnvironment, matchPaths, start, withMatchLock } from './civai-windows.mjs';
 import { awaitGameSelection, confirmOpenMatch, gameLaunch, gameLifetime } from './civai-play.mjs';
 
 const setupDir = dirname(fileURLToPath(import.meta.url));
@@ -20,7 +20,7 @@ function launch(args, success = true) {
   const call = spawnSync(process.execPath, [launcher, ...args, '--matches-root', root], {
     encoding: 'utf8',
     env: { SystemRoot: process.env.SystemRoot, PATH: process.env.PATH },
-    shell: false,
+    shell: false, windowsHide: true,
   });
   if (call.error) throw call.error;
   assert.equal(call.status === 0, success, call.stderr || call.stdout);
@@ -149,6 +149,12 @@ for (const seat of seats) {
   }
   assert.equal(JSON.parse(launch(['status', 'alpha'])).controllerPid, undefined);
   console.log('Passed: separate match folders, two selected GPT seats, and offline runner handoff.');
+  await writeFile(picks,JSON.stringify({1:'builtin',4:'builtin',done:true}));
+  assert.deepEqual(await awaitGameSelection(liveMatch, async ()=>engineReady,signal),[]);
+  await assert.rejects(start(paths,fakeRunner,'gpt-test',signal),/No GPT opponents/);
+  await start(paths,fakeRunner,'gpt-test',signal,{allowPilot:true});
+  assert.deepEqual(JSON.parse(await readFile(seats,'utf8')),{seats:[],pilot:{provider:'openai',model:'gpt-test'}});
+  console.log('Passed: pilot-only standby with no GPT opponents and no predefined human slot.');
 } finally {
   await rm(fixture, { recursive: true, force: true });
 }

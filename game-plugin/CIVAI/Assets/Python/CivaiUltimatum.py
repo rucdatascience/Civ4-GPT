@@ -68,7 +68,7 @@ def _actor(B, seat, agent=False):
 			or not _participant(B, seat) or not B.gc.getPlayer(seat).isTurnActive()):
 		raise ValueError("Only the active participant may decide.")
 	if B.gc.getPlayer(seat).isHuman():
-		if agent:
+		if agent and not (hasattr(B, "Pilot") and B.Pilot.acting(B, seat)):
 			raise ValueError("A GPT order cannot answer for a human.")
 	elif seat != B.getClaudePlayer() or not B.engineControl():
 		raise ValueError("Wrong acting GPT seat.")
@@ -172,7 +172,7 @@ def _record(B, kind, demand, actor, detail=u""):
 				if kind == "tribute_complied":
 					B.asSeatOf(seat, B.refreshSnapshot)
 				B.asSeatOf(seat, B.writeEvent, kind, dict(data))
-			elif B.gc.getPlayer(seat).isHuman() and B.gc.getGame().getActivePlayer() == seat:
+			if B.gc.getPlayer(seat).isHuman() and B.gc.getGame().getActivePlayer() == seat:
 				text = {"tribute_demand":u"%s demands %s from %s. Awaiting a decision.",
 					"tribute_complied":u"%s received %s from %s. The vassal treaty continues.",
 					"tribute_revolt":u"%s demanded %s. %s refused and rose in revolt.",
@@ -392,6 +392,10 @@ def issueOrder(B, args):
 def answerOrder(B, args):
 	me = B.getClaudePlayer()
 	_actor(B, me, True)
+	if B.gc.getPlayer(me).isHuman():
+		row = pending(B, me)
+		if row and row["item"].get("last_city"):
+			raise ValueError("Only the human can answer a final-city demand.")
 	if sorted(args.keys()) not in (["choice","token"], ["choice","confirm_elimination","token"]):
 		raise ValueError("Specify the exact ultimatum token and your decision.")
 	return answer(B, me, args, args["choice"], args.get("confirm_elimination",False))

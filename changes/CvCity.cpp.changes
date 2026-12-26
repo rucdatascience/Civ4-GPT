@@ -1,0 +1,10 @@
+@@ 1204 0 2 @@
+	if (getOwnerINLINE() == NO_PLAYER || GET_PLAYER(getOwnerINLINE()).isDelegated())
+		return;
+@@ 10854 1 1 @@
+					if (isHuman() && !GET_PLAYER(getOwnerINLINE()).isDelegated())
+@@ 10879 1 1 @@
+					if(isHuman() && !GET_PLAYER(getOwnerINLINE()).isDelegated())
+@@ 10976 1 2 @@
+				// A delegated player gets the regular non-modal completion message.
+				bMessage = !GET_PLAYER(getOwnerINLINE()).isDelegated();

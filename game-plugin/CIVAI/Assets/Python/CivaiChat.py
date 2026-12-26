@@ -268,6 +268,20 @@ def messages(B, human, seat=None):
 			name = u"%s (%s)" % (B.realName(i), p.getCivilizationShortDescription(0))
 			taken[name] = taken.get(name, 0) + 1
 	out, seen = [], set()
+	# The pilot's own confirmed on-screen messages are in the human seat's
+	# file. Never copy private orders or another civilization's receipts.
+	if B.seatsConfigured():
+		for seq, d in _recorded(B, os.path.join(B.seatDir(human), "chat.jsonl"), turn):
+			target, shown = d.get("to"), d.get("shown_to")
+			if d.get("from") != "claude" or not isinstance(shown, list) or human not in shown:
+				continue
+			if not isinstance(target, basestring) or not target:
+				continue
+			if seat is not None:
+				contact = u"%s (%s)" % (B.realName(seat), B.gc.getPlayer(seat).getCivilizationShortDescription(0))
+				if target != contact or taken.get(contact) != 1:
+					continue
+			out.append((d["turn"], plain(d.get("time", "")), human, seq, u"GPT Pilot to " + plain(target), plain(d["text"])))
 	for i in range(B.gc.getMAX_CIV_PLAYERS()):
 		if i == human or seat is not None and i != seat:
 			continue
@@ -349,11 +363,26 @@ def keymap(types):
 
 
 class Window:
-	def __init__(self, B, human, seat, history):
+	def __init__(self, B, human, seat, history, pilot=False):
 		self.B, self.human, self.seat = B, human, seat
 		self.rev, self.turn = B.g_worldRevision, B.gc.getGame().getGameTurn()
-		self.key = (self.rev, human, seat)
-		self.text, self.cursor = drafts.get(self.key, (u"", 0))
+		self.pilot = pilot
+		if pilot:
+			# Keep the private draft over a turn change, never across a new
+			# delegation or in the public chat draft. Only Apply calls direct.
+			self.key = (self.rev, human, "pilot", B.Pilot.revision(B))
+			for key in drafts.keys():
+				if key[2] == "pilot" and key != self.key:
+					del drafts[key]
+			orders = B.Pilot.orders(B)
+			self.text, self.cursor = drafts.get(self.key, (orders, len(orders)))
+			self.limit = B.Pilot.ORDER_LIMIT
+			self.hint = u"Apply replaces your current orders. Clear then Apply to cancel. Close keeps a draft."
+		else:
+			self.key = (self.rev, human, seat)
+			self.text, self.cursor = drafts.get(self.key, (u"", 0))
+			self.limit = B.Live.CHAT_LIMIT
+			self.hint = u"@ for private chat    |    Drag to select, right-click to edit    |    Enter for a new line"
 		# Keep the address with the draft even when the native input popup
 		# closes and reopens this window. Never infer it from a button label.
 		self.target = targets.get(self.key, seat)
@@ -504,6 +533,18 @@ class Window:
 			s.deleteWidget("Civai" + item)
 		for row in range(VISIBLE):
 			s.deleteWidget("CivaiLine%d" % row)
+		if self.pilot:
+			self.scope = "pilot"
+			self.button("CivaiRevertOrders", u"Revert", 29, 145)
+			self.button("CivaiClearOrders", u"Clear", 190, 140)
+			self.button("CivaiNewLine", u"New line", 344, 145)
+			self.button("CivaiApplyOrders", u"Apply", 503, 145)
+			self.button("CivaiReclaim", u"Take Back", 627, 178, 13, 39)
+			self.clipBar(425, 410, "Civai")
+			self.label("CivaiCaption", u"GPT Pilot    /    Private orders for your civilization", 18, 3)
+			self.label("CivaiHint", self.hint, 54, 2)
+			self.paint()
+			return
 		if scope == "pick":
 			return
 		if history and scope == "warning":
@@ -565,7 +606,7 @@ class Window:
 			if self.target is not None:
 				title = u"Private    /    @" + self.leader(self.target)[:46]
 			self.label("CivaiCaption", title, 18, 3)
-			self.label("CivaiHint", u"@ for private chat    |    Drag to select, right-click to edit    |    Enter for a new line", 54, 2)
+			self.label("CivaiHint", self.hint, 54, 2)
 			self.paint()
 
 	def page(self, offset):
@@ -687,13 +728,16 @@ class Window:
 					i,j = max(0,start-a), min(b,end)-a
 					line = line[:i] + u"<color=255,211,72,255>" + line[i:j] + u"</color>" + line[j:]
 			self.label("CivaiLine%d" % n, line, 100+n*23)
-		info = u"%d / %d    |    Line %d / %d" % (len(self.text), self.B.Live.CHAT_LIMIT, self.row+1, len(self.rows))
+		info = u"%d / %d    |    Line %d / %d" % (len(self.text), self.limit, self.row+1, len(self.rows))
 		if start != end:
-			info = u"%d selected    |    %d / %d" % (end-start, len(self.text), self.B.Live.CHAT_LIMIT)
+			info = u"%d selected    |    %d / %d" % (end-start, len(self.text), self.limit)
+		elif self.pilot:
+			state = self.text == self.B.Pilot.orders(self.B) and u"Current" or u"Draft"
+			info = state + u"    |    " + info
 		if error:
 			self.label("CivaiHint", error, 54, 2)
 		elif getattr(self,"hasError",False):
-			self.label("CivaiHint", u"@ for private chat    |    Drag to select, right-click to edit    |    Enter for a new line", 54, 2)
+			self.label("CivaiHint", self.hint, 54, 2)
 		self.hasError = bool(error)
 		self.clipStatus(info)
 
@@ -706,8 +750,8 @@ class Window:
 
 	def replace(self, value):
 		a,b = self.selected()
-		if len(self.text)-(b-a)+len(value) > self.B.Live.CHAT_LIMIT:
-			self.clipStatus(u"Too long. Draft unchanged (max 1200).")
+		if len(self.text)-(b-a)+len(value) > self.limit:
+			self.clipStatus(u"Too long. Draft unchanged (max %d)." % self.limit)
 			return
 		self.text = self.text[:a]+value+self.text[b:]
 		self.place(a+len(value))
@@ -816,6 +860,8 @@ class Window:
 				self.place(n, True)
 
 	def submit(self):
+		if self.pilot:
+			return
 		error = send(self.B, self.human, self.target, self.text, self.rev, self.turn)
 		if error:
 			self.paint(error)
@@ -824,9 +870,41 @@ class Window:
 			targets.pop(self.key, None)
 			self.close()
 
+	def pilotCurrent(self):
+		B = self.B
+		return (self.rev == B.g_worldRevision and playable(B, self.human) and B.Pilot.enabled(B)
+			and self.key[3] == B.Pilot.revision(B))
+
+	def pilotButton(self, action):
+		B = self.B
+		try:
+			if action == "CivaiNewLine":
+				self.edit(u"\n")
+			elif action in ("CivaiRevertOrders", "CivaiClearOrders"):
+				self.text = u""
+				if action == "CivaiRevertOrders":
+					self.text = B.Pilot.orders(B)
+				self.place(len(self.text))
+			elif action in ("CivaiApplyOrders", "CivaiReclaim"):
+				if action == "CivaiReclaim":
+					B.Pilot.toggle(B, self.human)
+				else:
+					B.Pilot.direct(B, self.human, self.text)
+				drafts.pop(self.key, None)
+				self.close()
+		except ValueError, err:
+			self.paint(plain(err))
+		except Exception:
+			self.paint(u"Could not update GPT Pilot. Check the map controls and try again.")
+
 	def handleInput(self, event):
 		B = self.B
-		if self is not _window or self.rev != B.g_worldRevision or not playable(B, self.human):
+		if self is not _window:
+			return 0
+		if self.pilot and not self.pilotCurrent():
+			self.close()
+			return 1
+		if self.rev != B.g_worldRevision or not playable(B, self.human):
 			return 0
 		if event.getNotifyCode() == B.NotifyCode.NOTIFY_CHARACTER:
 			# Civ sends both the key press and the key release for a screen.
@@ -867,7 +945,7 @@ class Window:
 				action = {"a":"SelectAll","x":"Cut","c":"Copy","v":"Paste"}.get(key.lower())
 				if action and not shift:
 					self.clipboard(action)
-			elif key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
+			elif not self.pilot and key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
 				self.pick()
 			else:
 				self.edit(key, shift)
@@ -897,6 +975,10 @@ class Window:
 					self.stopPointer()
 					self.buttons = (True,True)
 				self.clipboard(action.replace("CivaiMenu","Civai")[5:])
+		elif self.pilot:
+			# Ignore chat, native popup and history events, even if one was
+			# queued just before the previous correspondence screen closed.
+			self.pilotButton(action)
 		elif action == "CivaiPick" and not self.history:
 			self.pick()
 		elif action == "CivaiResearch" and self.history and self.scope in ("mail","chat","notices"):
@@ -930,8 +1012,12 @@ class Window:
 		return 1
 
 	def update(self, delta):
-		if (self is not _window or self.screen is None or self.history or self.scope == "pick"
-				or self.rev != self.B.g_worldRevision):
+		if self is not _window or self.screen is None or self.history or self.scope == "pick":
+			return
+		if self.pilot and not self.pilotCurrent():
+			self.close()
+			return
+		if self.rev != self.B.g_worldRevision:
 			return
 		try:
 			sample = self.B.gc.getGame().civaiChatPointer()
@@ -1015,21 +1101,25 @@ def nativeApply(human, data, result):
 	return 0
 
 
-def display(human, seat, history):
+def display(human, seat, history, pilot=False):
 	global _window
 	B = bridge()
 	if not playable(B, human) or active():
 		return
+	if pilot and (history or seat is not None or not B.Pilot.enabled(B)):
+		return
 	if seat is not None and not B.Live.valid(B, human, seat):
 		return
 	try:
-		_window = Window(B, human, seat, history)
+		_window = Window(B, human, seat, history, pilot)
 		_window.show()
 	except Exception, err:
 		B.log("Chat screen unavailable: %s" % err)
 		if active():
 			_window.close()
-		if not history:
+		if pilot:
+			B.Live.notice(u"Could not open private orders. Try Orders again on the map.")
+		elif not history:
 			native(B, human, seat, False)
 		else:
 			B.Live.notice(u"Could not open correspondence. Try again on the map.")
@@ -1037,6 +1127,10 @@ def display(human, seat, history):
 
 def compose(human, seat=None):
 	display(human, seat, False)
+
+
+def showOrders(human):
+	display(human, None, False, True)
 
 
 def showHistory():

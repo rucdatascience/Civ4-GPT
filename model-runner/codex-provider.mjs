@@ -170,7 +170,8 @@ export function isGameModelEvent(item) {
     /^collaboration(?:spawn_agent|send_message|wait|wait_agent|close_agent|resume_agent|list_agents|followup_task|interrupt_agent)$/.test(item.tool);
 }
 
-function runCodex(executable, directory, args, prompt, timeoutMs) {
+function runCodex(executable, directory, args, prompt, timeoutMs, signal) {
+  signal?.throwIfAborted();
   const env = Object.fromEntries(
     Object.entries(process.env).filter(([key]) => allowedEnvironment.has(key.toUpperCase())),
   );
@@ -190,6 +191,8 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
       child.kill();
     };
     const timer = setTimeout(() => cancel(new Error('The ChatGPT Codex request timed out.')), timeoutMs);
+    const revoke = () => cancel(signal.reason);
+    signal?.addEventListener('abort', revoke, {once:true});
     const handleLine = (line) => {
       if (!line.trim() || failure) return;
       let event;
@@ -233,6 +236,7 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
     child.on('error', () => { failure ??= new Error('The official Codex CLI could not be started.'); });
     child.on('close', (code) => {
       clearTimeout(timer);
+      signal?.removeEventListener('abort', revoke);
       handleLine(pending);
       if (failure) reject(failure);
       else if (code !== 0 || !completed || typeof message !== 'string' || !message) reject(codexFailure(diagnostics));
@@ -244,7 +248,7 @@ function runCodex(executable, directory, args, prompt, timeoutMs) {
 
 export function openCodexProvider({ instructions = defaultInstructions, timeoutMs = 30_000, fast = false } = {}) {
   let cliLookup;
-  return async function getResponse(model, input, { reasoningEffort = 'medium', diplomacy = false, deadline, trace } = {}) {
+  return async function getResponse(model, input, { reasoningEffort = 'medium', diplomacy = false, deadline, trace, signal } = {}) {
     if (model !== undefined && !isGptModel(model)) {
       throw new Error('An OpenAI GPT model ID is required.');
     }
@@ -264,7 +268,7 @@ export function openCodexProvider({ instructions = defaultInstructions, timeoutM
       if (remaining<=0) throw new Error('GPT game decision timed out.');
       trace?.request({backend:'codex-exec',text:prompt,timeout_ms:remaining,
         effort:reasoningEffort === 'ultra' ? 'high':reasoningEffort});
-      const {message,usage} = await runCodex(executable, directory, args, prompt, remaining);
+      const {message,usage} = await runCodex(executable, directory, args, prompt, remaining, signal);
       trace?.usage(usage);
       return diplomacy ? decodeNegotiation(message) : decodeCodexActions(message);
     } finally {

@@ -1,0 +1,9 @@
+@@ 5211 1 1 @@
+	if (getOwnerINLINE() == NO_PLAYER || !canFound(plot()))
+@@ 5216 1 1 @@
+	if (GC.getGameINLINE().getActivePlayer() == getOwnerINLINE() && !GET_PLAYER(getOwnerINLINE()).isDelegated())
+@@ 10686 0 4 @@
+		// Preserve combat animations, sounds and reports without moving the observer's camera.
+		if (m_bCombatFocus && GC.getGameINLINE().getActivePlayer() != NO_PLAYER &&
+			GET_PLAYER(GC.getGameINLINE().getActivePlayer()).isDelegated())
+			m_bCombatFocus = false;

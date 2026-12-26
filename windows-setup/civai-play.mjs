@@ -141,11 +141,9 @@ async function play(match, executable, activeMatch, identifier, mode, values) {
     controller.signal.throwIfAborted();
     observe(true);
     await record('Bridge ready, GPT seats: ' + seats.length);
-    if (seats.length === 0) {
-      console.log('All opponents are controlled by the game AI.');
-      return;
-    }
-    await start(match, values.runner ?? defaultRunner, values.model, controller.signal);
+    // Keep the mailbox and checkpoint recorder alive even with all opponents
+    // on the native AI. The pilot needs an explicit in-game handoff to act.
+    await start(match, values.runner ?? defaultRunner, values.model, controller.signal, {allowPilot:true});
     await record('Controller finished');
   } catch (error) {
     if (!controller.signal.aborted) {

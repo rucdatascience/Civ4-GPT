@@ -290,7 +290,7 @@ export async function scene(root,turn,revision) {
         for (const tile of chunk.rows) plots.set(tile[0],tile);
       pending=[]; scan=r;
     }
-    if (r.turn===turn && ['event','deal','revolt','independence','tribute_demand','tribute_complied','tribute_revolt','tribute_void'].includes(r.kind)) events.push(r);
+    if (r.turn===turn && ['event','deal','pilot','revolt','independence','tribute_demand','tribute_complied','tribute_revolt','tribute_void'].includes(r.kind)) events.push(r);
   }
   if (!found.size) throw Error('No records at this turn on this branch.');
   if (found.size!==1) throw Error('Choose one world_revision: '+[...found].join(', '));

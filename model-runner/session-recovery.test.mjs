@@ -72,9 +72,27 @@ function fixture(t, interrupt = 'ok') {
     timeoutNext=true;
     await assert.rejects(ask(input,extra),/timed out/);
   }
-  return {ask,timeout,turns,recoveries,requests,provider,terminal: (status='interrupted',override={})=>
+  return {ask,timeout,turns,recoveries,requests,provider,pauseNext:()=>{timeoutNext=true;},terminal: (status='interrupted',override={})=>
     terminal({...cancelled,...override},status)};
 }
+
+test('revoking pilot authority interrupts only its thread and leaves opponents warm',async t=>{
+  const {ask,turns,provider,pauseNext}=fixture(t);
+  await ask(prompt('opponent'),{player:2});
+  const controller = new AbortController();
+  pauseNext();
+  const planning = ask(prompt('old pilot'),{worldRevision:'pilot-1', signal:controller.signal});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(turns.length,2);
+  controller.abort(Error('Stale world revision.'));
+  provider.forgetSeat(1);
+  await assert.rejects(planning,/Stale world/);
+  await ask(prompt('same opponent'),{player:2});
+  await ask(prompt('new pilot'),{worldRevision:'pilot-2'});
+  assert.equal(turns[0].threadId,turns[2].threadId);
+  assert.notEqual(turns[1].threadId,turns[3].threadId);
+  assert.equal(turns[3].text,'new pilot');
+});
 
 test('confirmed cancellation keeps the thread and resends just the outstanding result delta',async t=>{
   const {ask,timeout,turns,recoveries,requests}=fixture(t);

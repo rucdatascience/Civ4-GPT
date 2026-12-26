@@ -34,7 +34,10 @@ class Map:
 	def handleInput(self, e):
 		return 7
 	def setButtonGFC(self, name, label, art, x, y, width, height, *args):
-		assert 55 <= x and x + width < 279 and y + height < 50
+		assert 55 <= x and x + width < self.getXResolution()//2 - 225
+		assert (25 <= y and y + height < 50) or (x >= 176 and 50 <= y and y + height < 100)
+		layout[name] = (x, y, x+width, y+height)
+		labels[name] = label
 		if name=="CivaiTreaties":
 			self.treatyLabel = label
 	def show(self, key):
@@ -42,14 +45,15 @@ class Map:
 	def hide(self, key):
 		shown.discard(key)
 	def getXResolution(self):
-		return 1280
+		return scene.width
 	def getYResolution(self):
 		return 800
 	def click(self, key):
 		return self.handleInput(Stub(getNotifyCode=lambda:1, getFunctionName=lambda:key))
 
 dialogs, actions, logs, shown = [], [], [], set()
-scene = Stub(city=False, alive=True, active=True, chat=False, focused=False, demand=None, blocked=None)
+layout, labels = {}, {}
+scene = Stub(city=False, alive=True, active=True, chat=False, focused=False, demand=None, blocked=None, width=1280, pilot=False)
 hud = Map()
 game = Stub(getActivePlayer=lambda:0, getGameTurn=lambda:40, isGameMultiPlayer=lambda:False)
 player = Stub(isHuman=lambda:True,isAlive=lambda:scene.alive,isTurnActive=lambda:scene.active,
@@ -63,10 +67,14 @@ pol = Stub(humanOptions=lambda b,h:[info],humanSubmission=lambda b,h,s:"surrende
 	requestRelease=lambda *a:actions.append("request"))
 live = Stub(active={},pending={},current=lambda b,r:r,
 	contactSerial=lambda h,s:len(live.pending),add=lambda h,s,m,g,w:live.pending.update({s:g}))
+def toggle(b,h):
+	assert b is B and h == 0
+	scene.pilot = not scene.pilot
+pilot = Stub(enabled=lambda b:scene.pilot, toggle=toggle)
 typesStub = Stub(EVENTCONTEXT_ALL=0, NOTIFY_CLICKED=1, INTERFACE_SHOW=1, WIDGET_GENERAL=0,
 	BUTTON_STYLE_STANDARD=1, KB_H=8, KB_V=9)
 B = Stub(gc=Stub(getGame=lambda:game,getPlayer=lambda i:player,getMAX_CIV_PLAYERS=lambda:8),
-	agentPlayers=lambda:[1], isAgent=lambda i:True,realName=lambda i:u"Augustus",Live=live,Politics=pol,
+	agentPlayers=lambda:[1], isAgent=lambda i:True,realName=lambda i:u"Augustus",Live=live,Politics=pol,Pilot=pilot,
 	gameReady=lambda:True,engineReady=lambda:True, CyGInterfaceScreen=lambda a,b:hud, CyInterface=lambda:ui,
 	CyEngine=lambda:Stub(isGlobeviewUp=lambda:False), log=logs.append,g_worldRevision="test",
 	chatBegin=lambda:actions.append("chat"), EventContextTypes=typesStub, NotifyCode=typesStub,
@@ -91,6 +99,49 @@ def answer(b,h,d,choice,*extra):
 	return {"war":choice=="revolt"}
 ult = Stub(items=lambda b,h,t,k:items[k], pending=lambda b,h:scene.demand, block=lambda b,h,t:scene.blocked,
 	demand=demand, answer=answer)
+
+
+def pilotTests():
+	def check():
+		hud.updateScreen()
+		for first in shown:
+			a,b,c,d = layout[first]
+			for other in shown:
+				if first != other:
+					e,f,g,h = layout[other]
+					assert c <= e or a >= g or d <= f or b >= h
+	for scene.width in (1024, 1280, 1366, 1920, 2880, 3840):
+		check()
+		assert len(shown) == 4 and "CivaiPilot" in shown and "GPT Pilot" in labels["CivaiPilot"]
+		before = layout["CivaiPilot"]
+		hud.click("CivaiPilotOrders")
+		assert not actions
+		hud.click("CivaiPilot")
+		hud.click("CivaiPilot")
+		check()
+		assert scene.pilot and len(shown) == 5 and "CivaiPilot" not in shown
+		assert "Take Back" in labels["CivaiTakeBack"] and layout["CivaiTakeBack"] == before
+		assert "CivaiPilotOrders" in shown
+		hud.click("CivaiPilotOrders")
+		assert actions == [("orders",0)]
+		actions[:] = []
+		scene.active = False
+		hud.click("CivaiTakeBack")
+		hud.click("CivaiTakeBack")
+		check()
+		assert not scene.pilot and "CivaiPilotOrders" not in shown and "CivaiTakeBack" not in shown
+		scene.active = True
+	# A pending demand stays non-modal until the human has control again.
+	scene.pilot = True
+	scene.demand = dict(token="auto",turn=39,subject=0,master=1,deal=info["deal"],item=items["city"][0])
+	check()
+	assert not dialogs
+	scene.pilot = False
+	check()
+	assert len(dialogs) == 1 and "Vassals !" in hud.treatyLabel
+	dialogs[-1].click("Close")
+	scene.demand = None
+	check()
 
 
 def tributeTests():
@@ -252,7 +303,8 @@ def lastCityTests():
 C = types.ModuleType("TestCouncil")
 replace = {"Popup":Stub(PyPopup=Menu), "ClaudeBridge":B,"CvScreenEnums":Stub(MAIN_INTERFACE=1),
 	"CivaiUltimatum":ult, "CvScreensInterface":Stub(mainInterface=hud),
-	"CivaiChat":Stub(active=lambda:scene.chat,showHistory=lambda:actions.append("history"))}
+	"CivaiChat":Stub(active=lambda:scene.chat,showHistory=lambda:actions.append("history"),
+		showOrders=lambda h:actions.append(("orders",h)))}
 originals = dict([(k,sys.modules.get(k)) for k in replace])
 try:
 	sys.modules.update(replace)
@@ -260,7 +312,8 @@ try:
 	C.install(em,util)
 	C.install(em,util)
 	assert util.SilentEvents == [5925]
-	assert hud.interfaceScreen()==12 and hud.updateScreen()==54 and len(shown)==3
+	assert hud.interfaceScreen()==12 and hud.updateScreen()==54 and len(shown)==4
+	pilotTests()
 	scene.city=True
 	hud.updateScreen()
 	assert not shown
@@ -306,7 +359,7 @@ try:
 	scene.alive=False
 	hud.updateScreen()
 	assert not shown
-	print "Verified map controls, treaties, stale menus, city/resource/gold/tech demands, final-city consent and revolt."
+	print "Verified map controls, GPT Pilot handoff, HUD layout, treaties, stale menus, demands, final-city consent and revolt."
 finally:
 	for k,v in originals.items():
 		if v is None:

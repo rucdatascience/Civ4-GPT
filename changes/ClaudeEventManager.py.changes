@@ -6,8 +6,16 @@ import ClaudeBridge as B
 @@ 22 1 0 @@
 @@ 25 12 1 @@
 B.log("CIVAI bridge v%s loaded" % B.BRIDGE_VERSION)
-@@ 39 17 0 @@
+@@ 38 17 0 @@
 @@ 60 2 0 @@
+@@ 80 0 7 @@
+	def onCityBuilt(self, argsList):
+		# The stock Python handler opens a naming dialog for the active player.
+		# Keep the game's generated name while the pilot is running. The outer
+		# handleEvent still forwards cityBuilt to notices, research and the seats.
+		if not B.Pilot.owns(B, argsList[0].getOwner()):
+			return CvEventManager.CvEventManager.onCityBuilt(self, argsList)
+
 @@ 95 1 1 @@
 		B.resetSeatLifecycle("new")
 @@ 99 2 1 @@

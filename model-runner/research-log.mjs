@@ -112,8 +112,8 @@ export function createResearchLog(bridge, { instructions, provider, fast = false
     if (fd === undefined) return;
     try {
       const {turn, year, world_revision, game_ready, selection_ready, engine_ready, human_eliminated} = state;
-      const seats = (state.seats ?? []).map(({player,civ_id,leader_id,controlled}) =>
-        ({player,civ_id,leader_id,controlled}));
+      const seats = (state.seats ?? []).map(({player,civ_id,leader_id,controlled,delegated,control_revision}) =>
+        ({player,civ_id,leader_id,controlled,delegated,control_revision}));
       const view = {turn,year,world_revision,game_ready,selection_ready,engine_ready,human_eliminated,seats};
       const signature = JSON.stringify(view);
       if (signature === previous) return;
@@ -124,8 +124,8 @@ export function createResearchLog(bridge, { instructions, provider, fast = false
   }
   function job(state, role, ticket) {
     const {turn,world_revision} = state;
-    const {player,civ_id,leader_id} = role;
-    const context = {player,turn,world_revision,civ_id,leader_id,mode:ticket ? 'diplomacy':'turn',ticket};
+    const {player,civ_id,leader_id,delegated,control_revision} = role;
+    const context = {player,turn,world_revision,civ_id,leader_id,delegated,control_revision,mode:ticket ? 'diplomacy':'turn',ticket};
     context.job_id = emit('job_start',context);
     let request = 0;
     const record = (kind, fields, actor) => emit(kind, {...context,...fields},actor);
