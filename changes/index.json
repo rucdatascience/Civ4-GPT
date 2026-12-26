@@ -2,7 +2,7 @@
   "sdk/CvGame.cpp": {
     "delta": "CvGame.cpp.changes",
     "from": "05edcbf97382e693eebcede41a3dc000175d3b60f52301af5df6307304fc1f1c",
-    "to": "064e885db939d89789af3b32e394493b2e138cafcce69e3887814b5901705f09",
+    "to": "2e3efa493f78bf6c74c9c109c3c1b06b863969a11a78ca89f74eeb89e76657a7",
     "finalLF": true
   },
   "sdk/CvGameTextMgr.cpp": {
@@ -14,7 +14,7 @@
   "sdk/CvPlayer.cpp": {
     "delta": "CvPlayer.cpp.changes",
     "from": "92ac455523702ec08d919a74b64b49dc5786220f07155dd8ce254272a2bea276",
-    "to": "6fa3258ea3300af8fb857d1cf54a4c3607c704a744105b45e7b829ffe61c156c",
+    "to": "8387902106a607a138218f2cddcebb39a76f178aa42946a84ab3ec9acad298a8",
     "finalLF": true
   },
   "sdk/CvPlayerAI.cpp": {
@@ -32,7 +32,7 @@
   "CIVAI/Assets/Python/ClaudeBridge.py": {
     "delta": "ClaudeBridge.py.changes",
     "from": "6a049cd11fbb41b7fd57a2270da6a1b569a8b7f2082327155ec0cdf00f2d08e9",
-    "to": "c48dccf10a5ae468a8cd42998113621357f11cb25fb29b777f617f4a9c5235fe",
+    "to": "d81efabeee2f2705b8d1c4215ae51b0a4800d6f66780656865f825560748472b",
     "finalLF": true
   },
   "CIVAI/Assets/Python/ClaudeEventManager.py": {

@@ -56,7 +56,7 @@ export function deploy(exe,root,built) {
   const temp=join(root,'app-'+id), staged=join(dirname(mod),'CIVAI-'+id);
   mkdirSync(temp,{recursive:true});
   for (const dir of ['model-runner','windows-setup','scripts']) mkdirSync(join(temp,dir));
-  for (const name of ['campaign-memory','civai-runner','codex-provider','codex-session','diplomacy','game-tools','scout-trail','usage-log','research-log','turn-pacing','turn-priority']) {
+  for (const name of ['campaign-memory','civai-runner','codex-provider','codex-session','diplomacy','game-tools','scout-trail','usage-log','research-log','turn-pacing','turn-priority','stakes']) {
     const n='model-runner/'+name+'.mjs';
     copyFileSync(join(project,n),join(temp,n));
   }

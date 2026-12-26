@@ -94,10 +94,9 @@ def moneyLimit(B, giver, taker, kind):
 def checkItem(B, giver, taker, item):
 	kind, data = item
 	if kind in SUBMISSION:
-		# The giver becomes the subject. In single player only the GPT can submit.
+		# The giver becomes the subject. B.checkItem checks the current seats,
+		# rules and native denial for either direction.
 		player = B.gc.getPlayer(giver)
-		if player.isHuman():
-			raise ValueError("The human player cannot become a GPT leader's vassal.")
 		atWar = B.gc.getTeam(player.getTeam()).isAtWar(B.gc.getPlayer(taker).getTeam())
 		if bool(atWar) != (kind == "surrender"):
 			raise ValueError("Use surrender during war or vassal during peace.")
@@ -141,8 +140,7 @@ def catalogSide(B, giver, taker, original, otherOriginal):
 	items = [("tech", i) for i in range(B.gc.getNumTechInfos())]
 	items.extend([("resource", i) for i in range(B.gc.getNumBonusInfos())])
 	items.extend([(kind, -1) for kind in ("map",) + COMMON_TREATIES])
-	if not B.gc.getPlayer(giver).isHuman():
-		items.extend([(kind, -1) for kind in SUBMISSION])
+	items.extend([(kind, -1) for kind in SUBMISSION])
 	items.extend([item for item in original if item[0] not in MONEY])
 	items.extend([item for item in otherOriginal if item[0] in MUTUAL])
 	result = []
@@ -159,10 +157,14 @@ def catalogSide(B, giver, taker, original, otherOriginal):
 		if item[0] in MUTUAL and not canTrade(B, taker, giver, item):
 			continue
 		label = B.itemText(item, giver)
-		if item[0] == "vassal":
-			label = "Become the human player's voluntary vassal"
-		elif item[0] == "surrender":
-			label = "Capitulate to the human player and end this war"
+		if item[0] in SUBMISSION:
+			target = "the human player"
+			if B.gc.getPlayer(giver).isHuman():
+				target = "the GPT leader"
+			if item[0] == "vassal":
+				label = "Become a voluntary vassal of " + target
+			else:
+				label = "Capitulate to %s and end this war" % target
 		result.append({"id": itemId(item), "label": label})
 	return result
 

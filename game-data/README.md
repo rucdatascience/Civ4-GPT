@@ -37,6 +37,8 @@ python scripts/read_replay.py game-data/2026-12-19-egypt
 python scripts/read_replay.py game-data/2026-12-25-china
 ```
 
+**GPT ↔ GPT** shows private exchanges between model-controlled seats. **Send issues** includes failed, deferred and unconfirmed attempts when a controller trace is available. Compare the recipient's recorded copy with the tool receipt. A successful write to the sender's failure log does not establish delivery. An absent receipt alone does not establish failure. Earlier games may have only the surviving inbox copies. These tabs reveal information a human player would not ordinarily have during a match.
+
 The optional Python 3 checker compares each derived replay event and metric to the original replay and a matched late save. It supports the BtS v4 files in these three cases. The official replay alone stops at victory. The Egypt save adds 1,207 more messages, starting **on the victory turn itself**.
 
 **To reopen an exact saved position**, choose a file from `checkpoints.json`, copy it under a new name into the game's single-player save folder, load the matching CIVAI mod and open the copy in Single Player → Load Game. Use a separate local match for experiments. Do not overwrite a campaign or mix another world's controller memory into it. Gameplay after load can diverge. A saved victory may open on the results screen. WorldBuilder exports are scenario snapshots with fewer details.

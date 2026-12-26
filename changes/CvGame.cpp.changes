@@ -14,7 +14,8 @@ static bool civaiHumanEliminated(CvGame& game)
 		game.countHumanPlayersAlive() == 0;
 }
 
-@@ 2057 0 8 @@
+@@ 2056 0 8 @@
+
 		// Keep the UI and load-game callbacks available, but never start
 		// another turn or run queued orders in a defeated single-player world.
 		if (civaiHumanEliminated(*this))
@@ -22,10 +23,24 @@ static bool civaiHumanEliminated(CvGame& game)
 			setGameState(GAMESTATE_OVER);
 			return;
 		}
-
 @@ 2084 1 2 @@
 		if ((getAIAutoPlay() == 0) && !(gDLL->GetAutorun()) &&
 			(GAMESTATE_EXTENDED != getGameState() || civaiHumanEliminated(*this)))
+@@ 4631 0 12 @@
+// Retain the official result, but keep a living human subject in control.
+// This leaves both the original victory checks and actual defeat intact.
+static bool civaiHumanSubject(CvGame& game)
+{
+	const PlayerTypes active = game.getActivePlayer();
+	if (active == NO_PLAYER || game.isGameMultiPlayer() || !game.isFinalInitialized())
+		return false;
+	const CvPlayer& human = GET_PLAYER(active);
+	return human.isHuman() && human.isAlive() && human.getTeam() != NO_TEAM &&
+		GET_TEAM(human.getTeam()).isAVassal();
+}
+
+@@ 4648 1 1 @@
+			if ((getAIAutoPlay() > 0) || gDLL->GetAutorun() || civaiHumanSubject(*this))
 @@ 4678 0 2 @@
 		const bool bExtendedDefeat = getGameState() == GAMESTATE_EXTENDED &&
 			eNewValue == GAMESTATE_OVER && civaiHumanEliminated(*this);
@@ -46,3 +61,5 @@ static bool civaiHumanEliminated(CvGame& game)
 				CvEventReporter::getInstance().gameEnd();
 				showEndGameSequence();
 			}
+@@ 7043 1 1 @@
+					if ((getAIAutoPlay() > 0) || gDLL->GetAutorun() || civaiHumanSubject(*this))

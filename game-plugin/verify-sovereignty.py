@@ -133,7 +133,7 @@ for d in (voluntary, surrender):
 state.turn = 310
 for d in (voluntary, surrender):
 	info = inspectDeal(B, d, 0)
-	assert info["role"] == "master" and not info["can_leave"]
+	assert info["role"] == "master" and not info["can_leave"] and info["can_release"]
 	state.acting = 0
 	rejected(leave, B, 0, d.key)
 	rejected(leave, B, 1, d.key)

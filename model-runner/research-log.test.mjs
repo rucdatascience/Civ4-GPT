@@ -61,7 +61,7 @@ test('a corrected order, private negotiation and rotated session record the real
     onId(mailbox_id);
     requests.push({command,args,player,turn,world_revision,mailbox_id});
     if (command==='brief') return {turn,me:player,world_revision,briefing:{cities:turn===30?[{name:'Memphis'}]:[]},campaign:{sovereignty:{crisis:true}}};
-    if (command==='live_read') return {turn,me:player,id:args.id,world_revision,mode:'chat',message:'Would you accept protection?',
+    if (command==='live_read') return {turn,me:player,id:args.id,world_revision,mode:'chat',message:'Would you accept vassalage?',
       catalog:{at_war:false,gpt_gives:[{id:'vassal'}],human_gives:[]}};
     if (command==='live_reply') return {delivered:true};
     return {ok:true};
@@ -97,7 +97,9 @@ test('a corrected order, private negotiation and rotated session record the real
   assert.match(calls[1].prompt,/Idle production/);
   assert.doesNotMatch(calls[1].prompt,/Memphis/);
   assert.equal(calls[2].schema,'diplomacy');
-  assert.match(calls[2].prompt,/Would you accept protection/);
+  assert.match(calls[2].prompt,/Would you accept vassalage/);
+  assert.match(calls[2].prompt,/gain by bluffing/);
+  assert.equal(calls[2].effort,'high');
   assert.deepEqual(find('model_response')[2].negotiation,trade);
   assert.deepEqual(find('model_response')[2].usage,{input_tokens:9,cached_input_tokens:4,output_tokens:3,total_tokens:12});
   assert.deepEqual(find('tool_request').map(r=>r.mailbox_id),requests.map(r=>r.mailbox_id));

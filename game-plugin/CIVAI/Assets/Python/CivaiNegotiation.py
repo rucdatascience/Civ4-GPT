@@ -4,6 +4,7 @@ import CivaiTradeTerms as Terms
 
 CHAT = 5920
 REPLY = 5921
+CHAT_LIMIT = 1200
 pending = {}
 active = {}
 serial = [0]
@@ -20,8 +21,11 @@ def reset():
 def notice(text):
 	bridge().CyInterface().addImmediateMessage(text, "")
 
-def clean(text):
-	return (u"%s" % text).replace(u"<", u"(").replace(u">", u")").replace(u"\n", u" ").replace(u"\r", u" ").strip()[:600]
+def clean(text, multiline=False):
+	text = (u"%s" % text).replace(u"<", u"(").replace(u">", u")").replace(u"\r\n", u"\n").replace(u"\r", u"\n").strip()
+	if multiline:
+		return text[:CHAT_LIMIT]
+	return text.replace(u"\n", u" ")[:600]
 
 def valid(B, human, seat):
 	if not B.gameReady() or human != B.gc.getGame().getActivePlayer() or not B.isAgent(seat):
@@ -46,7 +50,7 @@ def add(human, seat, mode, gives, wants, message=u""):
 	serial[0] += 1
 	active.pop(seat, None)
 	pending[seat] = {"human":human, "seat":seat, "id":serial[0], "revision":B.g_worldRevision,
-		"turn":B.gc.getGame().getGameTurn(), "mode":mode, "gives":list(gives), "wants":list(wants), "message":clean(message)}
+		"turn":B.gc.getGame().getGameTurn(), "mode":mode, "gives":list(gives), "wants":list(wants), "message":clean(message, True)}
 	B.log("live diplomacy: received %s #%d for player %d" % (mode, serial[0], seat))
 
 def requests(B):
@@ -80,6 +84,7 @@ def read(args):
 		"civilization":p.getCivilizationShortDescription(0), "counterparty":h.getCivilizationShortDescription(0),
 		"your_gold":econ["gold"], "net_gold":econ["gold_per_turn"], "your_research":econ["research"],
 		"your_cities":len(econ["cities"]), "your_score":B.gc.getGame().getPlayerScore(seat),
+		"city_names":[c["name"] for c in econ["cities"] if isinstance(c,dict) and c.get("name")],
 		"human_score":B.gc.getGame().getPlayerScore(human), "recent":history.get((seat,human),[])[-4:]}
 	try:
 		summary = B.sovereigntyBrief()
@@ -133,8 +138,14 @@ def respond(args):
 				body += u"\n\n%s capitulates to you and becomes your vassal. This ends your war." % B.realName(seat)
 			else:
 				benefits.append(item)
-		if benefits or gives:
-			body += u"\n\nYou receive: %s\nYou give: %s" % (describe(B,benefits,seat),describe(B,gives,human))
+		costs = []
+		for item in gives:
+			if item[0] in Terms.SUBMISSION:
+				body += u"\n\nYOU become a vassal of %s. You keep playing and may later seek independence or revolt." % B.realName(seat)
+			else:
+				costs.append(item)
+		if benefits or costs:
+			body += u"\n\nYou receive: %s\nYou give: %s" % (describe(B,benefits,seat),describe(B,costs,human))
 		body += u"\n\nOnly Confirm deal carries out this trade."
 		row["terms"] = (gives,wants)
 	row["reply"] = args
@@ -168,29 +179,15 @@ def failed(args):
 
 def compose(human,seat):
 	B = bridge()
-	if not valid(B,human,seat):
-		return
-	import Popup as PyPopup
-	popup = PyPopup.PyPopup(CHAT,B.EventContextTypes.EVENTCONTEXT_ALL)
-	popup.setHeaderString(u"Private talks with %s" % B.realName(seat))
-	popup.setBodyString(u"Ask for a price, suggest new terms or discuss a strategy. No trade takes effect without confirmation.")
-	popup.createEditBox(u"")
-	popup.setEditBoxMaxCharCount(380,60)
-	popup.addButton(u"Send")
-	popup.addButton(u"Cancel")
-	popup.setUserData((seat,B.g_worldRevision,B.gc.getGame().getGameTurn()))
-	popup.launch(False)
+	if valid(B,human,seat):
+		B.Chat.compose(human, seat)
 
 def chatApply(human,data,result):
 	B = bridge()
 	seat,rev,turn = data
 	if result.getButtonClicked()!=0 or rev != B.g_worldRevision or turn != B.gc.getGame().getGameTurn() or not valid(B,human,seat):
 		return 0
-	text = clean(result.getEditBoxString(0))
-	if text:
-		B.asSeatOf(seat, B.writeChat, "player", text, "you")
-		add(human,seat,"chat",[],[],text)
-		notice(u"Private message sent. Awaiting a reply from %s." % B.realName(seat))
+	B.Chat.send(B, human, seat, result.getEditBoxString(0), rev, turn)
 	return 0
 
 def replyApply(human,data,result):
@@ -213,7 +210,7 @@ def replyApply(human,data,result):
 				gives,wants = validated(B,row,row["reply"])
 				if (gives,wants) != row["terms"]:
 					raise ValueError("Terms have changed")
-				B.executeDeal(human,seat,gives,wants)
+				B.executeDeal(human,seat,gives,wants,human)
 			except Exception, err:
 				notice(u"Deal not completed: %s" % clean(err))
 				return 0

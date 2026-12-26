@@ -52,7 +52,7 @@ Stock Civ IV already has resource trades and military planning. What changes is 
 <a id="talk"></a>
 ## Talk to a leader in your own words
 
-**Press `Ctrl + Shift + C` to talk to GPT civilizations you’ve met.** Leaders respond in natural language based on their own view of the map, their interests and your recent conversations. Ask about a motive, change your price or propose an aid package.
+**Click Chat at the top left of the map or press `Ctrl + Shift + C`.** Ask a leader to explain a demand, change your price or propose an aid package. The editor wraps long messages and shows a character count up to 1,200. Use **New line**, **Tab** or **Enter** for a paragraph. Only **Send** sends the message. Close the editor to keep a draft for that conversation during the session.
 
 | What you want to do | How to do it |
 | --- | --- |
@@ -69,13 +69,29 @@ Stock Civ IV already has resource trades and military planning. What changes is 
 
 Messages trigger model requests, so replies can take a moment. Keeping a promise is up to the leader. Only terms supported by the game and currently available can become binding. Tankers and cables are storytelling devices. The actual oil delivery uses the game's resource trade system. English input is recommended because some versions of Civ IV have limited font support.
 
+### What did they actually promise?
+
+Open **History** (`Ctrl + Shift + H`) to reread your correspondence. **Research → Reveal** shows private messages exchanged by GPT leaders. **Failed only** isolates unsuccessful sends. This view contains spoilers. Opening it does not forward messages or change what another leader knows.
+
+The controller resolves a recipient to a unique player slot and checks for new diplomacy while a decision is in flight. An ambiguous address stays unsent. If a new proposal changes the situation, the leader can reconsider before committing.
+
+**Before declaring war, revolting, ceding a city or surrendering**, GPT is asked who profits from a bluff, whether it can survive a broken promise and what verifiable cost the other side could pay first. A known demand gets those checks in the same negotiation. A major order first proposed during a turn is held for a focused review. If time runs out, the order stays unexecuted. Routine turns incur no extra model call for this review.
+
 ## Will yesterday’s vassal still be your ally tomorrow?
 
 You’ve pushed a rival back to its last two cities. It offers to capitulate in exchange for peace. A dozen turns later, your army is overseas and your vassal is massing tanks on the border. Will it seize the moment or keep rebuilding under your protection?
 
-- **Survival is a diplomatic choice.** GPT weighs resistance, a peace deal, wartime capitulation and voluntary vassalage under a power at peace with it. You confirm any vassal agreement involving your civilization.
-- **The vassal chooses when to act.** Each turn it reassesses its defenses, nearby forces, the master’s other wars and potential allies. It can stay loyal indefinitely or leave peacefully when the standard game rules allow.
-- **Early revolt means war.** This mod lets a GPT vassal break a locked treaty by declaring war on its master. Restrictions on war still apply. No timer or power threshold forces a rebellion.
+Open **Vassals** on the map or press `Ctrl + Shift + V`. Each action shows the affected leader and the consequences before confirmation.
+
+| Your position | Your choices |
+| --- | --- |
+| Independent | Offer vassalage to a GPT leader in peacetime or capitulate during war. Review the reply and choose **Confirm deal** to sign. You keep playing your own turns. Your master controls war and peace. Your own vassals may become independent. |
+| Master | Choose **Release** next to a subject, then **Release peacefully**. This also works after capitulation. A GPT master can grant independence on its own initiative or after your request. |
+| Vassal | Select **Your master** to request peaceful release, or **Leave peacefully** if the treaty permits it. To fight for independence, choose **Revolt and declare war** and then **Confirm revolt and war**. |
+
+**Humans and GPT leaders can revolt even while a treaty is locked.** An uprising starts a war with the former master and may draw in its allies. Separate restrictions on war still apply. GPT weighs the balance of forces, the master's other wars and potential allies each turn. It decides when to act.
+
+If victory is declared while you are a living vassal in single player, the game keeps the winner on record and continues in extended play. Actual elimination still stops play.
 
 Leave vassal states enabled at setup. **Both voluntary vassals and capitulated rivals count toward Conquest.** If you still hold a city and every other team with cities is your vassal, end the turn for the game to check victory. Extended play preserves the original winner.
 

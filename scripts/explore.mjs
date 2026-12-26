@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { readRows } from './archive.mjs';
 
 export async function readCampaign(directory) {
   const load = async name => {
@@ -22,7 +23,97 @@ export async function readCampaign(directory) {
   const game = { manifest, checkpoints: await load('checkpoints.json') };
   if (!Array.isArray(game.checkpoints)) throw Error('Expected an array in checkpoints.json.');
   for (const key of ['replay', 'scores', 'chat', 'observations']) game[key] = await load(key + '.ndjson');
+  if (manifest.source === 'live' || game.chat.length) {
+    const trace = manifest.source === 'live' ? readRows(join(directory,'gpt.ndjson')) : [];
+    game.mail = await privateMail(players,game.chat,trace);
+  }
   return game;
+}
+
+// Keep the original Chat tab intact. Pair exact copies one-to-one, including
+// repeated identical lines. The recipient log shows delivery to an inbox,
+// not whether the model included, read or acted on the message.
+export async function privateMail(players, chat, trace=[]) {
+  const seats = new Map(players.map(p=>[p.player,p]));
+  const gpt = id => seats.get(id)?.actor==='gpt';
+  const name = id => seats.get(id)?.civ ?? String(id);
+  const key = r=>JSON.stringify([r.turn,r.player,r.recipient,r.text]);
+  const copies = new Map(), peers = [], issues = [];
+  for (const r of chat) {
+    if (!gpt(r.player) || !gpt(r.recipient) || r.player===r.recipient ||
+        ![r.player,r.recipient].includes(r.observer)) continue;
+    const id = JSON.stringify([key(r),r.time]);
+    if (!copies.has(id)) copies.set(id,{sent:[],received:[]});
+    const group=copies.get(id);
+    group[r.observer===r.player?'sent':'received'].push(r);
+  }
+  const observed = new Map();
+  for (const {sent,received} of copies.values()) {
+    for (let i=0;i<Math.max(sent.length,received.length);i++) {
+      const {player,recipient,turn,time,text}=received[i] ?? sent[i];
+      const row={player,recipient,turn,time,text,from:name(player),to:name(recipient),
+        sender_seq:sent[i]?.seq,inbox_seq:received[i]?.seq,
+        delivery:received[i]?'Inbox recorded':'Sender copy only'};
+      peers.push(row);
+      const id=key(row);
+      if (!observed.has(id)) observed.set(id,[]);
+      observed.get(id).push(row);
+    }
+  }
+
+  // Stream only private sends and the runner's rejected-recipient records.
+  // Never embed prompts, other actions or unrelated tool responses.
+  const normalize = s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
+  function resolveTarget(raw) {
+    const target=normalize(raw);
+    if (/^\d+$/.test(target)) return seats.has(+target) ? +target : raw;
+    const matches=players.filter(p=>[p.civ,p.leader,p.name,p.player_handle].some(n=>
+      n && [normalize(n),normalize(n+' ('+p.civ+')')].includes(target)));
+    return matches.length===1 ? matches[0].player : raw;
+  }
+  const requests = new Map();
+  for await (const r of trace) {
+    if (!['say','undelivered'].includes(r.command) || !gpt(r.player)) continue;
+    const id=seq=>JSON.stringify([r.run_id,r.world_revision,r.player,r.command,seq]);
+    if (r.kind==='tool_request' && r.args?.to!=null && typeof r.args.text==='string') {
+      const unsent=r.command==='undelivered';
+      // No recipient was established. Keep the proposed name, even when the
+      // full research roster happens to contain a plausible match.
+      const recipient=unsent ? String(r.args.to).trim() || 'Unspecified' : resolveTarget(r.args.to);
+      requests.set(id(r.seq),{turn:r.turn,player:r.player,recipient,command:r.command,
+        text:r.args.text,target:r.args.to,run_id:r.run_id,world_revision:r.world_revision,
+        request_seq:r.seq,timestamp:r.timestamp,receipt:unsent?'Unsent · recipient not verified':'Unconfirmed'});
+    } else if (r.kind==='tool_result') {
+      const row=requests.get(id(r.tool_id));
+      if (!row) continue;
+      const result=r.result;
+      row.result_seq=r.seq;
+      // A receipt here acknowledges logging the rejection, never delivery.
+      if (r.command==='undelivered') continue;
+      if (!r.ok) row.receipt=r.reason==='timeout'?'Timeout · unconfirmed':'Call failed';
+      else if (result?.deferred) row.receipt='Deferred';
+      else {
+        if (result?.recipient!=null || result?.to!=null)
+          row.recipient=resolveTarget(result.recipient ?? result.to);
+        if (result?.shown===false || result?.read_by?.includes('nobody')) row.receipt='No reader';
+        else if (result?.shown===true) row.receipt='Acknowledged';
+      }
+    }
+  }
+  for (const row of requests.values()) {
+    row.from=name(row.player);
+    row.to=name(row.recipient);
+    const peer=gpt(row.recipient) && row.recipient!==row.player;
+    if (row.receipt!=='Acknowledged') issues.push(row);
+    if (!peer || row.command==='undelivered') continue;
+    // A failed attempt cannot consume the inbox copy of a successful retry.
+    const match=row.receipt==='Acknowledged' && observed.get(key(row))?.shift();
+    if (match) Object.assign(match,row);
+    else peers.push(row);
+  }
+  peers.sort((a,b)=>a.turn-b.turn || (a.run_id && a.run_id===b.run_id ?
+    a.request_seq-b.request_seq : String(a.time??'').localeCompare(String(b.time??''))));
+  return {peers,issues};
 }
 
 // Retain replay order within each turn. Civ uses bottom-left coordinates.
@@ -113,6 +204,10 @@ function view(game, territory, nearestSave) {
     ['Conflict', game.observations.filter(r => /combat|war_declared|peace|city_changed|city_razed|revolt/.test(r.kind)),
       'Seat reports may overlap. Battles outside all recorded perspectives can be missing.'],
     ['Chat', game.chat, 'Messages as logged by each seat. A broadcast can appear in multiple inboxes.'],
+    ['GPT ↔ GPT',game.mail?.peers ?? [],
+      'Private messages between GPT seats. Matching copies are paired. Inbox entries and bridge receipts cannot establish what a leader considered. Search by civilization or message.'],
+    ...(game.mail?.issues?.length ? [['Send issues',game.mail.issues,
+      'Unsent means recipient validation stopped dispatch. A timeout during a send leaves delivery uncertain. Includes attempts to contact humans.']] : []),
     ['Plots', game.replay.filter(r => r.kind === 'plot_owner_change'), 'Global replay changes in order, including transfers to neutral control.'],
     ['Reports', game.observations, 'Seat-level observations. Expand a record for original fields and turn labels.']
   ].map(([name, rows, hint]) => ({name, rows, hint, index:groups(rows)}));
@@ -275,8 +370,12 @@ function view(game, territory, nearestSave) {
         tags.append(person);
       } else if (actor) tags.append(el('span',actor));
       if (r.recipient!=null) tags.append(el('span','→ '+(Number.isInteger(r.recipient)?leader(r.recipient):String(r.recipient))));
+      if (r.delivery) tags.append(el('b',r.delivery));
+      if (r.receipt) tags.append(el('b',r.receipt,r.receipt==='Acknowledged'?'':'issue'));
+      if (r.request_seq!=null) tags.append(el('span','G'+r.request_seq+(r.result_seq?' → G'+r.result_seq:'')));
       if (Number.isInteger(r.observer)) tags.append(el('span','Seen by '+leader(r.observer)));
       if (r.time) tags.append(el('span',r.time));
+      else if (r.timestamp) tags.append(el('span',r.timestamp));
       if (r.seq!=null) tags.append(el('span','#'+r.seq));
       heading.append(tags,el('span',short(r),'summary'));
       row.append(heading);
@@ -377,6 +476,7 @@ section,.deck{margin-top:16px}section{background:var(--panel);border:1px solid v
 details{min-width:0;overflow-wrap:anywhere}summary{list-style:none}summary::-webkit-details-marker{display:none}
 summary:after{content:"＋";float:right;color:var(--teal);margin-top:-20px}details[open] summary:after{content:"−"}
 .tags{gap:6px 14px;color:var(--muted);font-size:12px}.tags b{color:var(--teal)}.summary{display:block;margin:4px 25px 0 0;white-space:pre-wrap}
+.tags .issue{color:var(--gold)}
 pre{font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1720;color:#bce0e5;padding:12px;border-radius:6px;overflow:auto;max-height:320px}
 #pages{justify-content:center;margin:10px auto 0}.empty{text-align:center;padding:24px}footer{padding:15px 0}label{font-size:13px}
 @media(max-width:960px){.deck{grid-template-columns:1fr}#time{grid-template-columns:auto 1fr;gap:12px}#time .row{grid-column:1/-1}#restore{grid-template-columns:1fr}section{padding:14px}}

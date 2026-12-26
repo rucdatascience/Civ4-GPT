@@ -168,10 +168,14 @@ class TradeTermsTests(unittest.TestCase):
 			gpt = [row["id"] for row in catalog["gpt_gives"]]
 			human = [row["id"] for row in catalog["human_gives"]]
 			self.assert_(legal in gpt and wrong not in gpt)
-			self.assert_(legal not in human and wrong not in human)
+			self.assert_(legal in human and wrong not in human)
 			self.assertEqual(self.resolve("counter", [legal], ["gold:6"]), ([("gold", 6)], [(legal, -1)]))
 			self.assertRaises(ValueError, self.resolve, "counter", [wrong], [])
-			self.assertRaises(ValueError, self.resolve, "counter", [], [legal])
+			self.assertEqual(self.resolve("counter", [], [legal]), ([(legal,-1)], []))
+			self.assertRaises(ValueError, self.resolve, "counter", [], [wrong])
+			self.gives = [(legal,-1)]
+			self.assertEqual(self.resolve("accept", [], []), (self.gives, []))
+			self.gives = []
 			self.wants = [(legal, -1)]
 			self.assertEqual(self.resolve("accept", [], []), ([], self.wants))
 			self.bridge.legal[1].remove((legal, -1))
@@ -182,10 +186,10 @@ class TradeTermsTests(unittest.TestCase):
 			self.bridge.teams[0].war.add(1)
 			self.bridge.teams[1].war.add(0)
 
-	def test_no_conflicting_treaties_or_human_submission_even_in_original_terms(self):
+	def test_no_conflicting_treaties_even_in_original_terms(self):
 		self.bridge.legal[0].update([("vassal", -1), ("permanent_alliance", -1)])
 		self.bridge.legal[1].update([("vassal", -1), ("surrender", -1), ("permanent_alliance", -1)])
-		for give, want in [(["vassal"], []), (["vassal"], ["vassal"]), ([], ["vassal", "vassal"]),
+		for give, want in [(["vassal", "vassal"], []), (["vassal"], ["vassal"]), ([], ["vassal", "vassal"]),
 				(["permanent_alliance"], ["vassal", "permanent_alliance"])]:
 			self.gives, self.wants = terms["parseIds"](give), terms["parseIds"](want)
 			self.assertRaises(ValueError, self.resolve, "accept", [], [])
@@ -264,9 +268,22 @@ class TradeTermsTests(unittest.TestCase):
 					B.legal[1].remove(("vassal", -1))
 				live["replyApply"](0, popup.data, Click(action == "close" and 2 or 0))
 				B.legal[1].add(("vassal", -1))
-			self.assertEqual(deals, [(0, 1, [], [("vassal", -1)])])
+			self.assertEqual(deals, [(0, 1, [], [("vassal", -1)], 0)])
 			live["replyApply"](0, popup.data, Click(0))
 			self.assertEqual(len(deals), 1)
+			B.legal[0].add(("surrender", -1))
+			for i in (0, 1):
+				B.teams[i].war.add(1-i)
+			for choice in [2, 0]:
+				live["add"](0, 1, "offer", [("surrender", -1)], [])
+				args = {"id":live["contactSerial"](0, 1), "decision":"accept", "text":"I accept",
+					"gpt_gives":[], "human_gives":[]}
+				self.assert_(live["respond"](args)["delivered"])
+				popup = popups[-1]
+				self.assert_("YOU become a vassal of Leader" in popup.body)
+				self.assertEqual(len(deals), 1)
+				live["replyApply"](0, popup.data, Click(choice))
+			self.assertEqual(deals[1], (0, 1, [("surrender", -1)], [], 0))
 		finally:
 			for key, module in saved.items():
 				if module is None:

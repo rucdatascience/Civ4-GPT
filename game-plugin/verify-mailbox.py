@@ -685,6 +685,71 @@ def verifyBrief():
 	assert group.skips == 0 and city.getOrderQueueLength() == 0
 
 
+def verifyInbox():
+	names = [u"Yahuis", u"Augustus Caesar", u"Ragnar", u"Ragnar", u"Tokugawa"]
+	civs = [u"China", u"Rome", u"Greece", u"Vikings", u"Japan"]
+	B.realName = lambda i: names[i]
+	for i in range(len(civs)):
+		B.gc.getPlayer(i).getCivilizationShortDescription = lambda unused, i=i: civs[i]
+		B.gc.getPlayer(i).getName = lambda i=i: names[i]
+	B.gc.getTeam(0).isHasMet = lambda team: True
+	B.gc.getEVENT_MESSAGE_TIME = lambda: 2
+	sent = []
+	ui = types.ModuleType("chat")
+	ui.addMessage = lambda to, *args: sent.append(to)
+	B.CyInterface = lambda: ui
+	B.InterfaceMessageTypes = types.ModuleType("messages")
+	B.InterfaceMessageTypes.MESSAGE_TYPE_MAJOR_EVENT = 1
+	def call(label, cmd, args, player=1):
+		return transact("inbox_" + label, {"cmd":cmd, "player":player, "turn":7,
+			"world_revision":B.g_worldRevision, "args":args})
+	for n, target in enumerate([u"Yahuis (China)", u"Human player (China)", u"0", 0, u"Ragnar (Vikings)"]):
+		reply = call("private_%d" % n, "say", {"to":target, "text":u"Propose peace."})
+		assert reply["ok"] and reply["result"]["shown"], repr(reply)
+		assert reply["result"]["recipient"] == [0,0,0,0,3][n]
+	for n, target in enumerate([u"Ragnar", u"", u"Yah", u"Yahuis (Rome)", u"Tokugawa", u"Greece"]):
+		assert not call("denied_%d" % n, "say", {"to":target, "text":u"A private offer."})["ok"]
+	assert sent == [0,0,0,0]
+	assert call("received", "chat", {}, 3)["result"][-1]["text"] == u"Propose peace."
+	cursor = call("start", "brief", {})["result"]["inbox_revision"]
+	other = call("other", "brief", {}, 3)["result"]["inbox_revision"]
+	prev = B.actAs(1)
+	try:
+		for text in (u"Take Cumae.", u"Sign peace immediately."):
+			B.writeEvent("message_from_leader", {"text":text,"from":u"Ragnar (Vikings)","private":True})
+	finally:
+		B.actAs(prev)
+	assert not call("isolated", "inbox", {"since":other}, 3)["result"]["events"]
+	delta = call("delta", "inbox", {"since":cursor})["result"]
+	assert [e["text"] for e in delta["events"]] == [u"Take Cumae.", u"Sign peace immediately."]
+	performed = []
+	B.COMMANDS["war"] = lambda args: performed.append(args)
+	held = call("hold", "war", {"player":"3","_inbox_revision":cursor})
+	assert held["result"]["inbox"] == delta and held["result"]["deferred"] and not performed
+	assert not call("invalid", "war", {"player":"3","_inbox_revision":-1})["ok"]
+	assert call("approved", "war", {"player":"3","_inbox_revision":delta["revision"]})["ok"]
+	assert performed == [{"player":"3"}]
+	prev = B.actAs(1)
+	try:
+		B.writeEvent("message_from_player", {"text":u"Any terms?", "private":True})
+		for i in range(7):
+			B.writeChat("claude", u"Outgoing report.", "all")
+	finally:
+		B.actAs(prev)
+	nativeRead = B.Live.read
+	try:
+		B.Live.read = lambda args: {"turn":7,"message":u"Any terms?"}
+		live = call("ticket", "live_read", {"id":18})["result"]
+	finally:
+		B.Live.read = nativeRead
+	assert live["inbox_revision"] == delta["revision"] + 1
+	assert not [r for r in live["recent_diplomacy"] if r["kind"] == "message_from_player"]
+	assert live["recent_diplomacy"][-1]["text"] == u"Sign peace immediately."
+	assert [r for r in call("next_brief", "brief", {})["result"]["briefing"]["chat"] if r["from"] == "player"]
+	B.resetSeatLifecycle()
+	assert not call("reloaded", "inbox", {"since":0})["result"]["events"]
+
+
 parent = os.path.realpath(tempfile.gettempdir())
 home = os.path.realpath(tempfile.mkdtemp(prefix="civai-test-", dir=parent))
 try:
@@ -717,6 +782,7 @@ try:
 	verifyOwnership()
 	verifyReplays()
 	verifyBrief()
+	verifyInbox()
 	print "Python 2.4 verified world revisions, seat ownership, automation, scoped briefings, and the mailbox."
 finally:
 	if os.path.dirname(home) == parent and os.path.basename(home).startswith("civai-test-"):

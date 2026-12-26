@@ -1,4 +1,12 @@
-@@ 4113 0 20 @@
+@@ 3941 1 6 @@
+		// CIVAI: this is an explicit offer from the living single-player seat.
+		// Preserve the trade tech, vassal, war and option checks below.
+		if (!isHuman() || GET_PLAYER(eWhoTo).isHuman() ||
+			(!GC.getGameINLINE().isGameMultiPlayer() && isAlive() &&
+			 getID() == GC.getGameINLINE().getActivePlayer() &&
+			 GET_PLAYER(eWhoTo).isAlive() && GET_PLAYER(eWhoTo).isClaude()))
+@@ 4112 0 20 @@
+
 	// CIVAI: let Claude decide these ordinary trades with a human after the usual legality check.
 	if (isClaude() && eWhoTo >= 0 && eWhoTo < MAX_CIV_PLAYERS && GET_PLAYER(eWhoTo).isHuman())
 	{
@@ -18,4 +26,3 @@
 			break;
 		}
 	}
-

@@ -1,9 +1,11 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 9 @@
+@@ 10 0 11 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
+import CivaiCouncil as Council
+import CivaiChat as Chat
 import CivaiPolitics as Politics
 import CivaiSovereignty as Sovereignty
 try:
@@ -11,7 +13,7 @@ try:
 except Exception:
 	Research = None
 @@ 18 3 41 @@
-BRIDGE_VERSION = 179
+BRIDGE_VERSION = 180
 
 def newWorldRevision():
 	token = hexlify(os.urandom(16))
@@ -84,6 +86,11 @@ def controllablePlayer(i):
 	production = loadCityClaims()
 @@ 268 0 1 @@
 			"production_delegated": cityKey(city) in production and production[cityKey(city)] is None,
+@@ 361 0 4 @@
+	try:
+		Chat.rewind(sys.modules["ClaudeBridge"], now)
+	except Exception, err:
+		log("research correspondence rewind: %s" % err)
 @@ 377 1 1 @@
 		if d.get(cityKey(cy)) is not None:
 @@ 452 2 2 @@
@@ -135,10 +142,53 @@ def humanEliminated():
 				and (controlled or claims.has_key(u.getID())),
 @@ 580 0 1 @@
 		"world_revision": g_worldRevision,
-@@ 958 0 2 @@
-	if kind in ("revolt", "independence") and d.get("subject") == getClaudePlayer():
-		research("secession", kind, d.get("subject"), d.get("master"), d.get("treaty"))
-@@ 988 0 20 @@
+@@ 874 15 1 @@
+	target = findPlayer(args.get("name"), gc.getMAX_PLAYERS())
+@@ 957 0 39 @@
+# Only include events that the game has already delivered to this seat.
+# Time in BtS advances in coarse steps. Two messages during one decision can
+# have identical timestamps and must each advance the cursor.
+g_diplomaticInbox = {}
+g_dispatchSeat = [None]
+
+def rememberDiplomacy(kind, event):
+	if kind not in ("message_from_leader", "message_from_player", "proposal",
+			"war_declared", "peace_made", "submission", "independence", "revolt", "deal_done", "deal_declined"):
+		return
+	seat = getClaudePlayer()
+	if seat < 0 or seat == g_dispatchSeat[0]:
+		return
+	seq, rows = g_diplomaticInbox.get(seat, (0, []))
+	row = dict(event)
+	if kind == "message_from_player":
+		row["from"] = "Human player"
+	rows.append(row)
+	g_diplomaticInbox[seat] = (seq + 1, rows[-16:])
+
+def cmdInbox(args):
+	since = args.get("since")
+	seq, rows = g_diplomaticInbox.get(getClaudePlayer(), (0, []))
+	if type(since) not in (int, long) or not 0 <= since <= seq:
+		raise ValueError("invalid inbox revision")
+	return {"revision": seq, "events": rows[max(0, len(rows) - (seq - since)):],
+		"omitted": max(0, seq - since - len(rows))}
+
+def cmdLiveRead(args):
+	view = Live.read(args)
+	seq, rows = g_diplomaticInbox.get(getClaudePlayer(), (0, []))
+	view["inbox_revision"] = seq
+	# The human message has its own live ticket. Do not echo a second copy
+	# as third-party intelligence or quote other leaders in the public reply.
+	recent = [r for r in rows if r["kind"] != "message_from_player" and r["turn"] >= view["turn"] - 1]
+	if recent:
+		view["recent_diplomacy"] = recent[-6:]
+	return view
+
+@@ 971 0 1 @@
+	rememberDiplomacy(kind, d)
+@@ 973 14 21 @@
+	return Chat.addressee(sys.modules["ClaudeBridge"], gc.getGame().getActivePlayer(), word)
+
 def receiveHumanChat(sender, text, via):
 	i = getClaudePlayer()
 	private = text.startswith(u"@")
@@ -158,7 +208,6 @@ def receiveHumanChat(sender, text, via):
 		writeChat("player", text, private and "you" or "all")
 		writeEvent("message_from_player", {"text": text, "via": via, "private": private})
 		Live.add(sender, i, "chat", [], [], text)
-
 @@ 1002 19 3 @@
 		human = humanPlayers()
 		if human:
@@ -181,7 +230,7 @@ def receiveHumanChat(sender, text, via):
 @@ 1170 24 0 @@
 @@ 1201 6 1 @@
 	return False
-@@ 1483 42 8 @@
+@@ 1483 41 7 @@
 def research(mode, *args):
 	# A single engine observer, outside the per-seat visibility loop.
 	if Research is not None:
@@ -189,7 +238,6 @@ def research(mode, *args):
 			Research.record(sys.modules["ClaudeBridge"], mode, *args)
 		except Exception:
 			pass
-
 @@ 1526 0 3 @@
 	if not engineReady():
 		return
@@ -237,13 +285,13 @@ def holdIdleGroup(owner, uid, gid):
 @@ 1605 0 2 @@
 	if u.getOwner() != getClaudePlayer():
 		return gu._claudeOrigUnitUpdate(argsList)
-@@ 1610 2 1 @@
+@@ 1610 1 5 @@
 	owner, uid, gid = u.getOwner(), u.getID(), u.getGroupID()
-@@ 1613 2 0 @@
-@@ 1616 1 11 @@
+	claims = loadClaims()
+	g = u.getGroup()
 	cl = claims.get(u.getID())
 	if unitDelegated(g, cl):
-		return gu._claudeOrigUnitUpdate(argsList)
+@@ 1612 2 7 @@
 	if engineControl():
 		stopUnitAutomation(g)
 		if not cl:
@@ -251,7 +299,7 @@ def holdIdleGroup(owner, uid, gid):
 				return 1
 			return holdIdleGroup(owner, uid, gid)
 	elif not cl:
-		return gu._claudeOrigUnitUpdate(argsList)
+@@ 1615 2 0 @@
 @@ 1626 2 7 @@
 		# Let the outer AI_update run delayed death. Manual push can delete
 		# the active group while it is still on the native call stack.
@@ -279,15 +327,15 @@ def holdIdleGroup(owner, uid, gid):
 	claim = c.get(u.getID())
 	stopUnitAutomation(u.getGroup())
 	if not claim or claim.get("delegate") or "automation" in claim:
-@@ 1744 5 6 @@
+@@ 1744 1 7 @@
 		p = gc.getPlayer(getClaudePlayer())
 		u, it = p.firstUnit(False)
 		c = {}
 		while u and not u.isNone():
 			c[u.getID()] = {"delegate": True}
 			u, it = p.nextUnit(it, False)
-@@ 1750 0 6 @@
-		return {"released": "all"}
+		saveClaims(c)
+@@ 1746 4 5 @@
 	u = myUnit(args["id"])
 	alone(u, {})
 	uid = u.getID()
@@ -305,23 +353,42 @@ def holdIdleGroup(owner, uid, gid):
 @@ 1836 0 2 @@
 		if automate >= 0:
 			g.setAutomateType(AutomateTypes(automate))
+@@ 1864 1 1 @@
+def writeChat(who, text, to=None, shownTo=None):
+@@ 1870 0 2 @@
+	if shownTo is not None:
+		row["shown_to"] = shownTo
 @@ 1876 8 0 @@
 @@ 1885 4 1 @@
 	"""Deliver public and private messages only to their eligible recipients."""
 @@ 1891 2 0 @@
+@@ 1899 0 2 @@
+		if r == frm:
+			continue
+@@ 1901 5 2 @@
+			writeChat(pname(frm), text, to is None and "all" or "you")
+			writeEvent("message_from_leader", {"from": pname(frm), "text": text, "private": to is not None})
+@@ 1914 0 1 @@
+	shownTo = []
 @@ 1915 1 1 @@
 		if not met(i) or (to is not None and i not in (to, frm)):
+@@ 1919 0 3 @@
+		shownTo.append(i)
+	if frm in readers:
+		asSeatOf(frm, writeChat, "claude", text, to is None and "all" or pname(to), shownTo)
 @@ 1942 1 1 @@
 	# whose land the shot shows, at the top of the screen
-@@ 2034 2 2 @@
-	popup.setHeaderString(u"Message to GPT civilizations")
-	popup.setBodyString(u"Send to civilizations you have met. Use @Leader for a private message, or !go to release their turn.")
-@@ 2042 4 2 @@
-	if text and playerID in humanPlayers():
-		forEachSeat(receiveHumanChat, playerID, text, "popup")
-@@ 2050 1 2 @@
+@@ 2032 7 1 @@
+	Chat.compose(gc.getGame().getActivePlayer())
+@@ 2041 6 1 @@
+	return Chat.nativeApply(playerID, userData, popupReturn)
+@@ 2050 2 6 @@
+	if Council.shortcut(sys.modules["ClaudeBridge"], em, argsList):
+		return 1
 	if (eventType == em.EventKeyDown and int(key) == int(InputTypes.KB_C) and em.bCtrl and em.bShift
 		and gameReady() and agentPlayers()):
+		if not Chat.active():
+			chatBegin()
 @@ 2060 0 6 @@
 livePrivateChat = Live.compose
 liveContactSerial = Live.contactSerial
@@ -329,7 +396,7 @@ liveContactSerial = Live.contactSerial
 def livePriceQuery(human, seat, peace):
 	Live.add(human, seat, "quote", [], [], peace and "What are your terms for peace?" or "What kind of deal would you propose?")
 
-@@ 2064 0 7 @@
+@@ 2064 0 12 @@
 	Live.install(em, CvUtil)
 	try:
 		import CivaiDiploUi
@@ -337,6 +404,37 @@ def livePriceQuery(human, seat, peace):
 		log("live diplomacy controls installed")
 	except:
 		log("live diplomacy controls FAILED: %s" % sys.exc_info()[1])
+	try:
+		Council.install(em, CvUtil)
+		log("GPT map controls installed")
+	except:
+		log("GPT map controls FAILED: %s" % sys.exc_info()[1])
+@@ 2102 0 7 @@
+def recordFailedSay(args):
+	try:
+		Chat.failed(sys.modules["ClaudeBridge"], getClaudePlayer(), args)
+	except Exception, err:
+		log("research correspondence: %s" % err)
+	return {"shown":False}
+
+@@ 2103 0 10 @@
+	try:
+		result = sendToLeader(args)
+	except Exception:
+		recordFailedSay(args)
+		raise
+	if not result.get("shown"):
+		recordFailedSay(args)
+	return result
+
+def sendToLeader(args):
+@@ 2109 1 1 @@
+		if args.get("to") is not None:
+@@ 2115 0 2 @@
+			if not (gc.getPlayer(to).isHuman() or isAgent(to)):
+				raise ValueError("Undelivered: this leader cannot read chat. Use a formal deal.")
+@@ 2121 1 1 @@
+		r = {"shown": bool(readers), "recipient": to, "to": to is None and "all" or pname(to), "read_by": readers or ["nobody"],
 @@ 2276 3 6 @@
 MOVEMENT_MISSIONS = ("MISSION_MOVE_TO", "MISSION_ROUTE_TO")
 PLOT_MISSIONS = ("MISSION_AIRLIFT", "MISSION_NUKE", "MISSION_RECON", "MISSION_PARADROP",
@@ -354,18 +452,18 @@ def unitActions(u, target=None):
 				missionType = gc.getMissionInfo(m).getType()
 				if missionType in MOVEMENT_MISSIONS:
 					if u.canMove():
-@@ 2321 0 6 @@
+@@ 2320 0 6 @@
+					continue
 				if missionType in PLOT_MISSIONS:
 					if target and g.canStartMission(m, target[0], target[1], u.plot(), False):
 						out.append((name, a, True))
 					continue
 				if missionType in SPECIAL_MISSIONS:
-					continue
 @@ 2323 0 3 @@
 			elif au >= 0:
 				if u.canAutomate(AutomateTypes(au)):
 					out.append((name, a, False))
-@@ 2326 3 0 @@
+@@ 2325 3 0 @@
 @@ 2397 1 2 @@
 	target = "x" in args and (args["x"], args["y"]) or None
 	acts = unitActions(u, target)
@@ -405,7 +503,12 @@ def unitActions(u, target=None):
 		return info["reason"]
 	if "peace treaty" in give + get:
 		return "peace treaties run out by themselves"
-@@ 3476 0 5 @@
+@@ 3476 0 10 @@
+
+def cmdReleaseVassal(args):
+	if sorted(args.keys()) != ["deal", "subject"]:
+		raise ValueError("Release requires an exact treaty number and subject slot.")
+	return Politics.release(sys.modules["ClaudeBridge"], args["deal"], args["subject"])
 
 def cmdRevolt(args):
 	if sorted(args.keys()) != ["deal", "master"] or [x for x in args.values() if type(x) not in (int, long) or x < 0]:
@@ -417,18 +520,43 @@ def cmdRevolt(args):
 		if str(d.getID()) != want:
 			raise ValueError("Peaceful independence requires the exact treaty number.")
 		return Politics.leave(B, d.getID())
-@@ 3527 1 3 @@
-	w = unicode(want).strip().lower()
-	if not w:
+@@ 3526 3 11 @@
+def findPlayer(want, limit=None):
+	# Accept the exact label returned by pname(), including names with spaces.
+	# Never guess from a prefix, strip a mismatched civilization or pick the
+	# first duplicate. Numeric seat IDs take priority over names.
+	w = u" ".join(unicode(want).lower().split())
+	if not w or want is None:
 		raise ValueError("provide a leader name or civilization slot")
+	if limit is None:
+		limit = gc.getMAX_CIV_PLAYERS()
+	matches = []
+	for i in range(limit):
+@@ 3530 4 13 @@
+		if not p.isAlive():
+			continue
+		if w.isdigit():
+			if str(i) == w:
+				return i
+			continue
+		name = u" ".join(realName(i).lower().split())
+		civ = u" ".join(p.getCivilizationShortDescription(0).lower().split())
+		if w in (name, civ, u"%s (%s)" % (name, civ)) or (p.isHuman() and w in (u"human player", u"human player (%s)" % civ)):
+			matches.append(i)
+	if len(matches) == 1:
+		return matches[0]
+	raise ValueError("Unknown or ambiguous leader. Use the exact known player slot as text.")
 @@ 3669 0 4 @@
 	if kind in Politics.SUBMISSION:
 		if not Politics.canSubmit(sys.modules["ClaudeBridge"], giver, taker, kind):
 			raise ValueError("Submission is not available for this player and treaty.")
 		return
-@@ 3802 0 2 @@
+@@ 3801 1 5 @@
+def executeDeal(a, b, giveA, giveB, confirmedHuman=None):
 	B = sys.modules["ClaudeBridge"]
 	relation = Politics.validateSubmission(B, a, b, giveA, giveB)
+	if relation and gc.getPlayer(relation[0]).isHuman() and confirmedHuman != relation[0]:
+		raise ValueError("Only the local human may confirm their own submission.")
 @@ 3810 0 5 @@
 		if relation:
 			v, m, kind = relation
@@ -442,13 +570,15 @@ def cmdRevolt(args):
 @@ 3902 0 4 @@
 	if relation:
 		for k, prior in o["open"].items():
-			if prior["to"] == other and Politics.hasSubmission(prior["give"]) and currentSubmission(prior):
+			if prior["to"] == other and Politics.hasSubmission(prior["give"] + prior["get"]) and currentSubmission(prior):
 				return {"offer": int(k), "waiting_for": pname(other), "note": "An earlier submission offer still awaits their answer."}
 @@ 3906 0 2 @@
 	if relation:
 		o["open"][str(n)]["revision"] = g_worldRevision
-@@ 3910 0 2 @@
-	if relation:
+@@ 3910 0 4 @@
+	if relation and relation[0] == other:
+		line = u"%s asks YOU to become their vassal. Decide in the popup." % gc.getPlayer(iMe).getName()
+	elif relation:
 		line = u"%s offers to become your vassal. Decide in the popup." % gc.getPlayer(iMe).getName()
 @@ 3916 1 4 @@
 def currentSubmission(v):
@@ -465,11 +595,20 @@ def answerOffer(text, human, sender=None):
 			saveOffers(o)
 			CyInterface().addImmediateMessage(u"This submission offer expired.", "")
 			return
-@@ 3955 1 4 @@
+@@ 3933 1 1 @@
+		executeDeal(d["from"], d["to"], give, get, human)
+@@ 3955 1 6 @@
 	prefix = u""
 	if Politics.hasSubmission(give):
 		prefix = u"%s will become your vassal. You become the master. They may rebel later.\n\n" % p.getName()
+	elif Politics.hasSubmission(get):
+		prefix = u"YOU will become a vassal of %s. You keep playing and may later seek independence or revolt.\n\n" % p.getName()
 	popup.setBodyString(prefix + u"You receive: %s\n\n%s receives: %s" % (", ".join([itemText(x, fromPlayer) for x in give]) or u"nothing",
+@@ 3957 1 4 @@
+	if Politics.hasSubmission(get):
+		popup.addButton(u"Accept vassal status")
+	else:
+		popup.addButton(u"Accept")
 @@ 3970 1 4 @@
 	sender = None
 	if len(userData) > 1:
@@ -599,15 +738,17 @@ def selectionReady():
 @@ 5363 2 0 @@
 @@ 5445 1 1 @@
 	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
-@@ 5449 9 39 @@
+@@ 5449 9 41 @@
 g_startedSeats = set()
 
 def resetSeatLifecycle(reason="load"):
 	# Each new map and loaded save starts with a fresh engine turn gate.
 	global g_worldRevision
 	g_worldRevision = newWorldRevision()
+	g_diplomaticInbox.clear()
 	research("reset", reason)
 	Live.reset()
+	Chat.reset()
 	g_startedSeats.clear()
 	g_queueWaiting.clear()
 	g_modelAsk["pending"] = -1
@@ -639,18 +780,18 @@ def startSeatWhenAvailable():
 	clearInheritedOrders(gc.getPlayer(i))
 	seatTurnStart(gc.getGame().getGameTurn())
 	g_startedSeats.add(i)
-@@ 5649 21 5 @@
+@@ 5649 6 5 @@
 def cmdChat(args):
 	count = args.get("count", 20)
 	if type(count) not in (int, long) or not 1 <= count <= 40:
 		raise ValueError("count must be an integer from 1 through 40")
 	return readSeatTail(CHAT_FILE, count)
-@@ 5671 11 4 @@
+@@ 5656 1 4 @@
 def readSeatTail(path, count):
 	if not os.path.isfile(path):
 		return []
 	f = open(path, "rb")
-@@ 5683 2 7 @@
+@@ 5658 27 7 @@
 		# Chat and events belong to the acting seat. Bound reads late in the game.
 		f.seek(0, 2)
 		start = max(0, f.tell() - 65536)
@@ -658,7 +799,7 @@ def readSeatTail(path, count):
 		if start:
 			f.readline()
 		lines = f.readlines()[-count:]
-@@ 5687 2 204 @@
+@@ 5687 2 209 @@
 	return [fromJson(line) for line in lines if line.strip()]
 
 BRIEF_TILE_COLUMNS = ("x", "y", "terrain", "feature", "resource", "owner", "flags", "yields_fpc")
@@ -837,10 +978,15 @@ def briefProposals():
 
 def briefChat(turn):
 	rows = []
-	for message in cmdChat({"count": 6}):
-		if message.get("turn", turn) >= turn - 3:
+	# A leader can send several reports after receiving a late proposal.
+	# Keep recent incoming lines even if those reports fill the usual tail.
+	messages = cmdChat({"count": 16})
+	for i, message in enumerate(messages):
+		incoming = message.get("from") != "claude" and message.get("turn", turn) >= turn - 1
+		if incoming or (i >= len(messages) - 6 and message.get("turn", turn) >= turn - 3):
 			row = dict(message)
-			row["text"] = row.get("text", "")[:360]
+			if not incoming:
+				row["text"] = row.get("text", "")[:360]
 			rows.append(row)
 	return rows
 
@@ -863,7 +1009,7 @@ def sovereigntyBrief(state=None):
 
 def cmdBrief(args):
 	state = cmdStatus({})
-@@ 5690 6 29 @@
+@@ 5690 6 30 @@
 		import CivaiCampaign
 		state["campaign"] = CivaiCampaign.brief(sys.modules["ClaudeBridge"], state)
 	except Exception, err:
@@ -892,16 +1038,20 @@ def cmdBrief(args):
 		briefing["unavailable"].extend(["units", "tiles"])
 		log("brief location data failed: %s" % err)
 	state["briefing"] = briefing
+	state["inbox_revision"] = g_diplomaticInbox.get(state["me"], (0, []))[0]
 	return state
-@@ 5698 0 3 @@
-	"live_read": Live.read,
+@@ 5698 0 5 @@
+	"undelivered": recordFailedSay,
+	"inbox": cmdInbox,
+	"live_read": cmdLiveRead,
 	"live_reply": Live.respond,
 	"live_error": Live.failed,
 @@ 5704 0 1 @@
 	"chat": cmdChat,
 @@ 5705 1 0 @@
-@@ 5725 0 1 @@
+@@ 5725 0 2 @@
 	"revolt": cmdRevolt,
+	"release_vassal": cmdReleaseVassal,
 @@ 5736 0 1 @@
 	"brief": cmdBrief,
 @@ 5744 0 23 @@
@@ -928,7 +1078,7 @@ def validateArguments(cmd, args):
 			raise ValueError("chat text must contain between 1 and 800 characters")
 		args["text"] = msg.replace(u"<", u"\u2039").replace(u">", u"\u203a")
 
-@@ 5745 7 7 @@
+@@ 5745 2 8 @@
 	if not REQUEST_FILE.match(name):
 		return
 	path = os.path.join(IN_DIR, name)
@@ -936,8 +1086,8 @@ def validateArguments(cmd, args):
 	if os.path.isfile(replyPath):
 		os.remove(path)
 		return
-@@ 5753 1 0 @@
-@@ 5755 0 8 @@
+	rid = name[:-5]
+@@ 5748 7 8 @@
 		f = open(path, "rb")
 		try:
 			text = f.read(65537)
@@ -949,14 +1099,14 @@ def validateArguments(cmd, args):
 @@ 5756 1 2 @@
 		if not isinstance(req, dict) or req.get("id") != rid:
 			raise ValueError("request id must match the mailbox filename")
-@@ 5758 15 27 @@
+@@ 5758 15 31 @@
 		if not isinstance(cmd, (str, unicode)) or not COMMANDS.has_key(cmd):
 			raise ValueError("unknown command")
 		if [key for key in req if key not in ("id", "cmd", "args", "player", "turn", "world_revision")]:
 			raise ValueError("unrecognized request field")
 		if "world_revision" in req and req["world_revision"] != g_worldRevision:
 			raise ValueError("stale world revision")
-		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt") and ("world_revision" not in req or "turn" not in req):
+		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal") and ("world_revision" not in req or "turn" not in req):
 			raise ValueError("diplomacy requires world revision and turn")
 		args = req.get("args", {})
 		if not isinstance(args, dict):
@@ -976,13 +1126,26 @@ def validateArguments(cmd, args):
 			raise ValueError("stale turn")
 		if cmd == "ping" and args:
 			raise ValueError("ping takes no arguments")
+		if cmd == "inbox" or "_inbox_revision" in args:
+			if "world_revision" not in req or "turn" not in req:
+				raise ValueError("inbox requires world revision and turn")
+		cursor = args.pop("_inbox_revision", None)
 		validateArguments(cmd, args)
 @@ 5774 2 0 @@
-@@ 5777 1 3 @@
+@@ 5777 1 11 @@
 			if seat is not None:
 				research("order", rid)
-			reply = {"id": rid, "ok": True, "result": COMMANDS[cmd](args)}
-@@ 5779 0 2 @@
+			# Compare and dispatch on the same game thread. A fresh message
+			# cannot slip between a runner-side poll and a declaration of war.
+			update = cursor is not None and cmdInbox({"since": cursor})
+			if update and update["events"]:
+				result = {"deferred": "New diplomacy. No order applied.", "inbox": update}
+			else:
+				g_dispatchSeat[0] = seat
+				result = COMMANDS[cmd](args)
+			reply = {"id": rid, "ok": True, "result": result}
+@@ 5779 0 3 @@
+			g_dispatchSeat[0] = None
 			if seat is not None:
 				research("order", None)
 @@ 5780 5 4 @@
@@ -1004,7 +1167,7 @@ def validateArguments(cmd, args):
 					log("seat upkeep FAILED:\n%s" % "".join(traceback.format_exception(*sys.exc_info())))
 		research("poll")
 		for n in names[:32]:
-@@ 5824 19 1 @@
+@@ 5824 1 1 @@
 				handleRequest(n)
-@@ 5844 10 1 @@
+@@ 5826 28 1 @@
 				log("mailbox file %s failed:\n%s" % (n, "".join(traceback.format_exception(*sys.exc_info()))))

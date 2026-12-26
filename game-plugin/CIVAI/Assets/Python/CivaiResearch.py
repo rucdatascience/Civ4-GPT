@@ -401,7 +401,10 @@ def record(B, mode, *args):
 			_emit(B, "deal", {"first": a, "second": b, "first_gives": first,
 				"second_gives": second}, None, True)
 		elif mode == "secession":
-			action, subject, master, treaty = args
-			_emit(B, action, {"subject": subject, "master": master, "treaty": treaty}, subject, True)
+			action, subject, master, treaty = args[:4]
+			actor = subject
+			if len(args) > 4:
+				actor = args[4]
+			_emit(B, action, {"subject": subject, "master": master, "treaty": treaty}, actor, True)
 	except Exception:
 		_warn(B, mode)

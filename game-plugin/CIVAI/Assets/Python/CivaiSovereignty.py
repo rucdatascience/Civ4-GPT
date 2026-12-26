@@ -70,10 +70,11 @@ def inspectDeal(B, d, me):
 	if not gc.getTeam(vt).isVassal(mt):
 		return info
 	info["active"] = True
-	# CvDeal::isCancelable checks both the treaty lock and the right to
-	# revolt. The receiving side cannot unilaterally release a subject.
+	# The native cancel lock governs subject-side peaceful exits. The
+	# separate CIVAI master action can grant freedom at any time.
 	if role == "master":
-		info["reason"] = "Only the subject can end this treaty."
+		info["can_release"] = True
+		info["reason"] = "You may release this subject peacefully."
 		return info
 	info["meets_revolt_rule"] = kind == "vassal" or _canRevolt(gc, vt, mt)
 	if left > 0:
@@ -110,11 +111,16 @@ def leave(B, me, deal_id):
 	d, info = findDeal(B, me, deal_id)
 	if not info["can_leave"]:
 		raise ValueError(info["reason"])
-	vt = gc.getPlayer(me).getTeam()
-	mt = gc.getPlayer(info["other"]).getTeam()
+	endTreaty(gc, d, me, info["other"])
+	return info
+
+
+def endTreaty(gc, d, subject, master):
+	"""Shared native cleanup only after caller checks role, deal and intent."""
+	vt = gc.getPlayer(subject).getTeam()
+	mt = gc.getPlayer(master).getTeam()
 	# CvDeal::endTeamTrade removes the matching teammates' deals. The native
 	# pointer held by d is invalid as soon as kill returns.
 	d.kill()
 	if gc.getTeam(vt).isVassal(mt):
 		raise ValueError("The game did not end the vassal relationship.")
-	return info

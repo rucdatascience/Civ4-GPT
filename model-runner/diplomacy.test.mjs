@@ -161,9 +161,26 @@ test('availability, old conversations and routine exchanges alone do not raise d
   }
 });
 
-test('no human submission, mixed treaties, stale acceptance or invented capitulation reaches the bridge', async () => {
+test('a human may offer submission or receive a proposal, with the final decision left to the human', async () => {
+  for (const id of ['surrender','vassal']) {
+    for (const decision of ['accept','counter']) {
+      const game = fixture({read:() => ({
+        ...liveView, catalog:{original_available:true,at_war:id==='surrender',
+          human_gives:[{id}],gpt_gives:[],offered_human_gives:[id],requested_gpt_gives:[]},
+      })});
+      const proposed = decision==='counter' ? [id] : [];
+      await game.run(()=>output(decision,{human_gives:proposed}));
+      game.assertCalls(['live_read','live_reply']);
+      assert.equal(game.calls[1].args.decision,decision);
+      assert.deepEqual(game.calls[1].args.human_gives,proposed);
+      assert.match(game.prompts[0],/human confirms/);
+    }
+  }
+});
+
+test('no mixed treaties, stale acceptance or invented capitulation reaches the bridge', async () => {
   for (const terms of [
-    {human_gives:['vassal']}, {human_gives:['surrender']},
+    {human_gives:['vassal'],gpt_gives:['vassal']}, {human_gives:['surrender','peace']},
     {gpt_gives:['vassal','vassal']}, {gpt_gives:['vassal','surrender']},
     {gpt_gives:['surrender','peace'],human_gives:['peace']},
     {gpt_gives:['vassal','open_borders'],human_gives:['open_borders']},
@@ -176,6 +193,7 @@ test('no human submission, mixed treaties, stale acceptance or invented capitula
     [{offered_human_gives:['vassal']},output('accept')],
     [{},output('counter',{gpt_gives:['vassal']})],
     [{gpt_gives:[{id:'surrender'}],at_war:false},output('counter',{gpt_gives:['surrender']})],
+    [{gpt_gives:[{id:'surrender'}],at_war:true},output('counter',{human_gives:['surrender']})],
     [{},output('counter',{human_gives:['vassal']})],
   ]) {
     const game=fixture({read:()=>({...liveView,catalog:{...liveView.catalog,...catalog}})});
