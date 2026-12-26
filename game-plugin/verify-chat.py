@@ -1,5 +1,6 @@
 """Exercise the actual correspondence screen and the bridge in the game's Python 2.4."""
 import os
+import re
 import sys
 import shutil
 import tempfile
@@ -28,6 +29,22 @@ class Player:
 
 
 class Context:
+	def __init__(self):
+		self.clipboard = u""
+		self.copyOK = True
+		self.pasteStatus = u"ok"
+		self.reads = self.writes = 0
+		self.pointer = ()
+	def civaiCopyText(self, text):
+		self.writes += 1
+		if self.copyOK:
+			self.clipboard = text
+		return self.copyOK
+	def civaiPasteText(self):
+		self.reads += 1
+		return (self.pasteStatus, self.clipboard)
+	def civaiChatPointer(self):
+		return self.pointer
 	def getGame(self):
 		return self
 	def getActivePlayer(self):
@@ -48,6 +65,7 @@ class Context:
 class Flags:
 	KB_A, KB_RETURN, KB_BACKSPACE, KB_DOWN, KB_UP, KB_TAB, KB_NUMPADENTER = range(7)
 	KB_LSHIFT, KB_RSHIFT, KB_2, KB_SPACE, KB_R, KB_O, KB_U, KB_ESCAPE = range(10, 18)
+	KB_C, KB_V, KB_X, KB_LEFT, KB_RIGHT, KB_DELETE = range(18, 24)
 	NOTIFY_CHARACTER, NOTIFY_CLICKED = 8, 9
 	BUTTON_STYLE_STANDARD = WIDGET_GENERAL = POPUPSTATE_IMMEDIATE = 1
 	PANEL_STYLE_MAIN = PANEL_STYLE_IN = GAME_FONT = 2
@@ -86,7 +104,7 @@ class Screen:
 	addPanel = setDimensions = showWindowBackground = unused
 	addImmediateMessage = unused
 	def determineWidth(self, text):
-		return 12
+		return 10 * len(re.sub(ur"<[^>]*>", u"", text))
 
 
 class Input:
@@ -388,6 +406,131 @@ def verifyHistory(B):
 		chat.reset()
 
 
+def verifyClipboard(B):
+	"""Use only a mock clipboard. No OS interaction or real game messages."""
+	chat, g = B.Chat, B.gc.getGame()
+	chat.reset()
+	B.Live.reset()
+	before = len(B.events)
+	B.chatBegin()
+	ui = chat._window
+	def click(action):
+		ui.handleInput(Input("Civai" + action))
+	def ctrl(key):
+		ui.handleInput(Input(key, ctrl=True))
+		ui.handleInput(Input(key, ctrl=True, down=False))
+	def point(x, row, down):
+		# Pointer reports unscaled client coordinates, not local panel offsets.
+		g.pointer = ((1024-chat.WIDTH)//2+36+x, (768-chat.HEIGHT)//2+100+23*row+8,
+			1024, 768, down, False)
+		ui.update(0.04)
+	def selection():
+		return ui.text[min(ui.cursor,ui.anchor):max(ui.cursor,ui.anchor)]
+	for action in ("SelectAll", "Copy", "Paste", "Cut"):
+		assert "Civai" + action in ui.screen.labels
+	# Selecting text alone must neither read nor write the clipboard.
+	ui.edit(u"abcdef\nghij")
+	point(11, 0, False)
+	point(11, 0, True)
+	point(42, 0, True)
+	point(42, 0, False)
+	assert selection() == u"bcd", (ui.anchor, ui.cursor)
+	assert g.reads == g.writes == 0
+	click("Copy")
+	assert g.clipboard == u"bcd" and g.writes == 1
+	# A press and release within one frame must still select the full drag.
+	point(11, 0, False)
+	start = g.pointer[:2] + (False,)
+	point(21, 1, False)
+	g.pointer += (start,)
+	ui.update(0.04)
+	assert selection() == u"bcdef\ngh"
+	g.pointer = g.pointer[:6]
+	ui.update(0.04)
+	assert selection() == u"bcdef\ngh"
+	# Reverse selection spans a hard newline. Replacing it preserves both ends.
+	point(21, 1, True)
+	point(32, 0, True)
+	point(32, 0, False)
+	assert selection() == u"def\ngh"
+	click("Copy")
+	assert g.clipboard == u"def\ngh"
+	g.clipboard = u"\u97f3\r\n\r\nZ"
+	click("Paste")
+	assert ui.text == u"abc\u97f3\n\nZij" and ui.anchor == ui.cursor == 7
+	assert g.reads == 1
+	click("SelectAll")
+	assert selection() == ui.text
+	g.copyOK = False
+	click("Cut")
+	assert ui.text == u"abc\u97f3\n\nZij" and selection() == ui.text
+	g.copyOK = True
+	click("Cut")
+	assert g.clipboard == u"abc\u97f3\n\nZij" and not ui.text
+	# The shortcuts must execute once per press, even when BtS also sends key-up.
+	g.clipboard = u"west"
+	ctrl(Flags.KB_V)
+	assert g.reads == 2 and ui.text == u"west"
+	ui.handleInput(Input(Flags.KB_LEFT, shift=True))
+	ui.handleInput(Input(Flags.KB_LEFT, shift=True))
+	assert selection() == u"st"
+	ui.handleInput(Input(Flags.KB_RIGHT, shift=True))
+	assert selection() == u"t"
+	ctrl(Flags.KB_C)
+	assert g.clipboard == u"t"
+	ctrl(Flags.KB_X)
+	assert ui.text == u"wes" and ui.cursor == ui.anchor == 3
+	ctrl(Flags.KB_A)
+	ui.handleInput(Input(Flags.KB_A))
+	assert ui.text == u"a"
+	ctrl(Flags.KB_A)
+	for status in (u"empty", u"busy", u"error", u"long"):
+		g.pasteStatus = status
+		g.clipboard = u""
+		click("Paste")
+		assert ui.text == selection() == u"a"
+	g.pasteStatus = u"ok"
+	# Count hard line endings once. Soft wraps never enter copied text.
+	n = B.Live.CHAT_LIMIT
+	g.clipboard = u"q"*n + u"!"
+	click("Paste")
+	assert selection() == ui.text == u"a"
+	g.clipboard = u"m"*(n-2) + u"\r\nZ"
+	click("Paste")
+	assert ui.text == u"m"*(n-2) + u"\nZ" and ui.offset > 0
+	ctrl(Flags.KB_A)
+	ctrl(Flags.KB_C)
+	assert g.clipboard == ui.text
+	# Pasting into a private draft cannot silently pick a different leader or send.
+	click("Pick")
+	ui.handleInput(Input([k for k, i in ui.choices.items() if i == 2][0]))
+	click("SelectAll")
+	g.clipboard = u"@Rome Do not forward."
+	click("Paste")
+	assert ui.target == 2 and ui.text == g.clipboard and not B.Live.pending
+	click("Send")
+	assert chat.active() and ui.target == 2 and not B.Live.pending
+	# Only visible rows may be copied. Paging updates which record each button uses.
+	reads = g.reads
+	click("History")
+	click("Mail")
+	assert ui.history and len(ui.letters) > chat.PAGE
+	for i, suffix in enumerate("ABCDE"):
+		assert "CivaiCopyRow" + suffix in ui.screen.labels
+		click("CopyRow" + suffix)
+		assert g.clipboard == ui.letters[i][5]
+	click("Older")
+	click("CopyRowA")
+	assert g.clipboard == ui.letters[chat.PAGE][5]
+	click("Research")
+	writes = g.writes
+	click("CopyRowA")
+	ctrl(Flags.KB_V)
+	assert g.reads == reads and g.writes == writes
+	assert len(B.events) == before and not B.Live.pending
+	chat.reset()
+
+
 parent = os.path.realpath(tempfile.gettempdir())
 home = os.path.realpath(tempfile.mkdtemp(prefix="civai-chat-", dir=parent))
 saved = dict([(key, sys.modules.get(key)) for key in ("ClaudeBridge", "CvPythonExtensions", "CvScreensInterface")])
@@ -418,7 +561,8 @@ try:
 	verify(B)
 	verifyPicker(B)
 	verifyHistory(B)
-	print "Python 2.4 verified editor, private recipients, drafts, notices, event pages, history privacy and delivery receipts."
+	verifyClipboard(B)
+	print "Python 2.4 verified editor, mouse selection, clipboard, private recipients, drafts, notices, history and delivery."
 finally:
 	for key, value in saved.items():
 		if value is None:

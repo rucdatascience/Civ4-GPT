@@ -12,6 +12,9 @@ NATIVE_ROWS = 6
 drafts = {}
 targets = {}
 PICK_SIZE = 12
+CLIP_BUTTONS = (("Copy", u"Copy", 86), ("Cut", u"Cut", 76), ("Paste", u"Paste", 88),
+	("SelectAll", u"Select all", 116))
+COPY_ROWS = ["CivaiCopyRow" + chr(65+n) for n in range(PAGE)]
 _window = None
 
 
@@ -355,6 +358,12 @@ class Window:
 		# closes and reopens this window. Never infer it from a button label.
 		self.target = targets.get(self.key, seat)
 		self.shift = set()
+		self.ctrl = set()
+		self.anchor = self.cursor
+		self.buttons = (False, False)
+		self.dragging = False
+		self.scrollDelay = 0
+		self.popup = None
 		self.choices = {}
 		self.stream = None
 		self.category = "all"
@@ -377,7 +386,9 @@ class Window:
 		if hasattr(s, "setCloseOnEnter"):
 			s.setCloseOnEnter(False)
 		s.showWindowBackground(False)
-		s.setDimensions((s.getXResolution()-WIDTH)//2, (s.getYResolution()-HEIGHT)//2, WIDTH, HEIGHT)
+		self.res = (s.getXResolution(), s.getYResolution())
+		self.origin = ((self.res[0]-WIDTH)//2, (self.res[1]-HEIGHT)//2)
+		s.setDimensions(self.origin[0], self.origin[1], WIDTH, HEIGHT)
 		s.addPanel("CivaiBox", "", "", True, False, 0, 0, WIDTH, HEIGHT, self.B.PanelStyles.PANEL_STYLE_MAIN)
 		s.addPanel("CivaiPaper", "", "", True, False, 22, 85, WIDTH-44, 322, self.B.PanelStyles.PANEL_STYLE_IN)
 		self.button("CivaiClose", u"Close", 695, 120)
@@ -462,7 +473,19 @@ class Window:
 		elif len(key) == 1 and len(self.query) < 28 and key != u"@":
 			self.pick(self.query + key)
 
+	def stopPointer(self):
+		# Drop any queued press before switching between picker, editor and
+		# history. Hidden screens must never keep a native mouse listener.
+		try:
+			self.B.gc.getGame().civaiEndEditor()
+		except AttributeError:
+			pass
+		self.dragging = False
+		self.buttons = (False,False)
+
 	def mode(self, history, scope="mail"):
+		self.stopPointer()
+		self.hideMenu()
 		self.history, self.scope = history, scope
 		self.stream = None
 		self.offset = 0
@@ -471,6 +494,10 @@ class Window:
 		self.choices = {}
 		self.letters = []
 		s = self.screen
+		for tag, label, w in CLIP_BUTTONS:
+			s.deleteWidget("Civai"+tag)
+		for name in COPY_ROWS + ["CivaiCopyHint"]:
+			s.deleteWidget(name)
 		for item in ("History", "Type", "Native", "NewLine", "Send", "Older", "Newer", "Letters",
 				"Research", "Reveal", "Failures", "Pick", "Prev", "Next", "Back", "All",
 				"Mail", "Notices", "Combined", "Events", "Private", "Every", "Diplomacy", "War", "Empire", "Orders"):
@@ -533,11 +560,12 @@ class Window:
 			self.button("CivaiNewLine", u"New line", 344, 145)
 			self.button("CivaiSend", u"Send", 503, 145)
 			self.button("CivaiPick", u"@ Leader", 627, 178, 13, 39)
+			self.clipBar(425, 410, "Civai")
 			title = u"To everyone    /    All known GPT leaders"
 			if self.target is not None:
 				title = u"Private    /    @" + self.leader(self.target)[:46]
 			self.label("CivaiCaption", title, 18, 3)
-			self.label("CivaiHint", u"Type @ or click @ Leader to choose    |    Enter or Tab for a new line    |    Click Send", 54, 2)
+			self.label("CivaiHint", u"@ for private chat    |    Drag to select, right-click to edit    |    Enter for a new line", 54, 2)
 			self.paint()
 
 	def page(self, offset):
@@ -553,8 +581,15 @@ class Window:
 				self.stream = None
 		self.offset = max(0, min(offset, ((len(self.letters)-1)//PAGE)*PAGE))
 		rows = self.letters[self.offset:self.offset+PAGE]
-		body = u"\n\n".join([u"<font=3><color=255,210,128,255>T%d   %s    %s</color></font>\n<font=3>%s</font>" %
-			(t, stamp, title, text) for t, stamp, i, seq, title, text in rows])
+		body = u"\n\n".join([u"<font=3><color=255,210,128,255>[%d]   T%d   %s    %s</color></font>\n<font=3>%s</font>" %
+			(index+1, t, stamp, title, text) for index,(t, stamp, i, seq, title, text) in enumerate(rows)])
+		for i, name in enumerate(COPY_ROWS):
+			self.screen.deleteWidget(name)
+			if i < len(rows):
+				self.button(name, unicode(i+1), 536+55*i, 50, 410, 33)
+		if rows:
+			self.screen.setLabel("CivaiCopyHint", "Background", u"<font=2>Copy text</font>", 1, 439, 416,
+				-0.1, self.B.FontTypes.GAME_FONT, self.B.WidgetTypes.WIDGET_GENERAL, -1, -1)
 		if not body:
 			body = u"No messages recorded in this view."
 		self.screen.deleteWidget("CivaiLetters")
@@ -566,62 +601,219 @@ class Window:
 				max(1,(len(self.letters)+PAGE-1)//PAGE), len(self.letters))
 		self.label("CivaiStatus", status, 415, 2)
 
+	def clipBar(self, x, y, prefix):
+		for tag, label, w in CLIP_BUTTONS:
+			self.button(prefix+tag, label, x, w, y, 33)
+			x += w + 6
+
+	def hideMenu(self):
+		if self.popup is not None:
+			self.popup = None
+			for tag, label, w in CLIP_BUTTONS:
+				self.screen.deleteWidget("CivaiMenu"+tag)
+
+	def clipStatus(self, text):
+		self.label("CivaiStatus", text, 415, 2)
+
+	def selected(self):
+		return min(self.anchor, self.cursor), max(self.anchor, self.cursor)
+
+	def copyText(self, value):
+		if not value:
+			self.clipStatus(u"No text selected.")
+			return False
+		try:
+			ok = self.B.gc.getGame().civaiCopyText(value)
+		except Exception:
+			ok = False
+		self.clipStatus(ok and u"Copied to clipboard." or u"Copy failed. Please try again.")
+		return ok
+
+	def clipboard(self, action):
+		# Never read the system clipboard in update(), on focus, or on a
+		# history page. Paste changes the local draft, never a live offer.
+		self.hideMenu()
+		a,b = self.selected()
+		if action == "SelectAll":
+			self.anchor = 0
+			self.place(len(self.text), True)
+		elif action in ("Copy","Cut"):
+			if self.copyText(self.text[a:b]) and action == "Cut":
+				self.replace(u"")
+		elif action == "Paste":
+			try:
+				status, value = self.B.gc.getGame().civaiPasteText()
+			except Exception:
+				status, value = "error", u""
+			if status != "ok" or not value:
+				self.clipStatus({"empty":u"No text on the clipboard.", "busy":u"Clipboard busy. Try again.",
+					"long":u"Too long. Draft unchanged."}.get(status, u"Paste unavailable. Try again."))
+				return
+			value = value.replace(u"\r\n", u"\n").replace(u"\r", u"\n").replace(u"\t", u"    ")
+			# Keep line breaks and printable text. Never interpret a pasted
+			# string like BACKSPACE as a keyboard event or as UI markup.
+			value = u"".join([ch for ch in value if ch == u"\n" or ord(ch) >= 32])
+			if value:
+				self.replace(value)
+			else:
+				self.clipStatus(u"No printable text.")
+
 	def measure(self, ch):
 		if not self.widths.has_key(ch):
-			w = self.B.CyInterface().determineWidth(u"<font=3>%s</font>" % ch)
+			w = self.textWidth(ch)
 			self.widths[ch] = max(5, w + 1)
 		return self.widths[ch]
+
+	def textWidth(self, value):
+		if not value:
+			return 0
+		return self.B.CyInterface().determineWidth(u"<font=3>%s</font>" % plain(value))
 
 	def paint(self, error=u""):
 		self.rows = wrap(self.text, WIDTH-104, self.measure)
 		self.row = len([a for a,b in self.rows if a <= self.cursor])-1
 		self.offset = max(0, min(self.row, max(self.offset, self.row-VISIBLE+1), len(self.rows)-VISIBLE))
+		start,end = self.selected()
 		for n in range(VISIBLE):
 			row = n + self.offset
 			line = u""
 			if row < len(self.rows):
-				a, b = self.rows[row]
-				line = self.text[a:b]
-				if row == self.row:
-					line = self.text[a:self.cursor] + u"<color=255,210,100,255>|</color>" + self.text[self.cursor:b]
-			self.label("CivaiLine%d" % n, line, 100 + n*23)
-		self.label("CivaiStatus", error or u"%d / %d characters    |    Line %d / %d" %
-			(len(self.text), self.B.Live.CHAT_LIMIT, self.row+1, len(self.rows)), 415, 2)
+				a,b = self.rows[row]
+				line = plain(self.text[a:b])
+				if start == end and row == self.row:
+					k = self.cursor-a
+					line = line[:k] + u"<color=255,210,100,255>|</color>" + line[k:]
+				elif start < b and end > a:
+					i,j = max(0,start-a), min(b,end)-a
+					line = line[:i] + u"<color=255,211,72,255>" + line[i:j] + u"</color>" + line[j:]
+			self.label("CivaiLine%d" % n, line, 100+n*23)
+		info = u"%d / %d    |    Line %d / %d" % (len(self.text), self.B.Live.CHAT_LIMIT, self.row+1, len(self.rows))
+		if start != end:
+			info = u"%d selected    |    %d / %d" % (end-start, len(self.text), self.B.Live.CHAT_LIMIT)
+		if error:
+			self.label("CivaiHint", error, 54, 2)
+		elif getattr(self,"hasError",False):
+			self.label("CivaiHint", u"@ for private chat    |    Drag to select, right-click to edit    |    Enter for a new line", 54, 2)
+		self.hasError = bool(error)
+		self.clipStatus(info)
 
-	def edit(self, key):
-		a, b = self.rows[self.row]
+	def place(self, n, extend=False):
+		self.cursor = max(0,min(n,len(self.text)))
+		if not extend:
+			self.anchor = self.cursor
+		drafts[self.key] = (self.text, self.cursor)
+		self.paint()
+
+	def replace(self, value):
+		a,b = self.selected()
+		if len(self.text)-(b-a)+len(value) > self.B.Live.CHAT_LIMIT:
+			self.clipStatus(u"Too long. Draft unchanged (max 1200).")
+			return
+		self.text = self.text[:a]+value+self.text[b:]
+		self.place(a+len(value))
+
+	def endOfRow(self, row):
+		right = self.rows[row][1]
+		if row+1 < len(self.rows) and right == self.rows[row+1][0]:
+			right -= 1
+		return right
+
+	def edit(self, key, extend=False):
 		n = self.cursor
-		if key == "BACKSPACE":
-			if n > 0:
-				self.text = self.text[:n-1] + self.text[n:]
-				n -= 1
-		elif key == "DELETE":
-			self.text = self.text[:n] + self.text[n+1:]
+		if key in ("BACKSPACE","DELETE"):
+			if n == self.anchor:
+				self.anchor = max(0,min(len(self.text),n+(key == "BACKSPACE" and -1 or 1)))
+			self.replace(u"")
 		elif key in ("LEFT", "RIGHT"):
-			n = max(0, min(len(self.text), n + (key == "LEFT" and -1 or 1)))
+			if not extend and n != self.anchor:
+				n = self.selected()[int(key == "RIGHT")]
+			else:
+				n += key == "LEFT" and -1 or 1
+			self.place(n, extend)
 		elif key in ("HOME", "END", "UP", "DOWN", "PGUP", "PGDN"):
-			jump = {"HOME":0, "END":0, "UP":-1, "DOWN":1, "PGUP":-VISIBLE, "PGDN":VISIBLE}[key]
+			jump = {"HOME":0,"END":0,"UP":-1,"DOWN":1,"PGUP":-VISIBLE,"PGDN":VISIBLE}[key]
 			row = max(0, min(len(self.rows)-1, self.row+jump))
-			left, right = self.rows[row]
-			if row+1 < len(self.rows) and right == self.rows[row+1][0]:
-				right -= 1
+			left, right = self.rows[row][0], self.endOfRow(row)
 			if key == "HOME":
 				n = left
 			elif key == "END":
 				n = right
 			else:
-				n = min(right, left+n-a)
+				n = min(right, left+n-self.rows[self.row][0])
+			self.place(n, extend)
 		else:
-			if key in ("RETURN", "NUMPADENTER", "TAB"):
+			if key in ("RETURN","NUMPADENTER","TAB"):
 				key = u"\n"
-			if len(self.text) + len(key) > self.B.Live.CHAT_LIMIT:
-				self.paint(u"Message limit reached. Edit the current draft or send it first.")
-				return
-			self.text = self.text[:n] + key + self.text[n:]
-			n += len(key)
-		self.cursor = n
-		drafts[self.key] = (self.text, n)
-		self.paint()
+			self.replace(key)
+
+	def hit(self, x, y):
+		# Match real glyph widths. Adding the conservative wrapping widths
+		# together would make the pointer drift on long proportional lines.
+		row = min(len(self.rows)-1, self.offset+max(0,min(VISIBLE-1,(y-98)//23)))
+		a,b = self.rows[row]
+		x -= 36
+		if x <= 0:
+			return a
+		lo, hi = a, b
+		while lo < hi:
+			mid = (lo+hi)//2
+			if self.textWidth(self.text[a:mid+1]) < x:
+				lo = mid+1
+			else:
+				hi = mid
+		if lo < b and 2*x > self.textWidth(self.text[a:lo])+self.textWidth(self.text[a:lo+1]):
+			lo += 1
+		return lo
+
+	def pointer(self, sample, delta):
+		if not sample:
+			self.buttons = (True,True)
+			self.dragging = False
+			self.shift.clear()
+			self.ctrl.clear()
+			self.hideMenu()
+			return
+		x,y,w,h,left,right = sample
+		x = x*self.res[0]//w-self.origin[0]
+		y = y*self.res[1]//h-self.origin[1]
+		wasLeft,wasRight = self.buttons
+		self.buttons = left,right
+		inside = 22 <= x < WIDTH-22 and 85 <= y < 407
+		if right and not wasRight:
+			self.dragging = False
+			self.hideMenu()
+			if inside:
+				if self.cursor == self.anchor:
+					self.place(self.hit(x,y))
+				mx = max(25,min(x,WIDTH-413))
+				my = y+8
+				if my > 366:
+					my = y-43
+				self.popup = (mx,my)
+				self.clipBar(mx,my,"CivaiMenu")
+			return
+		if left and not wasLeft:
+			if self.popup is not None:
+				mx,my = self.popup
+				if mx <= x <= mx+384 and my <= y <= my+33:
+					return
+				self.hideMenu()
+			if inside:
+				self.dragging = True
+				self.scrollDelay = 0
+				self.place(self.hit(x,y), bool(self.shift))
+		elif self.dragging:
+			self.dragging = left
+			if left and (y < 85 or y >= 407):
+				self.scrollDelay -= min(0.1,delta)
+				if self.scrollDelay <= 0:
+					self.offset = max(0,min(len(self.rows)-VISIBLE,self.offset+(y<85 and -1 or 1)))
+					self.scrollDelay = 0.08
+			else:
+				self.scrollDelay = 0
+			n = self.hit(x,y)
+			if n != self.cursor:
+				self.place(n, True)
 
 	def submit(self):
 		error = send(self.B, self.human, self.target, self.text, self.rev, self.turn)
@@ -645,26 +837,40 @@ class Window:
 				else:
 					self.shift.discard(code)
 				return 1
+			if code in (getattr(B.InputTypes, "KB_LCONTROL", None), getattr(B.InputTypes, "KB_RCONTROL", None)):
+				if event.getID():
+					self.ctrl.add(code)
+				else:
+					self.ctrl.discard(code)
+				return 1
 			if event.getID() == 0 or event.isAltKeyDown():
 				return 1
 			pair = self.keys.get(event.getData())
 			if not pair:
 				return 1
-			key = pair[int(bool(self.shift or event.isShiftKeyDown()))]
+			shift = bool(self.shift or event.isShiftKeyDown())
+			ctrl = self.ctrl or event.isCtrlKeyDown()
+			key = pair[int(shift)]
 			if self.scope == "pick":
-				if not event.isCtrlKeyDown():
+				if not ctrl:
 					self.pickKey(key)
 				return 1
+			menu = self.popup is not None
+			self.hideMenu()
 			if key == "ESCAPE":
-				self.close()
+				if not menu:
+					self.close()
 			elif self.history:
 				if self.scope != "warning" and key in ("PGUP", "PGDN"):
 					self.page(self.offset + (key == "PGUP" and -PAGE or PAGE))
-			elif not event.isCtrlKeyDown():
-				if key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
-					self.pick()
-				else:
-					self.edit(key)
+			elif ctrl:
+				action = {"a":"SelectAll","x":"Cut","c":"Copy","v":"Paste"}.get(key.lower())
+				if action and not shift:
+					self.clipboard(action)
+			elif key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
+				self.pick()
+			else:
+				self.edit(key, shift)
 			return 1
 		if event.getNotifyCode() != B.NotifyCode.NOTIFY_CLICKED:
 			return 0
@@ -680,6 +886,17 @@ class Window:
 				self.mode(False)
 			elif action in ("CivaiPrev", "CivaiNext"):
 				self.pick(self.query, self.offset + (action == "CivaiPrev" and -PICK_SIZE or PICK_SIZE))
+		elif action in COPY_ROWS and self.history and self.scope != "warning":
+			i = self.offset + COPY_ROWS.index(action)
+			if i < len(self.letters):
+				self.copyText(self.letters[i][5])
+		elif not self.history and action.replace("CivaiMenu","Civai") in ("CivaiCopy","CivaiCut","CivaiPaste","CivaiSelectAll"):
+			if not action.startswith("CivaiMenu") or self.popup is not None:
+				if action.startswith("CivaiMenu"):
+					# BtS may deliver a button action before the next frame.
+					self.stopPointer()
+					self.buttons = (True,True)
+				self.clipboard(action.replace("CivaiMenu","Civai")[5:])
 		elif action == "CivaiPick" and not self.history:
 			self.pick()
 		elif action == "CivaiResearch" and self.history and self.scope in ("mail","chat","notices"):
@@ -713,7 +930,23 @@ class Window:
 		return 1
 
 	def update(self, delta):
-		pass
+		if (self is not _window or self.screen is None or self.history or self.scope == "pick"
+				or self.rev != self.B.g_worldRevision):
+			return
+		try:
+			sample = self.B.gc.getGame().civaiChatPointer()
+		except Exception:
+			# Older DLLs still support keyboard editing.
+			return
+		if sample and len(sample) == 7:
+			# The UI can draw as slowly as 30 Hz. A fast drag may already be
+			# finished by the time we get the next cursor position.
+			x,y,menu = sample[6]
+			sample = sample[:6]
+			self.buttons = (False, False)
+			self.dragging = False
+			self.pointer((x,y,sample[2],sample[3],not menu,menu), 0)
+		self.pointer(sample, delta)
 
 	def close(self):
 		screen = self.screen
@@ -726,6 +959,7 @@ class Window:
 
 	def onClose(self):
 		global _window
+		self.stopPointer()
 		if _window is self:
 			_window = None
 		self.screen = None

@@ -54,6 +54,10 @@ Stock Civ IV already has resource trades and military planning. What changes is 
 
 **Click Chat at the top left of the map or press `Ctrl + Shift + C`.** Ask a leader to explain a demand, change your price or propose an aid package. The editor wraps long messages and shows a character count up to 1,200. Use **New line**, **Tab** or **Enter** for a paragraph. Only **Send** sends the message. Close the editor to keep a draft for that conversation during the session.
 
+**Quote a leader in another conversation.** In **History → Chat**, click the number beside **Copy text** that matches the message. Open **Write**, choose the recipient with **@ Leader**, then click **Paste**. Only the message body goes to the Windows clipboard. Switching leaders keeps the current draft, so use **Select all** first if you want to replace it.
+
+In a draft, drag to select text and right-click for **Copy**, **Cut**, **Paste** or **Select all**. The same controls sit below the draft and work with `Ctrl+C`, `Ctrl+X`, `Ctrl+V` and `Ctrl+A`. Paste preserves line breaks. If the result would exceed 1,200 characters, the draft stays unchanged.
+
 | What you want to do | How to do it |
 | --- | --- |
 | Address everyone | Press **Ctrl + Shift + C** and type a message. All GPT leaders you’ve met can receive it. |

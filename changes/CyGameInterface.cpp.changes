@@ -1,4 +1,12 @@
-@@ 10 0 24 @@
+@@ 6 0 7 @@
+// Expose the per-window subclass API in the legacy build headers.
+#if !defined(_WIN32_WINNT) || _WIN32_WINNT < 0x0501
+#undef _WIN32_WINNT
+#define _WIN32_WINNT 0x0501
+#endif
+#include <commctrl.h>
+#pragma comment(lib, "comctl32.lib")
+@@ 10 0 207 @@
 
 // Return a snapshot of the local player's turn log. Replay events are global
 // and may disclose events hidden by fog of war. No player ID is accepted.
@@ -23,5 +31,192 @@ static python::list civaiTurnLog(CyGame& self)
 	}
 	return rows;
 }
-@@ 240 0 1 @@
+
+// Called only by the local chat editor. No clipboard state is read when
+// polling the pointer, and no clipboard contents are retained in the DLL.
+static HWND civaiChatWindow(CyGame& self)
+{
+	CvGame* game = self.getGame();
+	if (game == NULL || !game->isFinalInitialized() || game->isGameMultiPlayer())
+		return NULL;
+	const PlayerTypes active = game->getActivePlayer();
+	if (active < 0 || active >= MAX_CIV_PLAYERS ||
+		!GET_PLAYER(active).isHuman() || !GET_PLAYER(active).isAlive())
+		return NULL;
+	HWND window = GetForegroundWindow();
+	DWORD process = 0;
+	if (!window || !GetWindowThreadProcessId(window, &process) ||
+		process != GetCurrentProcessId() || IsIconic(window))
+		return NULL;
+	return window;
+}
+
+// A press and release can both arrive between two editor frames. Keep
+// just the latest press in this game's own window, on its UI thread.
+// Always forward the original message. No other window is observed.
+static HWND civaiEditor = NULL;
+static UINT civaiPress = 0;
+static POINT civaiStart;
+static LRESULT CALLBACK civaiMouseProc(HWND wnd, UINT msg, WPARAM wp, LPARAM lp,
+	UINT_PTR id, DWORD_PTR ref)
+{
+	if (msg == WM_NCDESTROY || msg == WM_KILLFOCUS)
+	{
+		RemoveWindowSubclass(wnd, civaiMouseProc, id);
+		civaiEditor = NULL;
+		civaiPress = 0;
+	}
+	else if (msg == WM_LBUTTONDOWN || msg == WM_LBUTTONDBLCLK || msg == WM_RBUTTONDOWN)
+	{
+		civaiPress = msg;
+		civaiStart.x = (short)LOWORD(lp);
+		civaiStart.y = (short)HIWORD(lp);
+	}
+	return DefSubclassProc(wnd, msg, wp, lp);
+}
+
+static void civaiEndEditor(CyGame& self)
+{
+	if (civaiEditor)
+		RemoveWindowSubclass(civaiEditor, civaiMouseProc, 1);
+	civaiEditor = NULL;
+	civaiPress = 0;
+}
+
+static python::tuple civaiChatPointer(CyGame& self)
+{
+	HWND window = civaiChatWindow(self);
+	if (window != civaiEditor)
+	{
+		civaiEndEditor(self);
+		if (window && GetWindowThreadProcessId(window, NULL) == GetCurrentThreadId() &&
+			SetWindowSubclass(window, civaiMouseProc, 1, 0))
+			civaiEditor = window;
+	}
+	POINT pt;
+	RECT box;
+	if (!window || !GetClientRect(window, &box) || box.right <= 0 || box.bottom <= 0 ||
+		!GetCursorPos(&pt) || !ScreenToClient(window, &pt))
+		return python::make_tuple();
+	const bool swap = GetSystemMetrics(SM_SWAPBUTTON) != 0;
+	const bool left = (GetAsyncKeyState(swap ? VK_RBUTTON : VK_LBUTTON) & 0x8000) != 0;
+	const bool right = (GetAsyncKeyState(swap ? VK_LBUTTON : VK_RBUTTON) & 0x8000) != 0;
+	if (civaiPress)
+	{
+		const bool menu = civaiPress == WM_RBUTTONDOWN;
+		civaiPress = 0;
+		return python::make_tuple(pt.x, pt.y, box.right, box.bottom, left, right,
+			python::make_tuple(civaiStart.x, civaiStart.y, menu));
+	}
+	return python::make_tuple(pt.x, pt.y, box.right, box.bottom, left, right);
+}
+
+static const size_t CIVAI_CLIP_LIMIT = 8192;
+
+static bool civaiValidText(const wchar_t* text, size_t length)
+{
+	for (size_t i = 0; i < length; ++i)
+	{
+		const wchar_t c = text[i];
+		if (!c || (c >= 0xdc00 && c <= 0xdfff))
+			return false;
+		if (c >= 0xd800 && c <= 0xdbff)
+		{
+			++i;
+			if (i >= length || text[i] < 0xdc00 || text[i] > 0xdfff)
+				return false;
+		}
+	}
+	return true;
+}
+
+static bool civaiCopyText(CyGame& self, const std::wstring& text)
+{
+	HWND window = civaiChatWindow(self);
+	if (!window || text.empty() || text.size() > CIVAI_CLIP_LIMIT ||
+		!civaiValidText(text.c_str(), text.size()))
+		return false;
+	std::wstring value;
+	for (size_t i = 0; i < text.size(); ++i)
+	{
+		if (text[i] == L'\r' || text[i] == L'\n')
+		{
+			if (text[i] == L'\r' && i+1 < text.size() && text[i+1] == L'\n')
+				++i;
+			value += L"\r\n";
+		}
+		else
+			value += text[i];
+	}
+	const SIZE_T bytes = (value.size()+1) * sizeof(wchar_t);
+	HGLOBAL block = GlobalAlloc(GMEM_MOVEABLE, bytes);
+	if (!block)
+		return false;
+	void* data = GlobalLock(block);
+	if (!data)
+	{
+		GlobalFree(block);
+		return false;
+	}
+	memcpy(data, value.c_str(), bytes);
+	GlobalUnlock(block);
+	bool copied = false;
+	if (window == GetForegroundWindow() && OpenClipboard(window))
+	{
+		copied = EmptyClipboard() && SetClipboardData(CF_UNICODETEXT, block) != NULL;
+		CloseClipboard();
+	}
+	// Windows owns the movable block only after a successful transfer.
+	if (!copied)
+		GlobalFree(block);
+	return copied;
+}
+
+static python::tuple civaiPasteText(CyGame& self)
+{
+	HWND window = civaiChatWindow(self);
+	if (!window || !OpenClipboard(window))
+		return python::make_tuple(std::string("busy"), std::wstring());
+	// Bound every read by the allocation and the editor limit. Work with
+	// private storage before converting to Python or allocating a string.
+	wchar_t buffer[CIVAI_CLIP_LIMIT];
+	size_t length = 0;
+	const char* status = "empty";
+	if (IsClipboardFormatAvailable(CF_UNICODETEXT))
+	{
+		status = "error";
+		HGLOBAL block = (HGLOBAL)GetClipboardData(CF_UNICODETEXT);
+		const SIZE_T capacity = block ? GlobalSize(block) / sizeof(wchar_t) : 0;
+		const wchar_t* data = capacity ? (const wchar_t*)GlobalLock(block) : NULL;
+		if (data)
+		{
+			while (length < capacity && length <= CIVAI_CLIP_LIMIT && data[length])
+				++length;
+			if (length > CIVAI_CLIP_LIMIT)
+				status = "long";
+			else if (length < capacity)
+			{
+				if (length)
+					memcpy(buffer, data, length * sizeof(wchar_t));
+				status = length ? "ok" : "empty";
+			}
+			GlobalUnlock(block);
+		}
+	}
+	CloseClipboard();
+	std::wstring value;
+	if (strcmp(status, "ok") == 0)
+	{
+		if (civaiValidText(buffer, length))
+			value.assign(buffer, length);
+		else
+			status = "error";
+	}
+	return python::make_tuple(std::string(status), value);
+}
+@@ 240 0 5 @@
 		.def("civaiTurnLog", &civaiTurnLog, "list () - Current single-player human's turn log")
+		.def("civaiEndEditor", &civaiEndEditor, "void () - Stop watching this chat window")
+		.def("civaiChatPointer", &civaiChatPointer, "tuple () - Chat pointer in game client coordinates")
+		.def("civaiCopyText", &civaiCopyText, "bool (unicode) - Copy selected local chat text")
+		.def("civaiPasteText", &civaiPasteText, "tuple () - Clipboard status and Unicode draft text")
