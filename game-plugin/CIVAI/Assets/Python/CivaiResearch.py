@@ -410,7 +410,7 @@ def record(B, mode, *args):
 		elif mode == "pilot":
 			human, action, revision, reason = args
 			_emit(B, "pilot", {"action":action, "control_revision":revision, "reason":reason}, human, True)
-		elif mode == "tribute":
+		elif mode in ("tribute","orbit"):
 			kind, data, actor = args
 			_emit(B, kind, data, actor, True)
 		elif mode == "secession":

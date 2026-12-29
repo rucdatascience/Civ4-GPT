@@ -1,10 +1,12 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 14 @@
+@@ 10 0 16 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
 import CivaiCouncil as Council
+import CivaiOrbit as Orbit
+import CivaiOrbitUI as OrbitUI
 import CivaiDelegation as Pilot
 import CivaiChat as Chat
 import CivaiNotices as Notices
@@ -166,7 +168,7 @@ def humanEliminated():
 	})
 @@ 874 15 1 @@
 	target = findPlayer(args.get("name"), gc.getMAX_PLAYERS())
-@@ 957 0 40 @@
+@@ 957 0 44 @@
 # Only include events that the game has already delivered to this seat.
 # Time in BtS advances in coarse steps. Two messages during one decision can
 # have identical timestamps and must each advance the cursor.
@@ -174,7 +176,7 @@ g_diplomaticInbox = {}
 g_dispatchSeat = [None]
 
 def rememberDiplomacy(kind, event):
-	if kind not in ("message_from_leader", "message_from_player", "proposal",
+	if kind not in ("orbit_deorbit", "orbit_strike", "message_from_leader", "message_from_player", "proposal",
 			"war_declared", "peace_made", "submission", "independence", "revolt", "deal_done", "deal_declined",
 			"tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void"):
 		return
@@ -198,6 +200,10 @@ def cmdInbox(args):
 
 def cmdLiveRead(args):
 	view = Live.read(args)
+	try:
+		Orbit.negotiation(sys.modules["ClaudeBridge"],view)
+	except Exception, err:
+		log("orbit diplomacy: %s" % err)
 	seq, rows = g_diplomaticInbox.get(getClaudePlayer(), (0, []))
 	view["inbox_revision"] = seq
 	# The human message has its own live ticket. Do not echo a second copy
@@ -264,10 +270,15 @@ def research(mode, *args):
 			Research.record(sys.modules["ClaudeBridge"], mode, *args)
 		except Exception:
 			pass
-@@ 1526 0 3 @@
+@@ 1526 0 8 @@
 	if not engineReady():
 		return
 	research("event", tag, args)
+	if tag == "setPlayerAlive" and len(args) >= 2 and not args[1]:
+		try:
+			Orbit.eliminated(sys.modules["ClaudeBridge"], int(args[0]))
+		except Exception, err:
+			log("orbit elimination: %s" % err)
 @@ 1527 3 5 @@
 		Pilot.inform(sys.modules["ClaudeBridge"], tag, args)
 	except Exception:
@@ -450,6 +461,11 @@ def livePriceQuery(human, seat, peace):
 		log("GPT map controls installed")
 	except:
 		log("GPT map controls FAILED: %s" % sys.exc_info()[1])
+@@ 2087 0 4 @@
+	if hasattr(gu,"doProduction"):
+		if not hasattr(gu, "_civaiOriginalProduction"):
+			gu._civaiOriginalProduction = gu.doProduction
+		gu.doProduction = Orbit.productionHook
 @@ 2102 0 20 @@
 def cmdChatContacts(args):
 	# A move or a new settlement may have established contact after the
@@ -772,7 +788,10 @@ def selectionReady():
 @@ 5216 1 2 @@
 	item = (args.get("item") or "").strip()
 	if item.lower() in ("", "list", "options", "?"):
-@@ 5220 2 1 @@
+@@ 5220 2 4 @@
+	if Orbit.active(sys.modules["ClaudeBridge"],c) and not args.get("check"):
+		if not args.get("queue") or args.get("first") or item.lower()=="auto":
+			raise ValueError("Orbital project active. Append with queue=true or wait until completion.")
 	if item.lower() == "auto":
 @@ 5223 2 2 @@
 		if not args.get("check"):
@@ -780,8 +799,12 @@ def selectionReady():
 @@ 5226 3 2 @@
 			g_queueWaiting.pop(cityKey(c), None)
 		return {"city": c.getName(), "production_delegated": cityKey(c) in d and d[cityKey(c)] is None,
-@@ 5230 1 1 @@
+@@ 5230 1 5 @@
 	order, i, name = findItem(item)
+	if order == OrderTypes.ORDER_MAINTAIN and not args.get("check"):
+		orbital = Orbit.processKind(sys.modules["ClaudeBridge"],i)
+		if orbital and not args.get("queue"):
+			return Orbit.command(sys.modules["ClaudeBridge"],{"op":"build","city":c.getID(),"kind":orbital})
 @@ 5331 2 0 @@
 @@ 5334 0 2 @@
 	if c.getOwner() != getClaudePlayer():
@@ -806,7 +829,7 @@ def selectionReady():
 @@ 5363 2 0 @@
 @@ 5445 1 1 @@
 	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
-@@ 5449 9 44 @@
+@@ 5449 9 47 @@
 g_startedSeats = set()
 
 def resetSeatLifecycle(reason="load"):
@@ -819,6 +842,7 @@ def resetSeatLifecycle(reason="load"):
 	Live.reset()
 	Chat.reset()
 	Notices.reset()
+	OrbitUI.reset()
 	g_startedSeats.clear()
 	g_queueWaiting.clear()
 	g_modelAsk["pending"] = -1
@@ -838,7 +862,9 @@ def clearInheritedOrders(p):
 	production = loadCityClaims()
 	c, it = p.firstCity(False)
 	while c and not c.isNone():
-		if c.getOrderQueueLength() and production.get(cityKey(c), []) == []:
+		if Orbit.active(sys.modules["ClaudeBridge"], c):
+			claimCity(c)
+		elif c.getOrderQueueLength() and production.get(cityKey(c), []) == []:
 			c.clearOrderQueue()
 		c, it = p.nextCity(it, False)
 
@@ -1061,7 +1087,7 @@ def briefChat(turn):
 	rows = []
 	# A leader can send several reports after receiving a late proposal.
 	# Keep recent incoming lines even if those reports fill the usual tail.
-	messages = cmdChat({"count": 16})
+	messages = Orbit.chatWindow(cmdChat({"count": 40}),turn)
 	for i, message in enumerate(messages):
 		incoming = message.get("from") != "claude" and message.get("turn", turn) >= turn - 1
 		if incoming or (i >= len(messages) - 6 and message.get("turn", turn) >= turn - 3):
@@ -1072,13 +1098,13 @@ def briefChat(turn):
 	return rows
 
 def briefEvents(turn):
-	kinds = ("first_contact", "war_declared", "peace_made", "combat", "city_changed_hands",
+	kinds = ("orbit_launch", "orbit_ready", "orbit_strike", "orbit_deorbit", "first_contact", "war_declared", "peace_made", "combat", "city_changed_hands",
 		"city_razed", "deal_done", "deal_declined", "spaceship_launched", "order_failed",
 		"submission", "revolt", "independence", "tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void")
-	fields = ("kind", "turn", "with", "team", "against", "winner", "loser", "winner_unit",
+	fields = ("kind", "turn", "id", "owner", "with", "team", "against", "winner", "loser", "winner_unit",
 		"loser_unit", "name", "from", "to", "x", "y", "by", "arrives_in_turns", "order", "subject", "master", "treaty", "item", "detail")
 	rows = []
-	for event in readSeatTail(EVENTS_FILE, 30):
+	for event in Orbit.currentBranch(readSeatTail(EVENTS_FILE, 30),turn):
 		if event.get("turn", turn) >= turn - 1 and event.get("kind") in kinds:
 			rows.append(dict((key, event[key]) for key in fields if key in event))
 	return rows[-6:]
@@ -1090,7 +1116,7 @@ def sovereigntyBrief(state=None):
 
 def cmdBrief(args):
 	state = cmdStatus({})
-@@ 5690 6 30 @@
+@@ 5690 6 34 @@
 		import CivaiCampaign
 		state.setdefault("campaign", {}).update(CivaiCampaign.brief(sys.modules["ClaudeBridge"], state))
 	except Exception, err:
@@ -1118,10 +1144,15 @@ def cmdBrief(args):
 	except Exception, err:
 		briefing["unavailable"].extend(["units", "tiles"])
 		log("brief location data failed: %s" % err)
+	try:
+		Orbit.brief(sys.modules["ClaudeBridge"],state)
+	except Exception, err:
+		log("orbit briefing: %s" % err)
 	state["briefing"] = briefing
 	state["inbox_revision"] = g_diplomaticInbox.get(state["me"], (0, []))[0]
 	return Pilot.briefing(sys.modules["ClaudeBridge"], state)
-@@ 5698 0 7 @@
+@@ 5698 0 8 @@
+	"orbit": lambda args: Orbit.command(sys.modules["ClaudeBridge"],args),
 	"pilot_return": lambda args: Pilot.giveBack(sys.modules["ClaudeBridge"], args),
 	"chat_contacts": cmdChatContacts,
 	"undelivered": recordFailedSay,
@@ -1139,10 +1170,15 @@ def cmdBrief(args):
 	"release_vassal": cmdReleaseVassal,
 @@ 5736 0 1 @@
 	"brief": cmdBrief,
-@@ 5744 0 23 @@
+@@ 5744 0 28 @@
 REQUEST_FILE = re.compile(r"^[A-Za-z0-9_-]{1,96}\.json\Z")
 
 def validateArguments(cmd, args):
+	if cmd == "orbit":
+		fields = {"status":[], "build":["city","kind"], "strike":["id"], "launch":["x","y"], "deorbit":["id"]}
+		op = args.get("op")
+		if not isinstance(op,(str,unicode)) or op not in fields or set(args) != set(fields[op]+["op"]):
+			raise ValueError("invalid orbit arguments")
 	if cmd == "brief" and args:
 		raise ValueError("brief takes no arguments")
 	if cmd == "gate" and args:
@@ -1191,7 +1227,7 @@ def validateArguments(cmd, args):
 			raise ValueError("unrecognized request field")
 		seat = req.get("player")
 		Pilot.check(sys.modules["ClaudeBridge"], seat, req)
-		if cmd in ("live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal", "demand_tribute", "answer_tribute") and ("world_revision" not in req or "turn" not in req):
+		if cmd in ("orbit", "live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal", "demand_tribute", "answer_tribute") and ("world_revision" not in req or "turn" not in req):
 			raise ValueError("diplomacy requires world revision and turn")
 		args = req.get("args", {})
 		if not isinstance(args, dict):

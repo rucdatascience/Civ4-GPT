@@ -5,7 +5,8 @@ import CivaiUltimatum as Ult
 EVENT = 5925
 BUTTONS = (("CivaiTalk", u"Chat", 56), ("CivaiHistoryMap", u"History", 72),
 	("CivaiTreaties", u"Vassals", 76), ("CivaiPilot", u"GPT Pilot", 94),
-	("CivaiTakeBack", u"Take Back", 94), ("CivaiPilotOrders", u"Orders", 72))
+	("CivaiTakeBack", u"Take Back", 94), ("CivaiPilotOrders", u"Orders", 72),
+	("CivaiOrbit", u"Orbit", 72))
 PAGE = 5
 TRIBUTE = (
 	("city", u"City", u"Cede city", u"If accepted, the city changes hands immediately."),
@@ -224,7 +225,7 @@ def alert(B, human, ui):
 	if demandKey(B, human, demand) != _alerted:
 		chat = sys.modules.get("CivaiChat")
 		busy = _pending and _pending[1:4] == (human, B.g_worldRevision, B.gc.getGame().getGameTurn())
-		if not busy and not ui.isFocused() and not (chat and chat.active()):
+		if not busy and not ui.isFocused() and not (chat and chat.active()) and not targeting(B):
 			ultimatum(B, human, demand)
 	return True
 
@@ -306,12 +307,16 @@ def apply(playerID, userData, popupReturn):
 	index = popupReturn.getButtonClicked()
 	if not 0 <= index < len(options) or not options[index][1]:
 		return 0
+	action, data = options[index][1]
 	try:
 		if (playerID != human or human != localHuman(B) or revision != B.g_worldRevision
 			or turn != B.gc.getGame().getGameTurn() or not B.gc.getPlayer(human).isTurnActive()):
+			if action == "orbit":
+				raise ValueError("The orbital window expired. Reopen Orbit on your turn.")
 			raise ValueError("The treaty window expired. Open Vassals again on your turn.")
-		action, data = options[index][1]
-		if action == "page":
+		if action == "orbit":
+			B.OrbitUI.route(B, human, data)
+		elif action == "page":
 			treaties(B, human, data[0])
 		elif action == "tribute":
 			tributeMenu(B, human, data)
@@ -343,17 +348,33 @@ def apply(playerID, userData, popupReturn):
 	except ValueError, err:
 		notice(B, u"%s" % err)
 	except Exception, err:
-		B.log("vassal menu: %s" % err)
-		notice(B, u"Could not complete this request. Reopen Vassals to review active treaties.")
+		if action == "orbit":
+			B.log("orbital menu: %s" % err)
+			notice(B, u"Reopen Orbit to check the current status of your assets.")
+		else:
+			B.log("vassal menu: %s" % err)
+			notice(B, u"Could not complete this request. Reopen Vassals to review active treaties.")
 	return 0
 
 
+def targeting(B):
+	return hasattr(B, "OrbitUI") and B.OrbitUI.selecting(B)
+
+
 def openButton(B, button):
+	global _pending
 	try:
 		h = localHuman(B)
 		if h is None:
 			return
-		if button == "CivaiTreaties":
+		if targeting(B):
+			B.OrbitUI.reset()
+			if button == "CivaiOrbit":
+				notice(B, u"Launch canceled. Your satellite is still in reserve.")
+				return
+		if button == "CivaiOrbit":
+			B.OrbitUI.route(B, h, ("home",))
+		elif button == "CivaiTreaties":
 			treaties(B, h)
 		elif button == "CivaiHistoryMap":
 			import CivaiChat
@@ -364,6 +385,7 @@ def openButton(B, button):
 			# Two names for one location. A delayed Take Back click must
 			# never reactivate a pilot who has already returned control.
 			if B.Pilot.enabled(B) == (button == "CivaiTakeBack"):
+				_pending = None
 				B.Pilot.toggle(B, h)
 		elif button == "CivaiPilotOrders" and B.Pilot.enabled(B):
 			import CivaiChat
@@ -376,9 +398,14 @@ def openButton(B, button):
 
 
 def shortcut(B, em, args):
+	if args[0] == em.EventKeyDown and targeting(B) and int(args[1]) == int(B.InputTypes.KB_ESCAPE):
+		openButton(B, "CivaiOrbit")
+		return True
 	if args[0] != em.EventKeyDown or not (em.bCtrl and em.bShift) or em.bAlt:
 		return False
 	button = {int(B.InputTypes.KB_H):"CivaiHistoryMap", int(B.InputTypes.KB_V):"CivaiTreaties"}.get(int(args[1]))
+	if hasattr(B, "OrbitUI") and int(args[1]) == int(B.InputTypes.KB_O):
+		button = "CivaiOrbit"
 	chat = sys.modules.get("CivaiChat")
 	if button and (not chat or not chat.active()) and not B.CyInterface().isFocused():
 		openButton(B, button)
@@ -394,6 +421,7 @@ def paint(B, main):
 	visible = (human is not None and ui.getShowInterface() == B.InterfaceVisibility.INTERFACE_SHOW
 		and not ui.isCityScreenUp() and not B.CyEngine().isGlobeviewUp())
 	pilot = visible and B.Pilot.enabled(B)
+	picking = targeting(B)
 	try:
 		waiting = visible and not pilot and alert(B, human, ui)
 	except Exception, err:
@@ -403,7 +431,7 @@ def paint(B, main):
 			B.log("tribute alert: %s" % err)
 			main._civaiAlertError = B.g_worldRevision
 	res = screen.getXResolution()
-	state = (visible, waiting, pilot, B.g_worldRevision, res, screen.getYResolution())
+	state = (visible, waiting, pilot, picking, B.g_worldRevision, res, screen.getYResolution())
 	if state == getattr(main, "_civaiHud", None):
 		return
 	# Research choices start at the left edge of the centered 450px bar.
@@ -412,13 +440,19 @@ def paint(B, main):
 	x, y = 58, 25
 	stack = False
 	for key, label, width in BUTTONS:
-		if not visible or (key == "CivaiPilot" and pilot) or (key in ("CivaiTakeBack", "CivaiPilotOrders") and not pilot):
+		# Orbit and Orders share the same slot. The pilot owns orbital
+		# operations until the human explicitly takes control back.
+		if (not visible or (key == "CivaiPilot" and pilot)
+				or (key in ("CivaiTakeBack", "CivaiPilotOrders") and not pilot)
+				or (key == "CivaiOrbit" and (pilot or not hasattr(B, "OrbitUI")))):
 			screen.hide(key)
 			continue
 		if key in ("CivaiPilot", "CivaiTakeBack") and x + width + 2 + 72 > res//2 - 228:
 			x, y, stack = 176, 50, True
 		if waiting and key == "CivaiTreaties":
 			label = u"Vassals !"
+		if picking and key == "CivaiOrbit":
+			label = u"Cancel"
 		if stack:
 			width = 94
 		screen.setButtonGFC(key, u"<font=2>%s</font>" % label, "", x, y, width, 23,

@@ -41,6 +41,17 @@ export function turnPriorities(state) {
     hints.push('If founding here, do FOUND before build with name="@new".');
   if (cities.length)
     hints.push('For each idle city in briefing.cities ('+cities.length+'), build using its name and an item from its own menu.');
+  const orbit = state?.orbit;
+  if (orbit?.tech && hasOptions(orbit.cities))
+    hints.push('Consider orbit build in one suitable city instead of a normal build. Preserve active projects.');
+  if (orbit?.satellites > 0)
+    hints.push('Consider orbit launch over a strategic blind spot. Avoid overlapping existing coverage.');
+  if (orbit?.asat > 0 && list(orbit.targets).some(t=>t.war))
+    hints.push('Consider orbit strike on enemy surveillance exposing your plans. Use the wartime satellite ID.');
+  if (hasOptions(orbit?.own) || hasOptions(orbit?.targets))
+    hints.push('You may demand removal via private say with ID and coordinates. Judge demands independently. Only confirm removal after successful deorbit, then say.');
+  if (hasOptions(orbit?.own))
+    hints.push('Check briefing.chat for withdrawal requests and your reply. Chat alone changes nothing. Decide whether to honor it this turn. Verify the owner, ID and location before using orbit deorbit.');
   if (hasOptions(research?.can_research))
     hints.push('Choose research.tech from briefing.research.can_research'+(research.after_founding ? ' after founding' : '')+'.');
   if (units.length)

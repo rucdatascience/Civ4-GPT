@@ -1,4 +1,4 @@
-import { negotiationRisk, reviewQuestions } from './stakes.mjs';
+import { negotiationRisk, reviewQuestions, withdrawal } from './stakes.mjs';
 
 const items = {type:'array',items:{type:'string'},maxItems:16};
 export const negotiationSchema = {
@@ -108,7 +108,8 @@ export async function negotiate(seat, id, state, exchange, provider, log=console
       const risk=negotiationRisk(data) || proposedRisk;
       const reasoningEffort=risk ? 'ultra' : negotiationEffort(data);
       const request='LIVE DIPLOMACY. You are player '+seat.player+'. '+negotiationPolicy+
-        (reasoningEffort==='low' ? '' : ' '+submissionPolicy)+
+        (risk === withdrawal ? ' Negotiate a satellite withdrawal independently. This chat cannot deorbit anything. Never claim it is done. Only a verified orbit deorbit order on your regular turn can remove your satellite.' :
+          reasoningEffort==='low' ? '' : ' '+submissionPolicy)+
         (risk ? ' Review '+risk+'. '+reviewQuestions : '')+
         (view.recent_diplomacy ? ' Weigh recent diplomacy. Protect private messages from other leaders.' : '')+
         '\nOnly evaluate this current request. Keep text under 240 characters.\n'+JSON.stringify(view);

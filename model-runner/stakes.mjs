@@ -9,6 +9,7 @@ const sovereignty = 'a change of sovereignty';
 const war = 'a military commitment';
 const city = 'a city transfer';
 const alliance = 'a binding military alliance';
+export const withdrawal = 'permanent loss of your own reconnaissance satellite without refund';
 const list = x => Array.isArray(x) ? x : [];
 
 function terms(...sides) {
@@ -59,6 +60,7 @@ export function actionRisk(name, args = {}, state = {}) {
       : 'surrendering tribute versus fighting for independence';
     case 'release_vassal': return 'granting independence';
     case 'raze': return 'razing a city';
+    case 'orbit': return args.op === 'deorbit' ? withdrawal : '';
     case 'do': return /^(?:MISSION_)?(?:NUKE|NUCLEAR_STRIKE)$/i.test(args.action) ? 'a nuclear strike' : '';
     case 'cancel': {
       const deal = state?.campaign?.sovereignty?.subject?.deal;
@@ -81,6 +83,10 @@ function namesCity(text, data) {
 }
 
 function speech(text, data) {
+  if (/\bde[- ]?orbit\b|撤星/i.test(text) ||
+      (/\bsatellites?\b|卫星/i.test(text) &&
+       /\b(?:remove|destroy|scrap|recall|withdraw|take down|dismantle|self[- ]?destruct)\b|撤|销毁|自毁|摧毁|移除|拆除|坠毁|降轨/i.test(text)))
+    return withdrawal;
   // Include common spelling variants from real player messages.
   if (/\b(?:vass?als?|versals?|vassalage|capitulat\w*|surrend(?:er\w*)?|submit|submission)\b/i.test(text) ||
       /\b(?:revolt|rebel|upris(?:e|ing)|rise up|independence|break free|free (?:you|me|us|him))\b/i.test(text) ||

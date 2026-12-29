@@ -23,6 +23,7 @@ export function inspection(command, args) {
     case 'proposals': case 'tradeable': case 'offers': case 'deals':
     case 'victory': case 'votes': return true;
     case 'build': return args.check === true || !args.item;
+    case 'orbit': return args.op === 'status';
     case 'research': return args.tech == null;
     case 'budget': return args.set == null;
     case 'civics': return args.names == null;

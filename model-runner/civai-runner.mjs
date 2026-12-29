@@ -174,6 +174,21 @@ function turnSnapshot(state, pilot) {
   }
   delete snapshot.world_revision;
   delete snapshot.inbox_revision;
+  if (state.orbit) {
+    // Keep all city and satellite IDs addressable without repeating column
+    // names for every row. Never mutate the original menus used below.
+    snapshot.orbit = {...state.orbit};
+    for (const [table, columns] of [
+      ['cities', ['id','name','rate','active','satellite','asat']],
+      ['own', ['id','owner','x','y']],
+      ['targets', ['id','owner','x','y','war']],
+    ]) {
+      const rows = state.orbit[table];
+      if (!Array.isArray(rows) || rows.length < 3) continue;
+      snapshot.orbit[table === 'cities' ? 'city_columns' : table+'_columns'] = columns;
+      snapshot.orbit[table] = rows.map(row=>columns.map(key=>row[key]));
+    }
+  }
   // Keep every unit addressable in large empires, even beyond the detailed local briefing.
   if (state.my_units?.length > 12) {
     const columns = ['id','type','x','y','moves','damage','level','job','waiting','target','missions_queued','automated','claimed','group'];
@@ -203,11 +218,46 @@ function recipient(to, players) {
 }
 
 function consequential(name,args) {
+  if (name === 'orbit') return args.op === 'strike' || args.op === 'deorbit';
   if (name === 'war') return !args.check;
   // A move without an attack flag can still occupy an evacuated enemy city.
   if (name === 'move') return true;
   if (name === 'do') return /MOVE_TO|ATTACK|BOMB|NUKE|PILLAGE|STRIKE|PARADROP/i.test(args.action);
   return ['offer','answer','cancel','release_vassal','revolt','raze','demand_tribute','answer_tribute'].includes(name);
+}
+
+// This turn's working copy prevents stale or repeated IDs in a batch. The
+// bridge still checks every operation against the live queue and diplomacy.
+function orbitOrder(view, args, seat, revision) {
+  if (args.op === 'status') return;
+  if (!view || !revision) throw Error('No current orbital information. Check orbit status.');
+  switch (args.op) {
+    case 'build': {
+      const city = view.cities?.find(c=>c.id === args.city);
+      if (!view.tech || !city || city.active) throw Error('Choose a city without an active orbital project after Satellites.');
+      break;
+    }
+    case 'launch':
+      if (!(view.satellites > 0)) throw Error('No satellite in reserve.');
+      break;
+    case 'strike':
+      if (!(view.asat > 0) || !view.targets?.some(s=>s.id===args.id && s.owner!==seat && s.war===true))
+        throw Error('Only a listed wartime satellite can be targeted with a ready ASAT.');
+      break;
+    case 'deorbit':
+      if (!view.own?.some(s=>s.id===args.id && s.owner===seat)) throw Error('Choose an orbit.own satellite ID.');
+      break;
+  }
+}
+
+function orbitResult(view, args, output) {
+  switch (args.op) {
+    case 'status': return output;
+    case 'build': return {...view,cities:view.cities.map(c=>c.id===args.city ? {...c,active:args.kind} : c)};
+    case 'launch': return {...view,satellites:view.satellites-1};
+    case 'strike': return {...view,asat:view.asat-1,targets:view.targets.filter(s=>s.id!==args.id)};
+    case 'deorbit': return {...view,own:view.own.filter(s=>s.id!==args.id)};
+  }
 }
 
 export function gameIdentity(state) {
@@ -328,6 +378,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
     const jobs = (state.my_units?.length ?? 0) + (state.my_empire?.cities?.length ?? 0);
     let roundLimit = state.briefing ? Math.min(maxRounds, Math.max(effort === 'low' ? 2 : 3, Math.ceil(jobs / 32) + 1)) : maxRounds;
     let cursor = state.inbox_revision, reviewed = false;
+    let orbit = state.orbit, reviewSatellite;
     let reviewNext = false, reviewUsed = false;
     const watching = Number.isSafeInteger(cursor) && worldRevision !== undefined;
     const mission = seat.delegated
@@ -372,6 +423,13 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
       let needsCorrection = false;
       let pending;
       let held = false;
+      // Do not send a diplomatic confirmation before an accompanying
+      // withdrawal succeeds, including when the command failed validation.
+      let withdrawals = calls.filter(call=>{
+        if (call.name !== 'orbit') return false;
+        try { return JSON.parse(call.arguments)?.op === 'deorbit'; }
+        catch { return true; }
+      }).length;
       // At most one extra decision for mid-turn mail. Never reset the clock.
       const canReview = watching && !reviewed && round + 1 < maxRounds && totalDeadline - Date.now() >= 5_000;
       // Ask once for a concrete move if an officially finished game or a passive
@@ -391,6 +449,8 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             output = {deferred:'Held with the proposed commitment. No action taken.'};
           } else if (pending) {
             output = {deferred:'Not executed. Reconsider the remaining orders after the diplomatic update.'};
+          } else if (withdrawals && call.name === 'say') {
+            output = {deferred:'Satellite removal not confirmed. Send messages only after deorbit succeeds.'};
           } else if (ultimatum && call.name !== 'answer_tribute' && !inspection(call.name,args)) {
             // Inspection is safe. No ordinary order, including a generic revolt,
             // can substitute for the subject's decision on this exact demand.
@@ -436,6 +496,15 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             }
             const trail = args.trail;
             delete args.trail;
+            if (call.name === 'orbit') {
+              orbitOrder(orbit,args,seat.player,worldRevision);
+              if (args.op === 'deorbit' && reviewing && args.id !== reviewSatellite)
+                throw Error('Only the same satellite ID may be withdrawn after review.');
+            }
+            if (call.name === 'build' && args.name && args.item && !args.check &&
+                (!args.queue || args.first || args.item.trim().toLowerCase()==='auto') &&
+                orbit?.cities?.some(c=>c.active && c.name.trim().toLowerCase()===args.name.trim().toLowerCase()))
+              throw Error('Orbital production is active. Append with queue=true to preserve it.');
             if (call.name === 'release_vassal') {
               const options = state.campaign?.sovereignty?.releases;
               if (worldRevision === undefined || released.has(args.deal) || demanded.has(args.subject) ||
@@ -480,6 +549,7 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
               reviewUsed = true;
               if (call.name === 'answer_tribute' && args.confirm_elimination === true && reviewNext)
                 eliminationReviewToken = args.token;
+              if (reviewNext) reviewSatellite = call.name === 'orbit' ? args.id : undefined;
               if (reviewNext) roundLimit = Math.min(maxRounds, Math.max(roundLimit, round+2));
               output = {deferred:'Not executed. Review '+risk+'. '+reviewQuestions+
                 ' Reconsider all held orders. Reissue only those you still want, or choose a safer alternative. Never repeat confirmed orders.'};
@@ -501,6 +571,12 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
               continue;
             }
             if (call.name === 'say' && output?.shown === false) throw Error('Undelivered: no known recipient reads this chat.');
+            if (call.name === 'orbit') {
+              if (output?.error || output?.deferred || output?.ok === false)
+                throw Error('Orbital order was not confirmed. Do not report success.');
+              orbit = orbitResult(orbit,args,output);
+              if (args.op === 'deorbit') withdrawals--;
+            }
             if (writes) confirmedOrders++;
             if (call.name === 'release_vassal') released.add(args.deal);
             if (call.name === 'demand_tribute') demanded.add(args.subject);

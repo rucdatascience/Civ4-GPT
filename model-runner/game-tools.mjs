@@ -7,6 +7,9 @@ const point = { x: number, y: number };
 const unit = { id: number };
 const town = { name: text };
 const leader = { player: text };
+const orbitFields = {
+  status: [], build: ['city','kind'], launch: ['x','y'], strike: ['id'], deorbit: ['id'],
+};
 
 const actions = {
   status: ['Review our empire and visible opponents.'],
@@ -21,6 +24,10 @@ const actions = {
   do: ['Issue a named order returned by actions, such as FOUND, FORTIFY or BUILD_FARM. Use x and y for a tile and unit for a friendly unit target.', { ...unit, action: text, x: optional(number), y: optional(number), unit: optional(number), target: optional(text), queue: optional(flag), stack: optional(flag) }],
   research: ['List currently legal technologies if tech is null. Otherwise choose or queue that technology.', { tech: optional(text), queue: optional(flag) }],
   build: ['Set item in a city by name or use "@new" for the city just founded in place. A null item lists production options. Set queue or check only if needed.', { ...town, item: optional(text), queue: optional(flag), first: optional(flag), check: optional(flag) }],
+  orbit: ['Orbital operations. status reads the panel. build(city ID, kind) pauses current production until complete. launch(x,y) spends one satellite for continuous vision. strike(id) spends one ASAT on a wartime target. deorbit(id) permanently destroys your own satellite without refund. Null all unused fields.', {
+    op: {type:'string',enum:Object.keys(orbitFields)}, city:optional(number),
+    kind:optional({type:'string',enum:['satellite','asat']}), x:optional(number), y:optional(number), id:optional(number),
+  }],
   hurry: ['Inspect hurry options, or use buy or whip with how.', { ...town, how: optional(text) }],
   work: ['Manage citizens. Enter the city name words followed by X Y, specialist and count (+1), or auto. City name alone shows assignments.', { words }],
   budget: ['With null show budget, or set slider pairs e.g. ["research","70","gold","30"].', { set: optional(words) }],
@@ -83,6 +90,11 @@ export function parseGameCall(name, input) {
     if (!schema.anyOf && !Object.hasOwn(args, field)) throw new Error(`Missing argument: ${field}.`);
   }
   const result = Object.fromEntries(Object.entries(args).filter(([, value]) => value !== null));
+  if (name === 'orbit') {
+    const fields = orbitFields[result.op];
+    if (Object.keys(result).length !== 1 + fields.length || !fields.every(key => Object.hasOwn(result,key)))
+      throw new Error('Use only the fields for this orbital operation: '+['op', ...fields].join(', ')+'.');
+  }
   if (name === 'build' && result.item === undefined) result.item = '';
   if (name === 'answer_tribute' && !/^[A-Za-z0-9]+$/.test(result.token)) throw new Error('Use the exact current ultimatum token.');
   if (name === 'answer_tribute' && result.confirm_elimination === false) delete result.confirm_elimination;

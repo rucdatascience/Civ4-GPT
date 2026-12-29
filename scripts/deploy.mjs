@@ -1,3 +1,4 @@
+import { orbitXml } from './orbit.mjs';
 import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join, dirname, basename, relative, resolve, sep } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -63,6 +64,7 @@ export function deploy(exe,root,built) {
   for (const file of ['windows-setup/civai-play.mjs','windows-setup/checkpoints.mjs','windows-setup/civai-windows.mjs','scripts/play.mjs','Play.cmd']) {
     copyFileSync(join(project,file),join(temp,file));
   }
+  if (existsSync(join(built,'Assets/Python/CivaiOrbit.py'))) orbitXml(exe,built);
   const cfg={id,exe,mod:hashes(built),runtime:hashes(temp)};
   writeFileSync(join(temp,'install.json'),JSON.stringify(cfg,null,2));
   cpSync(built,staged,{recursive:true,errorOnExist:true,force:false});

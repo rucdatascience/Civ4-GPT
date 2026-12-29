@@ -8,7 +8,12 @@ import ClaudeBridge as B
 B.log("CIVAI bridge v%s loaded" % B.BRIDGE_VERSION)
 @@ 38 17 0 @@
 @@ 60 2 0 @@
-@@ 80 0 7 @@
+@@ 80 0 12 @@
+	def onMouseEvent(self, argsList):
+		if B.OrbitUI.mouse(B, self, argsList):
+			return 1
+		return CvEventManager.CvEventManager.onMouseEvent(self, argsList)
+
 	def onCityBuilt(self, argsList):
 		# The stock Python handler opens a naming dialog for the active player.
 		# Keep the game's generated name while the pilot is running. The outer

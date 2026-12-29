@@ -103,6 +103,18 @@ GPT handles research, production, units, diplomacy and ending turns. You keep yo
 
 Keep the launcher running. The pilot can wait on standby even with all opponents set to **Civilization IV AI**. During handoff, count your civilization as one more GPT seat when estimating usage. Applied orders go to the model and may be recorded in local research traces. Review those files before sharing a game.
 
+## Get that satellite off my coast
+
+> Satellite #7 is still watching my harbor. Take it down next turn and I'll resume oil shipments. Otherwise, we're done talking.
+
+Research **Satellites** to unlock the **Recon Satellite** and the **ASAT Missile** in city production. They cost 160 and 100 hammers on Normal speed. On your manual turn, open **Orbit** on the main map or press **Ctrl + Shift + O**.
+
+- **City production** shows progress and lets you build one item before resuming the previous queue. Choose **Launch satellite on map**, click a tile and check its coordinates before launch. A satellite stays in place and gives live vision within three tiles, even after a reload.
+- **Foreign satellites / ASAT** lists satellites operated by rivals you've met. Select one and choose **Draft deorbit request in Chat** to prepare a private message to its GPT owner with the ID and coordinates. Edit and send it yourself. A rival can refuse, bargain or deorbit on its own turn. Check the tracking list and deorbit notice to see whether it followed through.
+- **Your satellites → Deorbit #… permanently** destroys your own satellite even in peacetime, without a missile or refund. During war, one ASAT missile destroys one enemy satellite. Only that satellite's vision disappears. Units and overlapping satellites keep their sight.
+
+Human players, GPT Pilot and GPT opponents can use these controls. The stock computer AI has no new orbital strategy.
+
 ## Will yesterday’s vassal still be your ally tomorrow?
 
 You’ve pushed a rival back to its last two cities. It offers to capitulate in exchange for peace. A dozen turns later, your army is overseas and your vassal is massing tanks on the border. Will it seize the moment or keep rebuilding under your protection?
