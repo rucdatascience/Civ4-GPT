@@ -1,11 +1,13 @@
-import { spawn } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { execFile, spawn } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import { once } from 'node:events';
+import { createServer } from 'node:net';
 import {
-  lstat, mkdir, open, readFile, realpath, rename, unlink, writeFile,
+  lstat, mkdir, readFile, realpath, rename, unlink, writeFile,
 } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { parseArgs, promisify } from 'node:util';
 
 const setupDir = dirname(fileURLToPath(import.meta.url));
 const defaultMatches = join(setupDir, 'matches');
@@ -178,20 +180,120 @@ function buildSeats(choices, model) {
   return seats;
 }
 
-async function withMatchLock(match, operation) {
-  let lease;
+function busy(match, detail) {
+  return new Error(`Match already has a controller lock: ${match.lock} (${detail}).`);
+}
+
+// A Windows pipe belongs to the process, so a crash cannot leave a second
+// stale lock. Serialize the entire check/reclaim cycle across launchers.
+async function guardMatch(match) {
+  if (process.platform !== 'win32') return;
+  const key = (await realpath(dirname(match.lock))).toLowerCase();
+  const id = createHash('sha256').update(key).digest('hex');
+  const guard = createServer(socket => socket.destroy());
   try {
-    lease = await open(match.lock, 'wx', 0o600);
+    const ready = once(guard, 'listening');
+    guard.listen('\\\\.\\pipe\\civai-match-' + id);
+    await ready;
+    return guard;
   } catch (error) {
-    if (error.code === 'EEXIST') throw new Error(`Match already has a controller lock: ${match.lock}`);
+    if (error.code === 'EADDRINUSE') throw busy(match, 'another launcher is active');
     throw error;
   }
+}
+
+// A runner can outlive its launcher. Ask Windows about the recorded owner
+// AND any node runner bound to this match. Only return a state, never argv.
+const probeController = String.raw`
+$ErrorActionPreference = 'Stop'
+$owner = [int]$env:CIVAI_LOCK_OWNER
+$written = [long]$env:CIVAI_LOCK_WRITTEN
+$bridge = $env:CIVAI_LOCK_BRIDGE.Replace('/', '\')
+$state = 'stale'
+foreach ($p in (Get-CimInstance Win32_Process -Filter "Name='node.exe' OR ProcessId=$owner" -Property ProcessId,CreationDate,CommandLine,Name)) {
+  if ($owner -gt 0 -and $p.ProcessId -eq $owner) {
+    if (!$p.CreationDate -or ([DateTimeOffset]$p.CreationDate).ToUnixTimeMilliseconds() -le ($written + 2000)) {
+      $state = 'active'
+    }
+  }
+  if ($p.Name -ne 'node.exe' -or !$p.CommandLine) { continue }
+  $cmd = $p.CommandLine.Replace('/', '\')
+  if ($cmd.Contains('--bridge') -and $cmd.IndexOf($bridge, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+    $state = 'runner'
+  }
+}
+Write-Output $state
+`;
+
+async function inspectController(match) {
+  let stat;
   try {
-    await lease.writeFile(`${process.pid}\n`);
-    return await operation();
+    stat = await lstat(match.lock, { bigint: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
+  const raw = await readPlainFile(match.lock, 64);
+  const pid = /^[1-9]\d{0,9}\s*$/.test(raw) ? Number(raw) : 0;
+  const abandonedEmpty = raw === '' && Date.now() - Number(stat.mtimeMs) > 30_000;
+  if ((!pid && !abandonedEmpty) || pid > 2_147_483_647) {
+    return { stat, state: 'unverified' };
+  }
+  if (process.platform !== 'win32') {
+    // Keep the original exclusive-create behavior outside Windows.
+    return { stat, pid, state: 'unverified' };
+  }
+  try {
+    const exe = join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+    const { stdout } = await promisify(execFile)(exe, [
+      '-NoProfile', '-NonInteractive', '-Command', probeController,
+    ], {
+      windowsHide: true, shell: false, timeout: 10_000,
+      env: { ...process.env, CIVAI_LOCK_OWNER: String(pid), CIVAI_LOCK_WRITTEN: String(stat.mtimeMs),
+        CIVAI_LOCK_BRIDGE: match.bridge },
+    });
+    const state = stdout.trim();
+    if (['active', 'runner', 'stale'].includes(state)) return { stat, pid, state };
+  } catch {
+    // Missing process information is not evidence that the previous owner exited.
+  }
+  return { stat, pid, state: 'unverified' };
+}
+
+async function sameLock(path, original) {
+  const current = await lstat(path, { bigint: true }).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  return current?.isFile() && current.dev === original.dev && current.ino === original.ino &&
+    current.mtimeNs === original.mtimeNs && current.size === original.size;
+}
+
+async function withMatchLock(match, operation) {
+  const guard = await guardMatch(match);
+  try {
+    const prior = await inspectController(match);
+    if (prior) {
+      if (prior.state !== 'stale') throw busy(match, prior.state === 'unverified'
+        ? 'could not verify the previous owner' : 'a controller is still running');
+      if (!await sameLock(match.lock, prior.stat)) throw busy(match, 'owner changed');
+      await unlink(match.lock);
+      console.warn('Recovered an interrupted CIVAI session. The previous controller has exited.');
+    }
+    // Keep the PID-only format and exclusive create for older installations.
+    try {
+      await writeFile(match.lock, `${process.pid}\n`, { flag: 'wx', mode: 0o600 });
+    } catch (error) {
+      if (error.code === 'EEXIST') throw busy(match, 'another controller is starting');
+      throw error;
+    }
+    const owned = await lstat(match.lock, { bigint: true });
+    try {
+      return await operation();
+    } finally {
+      if (await sameLock(match.lock, owned)) await unlink(match.lock);
+    }
   } finally {
-    await lease.close();
-    await unlink(match.lock);
+    if (guard) await new Promise(resolve => guard.close(resolve));
   }
 }
 
@@ -244,15 +346,13 @@ export {
 async function status(match) {
   const choices = await readPicks(match);
   const slots = choices?.done === true ? buildSeats(choices).map((seat) => seat.player) : undefined;
-  const controller = await readPlainFile(match.lock).catch((error) => {
-    if (error.code === 'ENOENT') return undefined;
-    throw error;
-  });
+  const controller = await inspectController(match);
   console.log(JSON.stringify({
     bridge: match.bridge,
     modelSelection: slots === undefined ? 'waiting' : 'complete',
     gptSlots: slots,
-    controllerPid: controller ? Number(controller.trim()) : undefined,
+    controllerPid: controller?.state === 'stale' ? undefined : controller?.pid || undefined,
+    controllerState: controller?.state,
   }, null, 2));
 }
 

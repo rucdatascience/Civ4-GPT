@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { mkdir, mkdtemp, readFile, realpath, rm, unlink, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gameEnvironment, matchPaths, start, withMatchLock } from './civai-windows.mjs';
 import { awaitGameSelection, confirmOpenMatch, gameLaunch, gameLifetime } from './civai-play.mjs';
 
@@ -102,6 +103,59 @@ try {
   });
   assert.equal(JSON.parse(launch(['status', 'alpha'])).controllerPid, undefined);
   console.log('Passed: Steam handoff, shutdown checks, active save validation and duplicate controller guard.');
+
+  if (process.platform === 'win32') {
+    const status = () => JSON.parse(launch(['status', 'alpha']));
+    const mustBlock = () => assert.rejects(withMatchLock(paths, () => assert.fail('duplicate owner')),
+      /already has a controller lock/);
+    // A launcher killed inside the operation never reaches its finally block.
+    const crash = spawnSync(process.execPath, ['--input-type=module', '-e', `
+      import { matchPaths, withMatchLock } from ${JSON.stringify(pathToFileURL(launcher).href)};
+      await withMatchLock(matchPaths(process.argv[1], 'alpha'), () => process.exit(31));
+    `, root], { windowsHide: true, encoding: 'utf8' });
+    assert.equal(crash.status, 31, crash.stderr);
+    const abandoned = await readFile(paths.lock, 'utf8');
+    assert.equal(Number(abandoned), crash.pid);
+    assert.equal(status().controllerState, 'stale');
+    // The parent may have exited without taking its runner with it.
+    const runner = spawn(process.execPath, ['-e', 'setInterval(()=>{}, 10000)', '--',
+      '--bridge', bridge, '--seats', seats], { windowsHide: true, stdio: 'ignore' });
+    await once(runner, 'spawn');
+    try {
+      await mustBlock();
+      assert.equal(await readFile(paths.lock, 'utf8'), abandoned);
+    } finally {
+      const stopped = once(runner, 'close');
+      runner.kill();
+      await stopped;
+    }
+    await withMatchLock(paths, async () => {
+      assert.equal(Number(await readFile(paths.lock, 'utf8')), process.pid);
+      launch(['sync', 'alpha'], false);
+    });
+    assert.equal(status().controllerPid, undefined);
+
+    // A legacy live PID must be protected even without the pipe. If the
+    // process started much later than the file, Windows reused its PID.
+    await writeFile(paths.lock, String(process.pid));
+    await mustBlock();
+    const old = new Date(Date.now() - (process.uptime() + 120) * 1000);
+    await utimes(paths.lock, old, old);
+    await withMatchLock(paths, async () => {});
+    await writeFile(paths.lock, '');
+    await mustBlock();
+    await utimes(paths.lock, old, old);
+    await withMatchLock(paths, async () => {
+      await unlink(paths.lock);
+      await writeFile(paths.lock, 'replacement');
+    });
+    assert.equal(await readFile(paths.lock, 'utf8'), 'replacement');
+    await mustBlock();
+    await unlink(paths.lock);
+    await assert.rejects(withMatchLock(paths, async () => { throw new Error('test failure'); }), /test failure/);
+    assert.equal(status().controllerPid, undefined);
+    console.log('Passed: crash recovery, orphan runner, live and reused PIDs, contention and safe release.');
+  }
 
   const selected = await awaitGameSelection(liveMatch, async (command) => {
     assert.equal(command, 'ping');
