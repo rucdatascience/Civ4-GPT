@@ -2,6 +2,7 @@ const text = { type: 'string' };
 const number = { type: 'integer' };
 const flag = { type: 'boolean' };
 const words = { type: 'array', items: text };
+const seats = { type: 'array', items: number, minItems:1, maxItems:17 };
 const optional = (schema) => ({ anyOf: [schema, { type: 'null' }] });
 const point = { x: number, y: number };
 const unit = { id: number };
@@ -9,6 +10,10 @@ const town = { name: text };
 const leader = { player: text };
 const orbitFields = {
   status: [], build: ['city','kind'], launch: ['x','y'], strike: ['id'], deorbit: ['id'],
+};
+const allianceFields = {
+  list: [], propose: ['kind','targets'], invite: ['id','targets'], accept: ['id'],
+  decline: ['id'], leave: ['id'], vote: ['id','candidate'], order: ['id','text'],
 };
 
 const actions = {
@@ -36,6 +41,14 @@ const actions = {
   rules: ['Read the Civilopedia for an item, optionally show the tech path.', { name: text, path: optional(flag) }],
   chat: ['Read the latest messages delivered to our leader.', { count: optional(number) }],
   say: ['Send in-game diplomatic text. For a private message use the known player slot as text in to (e.g. "0"). Use null only for public chat.', { text, to: optional(text) }],
+  group_say: ['Group chat. Choose exactly one audience: targets (other seat IDs), alliance (current members only) or all=true (@all, all met chat leaders). Null unused fields. A mention cannot widen the audience.', {
+    text, targets:optional(seats), alliance:optional(number), all:optional(flag),
+  }],
+  alliance: ['List your pacts, propose(kind,targets), invite(id,targets), accept/decline/leave(id), vote(id,candidate) or issue a leader order(id,text). Targets are other seat IDs. Null unused fields.', {
+    op:{type:'string',enum:Object.keys(allianceFields)}, id:optional(number),
+    kind:optional({type:'string',enum:['defense','offense','both']}), targets:optional(seats),
+    candidate:optional(number), text:optional(text),
+  }],
   relations: ['Read known diplomatic relations.'],
   proposals: ['Read incoming deals, requests, elections, events and free technology choices.'],
   answer: ['Answer a proposal ID. Use yes/no, the displayed option, or its number as text.', { id: number, answer: text }],
@@ -76,7 +89,8 @@ function matches(value, schema) {
     case 'integer': return Number.isSafeInteger(value) && value >= 0 && value <= 2_147_483_647;
     case 'boolean': return typeof value === 'boolean';
     case 'string': return typeof value === 'string' && value.length <= 480 && !/[\u0000-\u001f\u007f]/.test(value);
-    case 'array': return Array.isArray(value) && value.length <= 20 && value.every((item) => matches(item, schema.items));
+    case 'array': return Array.isArray(value) && value.length >= (schema.minItems ?? 0) &&
+      value.length <= (schema.maxItems ?? 20) && value.every((item) => matches(item, schema.items));
     default: return false;
   }
 }
@@ -97,6 +111,20 @@ export function parseGameCall(name, input) {
     const fields = orbitFields[result.op];
     if (Object.keys(result).length !== 1 + fields.length || !fields.every(key => Object.hasOwn(result,key)))
       throw new Error('Use only the fields for this orbital operation: '+['op', ...fields].join(', ')+'.');
+  }
+  if (name === 'alliance' || name === 'group_say') {
+    if (name === 'alliance') {
+      const fields = allianceFields[result.op];
+      if (Object.keys(result).length !== 1 + fields.length || !fields.every(key => Object.hasOwn(result,key)))
+        throw new Error('Use only these alliance fields: '+['op', ...fields].join(', ')+'.');
+    } else if (Object.keys(result).length !== 2 || result.all === false) {
+      throw new Error('Specify exactly one group audience: targets, alliance or all=true.');
+    }
+    if (result.targets && (result.targets.some(id=>id>17) || new Set(result.targets).size !== result.targets.length))
+      throw new Error('Use distinct known seat IDs from 0 to 17.');
+    if (result.id === 0 || result.alliance === 0 || result.candidate > 17)
+      throw new Error('Use the current alliance ID and a valid candidate seat.');
+    if (result.text !== undefined && !result.text.trim()) throw new Error('Empty group message or order.');
   }
   if (name === 'build' && result.item === undefined) result.item = '';
   if (name === 'demand_tribute') {

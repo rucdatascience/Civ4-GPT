@@ -11,6 +11,7 @@ GROUPS = {
 		vassalState submission revolt independence release_request release_requested independence_requested
 		diplomacy proposal proposal_answered gift_received playerGoldTrade unexplained_change
 		message_from_player message_from_leader say undelivered offer answer cancel
+		group_say group_chat alliance alliance_update alliance_action
 		war release_vassal demand_tribute answer_tribute tribute_demand tribute_complied tribute_revolt tribute_void
 		proposals native_deal chat inbox relations tradeable offers votes""".split()),
 	"war": set("""changeWar war_declared peace_made revolt tribute_revolt combat combat_animal combatResult

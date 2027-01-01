@@ -168,6 +168,13 @@ const interruptions = [
   ['a new diplomatic proposal', (state) => {
     state.briefing.proposals.open.push(`#3 (turn ${state.turn}): Hatshepsut asks for help: gold`);
   }],
+  ['a new alliance invitation', (state) => {
+    state.alliances=[{id:1,kind:'defense',members:[3],invited:[2],leader:-1}];
+  }],
+  ['an alliance order without a chat reminder', (state) => {
+    state.alliances=[{id:1,kind:'both',members:[2,3],leader:3,
+      orders:[{id:4,turn:state.turn,issuer:3,text:'Guard the pass.'}]}];
+  }],
   ['a new chat message', (state) => {
     state.briefing.chat.push({ from: 'Hatshepsut of Egypt', to: 'Qin Shi Huang of China',
       turn: state.turn, time: '15:10:00', text: 'Greetings.' });

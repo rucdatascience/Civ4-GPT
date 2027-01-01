@@ -12,6 +12,7 @@ NATIVE_ROWS = 6
 drafts = {}
 targets = {}
 PICK_SIZE = 12
+ORDER_LIMIT = 800
 CLIP_BUTTONS = (("Copy", u"Copy", 86), ("Cut", u"Cut", 76), ("Paste", u"Paste", 88),
 	("SelectAll", u"Select all", 116))
 COPY_ROWS = ["CivaiCopyRow" + chr(65+n) for n in range(PAGE)]
@@ -73,6 +74,45 @@ def anyAddress(text):
 	return False
 
 
+def allPrefix(text):
+	words = text.split(None, 1)
+	if not words:
+		return False
+	word = words[0].lower().rstrip(u",:\uff0c\uff1a")
+	return word[:1] in (u"@", u"\uff20") and word[1:] in (u"all", u"\uff41\uff4c\uff4c")
+
+
+def groupSend(B, human, audience, text, revision, turn, alliance=None, order=False):
+	# A room's recipients are immutable between opening and sending. A new
+	# member must never silently receive a draft meant for the old group.
+	if not playable(B, human) or revision != B.g_worldRevision or turn != B.gc.getGame().getGameTurn():
+		return u"The game has changed. Reopen Chat before sending."
+	if order and alliance is None:
+		return u"Open your alliance to issue an order."
+	if len(text) > B.Live.CHAT_LIMIT or order and len(text) > ORDER_LIMIT:
+		return u"Message too long. Shorten the draft before sending."
+	text = B.Live.clean(text, True)
+	if allPrefix(text):
+		words = text.split(None, 1)
+		text = len(words) > 1 and words[1].strip() or u""
+	if not text:
+		return u"Write a message first."
+	if text.startswith(u"@") or text.startswith(u"\uff20"):
+		return u"Use @ Leader for a private message. @all addresses this group."
+	try:
+		to = None
+		if alliance is not None:
+			if tuple(sorted(B.Group.recipients(B, human, alliance))) != audience:
+				return u"Alliance membership changed. Reopen the alliance to review recipients."
+		elif audience is not None:
+			if not audience or [i for i in audience if not B.Live.valid(B, human, i)]:
+				return u"A recipient is unavailable. Review the group before sending."
+			to = list(audience)
+		return B.Group.send(B, human, to, text, revision, turn, alliance, order)
+	except ValueError, err:
+		return plain(err)
+
+
 def send(B, human, seat, text, revision, turn):
 	"""Return an actionable error to the editor. Empty string means sent."""
 	if not playable(B, human) or revision != B.g_worldRevision or turn != B.gc.getGame().getGameTurn():
@@ -84,6 +124,10 @@ def send(B, human, seat, text, revision, turn):
 	# address fall through to the public broadcast path.
 	if text.startswith(u"\uff20"):
 		text = u"@" + text[1:]
+	if allPrefix(text):
+		if seat is not None:
+			return u"This is a private draft. Select a group or use @all in public Chat."
+		return groupSend(B, human, None, text, revision, turn)
 	if seat is not None and text.startswith(u"@"):
 		parts = text[1:].split(None, 1)
 		if len(parts) < 2 or addressee(B, human, parts[0]) != seat:
@@ -214,6 +258,8 @@ def researchMessages(B, human):
 			continue
 		path = os.path.join(B.seatDir(i), "chat.jsonl")
 		for n, d in _recorded(B, path, turn):
+			if d.get("group"):
+				continue
 			src, dst = d.get("from"), d.get("to")
 			if not isinstance(src, basestring) or not isinstance(dst, basestring):
 				continue
@@ -249,8 +295,32 @@ def researchMessages(B, human):
 			continue
 		title = u"[%s] %s to %s" % (status, civs[i], dst)
 		out.append((t, stamp, i, n, plain(title), plain(text)))
+	if hasattr(B, "Group"):
+		out.extend(B.Group.history(B, human, None, True))
 	out.sort(reverse=True)
 	return out
+
+
+def recentGroups(B, human):
+	"""Only rooms you participated in with exactly the same reachable seats."""
+	if not playable(B, human) or not hasattr(B.Group, "LOG"):
+		return []
+	path = os.path.join(B.OUT_DIR,B.Group.LOG)
+	records = _recorded(B,path,B.gc.getGame().getGameTurn())
+	seen, rooms = set(), []
+	known = set([i for i in B.agentPlayers() if B.Live.valid(B,human,i)])
+	for seq, d in reversed(records):
+		group = d.get("group")
+		if (not isinstance(group,list) or human not in group or len(group) < 3
+			or "alliance" in d or d.get("broadcast") or d.get("from") not in group
+			or [i for i in group if type(i) not in (int,long) or (i != human and i not in known)]):
+			continue
+		room = tuple(sorted([i for i in group if i != human]))
+		if len(set(group)) != len(group) or room in seen:
+			continue
+		seen.add(room)
+		rooms.append((d["turn"],room))
+	return rooms
 
 
 def messages(B, human, seat=None):
@@ -272,6 +342,8 @@ def messages(B, human, seat=None):
 	# file. Never copy private orders or another civilization's receipts.
 	if B.seatsConfigured():
 		for seq, d in _recorded(B, os.path.join(B.seatDir(human), "chat.jsonl"), turn):
+			if d.get("group"):
+				continue
 			target, shown = d.get("to"), d.get("shown_to")
 			if d.get("from") != "claude" or not isinstance(shown, list) or human not in shown:
 				continue
@@ -291,6 +363,8 @@ def messages(B, human, seat=None):
 		path = os.path.join(B.seatDir(i), "chat.jsonl")
 		name = plain(p.getCivilizationShortDescription(0))
 		for seq, d in _recorded(B, path, turn):
+			if d.get("group"):
+				continue
 			t = d["turn"]
 			who, target = d.get("from"), d.get("to")
 			if who == "player" and target in ("you", "all"):
@@ -311,6 +385,8 @@ def messages(B, human, seat=None):
 					continue
 				seen.add(key)
 			out.append(entry)
+	if hasattr(B, "Group"):
+		out.extend(B.Group.history(B, human, seat))
 	out.sort(reverse=True)
 	return out
 
@@ -362,11 +438,19 @@ def keymap(types):
 	return result
 
 
+def draftKey(revision, human, seat, room):
+	if room is not None:
+		return (revision, human, "room", room)
+	return (revision, human, seat)
+
+
 class Window:
-	def __init__(self, B, human, seat, history, pilot=False):
+	def __init__(self, B, human, seat, history, pilot=False, room=None):
 		self.B, self.human, self.seat = B, human, seat
 		self.rev, self.turn = B.g_worldRevision, B.gc.getGame().getGameTurn()
 		self.pilot = pilot
+		self.room, self.alliance, self.order = room, None, False
+		self.multi = False
 		if pilot:
 			# Keep the private draft over a turn change, never across a new
 			# delegation or in the public chat draft. Only Apply calls direct.
@@ -379,13 +463,16 @@ class Window:
 			self.limit = B.Pilot.ORDER_LIMIT
 			self.hint = u"Apply replaces your current orders. Clear then Apply to cancel. Close keeps a draft."
 		else:
-			self.key = (self.rev, human, seat)
+			self.key = draftKey(self.rev, human, seat, room)
 			self.text, self.cursor = drafts.get(self.key, (u"", 0))
 			self.limit = B.Live.CHAT_LIMIT
-			self.hint = u"@ for private chat    |    Drag to select, right-click to edit    |    Enter for a new line"
 		# Keep the address with the draft even when the native input popup
 		# closes and reopens this window. Never infer it from a button label.
 		self.target = targets.get(self.key, seat)
+		if room is not None:
+			self.alliance, self.order, self.target = room
+			if self.order:
+				self.limit = ORDER_LIMIT
 		self.shift = set()
 		self.ctrl = set()
 		self.anchor = self.cursor
@@ -438,6 +525,44 @@ class Window:
 		return u"%s  /  %s  (#%d)" % (plain(p.getCivilizationShortDescription(0)),
 			plain(self.B.realName(seat)), seat)
 
+	def fit(self, text, width):
+		if self.textWidth(text) <= width:
+			return text
+		left, right = 0, len(text)
+		while right - left > 1:
+			mid = (left + right)//2
+			if self.textWidth(text[:mid] + u"...") <= width:
+				left = mid
+			else:
+				right = mid
+		return text[:left] + u"..."
+
+	def canBroadcast(self):
+		return self.seat is None and self.target in (None, "all") and not self.pilot
+
+	def canOpenCouncil(self):
+		pilot = getattr(self.B, "Pilot", None)
+		return not pilot or not pilot.enabled(self.B)
+
+	def isGroup(self):
+		return isinstance(self.target, tuple)
+
+	def roomTitle(self):
+		if self.alliance is not None:
+			return u"Alliance #%d    /    %s" % (self.alliance, self.order and u"Leader order" or u"Group chat")
+		return u"Group    /    %d leaders" % len(self.target)
+
+	def beginPick(self, multi):
+		if self.room is not None or self.pilot:
+			return
+		self.multi = multi
+		self.chosen = set()
+		if self.isGroup():
+			self.chosen.update(self.target)
+		elif isinstance(self.target, (int,long)):
+			self.chosen.add(self.target)
+		self.pick()
+
 	def pick(self, query=u"", offset=0):
 		self.mode(False, "pick")
 		self.query = query
@@ -456,36 +581,80 @@ class Window:
 		rows.sort()
 		self.results = [i for label,i in rows]
 		self.offset = max(0, min(offset, ((len(rows)-1)//PICK_SIZE)*PICK_SIZE))
-		self.label("CivaiCaption", u"Private message    /    @%s|" % plain(query), 18, 3)
-		self.label("CivaiHint", u"Click a leader or type a name to filter. Space or Enter selects a single match.", 54, 2)
+		if self.multi:
+			title = u"Group    /    %d selected    /    %s|" % (len(self.chosen), plain(query))
+			hint = u"Click to add or remove leaders. Choose Use group to review your draft before sending."
+			self.button("CivaiUseGroup", u"Use group (%d)" % len(self.chosen), 636, 174, 13, 39)
+			self.button("CivaiClearGroup", u"Clear", 527, 101, 13, 39)
+		else:
+			title = u"Private message    /    @%s|" % plain(query)
+			hint = u"Click a leader or type a name. Space or Enter selects one match."
+			self.button("CivaiGroup", u"Group", 679, 131, 13, 39)
+		self.label("CivaiCaption", self.fit(title, 475), 18, 3)
+		self.label("CivaiHint", hint, 54, 2)
 		for n, (label, seat) in enumerate(rows[self.offset:self.offset+PICK_SIZE]):
 			# BtS strips trailing digits from widget names.
 			key = "CivaiTo" + chr(65 + seat)
 			self.choices[key] = seat
-			if len(label) > 41:
-				label = label[:30] + u"... (#%d)" % seat
+			if self.multi:
+				label = (seat in self.chosen and u"[x]  " or u"[  ]  ") + label
+			if self.textWidth(label) > 342:
+				label = self.fit(label, 266) + u" (#%d)" % seat
 			self.button(key, label, 36+(n%2)*393, 379, 99+(n//2)*50, 43)
 		if not rows:
-			self.label("CivaiLine0", query and u"No match. Use Backspace to edit the name." or
-				u"No living GPT leaders have been contacted yet.", 181, 3)
+			if not self.multi and self.canBroadcast() and query.lower() == u"all":
+				self.label("CivaiLine0", u"Space or Enter to address all contacted GPT leaders.", 181, 3)
+			else:
+				self.label("CivaiLine0", query and u"No match. Use Backspace to edit the name." or
+					u"No living GPT leaders have been contacted yet.", 181, 3)
 		self.label("CivaiStatus", u"%d contacts    |    Page %d / %d    |    Back keeps your message unchanged" %
 			(len(rows), self.offset//PICK_SIZE+1, max(1,(len(rows)+PICK_SIZE-1)//PICK_SIZE)), 415, 2)
 		self.button("CivaiBack", u"Back", 29, 145)
-		if self.target is not None and self.seat is None:
+		if self.multi:
+			self.button("CivaiKnown", self.query and u"Select matches" or u"Select all", 186, 155)
+		elif self.target is not None and self.seat is None:
 			self.button("CivaiAll", u"To everyone", 186, 155)
+		elif self.seat is None:
+			self.button("CivaiAtAll", u"@all", 186, 155)
 		if self.offset:
 			self.button("CivaiPrev", u"Previous", 355, 143)
 		if self.offset + PICK_SIZE < len(rows):
 			self.button("CivaiNext", u"Next", 510, 140)
 
 	def address(self, target):
-		if target is not None and not self.B.Live.valid(self.B, self.human, target):
+		if self.room is not None or self.pilot:
+			return
+		if isinstance(target, (int,long)) and not self.B.Live.valid(self.B, self.human, target):
 			self.pick(self.query)
 			self.label("CivaiStatus", u"That leader is unavailable. Choose another recipient.", 415, 2)
 			return
 		self.target = target
 		targets[self.key] = target
 		self.mode(False)
+
+	def choose(self, seat):
+		if not self.multi:
+			self.address(seat)
+			return
+		if seat in self.chosen:
+			self.chosen.remove(seat)
+		else:
+			self.chosen.add(seat)
+		if self.query:
+			self.pick()
+		else:
+			self.pick(self.query, self.offset)
+
+	def useGroup(self):
+		seats = tuple(sorted(self.chosen))
+		if not seats:
+			self.label("CivaiStatus", u"Select at least one leader.", 415, 2)
+		elif [i for i in seats if not self.B.Live.valid(self.B, self.human, i)]:
+			self.label("CivaiStatus", u"One or more leaders are unavailable. Clear and select again.", 415, 2)
+		elif len(seats) == 1:
+			self.address(seats[0])
+		else:
+			self.address(seats)
 
 	def pickKey(self, key):
 		if key == "ESCAPE" or (key == "BACKSPACE" and not self.query):
@@ -495,8 +664,12 @@ class Window:
 		elif key in ("PGUP", "PGDN"):
 			self.pick(self.query, self.offset + (key == "PGUP" and -PICK_SIZE or PICK_SIZE))
 		elif key in (u" ", "RETURN", "NUMPADENTER", "TAB"):
-			if len(self.results) == 1:
-				self.address(self.results[0])
+			if self.multi and not self.query and key in ("RETURN", "NUMPADENTER"):
+				self.useGroup()
+			elif not self.multi and self.query.lower() == u"all" and self.canBroadcast():
+				self.address("all")
+			elif len(self.results) == 1:
+				self.choose(self.results[0])
 			else:
 				self.label("CivaiStatus", u"Click one matching leader, or edit the search with Backspace.", 415, 2)
 		elif len(key) == 1 and len(self.query) < 28 and key != u"@":
@@ -529,6 +702,7 @@ class Window:
 			s.deleteWidget(name)
 		for item in ("History", "Type", "Native", "NewLine", "Send", "Older", "Newer", "Letters",
 				"Research", "Reveal", "Failures", "Pick", "Prev", "Next", "Back", "All",
+				"Group", "UseGroup", "ClearGroup", "Known", "AtAll", "OpenAlliances", "Thread", "Inbox",
 				"Mail", "Notices", "Combined", "Events", "Private", "Every", "Diplomacy", "War", "Empire", "Orders"):
 			s.deleteWidget("Civai" + item)
 		for row in range(VISIBLE):
@@ -561,7 +735,17 @@ class Window:
 		if history:
 			self.button("CivaiNewer", u"Newer", 470, 95)
 			self.button("CivaiOlder", u"Older", 576, 95)
-			if scope == "events":
+			if scope == "thread":
+				self.threadSerial = getattr(self.B.Group, "serial", 0)
+				self.button("CivaiType", u"Write", 29, 122)
+				self.button("CivaiInbox", u"All history", 165, 138)
+				self.label("CivaiCaption", self.roomTitle() + u"    /    History", 18, 3)
+				self.label("CivaiHint", u"Live replies on page 1    |    Write to reply    |    Page Up / Down to browse", 54, 2)
+				seats = None
+				if self.alliance is None:
+					seats = list(self.target)
+				self.letters = self.B.Group.history(self.B, self.human, None, False, self.alliance, seats)
+			elif scope == "events":
 				self.button("CivaiHistory", u"My history", 29, 123)
 				self.button("CivaiPrivate", u"GPT mail", 164, 130)
 				self.label("CivaiCaption", u"World events", 17, 3)
@@ -583,6 +767,8 @@ class Window:
 			else:
 				self.button("CivaiType", u"Write", 29, 122)
 				self.button("CivaiResearch", u"Research", 165, 138)
+				if self.isGroup():
+					self.button("CivaiThread", u"Group", 315, 138)
 				self.button("CivaiCombined", u"All", 428, 92, 12, 36)
 				self.button("CivaiMail", u"Chat", 532, 110, 12, 36)
 				self.button("CivaiNotices", u"Game log", 654, 150, 12, 36)
@@ -599,14 +785,28 @@ class Window:
 			self.button("CivaiHistory", u"History", 29, 145)
 			self.button("CivaiNative", u"Insert text", 190, 140)
 			self.button("CivaiNewLine", u"New line", 344, 145)
-			self.button("CivaiSend", u"Send", 503, 145)
-			self.button("CivaiPick", u"@ Leader", 627, 178, 13, 39)
+			self.button("CivaiSend", self.order and u"Issue order" or u"Send", 503, 145)
+			if self.room is None:
+				self.button("CivaiPick", u"@ Leader", 376, 112, 13, 39)
+				self.button("CivaiGroup", u"Group", 495, 94, 13, 39)
+				if self.canBroadcast():
+					self.button("CivaiAtAll", u"@all", 596, 80, 13, 39)
+			if self.canOpenCouncil():
+				self.button("CivaiOpenAlliances", u"Alliances", 683, 130, 13, 39)
 			self.clipBar(425, 410, "Civai")
-			title = u"To everyone    /    All known GPT leaders"
-			if self.target is not None:
-				title = u"Private    /    @" + self.leader(self.target)[:46]
-			self.label("CivaiCaption", title, 18, 3)
+			title = u"To all known GPT leaders"
+			self.hint = u"@ for a leader    |    Group for several leaders    |    Enter for a new line"
+			if self.isGroup():
+				title = self.roomTitle()
+				names = [plain(self.B.gc.getPlayer(i).getCivilizationShortDescription(0)) for i in self.target]
+				self.hint = self.fit(u"@all in this group    /    " + u", ".join(names), 765)
+			elif self.target == "all":
+				title = u"@all    /    Known GPT leaders"
+			elif self.target is not None:
+				title = u"Private    /    @" + self.leader(self.target)
+			self.label("CivaiCaption", self.fit(title, self.room and 620 or 327), 18, 3)
 			self.label("CivaiHint", self.hint, 54, 2)
+			self.hasError = False
 			self.paint()
 
 	def page(self, offset):
@@ -711,6 +911,8 @@ class Window:
 		return self.B.CyInterface().determineWidth(u"<font=3>%s</font>" % plain(value))
 
 	def paint(self, error=u""):
+		if self.isGroup() and self.room is None:
+			targets[self.key] = self.target
 		self.rows = wrap(self.text, WIDTH-104, self.measure)
 		self.row = len([a for a,b in self.rows if a <= self.cursor])-1
 		self.offset = max(0, min(self.row, max(self.offset, self.row-VISIBLE+1), len(self.rows)-VISIBLE))
@@ -862,13 +1064,22 @@ class Window:
 	def submit(self):
 		if self.pilot:
 			return
-		error = send(self.B, self.human, self.target, self.text, self.rev, self.turn)
+		if self.isGroup():
+			error = groupSend(self.B, self.human, self.target, self.text, self.rev, self.turn, self.alliance, self.order)
+		elif self.target == "all":
+			error = groupSend(self.B, self.human, None, self.text, self.rev, self.turn)
+		else:
+			error = send(self.B, self.human, self.target, self.text, self.rev, self.turn)
 		if error:
 			self.paint(error)
 		else:
 			drafts.pop(self.key, None)
 			targets.pop(self.key, None)
-			self.close()
+			if self.isGroup() and not self.order:
+				self.text, self.cursor, self.anchor = u"", 0, 0
+				self.mode(True, "thread")
+			else:
+				self.close()
 
 	def pilotCurrent(self):
 		B = self.B
@@ -945,8 +1156,8 @@ class Window:
 				action = {"a":"SelectAll","x":"Cut","c":"Copy","v":"Paste"}.get(key.lower())
 				if action and not shift:
 					self.clipboard(action)
-			elif not self.pilot and key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
-				self.pick()
+			elif not self.pilot and not self.isGroup() and key == u"@" and (not self.cursor or self.text[self.cursor-1].isspace()):
+				self.beginPick(False)
 			else:
 				self.edit(key, shift)
 			return 1
@@ -957,8 +1168,20 @@ class Window:
 			self.close()
 		elif self.scope == "pick":
 			if action in self.choices:
-				self.address(self.choices[action])
-			elif action == "CivaiAll" and self.seat is None:
+				self.choose(self.choices[action])
+			elif action == "CivaiGroup" and not self.multi:
+				self.beginPick(True)
+			elif action == "CivaiUseGroup" and self.multi:
+				self.useGroup()
+			elif action == "CivaiKnown" and self.multi:
+				self.chosen.update(self.results)
+				self.pick(self.query, self.offset)
+			elif action == "CivaiClearGroup" and self.multi:
+				self.chosen.clear()
+				self.pick(self.query, self.offset)
+			elif action == "CivaiAtAll" and not self.multi and self.canBroadcast():
+				self.address("all")
+			elif action == "CivaiAll" and not self.multi and self.seat is None:
 				self.address(None)
 			elif action == "CivaiBack":
 				self.mode(False)
@@ -979,8 +1202,20 @@ class Window:
 			# Ignore chat, native popup and history events, even if one was
 			# queued just before the previous correspondence screen closed.
 			self.pilotButton(action)
-		elif action == "CivaiPick" and not self.history:
-			self.pick()
+		elif action == "CivaiOpenAlliances" and not self.history and self.canOpenCouncil():
+			self.close()
+			try:
+				B.Group.openCouncil(B, self.human)
+			except ValueError, err:
+				B.Live.notice(plain(err))
+		elif action in ("CivaiPick", "CivaiGroup") and not self.history:
+			self.beginPick(action == "CivaiGroup")
+		elif action == "CivaiAtAll" and not self.history and self.canBroadcast():
+			self.address("all")
+		elif action == "CivaiThread" and self.isGroup() and self.history and self.scope in ("mail", "chat", "notices"):
+			self.mode(True, "thread")
+		elif action == "CivaiInbox" and self.history and self.scope == "thread":
+			self.mode(True)
 		elif action == "CivaiResearch" and self.history and self.scope in ("mail","chat","notices"):
 			self.mode(True, "warning")
 		elif action in ("CivaiCombined", "CivaiNotices", "CivaiMail") and self.history and self.scope in ("mail","chat","notices"):
@@ -999,7 +1234,10 @@ class Window:
 			self.mode(True, self.scope == "research" and "failures" or "research")
 		elif action == "CivaiHistory" or action == "CivaiType":
 			self.offset = 0
-			self.mode(action == "CivaiHistory")
+			if action == "CivaiHistory" and not self.history and self.isGroup():
+				self.mode(True, "thread")
+			else:
+				self.mode(action == "CivaiHistory")
 		elif action in ("CivaiNewer", "CivaiOlder") and self.history and self.scope != "warning":
 			self.page(self.offset + (action == "CivaiNewer" and -PAGE or PAGE))
 		elif action == "CivaiNewLine" and not self.history:
@@ -1008,11 +1246,18 @@ class Window:
 			self.submit()
 		elif action == "CivaiNative" and not self.history:
 			self.close()
-			native(B, self.human, self.seat, True)
+			native(B, self.human, self.seat, True, self.room)
 		return 1
 
 	def update(self, delta):
-		if self is not _window or self.screen is None or self.history or self.scope == "pick":
+		if self is not _window or self.screen is None or self.scope == "pick":
+			return
+		if self.history:
+			# Keep older pages stable while reading. New lines arrive on the
+			# same game thread, so there is no per-frame disk polling.
+			if (self.scope == "thread" and not self.offset and self.rev == self.B.g_worldRevision
+				and self.threadSerial != getattr(self.B.Group, "serial", 0)):
+				self.mode(True, "thread")
 			return
 		if self.pilot and not self.pilotCurrent():
 			self.close()
@@ -1060,7 +1305,7 @@ class Window:
 					del handlers[SCREEN]
 
 
-def native(B, human, seat, insert):
+def native(B, human, seat, insert, room=None):
 	# Keep access to native edit controls for keyboard layouts the key events cannot express.
 	import Popup
 	popup = Popup.PyPopup(B.CHAT_EVENT_ID, B.EventContextTypes.EVENTCONTEXT_ALL)
@@ -1072,23 +1317,32 @@ def native(B, human, seat, insert):
 		popup.setEditBoxMaxCharCount(B.Live.CHAT_LIMIT, 66, i)
 	popup.addButton(insert and u"Insert in draft" or u"Send")
 	popup.addButton(u"Cancel")
-	popup.setUserData((human, seat, B.g_worldRevision, B.gc.getGame().getGameTurn(), insert))
+	data = (human, seat, B.g_worldRevision, B.gc.getGame().getGameTurn(), insert)
+	if room is not None:
+		data += (room,)
+	popup.setUserData(data)
 	popup.launch(False)
 
 
 def nativeApply(human, data, result):
 	B = bridge()
-	if not data or len(data) != 5 or not playable(B, human):
+	if not data or len(data) not in (5,6) or not playable(B, human):
 		return 0
-	owner, seat, rev, turn, insert = data
+	owner, seat, rev, turn, insert = data[:5]
+	room = None
+	if len(data) == 6:
+		if not insert:
+			return 0
+		room = data[5]
 	if owner != human or rev != B.g_worldRevision or turn != B.gc.getGame().getGameTurn():
 		return 0
 	if result.getButtonClicked() == 0:
 		value = plain(u"\n".join([result.getEditBoxString(i) or u"" for i in range(NATIVE_ROWS)]).rstrip(u"\n"))
 		if insert:
-			key = (rev, human, seat)
+			key = draftKey(rev, human, seat, room)
 			text, n = drafts.get(key, (u"", 0))
-			if len(text) + len(value) <= B.Live.CHAT_LIMIT:
+			limit = room and room[1] and ORDER_LIMIT or B.Live.CHAT_LIMIT
+			if len(text) + len(value) <= limit:
 				drafts[key] = (text[:n] + value + text[n:], n+len(value))
 			else:
 				B.Live.notice(u"Not inserted. This would exceed the message limit.")
@@ -1097,11 +1351,11 @@ def nativeApply(human, data, result):
 			if error:
 				B.Live.notice(error)
 	if insert:
-		compose(human, seat)
+		display(human, seat, False, False, room)
 	return 0
 
 
-def display(human, seat, history, pilot=False):
+def display(human, seat, history, pilot=False, room=None, chooseGroup=False):
 	global _window
 	B = bridge()
 	if not playable(B, human) or active():
@@ -1111,14 +1365,18 @@ def display(human, seat, history, pilot=False):
 	if seat is not None and not B.Live.valid(B, human, seat):
 		return
 	try:
-		_window = Window(B, human, seat, history, pilot)
+		_window = Window(B, human, seat, history, pilot, room)
 		_window.show()
+		if chooseGroup:
+			_window.beginPick(True)
 	except Exception, err:
 		B.log("Chat screen unavailable: %s" % err)
 		if active():
 			_window.close()
 		if pilot:
 			B.Live.notice(u"Could not open private orders. Try Orders again on the map.")
+		elif room is not None or chooseGroup or targets.get((B.g_worldRevision,human,seat),seat) != seat:
+			B.Live.notice(u"Could not reopen your addressed draft. Try Chat again on the map.")
 		elif not history:
 			native(B, human, seat, False)
 		else:
@@ -1127,6 +1385,26 @@ def display(human, seat, history, pilot=False):
 
 def compose(human, seat=None):
 	display(human, seat, False)
+
+
+def composeGroup(human, alliance_id, order=False, targets=None):
+	"""Open exactly the requested room. No native public fallback on errors."""
+	B = bridge()
+	if not playable(B, human) or active():
+		return
+	if alliance_id is None and order:
+		raise ValueError("Orders require an alliance.")
+	if alliance_id is None and targets is None:
+		display(human, None, False, chooseGroup=True)
+		return
+	if alliance_id is not None:
+		targets = B.Group.recipients(B, human, alliance_id)
+	audience = tuple(sorted(set(targets)))
+	if not audience:
+		raise ValueError("No other members are available.")
+	if alliance_id is None and [i for i in audience if not B.Live.valid(B, human, i)]:
+		raise ValueError("One or more leaders are unavailable.")
+	display(human, None, False, False, (alliance_id, bool(order), audience))
 
 
 def showOrders(human):

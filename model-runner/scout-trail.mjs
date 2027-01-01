@@ -1,3 +1,5 @@
+import { allianceDecisionDue, visibleAlliances } from './turn-priority.mjs';
+
 // These orders belong only to the running match. A new game, reload, skipped
 // turn, stale briefing, or a changed tactical situation discards them.
 const bearing = /^([NS][EW]?|[EW])$/;
@@ -14,7 +16,7 @@ export function trailCandidate(args, trail, result) {
 
 function quietPosition(state, trails) {
   const { briefing: b, my_units: units, my_empire: empire, players, foreign_seen: seen } = state;
-  if (!units?.length || !players?.length || seen?.length !== 0 ||
+  if (!units?.length || !players?.length || seen?.length !== 0 || allianceDecisionDue(state) ||
       players.some((p) => p.at_war_with_me) || b?.unavailable?.length !== 0 ||
       b.events?.length !== 0 || b.chat?.length !== 0 || b.proposals?.open?.length !== 0 ||
       b.cities?.length !== 0 || b.research != null || !empire?.research ||
@@ -43,6 +45,7 @@ function quietPosition(state, trails) {
     state.me, roster, empire.research,
     empire.cities.map((c) => [c.name,c.x,c.y,c.pop,c.building,c.happy,c.unhappy,c.health,c.unhealth]),
     players.filter((p) => p.met).map((p) => [p.id,p.team,p.leader,p.era,p.state_religion]),
+    visibleAlliances(state).map(p=>[p.id,p.kind,p.members,p.leader,p.votes]),
   ]);
 }
 

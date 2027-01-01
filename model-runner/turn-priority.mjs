@@ -10,6 +10,49 @@ export const priorityInstructions = [
 const list = value => Array.isArray(value) ? value : [];
 const hasOptions = value => list(value).length > 0;
 
+// Only the current seat's roster can authenticate an order. Replayed chat,
+// historical notices and partially visible invitations cannot do this.
+export function visibleAlliances({alliances,me,turn}) {
+  if (!Number.isSafeInteger(me) || me < 0) return [];
+  const visible = [];
+  for (const pact of list(alliances)) {
+    if (!Number.isSafeInteger(pact?.id) || pact.id <= 0) continue;
+    const members = list(pact.members), invited = list(pact.invited);
+    const {id,kind,leader} = pact;
+    if (!members.includes(me)) {
+      if (invited.includes(me)) visible.push({id,kind,members,invited:[me],leader});
+      continue;
+    }
+    const orders = list(pact.orders).filter(order =>
+      members.includes(leader) && order?.issuer === leader && Number.isSafeInteger(order.turn) &&
+      order.turn <= turn && turn <= Math.min(order.turn+2, order.expires ?? order.turn+2));
+    visible.push({...pact,orders});
+  }
+  return visible;
+}
+
+export function alliancePriorities(state) {
+  const pacts = visibleAlliances(state);
+  if (!pacts.length) return '';
+  const member = pacts.filter(p=>p.members.includes(state.me));
+  const hints = [];
+  if (member.some(p=>p.leader !== state.me && p.orders.length))
+    hints.push('Prioritize current alliances[].orders for your role. Act this turn within the charter, game rules and any higher PLAYER PILOT guidance. Report verifiable progress or the specific blocker via group_say to that alliance only. Never claim an unconfirmed result or repeat a completed order.');
+  if (member.length < pacts.length)
+    hints.push('Resolve each current invitation with alliance accept or decline. Check rival incentives, the cost of failed aid and verifiable contributions first.');
+  if (member.some(p=>p.members.length > 1 && p.leader === -1 && p.votes?.[state.me] == null))
+    hints.push('Vote for a credible member to lead. A strict majority elects or replaces the leader.');
+  if (member.some(p=>p.members.length > 1 && p.leader === state.me))
+    hints.push('As elected leader, issue concrete, coordinated alliance orders when useful. Assign roles by seat and avoid duplicate orders.');
+  return hints.join(' ');
+}
+
+export function allianceDecisionDue(state) {
+  return visibleAlliances(state).some(p =>
+    !p.members.includes(state.me) || p.orders.length ||
+    (p.members.length > 1 && p.leader === -1 && p.votes?.[state.me] == null));
+}
+
 const lastCity = item=>item?.kind==='city' && item.last_city===true;
 
 export function tributePriority(demand) {
@@ -34,6 +77,8 @@ export function turnPriorities(state) {
   if (politics?.tribute_ultimatum) hints.push(tributePriority(politics.tribute_ultimatum));
   else if (politics?.crisis || politics?.subject)
     hints.push('Review sovereignty and immediate threats before committing forces.');
+  const obligations = alliancePriorities(state ?? {});
+  if (obligations) hints.push(obligations);
   const options = list(politics?.releases).filter(r=>hasOptions(r.demand_items) && !r.demand_pending);
   if (options.length)
     hints.push('Consider demand_tribute only when the gain justifies risking a revolt and weakening your subject. For one item, copy kind and id from demand_items. Gold is a lump sum, resources a supply deal. Wait for their decision.');

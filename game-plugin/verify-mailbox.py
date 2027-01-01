@@ -887,7 +887,7 @@ def verifyInbox():
 	finally:
 		B.Live.read = nativeRead
 	assert live["inbox_revision"] == delta["revision"] + 1
-	for cmd in ("demand_tribute", "answer_tribute"):
+	for cmd in ("demand_tribute", "answer_tribute", "group_say", "alliance"):
 		assert cmd in B.COMMANDS
 		missing = transact("stale_" + cmd, {"cmd":cmd, "player":1, "turn":7, "args":{}})
 		assert not missing["ok"] and "world revision" in missing["error"]

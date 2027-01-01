@@ -6,7 +6,7 @@ EVENT = 5925
 BUTTONS = (("CivaiTalk", u"Chat", 56), ("CivaiHistoryMap", u"History", 72),
 	("CivaiTreaties", u"Vassals", 76), ("CivaiPilot", u"GPT Pilot", 94),
 	("CivaiTakeBack", u"Take Back", 94), ("CivaiPilotOrders", u"Orders", 72),
-	("CivaiOrbit", u"Orbit", 72))
+	("CivaiOrbit", u"Orbit", 72), ("CivaiAlliances", u"Alliances", 94))
 PAGE = 5
 CITY_PAGE = 4
 TRIBUTE = (
@@ -392,9 +392,13 @@ def apply(playerID, userData, popupReturn):
 			or turn != B.gc.getGame().getGameTurn() or not B.gc.getPlayer(human).isTurnActive()):
 			if action == "orbit":
 				raise ValueError("The orbital window expired. Reopen Orbit on your turn.")
+			if action == "alliance":
+				raise ValueError("This window expired. Reopen Alliances on your turn.")
 			raise ValueError("The treaty window expired. Open Vassals again on your turn.")
 		if action == "orbit":
 			B.OrbitUI.route(B, human, data)
+		elif action == "alliance":
+			B.AllianceUI.route(B, human, data)
 		elif action == "page":
 			treaties(B, human, data[0])
 		elif action == "tribute":
@@ -430,7 +434,10 @@ def apply(playerID, userData, popupReturn):
 	except ValueError, err:
 		notice(B, u"%s" % err)
 	except Exception, err:
-		if action == "orbit":
+		if action == "alliance":
+			B.log("alliance menu: %s" % err)
+			notice(B, u"Reopen Alliances to review the current roster.")
+		elif action == "orbit":
 			B.log("orbital menu: %s" % err)
 			notice(B, u"Reopen Orbit to check the current status of your assets.")
 		else:
@@ -456,6 +463,8 @@ def openButton(B, button):
 				return
 		if button == "CivaiOrbit":
 			B.OrbitUI.route(B, h, ("home",))
+		elif button == "CivaiAlliances":
+			B.Group.openCouncil(B, h)
 		elif button == "CivaiTreaties":
 			treaties(B, h)
 		elif button == "CivaiHistoryMap":
@@ -488,6 +497,8 @@ def shortcut(B, em, args):
 	button = {int(B.InputTypes.KB_H):"CivaiHistoryMap", int(B.InputTypes.KB_V):"CivaiTreaties"}.get(int(args[1]))
 	if hasattr(B, "OrbitUI") and int(args[1]) == int(B.InputTypes.KB_O):
 		button = "CivaiOrbit"
+	if hasattr(B, "AllianceUI") and int(args[1]) == int(B.InputTypes.KB_A):
+		button = "CivaiAlliances"
 	chat = sys.modules.get("CivaiChat")
 	if button and (not chat or not chat.active()) and not B.CyInterface().isFocused():
 		openButton(B, button)
@@ -525,11 +536,14 @@ def paint(B, main):
 		# Orbit and Orders share the same slot. The pilot owns orbital
 		# operations until the human explicitly takes control back.
 		if (not visible or (key == "CivaiPilot" and pilot)
+				or (key == "CivaiAlliances" and (pilot or not hasattr(B, "AllianceUI")))
 				or (key in ("CivaiTakeBack", "CivaiPilotOrders") and not pilot)
 				or (key == "CivaiOrbit" and (pilot or not hasattr(B, "OrbitUI")))):
 			screen.hide(key)
 			continue
 		if key in ("CivaiPilot", "CivaiTakeBack") and x + width + 2 + 72 > res//2 - 228:
+			x, y, stack = 176, 50, True
+		if key == "CivaiAlliances" and not stack and x + width > res//2 - 228:
 			x, y, stack = 176, 50, True
 		if waiting and key == "CivaiTreaties":
 			label = u"Vassals !"

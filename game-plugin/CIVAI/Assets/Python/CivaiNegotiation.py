@@ -91,6 +91,8 @@ def describe(B,items,owner):
 def read(args):
 	B = bridge()
 	row = require(B,args)
+	if row.get("group"):
+		return B.Group.liveView(B,row)
 	seat,human = row["seat"],row["human"]
 	p = B.gc.getPlayer(seat)
 	h = B.gc.getPlayer(human)
@@ -128,6 +130,8 @@ def validated(B,row,reply):
 def respond(args):
 	B = bridge()
 	row = require(B,args)
+	if row.get("group"):
+		return B.Group.liveReply(B,row,args)
 	seat,human = row["seat"],row["human"]
 	choice = args.get("decision")
 	if choice not in ("accept","decline","reply","counter") or not isinstance(args.get("text"), basestring):

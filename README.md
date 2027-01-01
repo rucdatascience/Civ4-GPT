@@ -60,7 +60,8 @@ In a draft, drag to select text and right-click for **Copy**, **Cut**, **Paste**
 
 | What you want to do | How to do it |
 | --- | --- |
-| Address everyone | Press **Ctrl + Shift + C** and type a message. All GPT leaders you’ve met can receive it. |
+| Address everyone | Click **@all** in public **Chat** or type `@all` followed by a space. This reaches living GPT leaders you’ve met. |
+| Bring several leaders together | Choose **Chat → Group**, select leaders, then **Use group → Send**. Inside a group, `@all` reaches only that group. Reopen a conversation in **Alliances → Recent group chats**. |
 | Contact the US privately | Click **@ Leader** or type `@` in Chat. Select America from the list of leaders you’ve met. Type part of a leader or civilization name to filter, then press Space or Enter when only one remains. Check the **Private** header before clicking **Send**. |
 | Ask a follow-up | Click **Negotiate further** after a reply and propose new terms. |
 | Sign an agreement | Present formal terms on the trade screen. Check both sides and click **Confirm deal**. The game rechecks legality. |
@@ -72,6 +73,24 @@ In a draft, drag to select text and right-click for **Copy**, **Cut**, **Paste**
 ```
 
 Messages trigger model requests, so replies can take a moment. Keeping a promise is up to the leader. Only terms supported by the game and currently available can become binding. Tankers and cables are storytelling devices. The actual oil delivery uses the game's resource trade system. English input is recommended because some versions of Civ IV have limited font support.
+
+### Put your allies in the same room
+
+On your turn, open **Alliances** on the map (`Ctrl + Shift + A`) or from **Chat → Alliances**. Select **Propose an alliance**, choose a charter, review the roster and click **Send invitations**. Participants must have met one another, be on different teams and be at peace with one another. Each invited leader can accept or decline. You can join multiple alliances. Stock AI opponents cannot participate.
+
+| Charter | What triggers a call to arms |
+| --- | --- |
+| **Mutual defense** | An outsider declares war on a member |
+| **Joint offense** | A member declares war on an outsider |
+| **Defense and offense** | Either event |
+
+These commitments apply to new wars. Eligible GPT allies automatically try to join, subject to game rules, contact, peace treaties, vassal status and conflicting alliances. Human players choose whether to join. Leaving does not end an existing war.
+
+1. **Elect or replace leader** gives each member one vote. Change your vote at any time. A candidate needs more than half of all members. The founder has no extra votes.
+2. Discuss plans in **Alliance chat**. The elected leader can choose **Issue a group order** and write `@all Rome, hold the western port. Inca, escort the convoy. Report any delay.` GPT members prioritize authenticated orders on their decision turns and are asked to report progress or obstacles. Chat alone grants no authority. Humans keep control.
+3. **Active orders** shows the three most recent valid directives. Each can contain up to 800 characters and lasts through the second turn after issue. A new leader invalidates previous orders. Choose **Leave alliance → Confirm departure** to exit. The remaining members stay together and can elect a replacement.
+
+After sending a group message, watch replies appear on the first page and click **Write** to continue. Older pages stay still while you read. Replies return to the original audience. Negotiate binding trades privately. Group messages can trigger a separate model request per recipient. Leaders already negotiating receive the message without interrupting their other talks. Membership, votes and current directives travel with the save. Chat history stays in the local match folder. Research records include inter-leader group chats, so check them before sharing.
 
 ### What did they actually promise?
 

@@ -65,7 +65,7 @@ class Context:
 class Flags:
 	KB_A, KB_RETURN, KB_BACKSPACE, KB_DOWN, KB_UP, KB_TAB, KB_NUMPADENTER = range(7)
 	KB_LSHIFT, KB_RSHIFT, KB_2, KB_SPACE, KB_R, KB_O, KB_U, KB_ESCAPE = range(10, 18)
-	KB_C, KB_V, KB_X, KB_LEFT, KB_RIGHT, KB_DELETE = range(18, 24)
+	KB_C, KB_V, KB_X, KB_LEFT, KB_RIGHT, KB_DELETE, KB_L = range(18, 25)
 	NOTIFY_CHARACTER, NOTIFY_CLICKED = 8, 9
 	BUTTON_STYLE_STANDARD = WIDGET_GENERAL = POPUPSTATE_IMMEDIATE = 1
 	PANEL_STYLE_MAIN = PANEL_STYLE_IN = GAME_FONT = 2
@@ -356,6 +356,190 @@ def verifyPicker(B):
 		assert B.Live.pending.keys() == [seat] and B.Live.pending[seat]["message"] == u"a"
 		B.Live.reset()
 	chat.reset()
+
+
+def verifyGroups(B):
+	chat = B.Chat
+	chat.reset()
+	B.Live.reset()
+	saved, agents = getattr(B,"Group",None), B.agentPlayers
+	sent, calls = [], []
+	class Group:
+		participants = [2,1]
+		leader = True
+		LOG = "group-fixture.jsonl"
+		def recipients(self, b, h, alliance):
+			assert b is B and h == 0 and alliance == 4
+			return self.participants
+		def send(self, b, h, to, text, rev, turn, alliance, order):
+			assert b is B and h == 0 and rev == B.g_worldRevision and turn == 301
+			if order and not self.leader:
+				raise ValueError("Leadership changed.")
+			sent.append((to,text,alliance,order))
+			return u""
+		def openCouncil(self, b, h):
+			assert b is B and h == 0 and not chat.active()
+			calls.append("council")
+		def history(self, b, h, seat, research=False, alliance=None, readers=None):
+			calls.append((seat,research,alliance,readers))
+			return [(301,u"12:00",1,1,u"Group",research and u"Other room" or u"My room")]
+	def click(button):
+		chat._window.handleInput(Input("Civai" + button))
+	def choose(seat):
+		win = chat._window
+		win.handleInput(Input([k for k, i in win.choices.items() if seat == i][0]))
+	try:
+		B.Group = Group()
+		begin = len(B.events)
+		chat.composeGroup(0,None)
+		assert chat._window.multi and chat._window.scope == "pick"
+		click("Back")
+		ui = chat._window
+		assert "CivaiGroup" in ui.screen.labels and "CivaiAtAll" in ui.screen.labels
+		ui.edit(u"@all Keep our peace.")
+		click("Group")
+		click("UseGroup")
+		assert ui.scope == "pick" and not ui.chosen and sorted(ui.results) == [1,2]
+		choose(1)
+		assert ui.chosen == set([1])
+		choose(1)
+		assert not ui.chosen
+		click("Known")
+		assert ui.chosen == set([1,2])
+		click("ClearGroup")
+		choose(2)
+		choose(1)
+		click("UseGroup")
+		assert ui.target == (1,2) and "Rome" in ui.screen.labels["CivaiHint"] and not sent
+		click("Group")
+		choose(1)
+		click("Back")
+		click("AtAll")
+		assert ui.target == (1,2)
+		click("Close")
+		B.chatBegin()
+		ui = chat._window
+		assert ui.target == (1,2) and ui.text == u"@all Keep our peace."
+		click("History")
+		assert ui.scope == "thread" and calls[-1] == (None,False,None,[1,2])
+		assert len(ui.letters) == 1 and ui.letters[0][5] == u"My room"
+		click("Inbox")
+		assert ui.scope == "mail"
+		click("Thread")
+		assert ui.scope == "thread"
+		click("Type")
+		B.agentPlayers = lambda:[2]
+		click("Send")
+		assert chat.active() and not sent
+		B.agentPlayers = agents
+		click("Send")
+		assert ui.scope == "thread" and sent.pop() == ([1,2], u"Keep our peace.", None, False)
+		n = len(calls)
+		B.Group.serial = 1
+		ui.update(0.2)
+		ui.update(0.2)
+		assert len(calls) == n + 1
+		click("Type")
+		assert not ui.text and ui.target == (1,2)
+		click("Close")
+		chat.reset()
+		assert not chat.send(B,0,None,u"\uff20ALL hello",B.g_worldRevision,301)
+		assert sent.pop() == (None,u"hello",None,False)
+		assert not chat.send(B,0,None,u"\uff20\uff21\uff2c\uff2c hello",B.g_worldRevision,301)
+		assert sent.pop() == (None,u"hello",None,False)
+		for text in [u"@all", u"@allied hello", u"@all @Rome secret"]:
+			assert chat.send(B,0,None,text,B.g_worldRevision,301)
+		assert chat.send(B,0,1,u"@all private",B.g_worldRevision,301)
+		assert not sent and not B.Live.pending
+		B.chatBegin()
+		ui = chat._window
+		ui.handleInput(Input(Flags.KB_2,shift=True))
+		for key in [Flags.KB_A,Flags.KB_L,Flags.KB_L,Flags.KB_SPACE]:
+			ui.handleInput(Input(key))
+		assert ui.target == "all" and ui.scope != "pick" and not sent
+		ui.edit(u"World message")
+		click("Send")
+		assert sent.pop() == (None,u"World message",None,False)
+		chat.composeGroup(0,None,False,[2,1])
+		ui = chat._window
+		assert ui.target == (1,2)
+		click("Pick")
+		click("AtAll")
+		assert ui.target == (1,2) and ui.scope != "pick"
+		click("Close")
+		chat.composeGroup(0,4,True)
+		ui = chat._window
+		assert ui.limit == 800 and ui.order and ui.target == (1,2)
+		assert "CivaiPick" not in ui.screen.labels and "CivaiAtAll" not in ui.screen.labels
+		ui.handleInput(Input(Flags.KB_2,shift=True))
+		ui.edit(u"All Hold the port")
+		assert ui.text == u"@All Hold the port"
+		click("History")
+		assert calls[-1] == (None,False,4,None)
+		click("Type")
+		B.Group.participants = [1]
+		click("Send")
+		assert chat.active() and not sent
+		B.Group.participants = [1,2]
+		B.Group.leader = False
+		click("Send")
+		assert chat.active() and not sent and "Leadership changed" in ui.screen.labels["CivaiHint"]
+		click("OpenAlliances")
+		assert not chat.active() and calls[-1] == "council"
+		chat.composeGroup(0,4)
+		ui = chat._window
+		assert not ui.order and not ui.text
+		stamp = (0,None,B.g_worldRevision,301,True,ui.room)
+		click("Close")
+		class Insert:
+			def getButtonClicked(self):
+				return 0
+			def getEditBoxString(self, index):
+				return index == 0 and u"Can you help?" or u""
+		chat.nativeApply(0,stamp,Insert())
+		ui = chat._window
+		assert ui.alliance == 4 and ui.text == u"Can you help?" and not ui.order
+		click("Send")
+		assert sent.pop() == (None,u"Can you help?",4,False)
+		assert chat._window.scope == "thread"
+		click("Close")
+		B.Group.leader = True
+		chat.composeGroup(0,4,True)
+		assert chat._window.text == u"@All Hold the port"
+		click("Send")
+		assert sent.pop() == (None,u"Hold the port",4,True)
+		for i in (1,2):
+			log = open(os.path.join(B.seatDir(i),"chat.jsonl"),"ab")
+			try:
+				log.write(B.toJson({"turn":301,"group":True,"from":"claude","to":"all",
+					"shown_to":[0],"text":"Duplicate receipt"})+"\n")
+			finally:
+				log.close()
+		mine = [row[5] for row in chat.messages(B,0,1)]
+		assert calls[-1] == (1,False,None,None)
+		research = [row[5] for row in chat.researchMessages(B,0)]
+		assert mine.count(u"My room") == 1 and u"Other room" not in mine
+		assert research.count(u"Other room") == 1 and u"Duplicate receipt" not in (mine + research)
+		log = open(os.path.join(B.OUT_DIR,B.Group.LOG),"ab")
+		try:
+			for age,group,extra in [(1,[0,1,2],{}),(2,[0,1,2],{}),(3,[0,1,2],{"broadcast":True}),
+					(4,[1,2,3],{}),(5,[0,1,3],{}),(6,[0,1,2],{"alliance":4})]:
+				data = {"turn":290+age,"from":1,"group":group,"text":u"Membership"}
+				data.update(extra)
+				log.write(B.toJson(data)+"\n")
+		finally:
+			log.close()
+		assert chat.recentGroups(B,0) == [(292,(1,2))]
+		B.agentPlayers = lambda:[1]
+		assert not chat.recentGroups(B,0)
+		assert not B.Live.pending and not sent and len(B.events) == begin
+	finally:
+		if saved is None:
+			del B.Group
+		else:
+			B.Group = saved
+		B.agentPlayers = agents
+		chat.reset()
 
 
 def verifyHistory(B):
@@ -694,7 +878,8 @@ try:
 	verifyHistory(B)
 	verifyClipboard(B)
 	verifyPilot(B)
-	print "Python 2.4 verified editor, mouse selection, clipboard, private recipients, drafts, history, pilot orders and delivery."
+	verifyGroups(B)
+	print "Python 2.4 verified editor, clipboard, private recipients, @all, multi-select, alliance orders, drafts, history, pilot and delivery."
 finally:
 	for key, value in saved.items():
 		if value is None:

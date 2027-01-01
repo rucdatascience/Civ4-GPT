@@ -1,10 +1,13 @@
 @@ 0 2 1 @@
 # CIVAI: player-scoped game state and action mailbox.
-@@ 10 0 16 @@
+@@ 10 0 19 @@
 from binascii import hexlify
 from itertools import islice
 import CivaiNegotiation as Live
 import CivaiCouncil as Council
+import CivaiGroup as Group
+import CivaiAlliance as Alliance
+import CivaiAllianceUI as AllianceUI
 import CivaiOrbit as Orbit
 import CivaiOrbitUI as OrbitUI
 import CivaiDelegation as Pilot
@@ -102,10 +105,11 @@ def controlledPlayers():
 	production = loadCityClaims()
 @@ 268 0 1 @@
 			"production_delegated": cityKey(city) in production and production[cityKey(city)] is None,
-@@ 361 0 5 @@
+@@ 361 0 6 @@
 	try:
 		Notices.rewind(sys.modules["ClaudeBridge"], now)
 		Chat.rewind(sys.modules["ClaudeBridge"], now)
+		Group.rewind(sys.modules["ClaudeBridge"], now)
 	except Exception, err:
 		log("research correspondence rewind: %s" % err)
 @@ 377 1 1 @@
@@ -168,7 +172,7 @@ def humanEliminated():
 	})
 @@ 874 15 1 @@
 	target = findPlayer(args.get("name"), gc.getMAX_PLAYERS())
-@@ 957 0 44 @@
+@@ 957 0 46 @@
 # Only include events that the game has already delivered to this seat.
 # Time in BtS advances in coarse steps. Two messages during one decision can
 # have identical timestamps and must each advance the cursor.
@@ -176,7 +180,7 @@ g_diplomaticInbox = {}
 g_dispatchSeat = [None]
 
 def rememberDiplomacy(kind, event):
-	if kind not in ("orbit_deorbit", "orbit_strike", "message_from_leader", "message_from_player", "proposal",
+	if kind not in ("alliance_update", "orbit_deorbit", "orbit_strike", "message_from_leader", "message_from_player", "proposal",
 			"war_declared", "peace_made", "submission", "independence", "revolt", "deal_done", "deal_declined",
 			"tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void"):
 		return
@@ -200,6 +204,8 @@ def cmdInbox(args):
 
 def cmdLiveRead(args):
 	view = Live.read(args)
+	if view.get("group"):
+		return view
 	try:
 		Orbit.negotiation(sys.modules["ClaudeBridge"],view)
 	except Exception, err:
@@ -270,10 +276,18 @@ def research(mode, *args):
 			Research.record(sys.modules["ClaudeBridge"], mode, *args)
 		except Exception:
 			pass
-@@ 1526 0 8 @@
+@@ 1526 0 16 @@
 	if not engineReady():
 		return
 	research("event", tag, args)
+	if tag in ("changeWar", "setPlayerAlive", "BeginGameTurn"):
+		try:
+			if tag == "changeWar" and len(args) >= 3:
+				Alliance.war(sys.modules["ClaudeBridge"], args[0], args[1], args[2])
+			else:
+				Alliance.dirty()
+		except Exception, err:
+			log("alliance event: %s" % err)
 	if tag == "setPlayerAlive" and len(args) >= 2 and not args[1]:
 		try:
 			Orbit.eliminated(sys.modules["ClaudeBridge"], int(args[0]))
@@ -829,7 +843,7 @@ def selectionReady():
 @@ 5363 2 0 @@
 @@ 5445 1 1 @@
 	if engineReady() and agentPlayers() and not g.claudeSimultaneousTurns():
-@@ 5449 9 47 @@
+@@ 5449 9 48 @@
 g_startedSeats = set()
 
 def resetSeatLifecycle(reason="load"):
@@ -843,6 +857,7 @@ def resetSeatLifecycle(reason="load"):
 	Chat.reset()
 	Notices.reset()
 	OrbitUI.reset()
+	Alliance.reset()
 	g_startedSeats.clear()
 	g_queueWaiting.clear()
 	g_modelAsk["pending"] = -1
@@ -879,6 +894,8 @@ def startSeatWhenAvailable():
 	g_startedSeats.add(i)
 @@ 5483 0 1 @@
 	Pilot.progress(sys.modules["ClaudeBridge"], iMe)
+@@ 5515 1 1 @@
+ATTENTION_KINDS = ("alliance_update", "message_from_player", "message_from_leader", "first_contact", "war_declared", "peace_made", "city_founded", "city_changed_hands",
 @@ 5518 1 2 @@
 	"unit_waiting", "city_queue_done", "deal_ended", "budget_suspended",
 	"tribute_demand", "tribute_complied", "tribute_revolt", "tribute_void")
@@ -1116,7 +1133,7 @@ def sovereigntyBrief(state=None):
 
 def cmdBrief(args):
 	state = cmdStatus({})
-@@ 5690 6 34 @@
+@@ 5690 6 41 @@
 		import CivaiCampaign
 		state.setdefault("campaign", {}).update(CivaiCampaign.brief(sys.modules["ClaudeBridge"], state))
 	except Exception, err:
@@ -1148,10 +1165,19 @@ def cmdBrief(args):
 		Orbit.brief(sys.modules["ClaudeBridge"],state)
 	except Exception, err:
 		log("orbit briefing: %s" % err)
+	try:
+		pacts = Alliance.view(sys.modules["ClaudeBridge"], state["me"])
+		if pacts:
+			state["alliances"] = pacts
+	except Exception, err:
+		briefing["unavailable"].append("alliances")
+		log("alliance briefing: %s" % err)
 	state["briefing"] = briefing
 	state["inbox_revision"] = g_diplomaticInbox.get(state["me"], (0, []))[0]
 	return Pilot.briefing(sys.modules["ClaudeBridge"], state)
-@@ 5698 0 8 @@
+@@ 5698 0 10 @@
+	"alliance": lambda args: Group.command(sys.modules["ClaudeBridge"], getClaudePlayer(), args),
+	"group_say": lambda args: Group.say(sys.modules["ClaudeBridge"], getClaudePlayer(), args),
 	"orbit": lambda args: Orbit.command(sys.modules["ClaudeBridge"],args),
 	"pilot_return": lambda args: Pilot.giveBack(sys.modules["ClaudeBridge"], args),
 	"chat_contacts": cmdChatContacts,
@@ -1227,7 +1253,7 @@ def validateArguments(cmd, args):
 			raise ValueError("unrecognized request field")
 		seat = req.get("player")
 		Pilot.check(sys.modules["ClaudeBridge"], seat, req)
-		if cmd in ("orbit", "live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal", "demand_tribute", "answer_tribute") and ("world_revision" not in req or "turn" not in req):
+		if cmd in ("alliance", "group_say", "orbit", "live_read", "live_reply", "live_error", "cancel", "revolt", "release_vassal", "demand_tribute", "answer_tribute") and ("world_revision" not in req or "turn" not in req):
 			raise ValueError("diplomacy requires world revision and turn")
 		args = req.get("args", {})
 		if not isinstance(args, dict):
@@ -1277,8 +1303,12 @@ def validateArguments(cmd, args):
 @@ 5816 2 2 @@
 		names = sorted(n for n in os.listdir(IN_DIR) if REQUEST_FILE.match(n))
 		if gameReady() and not humanEliminated():
-@@ 5823 0 12 @@
+@@ 5823 0 16 @@
 			if engineReady() and controlledPlayers():
+				try:
+					Alliance.tick(sys.modules["ClaudeBridge"])
+				except Exception, err:
+					log("alliance update: %s" % err)
 				try:
 					ensureSimultaneousTurns()
 					forEachSeat(startSeatWhenAvailable)

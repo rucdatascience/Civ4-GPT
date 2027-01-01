@@ -101,7 +101,7 @@ function validateAttribution(meta) {
 // These are local sidecars, separate from GPT mailboxes. Only look for the
 // exact notice paths belonging to human seats confirmed by the roster.
 function historyNames(players) {
-  const names=new Set(['failed-say']);
+  const names=new Set(['failed-say','group-chat']);
   for (const {player,actor} of players) {
     if (actor==='human' && Number.isSafeInteger(player) && player>=0) names.add('human-notices-'+player);
   }

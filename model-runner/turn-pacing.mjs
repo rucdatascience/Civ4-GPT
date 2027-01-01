@@ -24,6 +24,7 @@ export function inspection(command, args) {
     case 'victory': case 'votes': return true;
     case 'build': return args.check === true || !args.item;
     case 'orbit': return args.op === 'status';
+    case 'alliance': return args.op === 'list';
     case 'research': return args.tech == null;
     case 'budget': return args.set == null;
     case 'civics': return args.names == null;
