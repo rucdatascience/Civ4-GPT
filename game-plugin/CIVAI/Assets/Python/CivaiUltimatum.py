@@ -91,6 +91,25 @@ def _identity(item):
 	return tuple([item.get(k) for k in ("kind", "id", "x", "y", "acquired", "last_city")])
 
 
+def cityBundle(items):
+	"""One ultimatum, one decision. Preserve the single-city save format."""
+	if not items:
+		raise ValueError("Select at least one city.")
+	cities, seen = [], set()
+	for city in items:
+		if (not isinstance(city, dict) or city.get("kind") != "city" or "cities" in city
+				or not number(city.get("id")) or city["id"] in seen):
+			raise ValueError("Choose distinct cities from the same vassal.")
+		if len(items) > 1 and city.get("last_city") is not False:
+			raise ValueError("The last city requires a separate decision.")
+		seen.add(city["id"])
+		cities.append(dict(city))
+	if len(cities) == 1:
+		return cities[0]
+	return {"kind":"city", "last_city":False, "cities":cities,
+		"name":u", ".join([c["name"] for c in cities])}
+
+
 def _city(B, master, subject, c):
 	gc, game = B.gc, B.gc.getGame()
 	m, p = gc.getPlayer(master), gc.getPlayer(subject)
@@ -133,6 +152,31 @@ def _item(B, master, subject, kind, i):
 	if kind == "tech":
 		return {"kind":kind, "id":i, "name":gc.getTechInfo(i).getDescription()}
 	return {"kind":kind, "id":i, "amount":i, "name":u"%d gold" % i}
+
+
+def _validate(B, master, subject, item):
+	# Resolve every stored identity before transferring even the first city.
+	# Never silently drop a stale entry or use names to identify cities.
+	if "cities" not in item:
+		live = _item(B, master, subject, item.get("kind"), item.get("id"))
+		if not live or _identity(item) != _identity(live):
+			raise ValueError("The requested tribute is no longer available.")
+		return live
+	selected = item["cities"]
+	if (item.get("kind") != "city" or "id" in item or item.get("last_city") is not False
+			or not isinstance(selected, list) or len(selected) < 2
+			or len(selected) >= B.gc.getPlayer(subject).getNumCities()):
+		raise ValueError("The city list is no longer valid. Reopen Vassals.")
+	live = []
+	for saved in selected:
+		if (not isinstance(saved, dict) or saved.get("kind") != "city" or "cities" in saved
+				or saved.get("last_city") is not False):
+			raise ValueError("Only ordinary cities may be requested together.")
+		current = _item(B, master, subject, "city", saved.get("id"))
+		if not current or _identity(saved) != _identity(current):
+			raise ValueError("A selected city changed. The entire demand has expired.")
+		live.append(current)
+	return cityBundle(live)
 
 
 def _list(B, master, subject, kind):
@@ -218,9 +262,7 @@ def pending(B, subject):
 		d, info = _treaty(B, m, subject, row.get("deal"))
 		if row.get("since") != d.getInitialGameTurn() or row["turn"] > B.gc.getGame().getGameTurn():
 			raise ValueError("The treaty has changed.")
-		live = _item(B, m, subject, item.get("kind"), item.get("id"))
-		if not live or _identity(item) != _identity(live):
-			raise ValueError("The requested tribute is no longer available.")
+		live = _validate(B, m, subject, item)
 	except ValueError, err:
 		_resolve(B, subject, row, "tribute_void", None, u"%s" % err)
 		return None
@@ -257,9 +299,7 @@ def demand(B, master, info, item):
 		raise ValueError(reason)
 	subject = info["other"]
 	d, terms = _treaty(B, master, subject, info["deal"])
-	live = _item(B, master, subject, item.get("kind"), item.get("id"))
-	if not live or _identity(item) != _identity(live):
-		raise ValueError("This tribute is no longer available.")
+	live = _validate(B, master, subject, item)
 	row = {"token":hexlify(os.urandom(6)), "turn":info["turn"], "master":master, "subject":subject,
 		"deal":info["deal"], "since":d.getInitialGameTurn(), "item":live}
 	_store(B, subject, row)
@@ -267,21 +307,33 @@ def demand(B, master, info, item):
 	return row
 
 
+def _received(B, master, city):
+	current = B.CyMap().plot(city["x"], city["y"]).getPlotCity()
+	return current and not current.isNone() and current.getOwner() == master
+
+
 def _transfer(B, row):
 	gc, master, subject = B.gc, row["master"], row["subject"]
 	dst, src = gc.getPlayer(master), gc.getPlayer(subject)
 	item = row["item"]
-	kind, i = item["kind"], item["id"]
+	kind = item["kind"]
 	if kind == "city":
 		if item.get("last_city"):
-			return (gc.getGame().civaiCedeLastCity(subject, master, i, item["x"], item["y"], item["acquired"])
+			return (gc.getGame().civaiCedeLastCity(subject, master, item["id"], item["x"], item["y"], item["acquired"])
 				and not src.isAlive())
-		# Stock city trades reject almost every vassal. This is the special
-		# consensual cession path, using the native peaceful transfer routine.
-		# acquireCity destroys the original object. Re-read the plot afterwards.
-		dst.acquireCity(src.getCity(i), False, True)
-		current = B.CyMap().plot(item["x"], item["y"]).getPlotCity()
-		return current and not current.isNone() and current.getOwner() == master
+		# acquireCity destroys the old object. Never cache native pointers
+		# across another city's synchronous transfer callbacks.
+		verified = _validate(B, master, subject, item)
+		cities = verified.get("cities", [verified])
+		before, after = src.getNumCities(), dst.getNumCities()
+		for city in cities:
+			_validate(B, master, subject, city)
+			dst.acquireCity(src.getCity(city["id"]), False, True)
+			if not _received(B, master, city):
+				return False
+		return (src.getNumCities() == before - len(cities) and dst.getNumCities() == after + len(cities)
+			and not [c for c in cities if not _received(B, master, c)])
+	i = item["id"]
 	if kind == "resource":
 		exported, imported = src.getBonusExport(i), dst.getBonusImport(i)
 	elif kind == "gold":
@@ -322,7 +374,17 @@ def answer(B, subject, demand, choice, confirm=False):
 				raise ValueError("The engine did not confirm the requested tribute.")
 			result = {"war":False, "subject":subject, "master":master, "item":row["item"]}
 	except Exception:
-		_record(B, "tribute_void", row, subject, u"Action could not be confirmed. Check the current game state.")
+		detail = u"Action could not be confirmed. Check the current game state."
+		# A native callback may fail after ownership changed. Never replay
+		# an order or pretend that a reverse trade can undo these effects.
+		if choice == "comply" and "cities" in row["item"]:
+			try:
+				moved = [c for c in row["item"]["cities"] if _received(B, master, c)]
+				if moved:
+					detail += u" Now held by the master: " + u", ".join([c["name"] for c in moved])
+			except Exception:
+				pass
+		_record(B, "tribute_void", row, subject, detail)
 		raise
 	if last:
 		result["eliminated"] = True
@@ -356,6 +418,8 @@ def brief(B, me, result):
 			result["review"] = "Answer the ultimatum first. Comply and remain a vassal, or refuse and revolt at war."
 			if request["item"].get("last_city"):
 				result["review"] = "Final city. Compliance eliminates us. Assess real chances to survive by revolt versus the cost in lives."
+			elif "cities" in request["item"]:
+				result["review"] = "One ultimatum. Assess the combined loss of all listed cities. Comply with all or keep them and revolt at war."
 	for entry in result.get("releases", []):
 		if entry["kind"] != "surrender":
 			continue
@@ -374,8 +438,15 @@ def brief(B, me, result):
 def issueOrder(B, args):
 	master = B.getClaudePlayer()
 	_actor(B, master, True)
-	if (sorted(args.keys()) != ["deal", "id", "kind", "subject"] or args["kind"] not in KINDS
-			or not number(args["id"]) or not number(args["subject"]) or not number(args["deal"])):
+	multiple = sorted(args.keys()) == ["deal", "ids", "kind", "subject"]
+	if multiple:
+		ids = args["ids"]
+		if (args["kind"] != "city" or not isinstance(ids, list) or len(ids) < 2
+				or [i for i in ids if not number(i)] or len(set(ids)) != len(ids)):
+			raise ValueError("Select distinct listed city IDs.")
+	elif sorted(args.keys()) != ["deal", "id", "kind", "subject"] or not number(args["id"]):
+		raise ValueError("Specify a listed tribute item, subject and treaty.")
+	if args["kind"] not in KINDS or not number(args["subject"]) or not number(args["deal"]):
 		raise ValueError("Specify a listed tribute item, subject and treaty.")
 	turn, subject = B.gc.getGame().getGameTurn(), args["subject"]
 	info = {"kind":"surrender", "role":"master", "other":subject, "revision":B.g_worldRevision,
@@ -383,7 +454,13 @@ def issueOrder(B, args):
 	reason = block(B, master, info)
 	if reason:
 		raise ValueError(reason)
-	for item in _menu(B, master, subject, turn):
+	menu = _menu(B, master, subject, turn)
+	if multiple:
+		available = dict([(c["id"], c) for c in menu if c["kind"] == "city"])
+		if [i for i in ids if i not in available]:
+			raise ValueError("Choose only cities in the current tribute menu.")
+		return demand(B, master, info, cityBundle([available[i] for i in ids]))
+	for item in menu:
 		if args["kind"] == item["kind"] and args["id"] == item["id"]:
 			return demand(B, master, info, item)
 	raise ValueError("Choose an item in the current tribute menu.")

@@ -45,8 +45,11 @@ const actions = {
   deals: ['Read ongoing deals.'],
   cancel: ['Cancel a deal. For peaceful independence use the exact subject.deal number as text when can_leave is true.', { what: text }],
   release_vassal: ['As master, grant peaceful independence now, even under capitulation. Copy deal and subject from the same sovereignty.releases entry.', { deal: number, subject: number }],
-  demand_tribute: ['As master, issue an ultimatum using one sovereignty.releases entry and one of its demand_items. The subject chooses compliance or war.', { deal: number, subject: number, kind: { type:'string', enum:['city','resource','gold','tech'] }, id: number }],
-  answer_tribute: ['Answer your current sovereignty.tribute_ultimatum by token. Comply transfers the item, revolt means independence and war. Only set confirm_elimination=true to surrender your last city and end your civilization. Otherwise use null.', { token:text, choice:{ type:'string', enum:['comply','revolt'] }, confirm_elimination:optional(flag) }],
+  demand_tribute: ['Demand from one sovereignty.releases entry. Copy id for one demand_items row or ids for multiple distinct city rows. Set the unused field to null. The subject chooses full compliance or war.', {
+    deal: number, subject: number, kind: { type:'string', enum:['city','resource','gold','tech'] },
+    id: optional(number), ids: optional({type:'array',items:number}),
+  }],
+  answer_tribute: ['Answer sovereignty.tribute_ultimatum by token. Comply transfers all requested assets. Revolt means independence and war. Only set confirm_elimination=true to surrender your last city and end your civilization. Otherwise use null.', { token:text, choice:{ type:'string', enum:['comply','revolt'] }, confirm_elimination:optional(flag) }],
   revolt: ['As a subject, break your vassal treaty and declare WAR on your master. Use subject.deal and master slot subject.other only when armed_revolt is true. No peaceful-release requirement.', { deal: number, master: number }],
   war: ['Declare war against a known leader. Set check=true to preview only.', { ...leader, check: optional(flag) }],
   raze: ['Raze one of our recently captured cities, if allowed.', town],
@@ -96,6 +99,12 @@ export function parseGameCall(name, input) {
       throw new Error('Use only the fields for this orbital operation: '+['op', ...fields].join(', ')+'.');
   }
   if (name === 'build' && result.item === undefined) result.item = '';
+  if (name === 'demand_tribute') {
+    const {id,ids,kind} = result;
+    if (ids === undefined ? id === undefined :
+      id !== undefined || kind !== 'city' || ids.length < 2 || new Set(ids).size !== ids.length)
+      throw new Error('Use one id or a list of at least two distinct city ids from the same treaty.');
+  }
   if (name === 'answer_tribute' && !/^[A-Za-z0-9]+$/.test(result.token)) throw new Error('Use the exact current ultimatum token.');
   if (name === 'answer_tribute' && result.confirm_elimination === false) delete result.confirm_elimination;
   if (name === 'chat' && result.count !== undefined && (result.count < 1 || result.count > 40)) throw new Error('Use a chat count from 1 to 40.');

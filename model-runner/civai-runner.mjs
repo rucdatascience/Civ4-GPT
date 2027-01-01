@@ -514,10 +514,11 @@ export async function playTurn(seat, turn, exchange, provider, log = console.log
             }
             if (call.name === 'demand_tribute') {
               const treaty = state.campaign?.sovereignty?.releases?.find(r => r.deal === args.deal && r.subject === args.subject);
+              const matches = id => treaty?.demand_items?.some(item => item.kind === args.kind && item.id === id &&
+                (!args.ids || (!item.last_city && !item.capital)));
               if (worldRevision === undefined || released.has(args.deal) || demanded.has(args.subject) ||
-                  treaty?.kind !== 'surrender' || treaty.demand_pending ||
-                  !treaty.demand_items?.some(item=>item.kind === args.kind && item.id === args.id))
-                throw new Error('No matching demand item for this capitulation. Check deal, subject, kind and id together.');
+                  treaty?.kind !== 'surrender' || treaty.demand_pending || !(args.ids ?? [args.id]).every(matches))
+                throw new Error('Every demanded item must match the same current capitulation, subject and kind.');
             }
             if (call.name === 'answer_tribute') {
               const subject = state.campaign?.sovereignty?.subject;

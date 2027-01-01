@@ -24,6 +24,11 @@ const lastCity = {...items[0],capital:true,last_city:true};
 const lastDemand = {subject,tribute_ultimatum:{...demand,item:lastCity}};
 const capitulate = {...comply,args:{...comply.args,confirm_elimination:true}};
 const request = ({kind,id})=>({name:'demand_tribute',args:{deal:8200,subject:0,kind,id}});
+const cities = [items[0],{kind:'city',id:0,name:'Valley',pop:6,x:13,y:11}];
+const multiMaster = {releases:[{...treaty,demand_items:[...items,cities[1]]}]};
+const cityOrder = {name:'demand_tribute',args:{deal:8200,subject:0,kind:'city',ids:[12,0]}};
+const cityDemand = {...demand,item:{kind:'city',cities,name:'Harbor, Valley',last_city:false}};
+const multiSubject = {subject,tribute_ultimatum:cityDemand};
 
 async function run(sovereignty, plans, {late, refresh, maxRounds=plans.length, routes}={}) {
   const calls=[], efforts=[], prompts=[];
@@ -61,6 +66,50 @@ test('each listed item needs an explicit reviewed demand, with the nested item i
     assert.ok(prompts[1].includes(reviewQuestions));
     assert.deepEqual(orders,[['demand_tribute',{...order.args,_inbox_revision:0}]]);
   }
+});
+
+test('a city bundle goes through one review and one order, never a second demand',async()=>{
+  const order = {...cityOrder,args:{...cityOrder.args,id:null}};
+  assert.doesNotMatch(turnPriorities({campaign:{sovereignty:master}}),/multiple cities/);
+  const {orders,prompts,efforts} = await run(multiMaster,[[order],[order,request(items[0]),order]]);
+  assert.match(prompts[0],/multiple cities/);
+  assert.ok(prompts[1].includes(reviewQuestions));
+  assert.deepEqual(efforts,['low','ultra']);
+  assert.deepEqual(orders,[['demand_tribute',{...cityOrder.args,_inbox_revision:0}]]);
+  assert.deepEqual((await run(multiMaster,[[order]])).orders,[]);
+  const single=request(cities[1]);
+  assert.deepEqual(parseGameCall(single.name,JSON.stringify({...single.args,ids:null})),single.args);
+});
+
+test('city bundles reject ambiguous, duplicate, missing, unsafe or cross-treaty IDs',async()=>{
+  for (const patch of [{id:12},{ids:null},{ids:[]},{ids:[12]},{ids:[12,12]},
+    {ids:[12,'0']},{ids:[12,-1]},{ids:[12,2**31]},{kind:'resource'},{kind:'tech'},{kind:'gold'}])
+    assert.throws(()=>parseGameCall(cityOrder.name,JSON.stringify({...cityOrder.args,...patch})));
+  const split={releases:[...master.releases,{...treaty,subject:5,deal:9,demand_items:[cities[1]]}]};
+  for (const politics of [master,split,
+    ...[{last_city:true},{capital:true}].map(p=>({releases:[
+      {...treaty,demand_items:[cities[0],{...cities[1],...p}]}
+    ]}))])
+    assert.deepEqual((await run(politics,[[cityOrder]])).orders,[]);
+});
+
+test('the subject considers every city and settles the whole ultimatum with one token',async()=>{
+  for (const order of [comply,rebel]) {
+    const {orders,prompts,efforts}=await run(multiSubject,[[order],[order,order]]);
+    assert.match(prompts[0],/cedes all 2 cities together/);
+    assert.match(prompts[0],/Harbor.*Valley/);
+    assert.ok(prompts[1].includes(reviewQuestions));
+    assert.deepEqual(efforts,['ultra','ultra']);
+    assert.deepEqual(orders,[['answer_tribute',{...order.args,_inbox_revision:0}]]);
+  }
+  assert.deepEqual((await run(multiSubject,[[capitulate]])).orders,[]);
+  const late={...cityDemand,kind:'tribute_demand',token:'old'};
+  const refreshed=await run({subject},[[],[rebel],[rebel]],{late,refresh:multiSubject});
+  assert.match(refreshed.prompts[1],/cedes all 2 cities together/);
+  assert.deepEqual(refreshed.orders,[['answer_tribute',{...rebel.args,_inbox_revision:1}]]);
+  const event={...cityDemand,kind:'tribute_complied'};
+  assert.deepEqual(summarizeEvents(JSON.stringify(event),80).recent,
+    [[79,'tribute_complied subject 2 master 0 2 cities Harbor,Valley']]);
 });
 
 test('a demand cannot mix treaty menus, target an ordinary vassal, or stack on a pending one',async()=>{

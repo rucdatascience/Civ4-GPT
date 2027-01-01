@@ -2,6 +2,7 @@
 import os
 import sys
 import types
+from CivaiUltimatum import cityBundle
 
 class Stub:
 	def __init__(self, **kwargs):
@@ -81,12 +82,14 @@ B = Stub(gc=Stub(getGame=lambda:game,getPlayer=lambda i:player,getMAX_CIV_PLAYER
 	InputTypes=typesStub, InterfaceVisibility=typesStub, WidgetTypes=typesStub, ButtonStyles=typesStub)
 em = Stub(Events={},EventKeyDown=6,bShift=True,bCtrl=True,bAlt=False)
 util = Stub(SilentEvents=[])
-items = {"city":[dict(kind="city", id=i, name=u"Port %d" % i, pop=5, x=9, y=i) for i in range(7)],
+items = {"city":[dict(kind="city", id=i, name=u"Port %d" % i, pop=5, x=9, y=i, last_city=False) for i in range(7)],
 	"resource":[dict(kind="resource", id=11, name=u"Iron", copies=2)],
 	"tech":[dict(kind="tech", id=12, name=u"Railroad")],
 	"gold":[dict(kind="gold", id=100, name=u"Gold", amount=100)]}
 def demand(b,h,t,item):
-	assert h==0 and t is info and item in items[item["kind"]]
+	assert h==0 and t is info
+	for part in item.get("cities", [item]):
+		assert part in items[item["kind"]]
 	actions.append(("demand",item))
 def answer(b,h,d,choice,*extra):
 	assert h==0 and d is scene.demand
@@ -98,7 +101,7 @@ def answer(b,h,d,choice,*extra):
 	scene.demand=None
 	return {"war":choice=="revolt"}
 ult = Stub(items=lambda b,h,t,k:items[k], pending=lambda b,h:scene.demand, block=lambda b,h,t:scene.blocked,
-	demand=demand, answer=answer)
+	demand=demand, answer=answer, cityBundle=cityBundle)
 
 
 def pilotTests():
@@ -165,14 +168,15 @@ def tributeTests():
 	items["tech"]=techs
 	dialogs[-1].click("Back")
 	dialogs[-1].click("City")
-	assert u"Port 0  (pop. 5, 9,0)" in dialogs[-1].labels
+	assert u"[ ] Port 0  (pop. 5, 9,0)" in dialogs[-1].labels
 	dialogs[-1].click("More...")
 	city=u"Port 6  (pop. 5, 9,6)"
-	dialogs[-1].click(city)
+	dialogs[-1].click("[ ] "+city)
+	dialogs[-1].click("Review selection (1)")
 	assert city in dialogs[-1].body and u"WAR" in dialogs[-1].body
 	dialogs[-1].click("Back")
-	assert city in dialogs[-1].labels
-	dialogs[-1].click(city)
+	assert "[x] "+city in dialogs[-1].labels
+	dialogs[-1].click("Review selection (1)")
 	dialogs[-1].click("Close")
 	assert not actions
 	cases = (("city","City",city,"Cede city","city changes hands"),
@@ -185,7 +189,10 @@ def tributeTests():
 		dialogs[-1].click(title)
 		if kind=="city":
 			dialogs[-1].click("More...")
-		dialogs[-1].click(item)
+			dialogs[-1].click("[ ] "+item)
+			dialogs[-1].click("Review selection (1)")
+		else:
+			dialogs[-1].click(item)
 		assert not actions and effect in dialogs[-1].body
 		confirm=dialogs[-1]
 		if kind=="city":
@@ -195,7 +202,8 @@ def tributeTests():
 			dialogs[-1].click(button)
 			dialogs[-1].click(title)
 			dialogs[-1].click("More...")
-			dialogs[-1].click(item)
+			dialogs[-1].click("[ ] "+item)
+			dialogs[-1].click("Review selection (1)")
 			confirm=dialogs[-1]
 		confirm.click("Send ultimatum")
 		confirm.click("Send ultimatum")
@@ -247,6 +255,95 @@ def tributeTests():
 	dialogs[-1].click("Rise up and declare war")
 	dialogs[-1].click("Confirm revolt and war")
 	assert actions==[("revolt",items["city"][0])]
+
+
+def multiCityTests():
+	actions[:]=[]
+	info["role"]="master"
+	def click(label):
+		dialogs[-1].click(label)
+	def openCities():
+		hud.click("CivaiTreaties")
+		click("Demand tribute from Augustus (Rome)")
+		click("City")
+	cities=items["city"]
+	first=u"Port 0  (pop. 5, 9,0)"
+	seventh=u"Port 6  (pop. 5, 9,6)"
+	openCities()
+	assert "0 of 7 selected" in dialogs[-1].body
+	click("[ ] "+first)
+	click("More...")
+	click("[ ] "+seventh)
+	click("Previous")
+	assert "[x] "+first in dialogs[-1].labels
+	click("[x] "+first)
+	assert "1 of 7 selected" in dialogs[-1].body
+	click("[ ] "+first)
+	click("Review selection (2)")
+	assert first in dialogs[-1].body and seventh in dialogs[-1].body and "WAR" in dialogs[-1].body
+	click("Back")
+	assert "[x] "+first in dialogs[-1].labels
+	click("More...")
+	assert "[x] "+seventh in dialogs[-1].labels
+	click("Clear selection")
+	assert "[ ] "+seventh in dialogs[-1].labels and "0 of 7 selected" in dialogs[-1].body
+	click("Select all (7)")
+	click("Review selection (7)")
+	assert first in dialogs[-1].body and seventh not in dialogs[-1].body
+	click("More cities...")
+	assert seventh in dialogs[-1].body and "ALL 7" in dialogs[-1].body
+	stale=dialogs[-1]
+	click("Close")
+	stale.click("Send ultimatum for 7 cities")
+	assert not actions
+	openCities()
+	assert "0 of 7 selected" in dialogs[-1].body
+	click("[ ] "+first)
+	cities[0]["acquired"]=30
+	click("More...")
+	assert "changed" in logs[-1] and not actions
+	del cities[0]["acquired"]
+	openCities()
+	click("[ ] "+first)
+	click("More...")
+	click("[ ] "+seventh)
+	click("Review selection (2)")
+	confirm=dialogs[-1]
+	confirm.click("Send ultimatum for 2 cities")
+	confirm.click("Send ultimatum for 2 cities")
+	assert actions==[("demand",cityBundle([cities[0],cities[6]]))]
+	actions[:]=[]
+	info["role"]="subject"
+	group=cityBundle([dict(city) for city in cities])
+	scene.demand=dict(token="batch",turn=39,subject=0,master=1,deal=info["deal"],item=group)
+	hud.updateScreen()
+	assert "ALL 7" in dialogs[-1].body and first in dialogs[-1].body
+	click("More cities...")
+	assert seventh in dialogs[-1].body
+	click("Cede all 7 cities")
+	click("More cities...")
+	group["cities"][6]["acquired"]=31
+	click("Confirm transfer of 7 cities")
+	assert not actions and "expired" in logs[-1]
+	hud.updateScreen()
+	click("Cede all 7 cities")
+	click("Back")
+	click("Rise up and declare war")
+	click("More cities...")
+	assert seventh in dialogs[-1].body and "WAR" in dialogs[-1].body
+	click("Confirm revolt and war")
+	assert actions==[("revolt",group)]
+	actions[:]=[]
+	scene.demand=dict(token="batch2",turn=39,subject=0,master=1,deal=info["deal"],item=group)
+	hud.updateScreen()
+	click("Cede all 7 cities")
+	click("More cities...")
+	click("Previous cities")
+	assert first in dialogs[-1].body and not actions
+	confirm=dialogs[-1]
+	confirm.click("Confirm transfer of 7 cities")
+	confirm.click("Confirm transfer of 7 cities")
+	assert actions==[("comply",group)]
 
 
 def lastCityTests():
@@ -355,11 +452,12 @@ try:
 	dialogs[-1].click("Confirm revolt and war")
 	assert actions[-1]==("test",40,61443,1,"revolt")
 	tributeTests()
+	multiCityTests()
 	lastCityTests()
 	scene.alive=False
 	hud.updateScreen()
 	assert not shown
-	print "Verified map controls, GPT Pilot handoff, HUD layout, treaties, stale menus, demands, final-city consent and revolt."
+	print "Verified map controls, GPT Pilot handoff, HUD layout, treaties, stale menus, multi-city demands, final-city consent and revolt."
 finally:
 	for k,v in originals.items():
 		if v is None:

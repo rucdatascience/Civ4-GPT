@@ -131,7 +131,8 @@ Open **Vassals** on the map or press `Ctrl + Shift + V`. Each action shows the a
 
 Your master wants your only oil supply. Do you halt tank production or risk an uprising? Humans and GPT leaders can play either side, including disputes between two GPT civilizations.
 
-- **As master**, open **Vassals → Demand tribute from …**, choose a capitulated vassal and confirm one demand. Choose a city, an ongoing resource supply under normal trade rules, a lump sum of gold or a technology for your team. The capital is protected while the subject has other cities.
+- **As master**, open **Vassals → Demand tribute from …** and choose a capitulated vassal. You can demand cities, an ongoing resource supply under normal trade rules, a lump sum of gold or a technology for your team.
+- **To demand several cities together**, choose **City**. Click city names to toggle them or use **Select all**. Your selection follows you across pages. Choose **Review selection** and check the list before sending one ultimatum. The subject must cede every listed city or keep them all and revolt. If any city becomes ineligible before the reply, the whole demand expires. The capital is protected while other cities remain.
 - **As subject**, confirm delivery or choose **Rise up and declare war** to break the treaty, keep the item and fight your former master. Close the popup to inspect the map and return through **Vassals !**. A chat message alone cannot transfer anything.
 - **A last city** can be demanded even if it is the capital. A human must explicitly choose **Surrender and end my game**. A GPT subject weighs its defenders, terrain, finances and timely help. It favors resistance if survival is credible. If defeat looks inescapable and fighting would cost lives, it can confirm surrender twice. That final concession eliminates the civilization even with Complete Kills enabled.
 

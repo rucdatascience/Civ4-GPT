@@ -95,11 +95,14 @@ class Player:
 			return None, i
 		return self.cities[i], i+1
 	def acquireCity(self, c, conquest, trade):
-		assert self.seat == MASTER and c is state.port and not conquest and trade
-		assert not c.isCapital() and state.bound and not state.actions
+		assert self.seat == MASTER and c.getOwner() == SUBJECT and not conquest and trade
+		assert not c.isCapital() and state.bound and state.actions == ["city"] * len(state.actions)
+		assert Ult.pending(B, SUBJECT) is None
 		players[SUBJECT].cities.remove(c)
-		state.port = City(MASTER, 16385, c.title, c.x)
-		self.cities.append(state.port)
+		new = City(MASTER, 16385 + len(state.actions), c.title, c.x)
+		if c is state.port:
+			state.port = new
+		self.cities.append(new)
 		state.actions.append("city")
 	def getBonusExport(self, i):
 		return self.exports
@@ -209,8 +212,11 @@ def start(human=MASTER):
 		getBonusInfo=lambda i:Stub(getDescription=lambda:u"Iron"),
 		getTechInfo=lambda i:Stub(getDescription=lambda:u"Navigation"))
 	def plot(x, y):
-		assert (x,y) == (state.port.x, state.port.getY())
-		return Stub(isCity=lambda:True, getPlotCity=lambda:state.port)
+		for p in players:
+			for c in p.cities:
+				if (x,y) == (c.x,c.getY()):
+					return Stub(isCity=lambda:True, getPlotCity=lambda:c)
+		raise AssertionError("Missing city on map")
 	def acting():
 		if state.active in state.agents:
 			return state.active
@@ -461,4 +467,90 @@ assert Ult.answerOrder(B, response(d, "revolt"))["war"]
 assert state.actions == ["release","war"] and players[SUBJECT].isAlive()
 assert state.port.getOwner() == SUBJECT
 
-print "Tribute verified: consent, reload, roles, cities, extinction, resources, gold, tech and revolt."
+def provinceSet(human=MASTER, count=3):
+	start(human)
+	for j in range(1,count):
+		players[SUBJECT].cities.append(City(SUBJECT, PORT+j, u"Town %d" % j, 7+j))
+
+
+# A multi-city demand persists as one pending choice, including across a reload.
+provinceSet(count=8)
+info, first = take("city")
+options = Ult.items(B, MASTER, info, "city")
+batch = Ult.cityBundle(options)
+assert Ult.cityBundle([first]) == first and len(batch["cities"]) == 8
+reject(Ult.cityBundle, [])
+reject(Ult.cityBundle, [first,first])
+reject(Ult.cityBundle, [first,dict(options[1],last_city=True)])
+reject(Ult.cityBundle, [first,dict(options[1],kind="resource")])
+reject(Ult.demand, B, MASTER, info, dict(batch, cities=[first, first]))
+reject(Ult.demand, B, MASTER, info, dict(batch, cities=[first, dict(options[1],id=CAPITAL)]))
+assert not state.actions and state.script == LEGACY
+request = Ult.demand(B, MASTER, info, batch)
+assert not state.actions and len(state.research) == 1
+reject(Ult.demand, B, MASTER, info, first)
+saved = state.script
+state.script = LEGACY
+assert not Ult.pending(B, SUBJECT)
+state.script = saved
+state.turn += 1
+B.g_worldRevision = "after-load"
+state.active = SUBJECT
+restored = Ult.pending(B, SUBJECT)
+assert restored["item"] == batch and restored["token"] == request["token"]
+brief = {"subject":{"other":MASTER}}
+Ult.brief(B, SUBJECT, brief)
+assert brief["tribute_ultimatum"] == restored and "all listed cities" in brief["review"]
+reply = response(request, "comply")
+reject(Ult.answerOrder, B, dict(reply, confirm_elimination=True))
+assert Ult.answerOrder(B, reply)["item"] == batch
+assert state.actions == ["city"]*8 and state.bound and not state.extinct
+assert players[SUBJECT].getNumCities() == 1 and players[MASTER].getNumCities() == 9
+assert state.research[-1][1] == "tribute_complied" and state.research[-1][2]["item"] == batch
+reject(Ult.answerOrder, B, reply)
+
+# One stale entry invalidates the whole list, even if it was the final entry.
+for change in ("capital", "lost", "acquired", "hidden", "coordinate", "deal"):
+	provinceSet()
+	info, first = take("city")
+	row = Ult.demand(B, MASTER, info, Ult.cityBundle(Ult.items(B, MASTER, info, "city")))
+	state.active = SUBJECT
+	last = players[SUBJECT].cities[-1]
+	if change == "capital": last.capital = True
+	if change == "lost": players[SUBJECT].cities.pop()
+	if change == "acquired": last.acquired += 1
+	if change == "hidden": last.revealed = False
+	if change == "coordinate": last.x += 1
+	if change == "deal": state.deal += 1
+	reject(Ult.answerOrder, B, response(row, "comply"))
+	assert not state.actions and state.research[-1][1] == "tribute_void" and not Ult.pending(B, SUBJECT)
+
+# GPT may only combine offered cities. The human can reject the complete list.
+provinceSet(SUBJECT, 2)
+args = {"deal":DEAL, "subject":SUBJECT, "kind":"city", "ids":[PORT, PORT+1]}
+for invalid in ([], [PORT], [PORT, PORT], [PORT, CAPITAL], [PORT, 9999], [PORT, True], [PORT, []], None):
+	reject(Ult.issueOrder, B, dict(args,ids=invalid))
+reject(Ult.issueOrder, B, dict(args,id=PORT))
+reject(Ult.issueOrder, B, dict(args,kind="gold"))
+row = Ult.issueOrder(B, args)
+assert [c["id"] for c in row["item"]["cities"]] == args["ids"]
+state.active = SUBJECT
+assert Ult.awaitingHuman(B) and Ult.answer(B, SUBJECT, row, "revolt")["war"]
+assert state.actions == ["release","war"] and players[SUBJECT].getNumCities() == 3
+
+# An exception in a native callback cannot authorize another handover.
+provinceSet(BYSTANDER, 2)
+row = Ult.issueOrder(B, args)
+state.active = SUBJECT
+native = players[MASTER].acquireCity
+def interrupt(c, conquest, trade):
+	if state.actions:
+		raise ValueError("test interrupt")
+	native(c, conquest, trade)
+players[MASTER].acquireCity = interrupt
+reject(Ult.answerOrder, B, response(row, "comply"))
+assert state.actions == ["city"] and not Ult.pending(B, SUBJECT)
+assert state.research[-1][1] == "tribute_void" and state.port.title in state.research[-1][2]["detail"]
+reject(Ult.answerOrder, B, response(row, "comply"))
+
+print "Tribute verified: multi-city consent, stale lists, reload, roles, extinction, resources, gold, tech and revolt."

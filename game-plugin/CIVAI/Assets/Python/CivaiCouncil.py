@@ -8,6 +8,7 @@ BUTTONS = (("CivaiTalk", u"Chat", 56), ("CivaiHistoryMap", u"History", 72),
 	("CivaiTakeBack", u"Take Back", 94), ("CivaiPilotOrders", u"Orders", 72),
 	("CivaiOrbit", u"Orbit", 72))
 PAGE = 5
+CITY_PAGE = 4
 TRIBUTE = (
 	("city", u"City", u"Cede city", u"If accepted, the city changes hands immediately."),
 	("resource", u"Resource", u"Supply resource", u"If accepted, the master receives one copy for the normal duration of a resource trade."),
@@ -62,13 +63,13 @@ def menu(B, human, title, body, options):
 	popup.launch(False)
 
 
-def pages(choices, page, action, args=()):
-	if page < 0 or page * PAGE >= len(choices):
+def pages(choices, page, action, args=(), size=PAGE):
+	if page < 0 or page * size >= len(choices):
 		page = 0
-	items = choices[page*PAGE:(page+1)*PAGE]
+	items = choices[page*size:(page+1)*size]
 	if page:
 		items.append((u"Previous", (action, args+(page-1,))))
-	if (page + 1) * PAGE < len(choices):
+	if (page + 1) * size < len(choices):
 		items.append((u"More...", (action, args+(page+1,))))
 	return items
 
@@ -116,7 +117,7 @@ def tributeMenu(B, human, info):
 	if blocked:
 		body += plain(blocked)
 	else:
-		body += u"Choose one demand. Your vassal can comply or rise up and declare war. Review the terms before sending."
+		body += u"Choose a category. You can demand several cities together. Your vassal can comply or rise up and declare war."
 		for kind, title, label, effect in TRIBUTE:
 			options.append((title, ("tributePage", (info, kind, 0))))
 	options.append((u"Back", ("page", (0,))))
@@ -148,9 +149,48 @@ def describe(item):
 	return title
 
 
-def tributeItems(B, human, info, kind, page):
+def cityKey(city):
+	return (city["id"], city["x"], city["y"], city.get("acquired"), lastCity(city))
+
+
+def cityPicker(B, human, info, items, page, selected):
+	# Keep the draft only in the popup callbacks. Dismissing the popup
+	# leaves no selection behind for another vassal or another save.
+	if page < 0 or page * CITY_PAGE >= len(items):
+		page = 0
+	choices = []
+	for item in items:
+		if item in selected:
+			label = u"[x] "
+			changed = tuple([city for city in selected if city != item])
+		else:
+			label = u"[ ] "
+			changed = selected + (item,)
+		choices.append((label + describe(item), ("tributePage", (info, "city", page, changed))))
+	options = pages(choices, page, "cityPage", (info, selected), CITY_PAGE)
+	if selected:
+		item = Ult.cityBundle(list(selected))
+		options.append((u"Review selection (%d)" % len(selected), ("reviewDemand", (info, item, page))))
+		options.append((u"Clear selection", ("tributePage", (info, "city", page))))
+	else:
+		options.append((u"Select all (%d)" % len(items), ("tributePage", (info, "city", page, tuple(items)))))
+	options.append((u"Back", ("tribute", info)))
+	body = u"%s   |   %d of %d selected   |   Page %d/%d\n\nClick a city to select or deselect it. Review before sending one demand for the entire selection." % (
+		name(B, info["other"]), len(selected), len(items), page+1, (len(items)+CITY_PAGE-1)//CITY_PAGE)
+	menu(B, human, u"Demand tribute / Cities", body, options)
+
+
+def tributeItems(B, human, info, kind, page, selected=()):
 	title, label, effect = terms(kind)
 	items = Ult.items(B, human, info, kind)
+	if kind == "city":
+		# Never silently drop a lost city or substitute one that reused its ID.
+		items = [dict(c) for c in items]
+		live = dict([(cityKey(c), c) for c in items])
+		if [c for c in selected if cityKey(c) not in live]:
+			raise ValueError("A selected city changed. Reopen Vassals and review the new list.")
+		if len(items) > 1:
+			return cityPicker(B, human, info, items, page, tuple([live[cityKey(c)] for c in selected]))
 	choices = [(describe(item), ("reviewDemand", (info, dict(item), page))) for item in items]
 	body = u"Demand from %s.\n\n%s" % (name(B, info["other"]), effect)
 	if [item for item in items if lastCity(item)]:
@@ -162,26 +202,53 @@ def tributeItems(B, human, info, kind, page):
 	menu(B, human, u"Demand tribute / " + title, body, options)
 
 
-def reviewDemand(B, human, info, item, page):
+def cityList(cities, part, action, args):
+	# Keep even a large demand readable on a 1024 x 768 screen.
+	start = part * PAGE
+	rows = [describe(c) for c in cities[start:start+PAGE]]
+	options = []
+	if start:
+		options.append((u"Previous cities", (action, args+(part-1,))))
+	if start + PAGE < len(cities):
+		options.append((u"More cities...", (action, args+(part+1,))))
+	text = u"%d cities (page %d/%d)\n%s" % (len(cities), part+1, (len(cities)+PAGE-1)//PAGE,
+		u"\n".join(rows))
+	return text, options
+
+
+def reviewDemand(B, human, info, item, page, part=0):
 	title, label, effect = terms(item["kind"])
 	button = u"Send ultimatum"
+	cities = item.get("cities")
+	if cities:
+		listing, options = cityList(cities, part, "reviewDemand", (info, item, page))
+		body = u"Demand from %s\n\n%s\n\nOne ultimatum covers ALL %d cities. Your vassal can cede all of them or keep them and declare WAR." % (
+			name(B, info["other"]), listing, len(cities))
+		options.append((u"Back", ("tributePage", (info, "city", page, tuple(cities)))))
+		options.append((u"Send ultimatum for %d cities" % len(cities), ("sendDemand", (info, item))))
+		return menu(B, human, u"Review ultimatum", body, options)
 	if lastCity(item):
 		effect = u"This is their LAST CITY. Compliance permanently eliminates their civilization."
 		button = u"Send LAST CITY ultimatum"
 	body = u"Demand %s from %s?\n\n%s\n\nYour vassal can comply or break the treaty and declare WAR. Nothing changes hands until they comply." % (
 		describe(item), name(B, info["other"]), effect)
+	selection = item["kind"] == "city" and (item,) or ()
 	menu(B, human, u"Review ultimatum", body, [
-		(u"Back", ("tributePage", (info, item["kind"], page))),
+		(u"Back", ("tributePage", (info, item["kind"], page, selection))),
 		(button, ("sendDemand", (info, item)))])
 
 
 def demandKey(B, human, demand):
 	# Snapshot the consequence displayed, even if a live item later changes
 	# in place. A routine cession must never become consent to elimination.
-	return (B.g_worldRevision, human, demand["token"], lastCity(demand["item"]))
+	item = demand["item"]
+	cities = ()
+	if item["kind"] == "city":
+		cities = tuple([cityKey(c) for c in item.get("cities", [item])])
+	return (B.g_worldRevision, human, demand["token"], lastCity(item), cities)
 
 
-def ultimatum(B, human, demand, choice=None):
+def ultimatum(B, human, demand, choice=None, part=0):
 	global _alerted
 	title, label, effect = terms(demand["item"]["kind"])
 	key = demandKey(B, human, demand)
@@ -189,12 +256,21 @@ def ultimatum(B, human, demand, choice=None):
 	if final:
 		effect = u"This is your LAST CITY. Giving it up permanently eliminates your civilization and ends your game."
 		label = u"Give up my LAST CITY"
-	body = u"Your master %s demands %s.\n\n%s" % (
-		name(B, demand["master"]), describe(demand["item"]), effect)
+	cities = demand["item"].get("cities")
+	navigation = []
+	if cities:
+		title = u"Cities"
+		label = u"Cede all %d cities" % len(cities)
+		listing, navigation = cityList(cities, part, "reviewReply", (key, choice))
+		body = u"Your master %s demands the following %s\n\nOne decision covers ALL %d cities. Refuse to keep them and declare WAR." % (
+			name(B, demand["master"]), listing, len(cities))
+	else:
+		body = u"Your master %s demands %s.\n\n%s" % (
+			name(B, demand["master"]), describe(demand["item"]), effect)
 	if choice is None:
 		if final:
 			body += u"\n\nRise up to keep the city and declare WAR on your master."
-		else:
+		elif not cities:
 			body += u"\n\nComply and remain a vassal, or refuse and declare WAR."
 		body += u" Close to decide later from Vassals."
 		options = [(label, ("reviewReply", (key, "comply"))),
@@ -203,6 +279,9 @@ def ultimatum(B, human, demand, choice=None):
 		if choice == "comply" and final:
 			body += u"\n\nSurrender your last city and end your game now?"
 			button = u"Surrender and end my game"
+		elif choice == "comply" and cities:
+			body += u"\n\nTransfer all %d cities now and remain a vassal?" % len(cities)
+			button = u"Confirm transfer of %d cities" % len(cities)
 		elif choice == "comply":
 			body += u"\n\nComply now and remain a vassal?"
 			button = u"Confirm tribute"
@@ -210,7 +289,7 @@ def ultimatum(B, human, demand, choice=None):
 			body += u"\n\nRefuse, break the treaty and declare WAR? Other members of your master's bloc may join the war."
 			button = u"Confirm revolt and war"
 		options = [(u"Back", ("reviewReply", (key, None))), (button, ("answerDemand", (key, choice)))]
-	menu(B, human, u"Ultimatum / " + title, body, options)
+	menu(B, human, u"Ultimatum / " + title, body, navigation + options)
 	_alerted = key
 
 
@@ -322,17 +401,20 @@ def apply(playerID, userData, popupReturn):
 			tributeMenu(B, human, data)
 		elif action == "tributePage":
 			tributeItems(B, human, *data)
+		elif action == "cityPage":
+			info, selected, page = data
+			tributeItems(B, human, info, "city", page, selected)
 		elif action == "reviewDemand":
 			reviewDemand(B, human, *data)
 		elif action == "sendDemand":
 			Ult.demand(B, human, *data)
 		elif action in ("reviewReply", "answerDemand"):
-			key, choice = data
+			key, choice = data[:2]
 			current = Ult.pending(B, human)
 			if not current or demandKey(B, human, current) != key:
 				raise ValueError("This ultimatum expired. Reopen Vassals.")
 			if action == "reviewReply":
-				ultimatum(B, human, current, choice)
+				ultimatum(B, human, current, *data[1:])
 			elif choice == "comply" and lastCity(current["item"]):
 				Ult.answer(B, human, current, choice, True)
 			else:

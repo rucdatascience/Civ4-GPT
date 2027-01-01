@@ -26,6 +26,11 @@ function fact(e) {
     case 'tribute_revolt':
     case 'tribute_void':
       if (!validTurn(e.subject) || !validTurn(e.master)) return null;
+      if (e.item?.kind === 'city' && Array.isArray(e.item.cities) && e.item.cities.length > 1) {
+        const cities = e.item.cities;
+        const sample = names(cities.slice(0,3).map(c=>c?.name));
+        return [0,e.kind,'subject '+e.subject+' master '+e.master+' '+cities.length+' cities '+sample+(cities.length>3?'...':'')];
+      }
       return [0,e.kind,'subject '+e.subject+' master '+e.master+' '+label(e.item?.kind)+' '+label(e.item?.name)];
     case 'submission':
     case 'independence':
